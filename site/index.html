@@ -176,6 +176,7 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
   <nav class="tabs" aria-label="Views">
     <a href="#board" data-v="board">Board</a>
     <a href="#for-you" data-v="for-you">For you</a>
+    <a href="#tests" data-v="tests">OA / technical tests</a>
     <a href="#tracker" data-v="tracker">Tracker<small id="ntrack"></small></a>
     <a href="#insights" data-v="insights">Insights</a>
   </nav>
@@ -272,6 +273,19 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     </details>
     <div id="fy-groups"></div>
     <div class="card" id="fy-audit" style="margin-top:22px"></div>
+  </section>
+
+  <section class="view" id="v-tests" hidden>
+    <div class="card">
+      <h2>Practice for online assessments and technical tests</h2>
+      <p>UK and Canada tech internships at firms known for coding tests or technical interviews. None is ruled out for you; none is a confirmed match either (those are on For you). Most firms send one test per candidate a cycle, so one or two applications per firm is enough. Write down what each test asked.</p>
+      <fieldset style="margin-bottom:10px"><legend>Kind of firm</legend><div class="chips" id="oa-kind"></div></fieldset>
+      <fieldset style="margin-bottom:10px"><legend>Country</legend><div class="chips" id="oa-ctry"></div></fieldset>
+      <label class="check"><input type="checkbox" id="oa-one" checked> One role per firm (soonest closing, best-read posting)</label>
+      <label class="check"><input type="checkbox" id="oa-done" checked> Hide roles I have applied to or dismissed</label>
+      <p class="sync" id="oa-count"></p>
+    </div>
+    <ul class="list" id="oa-list"></ul>
   </section>
 
   <section class="view" id="v-tracker" hidden>
@@ -641,8 +655,8 @@ $('saved').addEventListener('submit', e => { e.preventDefault();
 
 /* ---------- tracker ---------- */
 document.addEventListener('change', e => {
-  const s = e.target.closest('select[data-app]'); if (s) { setApp(s.dataset.app, {s: s.value}); s.classList.toggle('on', !!s.value); if (st.hidedone) render(); if (!$('v-for-you').hidden) paintFY(); return; }
-  const k = e.target.closest('select[data-check]'); if (k) { setCheck(k.dataset.check, k.value); if (!$('v-for-you').hidden) paintFY(); return; }
+  const s = e.target.closest('select[data-app]'); if (s) { setApp(s.dataset.app, {s: s.value}); s.classList.toggle('on', !!s.value); if (st.hidedone) render(); if (!$('v-for-you').hidden) paintFY(); if (!$('v-tests').hidden) paintOA(); return; }
+  const k = e.target.closest('select[data-check]'); if (k) { setCheck(k.dataset.check, k.value); if (!$('v-for-you').hidden) paintFY(); if (!$('v-tests').hidden) paintOA(); return; }
   const n = e.target.closest('[data-note]'); if (n) { setApp(n.dataset.note, {n: n.value.slice(0,2000)}); return; }
   const d = e.target.closest('[data-date]'); if (d) setApp(d.dataset.date, {ad: d.value});
 });
@@ -985,9 +999,46 @@ $('fy-watch-list').addEventListener('click', e => { const b = e.target.closest('
   watched[WATCH[+b.dataset.watch][0]] = today(); try { localStorage.setItem(WK, JSON.stringify(watched)); } catch (err) {} paintWatch(); });
 
 /* ---------- views ---------- */
-function route(){ const VS = ['board','for-you','tracker','insights'], v = VS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'board';
+/* ---------- OA / technical tests ---------- */
+const OA_KINDS = [
+  ['tech', 'Big tech', /\b(google|amazon|microsoft|meta|apple|nvidia|uber|stripe|palantir|databricks|snowflake|cloudflare|datadog|shopify|tiktok|bytedance|expedia|booking|spotify|atlassian|salesforce|adobe|oracle|ibm|lyft|electronic arts|roku|scale ai|anduril|rubrik|nutanix|coinbase|cohere|wealthsimple|wise|monzo|revolut|ocado|bloomberg|twilio)\b/i],
+  ['quant', 'Quant and trading', /\b(optiver|imc|jane street|citadel|hudson river|jump trading|tower research|qube|squarepoint|g-research|xtx|two sigma|d\. ?e\. shaw|de shaw|maven|flow traders|five rings|susquehanna|millennium|man group|marshall wace|virtu|da vinci|akuna)\b/i],
+  ['chips', 'Chips and hardware', /\b(qualcomm|amd|intel|arm|cadence|synopsys|arista|huawei|broadcom|marvell)\b/i],
+  ['bank', 'Banks', /\b(goldman|jpmorgan|jp morgan|morgan stanley|barclays|citi|hsbc|bank of america|deutsche bank|ubs|rbc|royal bank|td|scotiabank|bmo|bank of montreal|cibc|lseg)\b/i],
+];
+const OA_TECH = new Set(['Software','Data, AI & Stats','Quant','Hardware']);
+const oa = {kind: OA_KINDS.map(k => k[0]), ctry: ['UK','CA'], one: true, done: true};
+function oaKind(r){ for (const [k,, re] of OA_KINDS) if (re.test(r[C.co])) return k; return ''; }
+/* Unknown or conditional for you: never ruled out, never already a match. */
+const oaAll = D.filter(r => r[C.type] === 'Internship' && OA_TECH.has(r[C.cat]) && r[C.ctry].some(c => c === 'UK' || c === 'CA')
+  && EL[r[C.id]] && (EL[r[C.id]][0] === 'U' || EL[r[C.id]][0] === 'C')).map(r => (r.ok = oaKind(r), r)).filter(r => r.ok);
+function oaList(){
+  const done = r => DONE.has((store.apps[r[C.id]]||{}).s);
+  let rows = oaAll.filter(r => oa.kind.includes(r.ok) && r[C.ctry].some(c => oa.ctry.includes(c)) && !(oa.done && done(r)));
+  /* Soonest closing date first, then postings read in full, then software over hardware roles (hardware tests electronics, not coding). */
+  const rank = r => { const e = EL[r[C.id]], due = e[6] || r[C.due] || '';
+    return [due && due >= TODAY_ISO ? due : '9', {full:0, partial:1, none:2}[e[1]], r[C.cat] === 'Hardware' ? 1 : 0]; };
+  rows.sort((a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return when(a) < when(b) ? 1 : -1; });
+  if (oa.one) { const seen = new Set(); rows = rows.filter(r => { const k = r[C.co].toLowerCase().replace(/[^a-z]/g,'').slice(0,8); if (seen.has(k)) return false; seen.add(k); return true; }); }
+  return rows;
+}
+function paintOA(){
+  chipRow('oa-kind', OA_KINDS.map(k => [k[0], k[1]]), oa.kind, v => oaAll.filter(r => r.ok === v).length);
+  chipRow('oa-ctry', [['UK','UK'],['CA','Canada']], oa.ctry, v => oaAll.filter(r => r[C.ctry].includes(v)).length);
+  $('oa-one').checked = oa.one; $('oa-done').checked = oa.done;
+  const rows = oaList();
+  $('oa-count').textContent = `${num(rows.length)} ${oa.one ? 'firms' : 'roles'} shown, from ${num(oaAll.length)} roles at these firms.`;
+  $('oa-list').innerHTML = rows.length ? rows.slice(0, 200).map(r => { r.j = fyJudge(r); return fyRow(r); }).join('') : '<li class="empty">None with these settings.</li>';
+}
+$('oa-kind').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const i = oa.kind.indexOf(b.dataset.v); i < 0 ? oa.kind.push(b.dataset.v) : oa.kind.splice(i, 1); paintOA(); });
+$('oa-ctry').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const i = oa.ctry.indexOf(b.dataset.v); i < 0 ? oa.ctry.push(b.dataset.v) : oa.ctry.splice(i, 1); paintOA(); });
+$('oa-one').addEventListener('change', e => { oa.one = e.target.checked; paintOA(); });
+$('oa-done').addEventListener('change', e => { oa.done = e.target.checked; paintOA(); });
+
+function route(){ const VS = ['board','for-you','tests','tracker','insights'], v = VS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'board';
   for (const k of VS) $('v-'+k).hidden = k !== v;
   if (v==='for-you') paintFY();
+  if (v==='tests') paintOA();
   document.querySelectorAll('nav.tabs a').forEach(a => a.dataset.v===v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
   if (v==='insights') paintCharts(); }
 addEventListener('hashchange', route);

@@ -26,9 +26,10 @@ if (process.env.TRACKED) store['ecj-tracker-v1'] = process.env.TRACKED;
 if (process.env.FY) store['ecj-fy-v2'] = process.env.FY;
 vm.createContext(ctx);
 for (const f of ['data.js', 'elig.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, {filename: f});
-vm.runInContext(inline + '\n;globalThis.__t = {D, C, EL, fyAll, fyLists, fyJudge, store, filtered, st, render, paintFY, paintTracker, paintCharts, rehome, setCheck, myCheck, BYID};', ctx, {filename: 'index.html'});
+vm.runInContext(inline + '\n;globalThis.__t = {D, C, EL, fyAll, fyLists, fyJudge, store, filtered, st, render, paintFY, paintTracker, paintCharts, rehome, setCheck, myCheck, BYID, oaAll, oaList, paintOA, oa};', ctx, {filename: 'index.html'});
 const t = ctx.__t, fails = [];
 const check = (ok, label, detail) => { if (!ok) fails.push(label + (detail ? ' -> ' + detail : '')); };
+t.paintFY();
 const L = t.fyLists();
 const count = g => L[g].length;
 console.log(`roles ${t.D.length} | in scope ${t.fyAll.length} | match ${count('M')} conditional ${count('C')} unknown ${count('U')} ruled out ${count('X')} | other fields ${L.offField} other places ${L.offPlace}`);
@@ -60,6 +61,11 @@ if (someU) { t.setCheck(someU[t.C.id], 'Employer said no'); const L2 = t.fyLists
   t.setCheck(someU[t.C.id], 'Employer confirmed'); const L3 = t.fyLists();
   check(L3.M.some(r => r === someU), 'a recorded confirmation makes it a match');
   t.setCheck(someU[t.C.id], ''); }
+t.paintOA(); const oaHtml = els['oa-list'].innerHTML;
+console.log(`OA tab: ${t.oaAll.length} roles, ${t.oaList().length} firms shown`);
+check(t.oaAll.length > 50 && t.oaList().length > 10, 'OA tab lists roles');
+check(!/undefined|NaN|\[object/.test(oaHtml), 'no broken values on the OA tab', (oaHtml.match(/.{40}(undefined|NaN|\[object).{40}/) || [''])[0]);
+t.oa.one = false; check(t.oaList().length > t.oa.kind.length, 'OA tab shows every role when asked'); t.oa.one = true;
 if (process.env.EXPECT_REHOMED) { const ids = Object.keys(t.store.apps);
   check(ids.every(id => t.BYID.has(id)) === (process.env.EXPECT_REHOMED === 'all'), 'tracked roles follow their role to its new id', ids.filter(id => !t.BYID.has(id)).join(',')); }
 if (process.argv.includes('--show')) for (const g of 'MCUX') for (const r of L[g].slice(0, 4)) console.log(g, '|', r[0], '|', r[1].slice(0, 50), '|', r.j.badge, '|', r.j.why.slice(0, 90));
