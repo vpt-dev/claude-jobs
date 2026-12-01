@@ -2,6 +2,18 @@
  "runs": [
   {
    "date": "2026-12-01",
+   "addresses_tried": 4,
+   "boards_found": [
+    {
+     "company": "Aon3d",
+     "board": "greenhouse:aon3d",
+     "early_career_roles": 1,
+     "uk_or_canada": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
    "addresses_tried": 15,
    "boards_found": [
     {
@@ -143,66 +155,6 @@
    "date": "2026-11-16",
    "addresses_tried": 7,
    "boards_found": []
-  },
-  {
-   "date": "2026-11-15",
-   "addresses_tried": 28,
-   "boards_found": [
-    {
-     "company": "Thought Machine",
-     "board": "ashby:thought-machine",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    },
-    {
-     "company": "Quantexa",
-     "board": "ashby:quantexa",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    },
-    {
-     "company": "Starling Bank",
-     "board": "workable:starling-bank",
-     "early_career_roles": 1,
-     "uk_or_canada": 1
-    },
-    {
-     "company": "Neo Financial",
-     "board": "ashby:neofinancial",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    },
-    {
-     "company": "KOHO",
-     "board": "ashby:koho",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    },
-    {
-     "company": "Moneybox",
-     "board": "ashby:moneybox",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    },
-    {
-     "company": "Paddle",
-     "board": "ashby:paddle",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    },
-    {
-     "company": "Mistplay",
-     "board": "lever:mistplay",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    },
-    {
-     "company": "Trulioo",
-     "board": "ashby:trulioo",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    }
-   ]
   }
  ]
 }
