@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2026-12-02",
+   "addresses_tried": 3,
+   "boards_found": [
+    {
+     "company": "Thumbtack",
+     "board": "ashby:thumbtack",
+     "early_career_roles": 0,
+     "uk_or_canada": 0
+    }
+   ]
+  },
+  {
    "date": "2026-12-01",
    "addresses_tried": 4,
    "boards_found": [
@@ -149,11 +161,6 @@
   {
    "date": "2026-11-17",
    "addresses_tried": 22,
-   "boards_found": []
-  },
-  {
-   "date": "2026-11-16",
-   "addresses_tried": 7,
    "boards_found": []
   }
  ]
