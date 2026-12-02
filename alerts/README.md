@@ -1,0 +1,43 @@
+# Job-alert email feed
+
+Turns Veer's job-alert emails (LinkedIn, Indeed UK, csjobs.ca, Glassdoor, RateMyPlacement, company talent communities)
+into applications on the employers' own sites. LinkedIn, Indeed, Glassdoor and csjobs.ca pages are never opened: only
+the email text is read.
+
+State lives in `/mnt/project-files/auto-apply/` (the project's shared folder), not in this repository.
+
+## Daily run (about 10:00 UK time), done by a Claude session with the Gmail connector
+
+1. **Find unread-by-us emails.** Gmail search `label:"Job Alerts" -label:"Job Alerts/Done" after:2026/12/01`
+   (also `from:(ratemyplacement OR higherin OR csjobs.ca OR glassdoor) -label:"Job Alerts/Done" after:2026/12/01`
+   for senders the Gmail filter does not label). Skip any id already in `alerts_seen.tsv`.
+2. **Save them.** For each message, `get_message` (plain text) and write one JSON line
+   `{"id", "date", "sender", "subject", "body"}` to a scratch `emails.jsonl`.
+3. **Export applied companies.** Read the Claude Jobs sheet `Applications!A:A` and write the names, one per line, to a
+   scratch `applied.txt`.
+4. **Harvest.** `python3 -m alerts.feed harvest emails.jsonl --applied applied.txt`. This parses every email, drops
+   new-grad, senior, quant, PhD, non-tech, non-summer-2027 and agency roles, skips companies already applied to, writes
+   leads to `alert_leads.tsv` and only then records the email ids in `alerts_seen.tsv`.
+5. **Label.** Add the Gmail label `Job Alerts/Done` to every id the harvest printed under `read` (and to any id that was
+   already in `alerts_seen.tsv` but unlabelled). Never mark emails read or archive them.
+6. **Resolve from the site.** `git pull` this repo (the site data is refreshed daily), then
+   `python3 -m alerts.feed resolve`. Leads whose employer posting is on the claude-jobs site are queued to
+   `alert_queue.tsv` (one per company, SWE first; Summer 2027 or undated; not a site mismatch).
+7. **Look up the rest.** `python3 -m alerts.feed lookups` lists leads not on the site. For each, web-search the company's
+   careers page and the title; accept only the employer's own domain or ATS (Greenhouse, Lever, Ashby, SmartRecruiters,
+   Workday, ...). Prefer that company's Software Engineer intern if one exists. Check the posting is Summer 2027 and
+   does not exclude Veer, then `python3 -m alerts.feed manual KEY URL "TITLE"`. Not found, or not eligible:
+   `python3 -m alerts.feed drop KEY "reason"`. A lookup that fails today may be retried once after three days.
+8. **Hand over.** The apply loop (see `auto-apply/PLAYBOOK.md`) takes `alert_queue.tsv` rows after the dated For you
+   roles and applies under the usual rules: Gmail duplicate check right before submit, log.tsv, the Sheet, answers.tsv
+   and the written-answers PDF.
+
+## Files
+
+| File | What it holds |
+|---|---|
+| `alerts_seen.tsv` | Every email id read: id, date, sender, companies found. An id here is never read again. |
+| `alert_leads.tsv` | One row per role (key = company + title): source email, status, note. |
+| `alert_queue.tsv` | Roles ready to apply to, in the `apply_queue.tsv` column format, group `A`. |
+
+Tests: `python3 tests/run.py` (cases in `tests/test_alerts.py`). Add a fixture whenever a new alert format appears.
