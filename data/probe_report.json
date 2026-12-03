@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2026-12-03",
+   "addresses_tried": 6,
+   "boards_found": [
+    {
+     "company": "Engelhart",
+     "board": "greenhouse:engelhart",
+     "early_career_roles": 6,
+     "uk_or_canada": 6
+    }
+   ]
+  },
+  {
    "date": "2026-12-02",
    "addresses_tried": 3,
    "boards_found": [
@@ -157,11 +169,6 @@
      "uk_or_canada": 0
     }
    ]
-  },
-  {
-   "date": "2026-11-17",
-   "addresses_tried": 22,
-   "boards_found": []
   }
  ]
 }
