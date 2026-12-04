@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2026-12-04",
+   "addresses_tried": 7,
+   "boards_found": [
+    {
+     "company": "Leadershipconnect",
+     "board": "lever:leadershipconnect",
+     "early_career_roles": 0,
+     "uk_or_canada": 0
+    }
+   ]
+  },
+  {
    "date": "2026-12-03",
    "addresses_tried": 0,
    "boards_found": []
@@ -156,11 +168,6 @@
   {
    "date": "2026-11-20",
    "addresses_tried": 35,
-   "boards_found": []
-  },
-  {
-   "date": "2026-11-19",
-   "addresses_tried": 0,
    "boards_found": []
   }
  ]
