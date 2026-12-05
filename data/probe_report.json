@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2026-12-05",
+   "addresses_tried": 18,
+   "boards_found": [
+    {
+     "company": "Esri",
+     "board": "greenhouse:esri",
+     "early_career_roles": 0,
+     "uk_or_canada": 0
+    }
+   ]
+  },
+  {
    "date": "2026-12-04",
    "addresses_tried": 7,
    "boards_found": [
@@ -163,11 +175,6 @@
   {
    "date": "2026-11-21",
    "addresses_tried": 17,
-   "boards_found": []
-  },
-  {
-   "date": "2026-11-20",
-   "addresses_tried": 35,
    "boards_found": []
   }
  ]

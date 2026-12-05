@@ -1,5 +1,5 @@
 {
-"fetched_at": "2026-12-03T11:46:29Z",
+"fetched_at": "2026-12-05T10:39:58Z",
 "jobs": [
 {
 "company": "McGregor Boyall",
@@ -22,7 +22,7 @@
 "type": "Internship",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-06",
 "rolling": false,
 "quality": "full",
@@ -54,7 +54,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-17",
 "rolling": false,
 "quality": "full",
@@ -83,7 +83,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-11",
 "rolling": false,
 "quality": "full",
@@ -107,7 +107,7 @@
 "type": "Internship",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-13",
 "rolling": false,
 "quality": "full",
@@ -137,7 +137,7 @@
 "type": "Internship",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-12",
 "rolling": false,
 "quality": "full",
@@ -149,35 +149,6 @@
 "Cooperation and focus in achieving group and client objectives"
 ],
 "hash": "6bafc76c0d42",
-"lang": ""
-},
-{
-"company": "Team Energy",
-"title": "Graduate Software Developer - Hybrid",
-"locations": [
-"MK58PJ, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-software-developer-hybrid/57484827",
-"posted": "2026-10-22",
-"pay": {
-"min": 27500.0,
-"max": 30000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57484827,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-03",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "e83397ce7bde",
 "lang": ""
 },
 {
@@ -201,7 +172,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-06",
 "rolling": false,
 "quality": "full",
@@ -230,7 +201,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-05",
 "rolling": false,
 "quality": "full",
@@ -259,12 +230,41 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-19",
 "rolling": false,
 "quality": "full",
 "req": [],
 "hash": "f1d03f6ee0f0",
+"lang": ""
+},
+{
+"company": "Penguin Recruitment Ltd",
+"title": "Graduate Civil Engineer",
+"locations": [
+"Cardiff, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57566379",
+"posted": "2026-11-13",
+"pay": {
+"min": 28000.0,
+"max": 32000.0,
+"cur": "GBP",
+"period": "year"
+},
+"reed_id": 57566379,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2026-12-25",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "18e8a4a4a67b",
 "lang": ""
 },
 {
@@ -288,7 +288,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-22",
 "rolling": false,
 "quality": "full",
@@ -317,244 +317,12 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-25",
 "rolling": false,
 "quality": "full",
 "req": [],
 "hash": "ebe17cdbbc8b",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Graduate Civil Engineer",
-"locations": [
-"Chelmsford, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57506305",
-"posted": "2026-10-29",
-"pay": {
-"min": 28000.0,
-"max": 32000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57506305,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-10",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "add2ca10f811",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Graduate Civil Engineer",
-"locations": [
-"Wigan, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57576086",
-"posted": "2026-11-16",
-"pay": {
-"min": 27000.0,
-"max": 32000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57576086,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-28",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "004487e2c1df",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Graduate Civil Engineer",
-"locations": [
-"Cardiff, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57566379",
-"posted": "2026-11-13",
-"pay": {
-"min": 28000.0,
-"max": 32000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57566379,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-25",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "18e8a4a4a67b",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Graduate Civil Engineer",
-"locations": [
-"Liverpool, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57603577",
-"posted": "2026-11-23",
-"pay": {
-"min": 30000.0,
-"max": 34000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57603577,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2027-01-04",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "8855025ffddb",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Graduate Civil Engineer",
-"locations": [
-"Devon, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57599075",
-"posted": "2026-11-21",
-"pay": {
-"min": 28000.0,
-"max": 30000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57599075,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2027-01-02",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "2ee621289177",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Graduate Civil Engineer",
-"locations": [
-"Wigan, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57540922",
-"posted": "2026-11-06",
-"pay": {
-"min": 28000.0,
-"max": 32000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57540922,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-18",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "a53f94c38b22",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Graduate Civil Engineer",
-"locations": [
-"Rotherham, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57497883",
-"posted": "2026-10-27",
-"pay": {
-"min": 28000.0,
-"max": 32000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57497883,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-08",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "e51cfb9200a6",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Graduate Civil Engineer",
-"locations": [
-"Wakefield, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57500823",
-"posted": "2026-10-28",
-"pay": {
-"min": 28000.0,
-"max": 30000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57500823,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-09",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "42d5258e5058",
 "lang": ""
 },
 {
@@ -578,7 +346,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-10",
 "rolling": false,
 "quality": "full",
@@ -607,7 +375,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-10",
 "rolling": false,
 "quality": "full",
@@ -636,7 +404,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-23",
 "rolling": false,
 "quality": "full",
@@ -648,87 +416,29 @@
 "company": "Penguin Recruitment Ltd",
 "title": "Graduate Civil Engineer",
 "locations": [
-"London, UK"
+"Chelmsford, UK"
 ],
 "countries": [
 "UK"
 ],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57619640",
-"posted": "2026-11-27",
-"pay": {
-"min": 27000.0,
-"max": 32000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57619640,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2027-01-08",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "e16916337e1a",
-"lang": ""
-},
-{
-"company": "hayden nash consultants",
-"title": "graduate electrical engineer",
-"locations": [
-"Woking, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-electrical-engineer/57488941",
-"posted": "2026-10-23",
-"pay": {
-"min": 28000.0,
-"max": 30000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57488941,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-04",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "c14717867cde",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Graduate Civil Engineer",
-"locations": [
-"Arlesey, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57540895",
-"posted": "2026-11-06",
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57506305",
+"posted": "2026-10-29",
 "pay": {
 "min": 28000.0,
 "max": 32000.0,
 "cur": "GBP",
 "period": "year"
 },
-"reed_id": 57540895,
+"reed_id": 57506305,
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-18",
+"seen": "2026-12-05",
+"deadline": "2026-12-10",
 "rolling": false,
 "quality": "full",
 "req": [],
-"hash": "ad7b4bb81ca0",
+"hash": "add2ca10f811",
 "lang": ""
 },
 {
@@ -752,7 +462,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-12",
 "rolling": false,
 "quality": "full",
@@ -781,7 +491,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-10",
 "rolling": false,
 "quality": "full",
@@ -810,7 +520,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-25",
 "rolling": false,
 "quality": "full",
@@ -839,7 +549,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-08",
 "rolling": false,
 "quality": "full",
@@ -851,29 +561,58 @@
 "company": "Penguin Recruitment Ltd",
 "title": "Graduate Civil Engineer",
 "locations": [
-"Bedfordshire, UK"
+"London, UK"
 ],
 "countries": [
 "UK"
 ],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57488041",
-"posted": "2026-10-23",
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57619640",
+"posted": "2026-11-27",
 "pay": {
-"min": 26000.0,
-"max": 33000.0,
+"min": 27000.0,
+"max": 32000.0,
 "cur": "GBP",
 "period": "year"
 },
-"reed_id": 57488041,
+"reed_id": 57619640,
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-04",
+"seen": "2026-12-05",
+"deadline": "2027-01-08",
 "rolling": false,
 "quality": "full",
 "req": [],
-"hash": "9aa97ce5cf72",
+"hash": "e16916337e1a",
+"lang": ""
+},
+{
+"company": "Penguin Recruitment Ltd",
+"title": "Graduate Civil Engineer",
+"locations": [
+"Wigan, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57576086",
+"posted": "2026-11-16",
+"pay": {
+"min": 27000.0,
+"max": 32000.0,
+"cur": "GBP",
+"period": "year"
+},
+"reed_id": 57576086,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2026-12-28",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "004487e2c1df",
 "lang": ""
 },
 {
@@ -897,12 +636,157 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-28",
 "rolling": false,
 "quality": "full",
 "req": [],
 "hash": "8251437178a3",
+"lang": ""
+},
+{
+"company": "Penguin Recruitment Ltd",
+"title": "Graduate Civil Engineer",
+"locations": [
+"Liverpool, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57603577",
+"posted": "2026-11-23",
+"pay": {
+"min": 30000.0,
+"max": 34000.0,
+"cur": "GBP",
+"period": "year"
+},
+"reed_id": 57603577,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2027-01-04",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "8855025ffddb",
+"lang": ""
+},
+{
+"company": "Penguin Recruitment Ltd",
+"title": "Graduate Civil Engineer",
+"locations": [
+"Devon, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57599075",
+"posted": "2026-11-21",
+"pay": {
+"min": 28000.0,
+"max": 30000.0,
+"cur": "GBP",
+"period": "year"
+},
+"reed_id": 57599075,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2027-01-02",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "2ee621289177",
+"lang": ""
+},
+{
+"company": "Penguin Recruitment Ltd",
+"title": "Graduate Civil Engineer",
+"locations": [
+"Wigan, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57540922",
+"posted": "2026-11-06",
+"pay": {
+"min": 28000.0,
+"max": 32000.0,
+"cur": "GBP",
+"period": "year"
+},
+"reed_id": 57540922,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2026-12-18",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "a53f94c38b22",
+"lang": ""
+},
+{
+"company": "Penguin Recruitment Ltd",
+"title": "Graduate Civil Engineer",
+"locations": [
+"Rotherham, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57497883",
+"posted": "2026-10-27",
+"pay": {
+"min": 28000.0,
+"max": 32000.0,
+"cur": "GBP",
+"period": "year"
+},
+"reed_id": 57497883,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2026-12-08",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "e51cfb9200a6",
+"lang": ""
+},
+{
+"company": "Penguin Recruitment Ltd",
+"title": "Graduate Civil Engineer",
+"locations": [
+"Edinburgh, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57650521",
+"posted": "2026-12-04",
+"pay": {
+"min": 25000.0,
+"max": 30000.0,
+"cur": "GBP",
+"period": "year"
+},
+"reed_id": 57650521,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2027-01-15",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "3d0e7633690e",
 "lang": ""
 },
 {
@@ -926,12 +810,70 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-11",
 "rolling": false,
 "quality": "full",
 "req": [],
 "hash": "55ae82909112",
+"lang": ""
+},
+{
+"company": "Penguin Recruitment Ltd",
+"title": "Graduate Civil Engineer",
+"locations": [
+"Arlesey, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57540895",
+"posted": "2026-11-06",
+"pay": {
+"min": 28000.0,
+"max": 32000.0,
+"cur": "GBP",
+"period": "year"
+},
+"reed_id": 57540895,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2026-12-18",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "ad7b4bb81ca0",
+"lang": ""
+},
+{
+"company": "Penguin Recruitment Ltd",
+"title": "Graduate Civil Engineer",
+"locations": [
+"Wakefield, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer/57500823",
+"posted": "2026-10-28",
+"pay": {
+"min": 28000.0,
+"max": 30000.0,
+"cur": "GBP",
+"period": "year"
+},
+"reed_id": 57500823,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2026-12-09",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "42d5258e5058",
 "lang": ""
 },
 {
@@ -955,7 +897,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-05",
 "rolling": false,
 "quality": "full",
@@ -984,41 +926,12 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-28",
 "rolling": false,
 "quality": "full",
 "req": [],
 "hash": "5186567c5faf",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Graduate Civil Engineer - Nothampton",
-"locations": [
-"Northampton, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer-nothampton/57540863",
-"posted": "2026-11-06",
-"pay": {
-"min": 28000.0,
-"max": 30000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57540863,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-18",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "bb5eb482d852",
 "lang": ""
 },
 {
@@ -1042,7 +955,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-19",
 "rolling": false,
 "quality": "full",
@@ -1051,32 +964,32 @@
 "lang": ""
 },
 {
-"company": "Ernest Gordon Recruitment Limited",
-"title": "Graduate Design Engineer (Bespoke Manufacturing)",
+"company": "Penguin Recruitment Ltd",
+"title": "Graduate Civil Engineer - Nothampton",
 "locations": [
-"Saffron Walden, UK"
+"Northampton, UK"
 ],
 "countries": [
 "UK"
 ],
-"url": "https://www.reed.co.uk/jobs/graduate-design-engineer-bespoke-manufacturing/57539836",
+"url": "https://www.reed.co.uk/jobs/graduate-civil-engineer-nothampton/57540863",
 "posted": "2026-11-06",
 "pay": {
-"min": 27000.0,
+"min": 28000.0,
 "max": 30000.0,
 "cur": "GBP",
 "period": "year"
 },
-"reed_id": 57539836,
+"reed_id": 57540863,
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-04",
+"seen": "2026-12-05",
+"deadline": "2026-12-18",
 "rolling": false,
 "quality": "full",
 "req": [],
-"hash": "31c3adf6f2eb",
+"hash": "bb5eb482d852",
 "lang": ""
 },
 {
@@ -1100,7 +1013,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-11",
 "rolling": false,
 "quality": "full",
@@ -1129,7 +1042,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-24",
 "rolling": false,
 "quality": "full",
@@ -1138,32 +1051,32 @@
 "lang": ""
 },
 {
-"company": "Ernest Gordon Recruitment Limited",
-"title": "Trainee / Graduate CAD Designer (Electronics)",
+"company": "Penguin Recruitment Ltd",
+"title": "Junior Acoustic Engineer",
 "locations": [
-"Southampton, UK"
+"Hertfordshire, UK"
 ],
 "countries": [
 "UK"
 ],
-"url": "https://www.reed.co.uk/jobs/trainee-graduate-cad-designer-electronics/57487749",
-"posted": "2026-10-23",
+"url": "https://www.reed.co.uk/jobs/junior-acoustic-engineer/57581172",
+"posted": "2026-11-17",
 "pay": {
-"min": 30000.0,
-"max": 35000.0,
+"min": 28000.0,
+"max": 32000.0,
 "cur": "GBP",
 "period": "year"
 },
-"reed_id": 57487749,
+"reed_id": 57581172,
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-04",
+"seen": "2026-12-05",
+"deadline": "2026-12-29",
 "rolling": false,
 "quality": "full",
 "req": [],
-"hash": "064eb70272b9",
+"hash": "f1d0111fad25",
 "lang": ""
 },
 {
@@ -1187,7 +1100,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-05",
 "rolling": false,
 "quality": "full",
@@ -1216,70 +1129,12 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-11",
 "rolling": false,
 "quality": "full",
 "req": [],
 "hash": "eb1799ea53cb",
-"lang": ""
-},
-{
-"company": "Noir",
-"title": ".NET Developer, Graduate / Junior",
-"locations": [
-"EC3R8EE, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/net-developer-graduate-junior/57623261",
-"posted": "2026-11-30",
-"pay": {
-"min": 35000.0,
-"max": 45000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57623261,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2027-01-11",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "398d9965d020",
-"lang": ""
-},
-{
-"company": "Penguin Recruitment Ltd",
-"title": "Junior Acoustic Engineer",
-"locations": [
-"Hertfordshire, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/junior-acoustic-engineer/57581172",
-"posted": "2026-11-17",
-"pay": {
-"min": 28000.0,
-"max": 32000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57581172,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-29",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "f1d0111fad25",
 "lang": ""
 },
 {
@@ -1303,12 +1158,41 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-11",
 "rolling": false,
 "quality": "full",
 "req": [],
 "hash": "75f0ab9ee831",
+"lang": ""
+},
+{
+"company": "Noir",
+"title": ".NET Developer, Graduate / Junior",
+"locations": [
+"EC3R8EE, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/net-developer-graduate-junior/57623261",
+"posted": "2026-11-30",
+"pay": {
+"min": 35000.0,
+"max": 45000.0,
+"cur": "GBP",
+"period": "year"
+},
+"reed_id": 57623261,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2027-01-11",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "398d9965d020",
 "lang": ""
 },
 {
@@ -1327,7 +1211,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-12",
 "rolling": false,
 "quality": "full",
@@ -1356,7 +1240,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-08",
 "rolling": false,
 "quality": "full",
@@ -1385,7 +1269,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-07",
 "rolling": false,
 "quality": "full",
@@ -1414,7 +1298,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-07",
 "rolling": false,
 "quality": "full",
@@ -1443,7 +1327,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-11",
 "rolling": false,
 "quality": "full",
@@ -1472,7 +1356,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-29",
 "rolling": false,
 "quality": "full",
@@ -1501,7 +1385,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-14",
 "rolling": false,
 "quality": "full",
@@ -1530,7 +1414,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-29",
 "rolling": false,
 "quality": "full",
@@ -1559,7 +1443,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-11",
 "rolling": false,
 "quality": "full",
@@ -1588,7 +1472,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-13",
 "rolling": false,
 "quality": "full",
@@ -1617,7 +1501,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-05",
 "rolling": false,
 "quality": "full",
@@ -1646,7 +1530,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-12",
 "rolling": false,
 "quality": "full",
@@ -1675,65 +1559,12 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-05",
 "rolling": false,
 "quality": "full",
 "req": [],
 "hash": "d7a364de68ad",
-"lang": ""
-},
-{
-"company": "Pareto",
-"title": "Graduate Commercial Programme",
-"locations": [
-"Alton, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-commercial-programme/57539580",
-"posted": "2026-11-06",
-"pay": {
-"min": 22000.0,
-"max": 22000.0,
-"cur": "GBP",
-"period": "year"
-},
-"reed_id": 57539580,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-04",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "15605b1901c9",
-"lang": ""
-},
-{
-"company": "Pareto",
-"title": "Graduate Recruitment Programme",
-"locations": [
-"Poole, UK"
-],
-"countries": [
-"UK"
-],
-"url": "https://www.reed.co.uk/jobs/graduate-recruitment-programme/57557769",
-"posted": "2026-11-11",
-"pay": null,
-"reed_id": 57557769,
-"type": "New Grad",
-"ats": "reed",
-"board": "reed",
-"seen": "2026-12-03",
-"deadline": "2026-12-09",
-"rolling": false,
-"quality": "full",
-"req": [],
-"hash": "29853c58025e",
 "lang": ""
 },
 {
@@ -1757,7 +1588,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-29",
 "rolling": false,
 "quality": "full",
@@ -1786,7 +1617,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-08",
 "rolling": false,
 "quality": "full",
@@ -1815,12 +1646,36 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-05",
 "rolling": false,
 "quality": "full",
 "req": [],
 "hash": "a1fe0e26b20e",
+"lang": ""
+},
+{
+"company": "Pareto",
+"title": "Graduate Recruitment Programme",
+"locations": [
+"Poole, UK"
+],
+"countries": [
+"UK"
+],
+"url": "https://www.reed.co.uk/jobs/graduate-recruitment-programme/57557769",
+"posted": "2026-11-11",
+"pay": null,
+"reed_id": 57557769,
+"type": "New Grad",
+"ats": "reed",
+"board": "reed",
+"seen": "2026-12-05",
+"deadline": "2026-12-09",
+"rolling": false,
+"quality": "full",
+"req": [],
+"hash": "29853c58025e",
 "lang": ""
 },
 {
@@ -1844,7 +1699,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-08",
 "rolling": false,
 "quality": "full",
@@ -1873,7 +1728,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-29",
 "rolling": false,
 "quality": "full",
@@ -1902,7 +1757,7 @@
 "type": "New Grad",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2026-12-30",
 "rolling": false,
 "quality": "full",
@@ -1926,7 +1781,7 @@
 "type": "Internship",
 "ats": "reed",
 "board": "reed",
-"seen": "2026-12-03",
+"seen": "2026-12-05",
 "deadline": "2027-01-13",
 "rolling": false,
 "quality": "full",
