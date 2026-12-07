@@ -2,6 +2,11 @@
  "runs": [
   {
    "date": "2026-12-07",
+   "addresses_tried": 1,
+   "boards_found": []
+  },
+  {
+   "date": "2026-12-07",
    "addresses_tried": 6,
    "boards_found": []
   },
@@ -153,18 +158,6 @@
     {
      "company": "Prophet",
      "board": "greenhouse:prophet",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    }
-   ]
-  },
-  {
-   "date": "2026-11-25",
-   "addresses_tried": 5,
-   "boards_found": [
-    {
-     "company": "Super",
-     "board": "greenhouse:super",
      "early_career_roles": 0,
      "uk_or_canada": 0
     }
