@@ -1,0 +1,35 @@
+name: Startup feed probe
+on:
+  push:
+    branches: [startup-feeds]
+    paths: [".github/workflows/startup-probe.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          mkdir out
+          for u in \
+            "https://yc-oss.github.io/api/companies/hiring.json" \
+            "https://www.ycombinator.com/companies/beacons/jobs" \
+            "https://www.ycombinator.com/jobs?job_type=internship" \
+            "https://www.ycombinator.com/jobs/role/software-engineer" \
+            "https://www.workatastartup.com/companies" \
+            "https://wellfound.com/role/l/software-engineer-intern/united-states" \
+            "https://wellfound.com/jobs" \
+            "https://www.swelist.com/" ; do
+            f="out/$(echo "$u" | tr -c 'a-zA-Z0-9' '_' | cut -c1-80)"
+            code=$(curl -sL -m 30 -A "$UA" -o "$f" -w '%{http_code}' "$u")
+            echo "== $code $(wc -c < "$f") $u"
+          done
+          python3 - <<'PY'
+          import json,glob,re,html
+          d=json.load(open(glob.glob('out/*hiring_json')[0])); print('hiring companies',len(d)); print(json.dumps(d[0])[:600])
+          for f in sorted(glob.glob('out/*')):
+              t=open(f,errors='replace').read()
+              print('\n#####',f,len(t))
+              for m in re.finditer(r'data-page="([^"]{0,200000})"',t):
+                  j=html.unescape(m.group(1)); print('DATA-PAGE',len(j)); print(j[:3000])
+              if 'data-page' not in t: print(t[:1500].replace('\n',' '))
+          PY
