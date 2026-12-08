@@ -1,5 +1,6 @@
 name: Watch career sites
-# Every 30 minutes: read the career sites whose job alerts are switched off (data/watch/boards.json) and
+# Every 30 minutes (Workday turns GitHub's runners away after a few boards, so each run reads the boards
+# read longest ago first and the rest wait for the next run; tools/watch_mac.sh does the same from a Mac): read the career sites whose job alerts are switched off (data/watch/boards.json) and
 # record roles seen for the first time in new.json on the "watch-data" branch (kept off main so these
 # commits do not rebuild the website). The hourly list poller (alerts/lists.py, list "ats-watch") reads
 # https://raw.githubusercontent.com/vpt-dev/claude-jobs/watch-data/new.json and queues what passes Veer's rules.
@@ -7,9 +8,6 @@ on:
   schedule:
     - cron: "9,39 * * * *"
   workflow_dispatch:
-  push:
-    branches: [ats-watch]
-    paths: [watch.py, data/watch/boards.json, .github/workflows/watch.yml]
 permissions:
   contents: write
 concurrency:
@@ -42,4 +40,8 @@ jobs:
           git add -A
           git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
           git commit -q -m "Watch career sites $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q origin HEAD:refs/heads/watch-data
+          for i in 1 2 3; do
+            git push -q origin HEAD:refs/heads/watch-data && exit 0
+            git pull -q --rebase -X theirs origin watch-data; sleep 5
+          done
+          exit 1

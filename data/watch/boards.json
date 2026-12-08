@@ -20,11 +20,6 @@
   "board": "adobe.wd5/external_experienced"
  },
  {
-  "company": "Adobe",
-  "ats": "workday",
-  "board": "adobe.wd5/external_university"
- },
- {
   "company": "Expedia Group",
   "ats": "workday",
   "board": "expedia.wd108/search"
@@ -155,16 +150,6 @@
   "board": "hitachi.wd1/hitachi"
  },
  {
-  "company": "Atlassian",
-  "ats": "lever",
-  "board": "atlassian"
- },
- {
-  "company": "Atlassian",
-  "ats": "workday",
-  "board": "atlassian.wd5/Atlassian"
- },
- {
   "company": "Qualcomm",
   "ats": "workday",
   "board": "qualcomm.wd5/External"
@@ -203,11 +188,6 @@
   "company": "TMX Group",
   "ats": "workday",
   "board": "tmx.wd3/TMX_Careers"
- },
- {
-  "company": "Providence",
-  "ats": "workday",
-  "board": "providence.wd5/External"
  },
  {
   "company": "SOTI",
@@ -305,11 +285,6 @@
   "board": "statestreet.wd1/Global"
  },
  {
-  "company": "Walmart",
-  "ats": "workday",
-  "board": "walmart.wd5/WalmartExternal"
- },
- {
   "company": "AMD",
   "ats": "workday",
   "board": "amd.wd1/External"
@@ -338,5 +313,10 @@
   "company": "KLA",
   "ats": "workday",
   "board": "kla.wd1/Search"
+ },
+ {
+  "company": "Walmart",
+  "ats": "workday",
+  "board": "walmart.wd504/WalmartExternal"
  }
 ]
