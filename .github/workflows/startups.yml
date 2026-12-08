@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Read YC company job pages
-        run: python3 startups.py
+        run: python3 -u startups.py ${{ github.ref != 'refs/heads/main' && '--limit 200' || '' }}
       - name: Save the listings
         if: github.ref == 'refs/heads/main'
         run: |

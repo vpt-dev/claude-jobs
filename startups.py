@@ -38,7 +38,7 @@ def get(url, tries=3):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,application/json"})
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             if e.code == 404:
@@ -108,11 +108,14 @@ def main(argv):
     found, errors = [], []
     with cf.ThreadPoolExecutor(WORKERS) as pool:
         futs = {pool.submit(company_jobs, c, today): c["slug"] for c in companies}
-        for f in cf.as_completed(futs):
+        start = time.time()
+        for i, f in enumerate(cf.as_completed(futs), 1):
             try:
                 found += f.result()
             except Exception as e:
                 errors.append(f"{futs[f]}: {e}")
+            if i % 100 == 0:
+                print(f"  {i} read, {len(errors)} errors, {time.time() - start:.0f}s", flush=True)
     now = int(time.time())
     for x in found:
         prev = old.get(x["id"])

@@ -69,6 +69,15 @@ check(_j(_li("Data Science Intern", ["New York, NY"])) != "", "lists: US data ro
 check(_j(_li("Software Engineer Intern", ["Austin, TX"], sponsor="U.S. Citizenship is Required")) != "", "lists: US citizens-only dropped")
 check(_j(_li("Software Engineer Intern", ["Austin, TX"])) == "", "lists: US SWE kept")
 check(_j(_li("Software Engineer Intern", ["Bangalore, India"])) != "", "lists: other countries dropped")
+# YC startup pages (startups.py): their location and visa wording, and stale postings.
+check(_j(_li("Software Engineer Intern", ["San Francisco, CA, US"])) == "", "lists: YC US location read")
+check(_j(_li("Software Engineer Intern", ["Remote (US)"])) == "", "lists: YC remote US read")
+check(_j(_li("Software Engineer Intern", ["London, England, GB"])) == "", "lists: YC London read")
+check(_j(_li("Software Engineer Intern", ["Toronto, ON, CA"])) == "", "lists: YC Toronto read")
+check(_j(_li("Software Engineer Intern", ["New York, NY, US"], sponsor="US citizen/visa only")) != "", "lists: YC citizen/visa only dropped")
+check(_j(_li("Software Engineer Intern", ["London, England, GB"], sponsor="US citizen/visa only")) == "", "lists: YC visa note ignored outside the US")
+_old = dict(_li("Software Engineer Intern", ["Toronto, ON, CA"]), src="yc", posted="2025-01-01")
+check(_j(_old) != "", "lists: YC posting over six months old dropped")
 check(_j(_li("Software Engineer Intern", ["London, UK"], terms=("Fall 2026",))) != "", "lists: other terms dropped")
 check(_lists.clean_url("https://x.com/j/1?gh_jid=1&utm_source=Simplify&ref=Simplify") == "https://x.com/j/1?gh_jid=1", "lists: tracking tags removed")
 
