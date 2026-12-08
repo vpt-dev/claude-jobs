@@ -6,7 +6,7 @@ Runs in GitHub Actions (the Claude cloud container cannot reach ycombinator.com)
   2. reads a quarter of them (a different quarter each hour, so every company is read every 4 hours; YC answers
      429 to much more than one page a second) on their public jobs page, https://www.ycombinator.com/companies/<slug>/jobs
      (robots.txt allows these pages; only /companies?<query> is disallowed),
-  3. keeps internships and co-ops, and writes them to data/startups/yc.json in the same shape as the
+  3. keeps internships and co-ops, and writes them to yc.json on the startups-data branch in the same shape as the
      SimplifyJobs listings.json, so alerts/lists.py reads it like any other list.
 
 A posting keeps the date it was first seen here, so the poller can tell new roles from old ones.
@@ -26,7 +26,7 @@ import urllib.request
 
 HIRING = "https://yc-oss.github.io/api/companies/hiring.json"
 PAGE = "https://www.ycombinator.com/companies/{slug}/jobs"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "startups", "yc.json")
+OUT = "yc.json"
 UA = "Mozilla/5.0 (compatible; claude-jobs/1.0; +https://github.com/vpt-dev/claude-jobs)"
 INTERN = re.compile(r"\bintern(ship)?s?\b|co-?op\b|placement|summer 20\d\d", re.I)
 SLICES = 4
@@ -151,7 +151,7 @@ def main(argv):
     # Companies not read this hour keep their earlier listings; companies no longer hiring drop out.
     kept = [x for x in old if x.get("slug") not in read and x.get("slug") in hiring]
     listings = sorted(found + kept, key=lambda x: (-x["date_posted"], x["company_name"]))
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"source": "ycombinator.com company job pages", "hiring_companies": len(hiring),
                    "listings": listings}, f, indent=1, ensure_ascii=False)

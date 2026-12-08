@@ -63,7 +63,8 @@ The first run records every current listing as seen and only considers listings 
 `startups.py` runs hourly in GitHub Actions (`.github/workflows/startups.yml`, at :04) because the Claude cloud
 container can't reach ycombinator.com. It reads the public jobs page of a quarter of the hiring YC companies each
 hour (every company every 4 hours, at under one page a second, which YC accepts without 429s), keeps internships and
-co-ops, and commits them to `data/startups/yc.json` on main. The poller reads that file as list `yc`: the usual rules
+co-ops, and commits them to `yc.json` on the `startups-data` branch
+(not main, where every commit starts a Cloudflare Pages build). The poller reads that file as list `yc`: the usual rules
 apply, plus "US citizen/visa only" counts as citizens-only in the US, and a YC posting up for over six months is
 skipped as an earlier cycle. Work at a Startup shows the same postings behind a sign-in, so this covers it.
 Applying to a YC posting needs a YC account (Google sign-in works).
