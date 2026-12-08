@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+"""Fast poller for the GitHub internship lists that most Discord job bots repost (SimplifyJobs, vanshb03, speedyapply).
+
+The site reads these lists once a day. This reads them as often as it is run, finds listings it has not seen before,
+keeps the ones Veer would apply to and queues them straight into alert_queue.tsv, so new roles reach the apply loop
+within the hour instead of the next morning.
+
+Usage (from the repository root):
+  python3 -m alerts.lists poll [--state DIR] [--applied FILE] [--raw DIR] [--site DIR]
+
+The first run (no lists_seen.tsv yet) records every current listing as seen and only considers listings posted in the
+last two days, so the backlog the daily site already covers is not queued again.
+
+Rules applied (from PLAYBOOK.md and Veer's notes): internships only, Summer 2027 (or undated), no quant / senior / new
+grad / PhD / non-tech; UK, Canada or the US only; in the US software engineering roles only and never "U.S.
+Citizenship is Required"; a data/ML role only when the site has no software intern role at that company; one role per
+company, never a company already applied to or queued.
+
+State files (default /mnt/project-files/auto-apply):
+  lists_seen.tsv   key, first_seen, source, company, title: every listing already looked at
+  alert_leads.tsv  each kept or filtered new listing is recorded as a lead, source "list:<name>"
+  alert_queue.tsv  queued roles, group "A", same format as the email feed
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+import identity  # noqa: E402
+import places  # noqa: E402
+from alerts import feed  # noqa: E402
+
+G = "https://raw.githubusercontent.com/"
+JSON_LISTS = [
+    ("simplify", "SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json"),
+    ("vanshb03", "vanshb03/Summer2027-Internships/dev/.github/scripts/listings.json"),
+    # YC startups' internships, written hourly by startups.py in GitHub Actions (listings under "listings").
+    ("yc", "vpt-dev/claude-jobs/main/data/startups/yc.json"),
+]
+MD_LISTS = [
+    ("speedy-swe-us", "speedyapply/2027-SWE-College-Jobs/main/README.md"),
+    ("speedy-swe-intl", "speedyapply/2027-SWE-College-Jobs/main/INTERN_INTL.md"),
+    ("speedy-ai-us", "speedyapply/2027-AI-College-Jobs/main/README.md"),
+    ("speedy-ai-intl", "speedyapply/2027-AI-College-Jobs/main/INTERN_INTL.md"),
+]
+FIRST_RUN_DAYS = 2
+YC_MAX_AGE = 183
+TRACK = re.compile(r"^(utm_.*|ref|referrer|source|src|gh_src)$", re.I)
+SWE = re.compile(r"software|\bswe\b|\bsde\b|developer|full[- ]?stack|back[- ]?end|front[- ]?end|mobile|\bios\b|android|"
+                 r"platform engineer|infrastructure engineer|devops|site reliability|\bsre\b|cloud engineer|systems engineer", re.I)
+DATA = re.compile(r"data|machine learning|\bml\b|\bai\b|analytics|artificial intelligence", re.I)
+
+
+def today():
+    return datetime.date.today().isoformat()
+
+
+def clean_url(u):
+    """The employer's link without the list's tracking tags (?utm_source=Simplify&ref=Simplify)."""
+    p = urllib.parse.urlsplit((u or "").strip())
+    q = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True) if not TRACK.match(k)]
+    return urllib.parse.urlunsplit(p._replace(query=urllib.parse.urlencode(q)))
+
+
+def fetch(path, raw_dir=None):
+    if raw_dir:
+        local = os.path.join(raw_dir, path.replace("/", "_"))
+        if os.path.exists(local):
+            return open(local, encoding="utf-8").read()
+    req = urllib.request.Request(G + path, headers={"User-Agent": "claude-jobs-lists"})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        return r.read().decode("utf-8")
+
+
+def strip_md(s):
+    s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)
+    s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
+    return re.sub(r"\s+", " ", s).replace("🆕", "").replace("🔥", "").strip(" *")
+
+
+def first_url(s):
+    s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)
+    s = re.sub(r"<img\b[^>]*>", "", s)
+    m = re.search(r'href="([^"]+)"', s) or re.search(r"\]\((https?://[^)\s]+)\)", s)
+    return m.group(1) if m else ""
+
+
+def listings(raw_dir=None, errors=None):
+    """Every listing as a dict: key, src, company, title, locs, url, posted (ISO date or ""), terms, sponsor."""
+    out = []
+    for src, path in JSON_LISTS:
+        try:
+            data = json.loads(fetch(path, raw_dir))
+            if isinstance(data, dict):
+                data = data.get("listings", [])
+        except Exception as e:  # one list failing never stops the others
+            (errors if errors is not None else []).append(f"{src}: {e}")
+            continue
+        for x in data:
+            if not x.get("active") or not x.get("is_visible", True):
+                continue
+            posted = ""
+            try:
+                posted = datetime.datetime.fromtimestamp(int(x.get("date_posted")), datetime.timezone.utc).date().isoformat()
+            except Exception:
+                pass
+            out.append(dict(key=f"{src}:{x.get('id') or x.get('url')}", src=src, company=x.get("company_name", "").strip(),
+                            title=x.get("title", "").strip(), locs=x.get("locations") or [], url=clean_url(x.get("url", "")),
+                            posted=posted, terms=[t for t in (x.get("terms") or []) if t and t != "N/A"],
+                            sponsor=x.get("sponsorship", "")))
+    for src, path in MD_LISTS:
+        try:
+            text = fetch(path, raw_dir)
+        except Exception as e:
+            (errors if errors is not None else []).append(f"{src}: {e}")
+            continue
+        for line in text.splitlines():
+            if not line.startswith("|") or "---" in line[:8]:
+                continue
+            c = [p.strip() for p in line.strip().strip("|").split("|")]
+            if len(c) < 5 or strip_md(c[0]) == "Company":
+                continue
+            url = first_url(c[4] if len(c) >= 6 else c[3])
+            if not url:
+                continue
+            m = re.match(r"(\d+)\s*d", c[-1])
+            posted = (datetime.date.today() - datetime.timedelta(days=int(m.group(1)))).isoformat() if m else ""
+            locs = [p.strip() for p in re.split(r";|<br\s*/?>", c[2].replace("</br>", ";")) if strip_md(p)]
+            out.append(dict(key=f"speedy:{clean_url(url)}", src=src, company=strip_md(c[0]), title=strip_md(c[1]),
+                            locs=[strip_md(p) for p in locs], url=clean_url(url), posted=posted, terms=[], sponsor=""))
+    return out
+
+
+def countries(locs):
+    out = set()
+    for loc in locs:
+        codes, _ = places.classify(loc)
+        out |= set(codes)
+        if re.search(r"remote in usa|\bus\b.*remote|remote.*\bus\b", loc, re.I):
+            out.add("US")
+    return out
+
+
+def judge(x, site_swe):
+    """'' when Veer would apply, otherwise the reason not to. Also returns the countries that count."""
+    why = feed.title_check(x["title"], x["company"])
+    if why:
+        return why, set()
+    if x["terms"] and not feed.terms_ok(x["terms"]):
+        return "not summer 2027", set()
+    # YC postings carry no term; one up for over six months is most likely from an earlier cycle.
+    if x["src"] == "yc" and x["posted"] and x["posted"] < (datetime.date.today() - datetime.timedelta(days=YC_MAX_AGE)).isoformat():
+        return "YC posting over six months old", set()
+    where = countries(x["locs"]) & {"UK", "CA", "US"}
+    if not where:
+        return "not UK, Canada or US", set()
+    swe = bool(SWE.search(x["title"]))
+    if not (where & {"UK", "CA"}):
+        if not swe:
+            return "US role that is not software engineering", where
+        if re.search(r"Citizenship is Required|citizen/visa only", x["sponsor"], re.I):
+            return "US citizens only", where
+    if not swe and DATA.search(x["title"]) and feed.norm(x["company"]) in site_swe:
+        return "company has a software intern role", where
+    if not swe and not DATA.search(x["title"]):
+        return "not software or data", where
+    if identity.no_read(x["url"]) or identity.is_indirect(x["url"]):
+        return "", where  # kept, but the employer's own posting still has to be found
+    return "", where
+
+
+def site_swe_companies(site):
+    try:
+        jobs, _ = feed.load_site(site)
+    except Exception:
+        return set()
+    return {feed.norm(r[0]) for r in jobs if r[4] == "Internship" and SWE.search(r[1])}
+
+
+def load_seen(state):
+    return {r[0] for r in feed.read_tsv(os.path.join(state, "lists_seen.tsv")) if r and r[0] != "key"}
+
+
+def poll(state, extra=None, raw_dir=None, site=None):
+    errors = []
+    all_rows = listings(raw_dir, errors)
+    if not all_rows:
+        return {"error": "no list could be read", "errors": errors}
+    seen_path = os.path.join(state, "lists_seen.tsv")
+    first_run = not os.path.exists(seen_path)
+    seen = load_seen(state)
+    cutoff = (datetime.date.today() - datetime.timedelta(days=FIRST_RUN_DAYS)).isoformat()
+    fresh = [x for x in all_rows if x["key"] not in seen]
+    # A listing can appear on several lists; the same employer link counts once.
+    by_url, unique = set(), []
+    for x in fresh:
+        u = identity.key_of(x["url"]) or identity.nurl(x["url"])
+        if u not in by_url:
+            by_url.add(u)
+            unique.append(x)
+    consider = [x for x in unique if not first_run or (x["posted"] and x["posted"] >= cutoff)]
+    site_swe = site_swe_companies(site or os.path.join(ROOT, "site"))
+    done = feed.applied_companies(state, extra)
+    leads = feed.load_leads(state)
+    lead_keys = {l["key"] for l in leads}
+    summary = {"first_run": first_run, "listings": len(all_rows), "new": len(fresh), "considered": len(consider),
+               "queued": [], "lookup": [], "filtered": 0, "dup": 0, "errors": errors}
+    keep = {}
+    for x in consider:
+        why, where = judge(x, site_swe)
+        key = feed.norm(x["company"]) + "|" + feed.ntitle(x["title"])
+        status = f"filtered:{why}" if why else ""
+        if not why and feed.norm(x["company"]) in done:
+            status = "dup:already applied"
+        if status:
+            summary["filtered" if why else "dup"] += 1
+            if key not in lead_keys and not why.startswith("not UK"):
+                lead_keys.add(key)
+                leads.append(dict(key=key, first_seen=today(), email_id="", source="list:" + x["src"], company=x["company"],
+                                  title=x["title"], location="/".join(x["locs"]), board_id="", status=status,
+                                  note=x["url"], updated=today()))
+            continue
+        x["where"] = where
+        c = feed.norm(x["company"])
+        if c not in keep or rank(x) > rank(keep[c]):
+            keep[c] = x
+    for c, x in keep.items():
+        key = feed.norm(x["company"]) + "|" + feed.ntitle(x["title"])
+        indirect = identity.no_read(x["url"]) or identity.is_indirect(x["url"])
+        if not indirect:
+            rid = hashlib.sha1(x["url"].encode()).hexdigest()[:12]
+            note = f"from {x['src']} list, posted {x['posted'] or 'undated'}"
+            feed.append_queue(state, ["A", rid, x["company"], x["title"], "/".join(x["locs"]), x["url"], note])
+            done.add(c)
+            summary["queued"].append(f"{x['company']}\t{x['title']}\t{'/'.join(x['locs'])}\t{x['url']}")
+        else:
+            summary["lookup"].append(f"{key}\t{x['company']}\t{x['title']}\t{x['url']}")
+        if key not in lead_keys:
+            lead_keys.add(key)
+            leads.append(dict(key=key, first_seen=today(), email_id="", source="list:" + x["src"], company=x["company"],
+                              title=x["title"], location="/".join(x["locs"]), board_id="",
+                              status="lookup" if indirect else "queued", note=x["url"], updated=today()))
+    # Leads and the queue are written before the listings are recorded as seen, so a run that stops loses nothing.
+    feed.save_leads(state, leads)
+    with open(seen_path, "a", encoding="utf-8") as f:
+        if first_run:
+            f.write("key\tfirst_seen\tsource\tcompany\ttitle\n")
+        for x in fresh:
+            f.write("\t".join(str(v).replace("\t", " ") for v in (x["key"], today(), x["src"], x["company"], x["title"])) + "\n")
+    return summary
+
+
+def rank(x):
+    return (feed.pref(x["title"], x.get("where") or ()), x["posted"] or "")
+
+
+def main(argv):
+    args = list(argv)
+
+    def opt(name, default=None):
+        if name in args:
+            i = args.index(name)
+            v = args[i + 1]
+            del args[i:i + 2]
+            return v
+        return default
+    state = opt("--state", feed.STATE)
+    extra = opt("--applied")
+    raw = opt("--raw")
+    site = opt("--site")
+    if not args or args[0] != "poll":
+        print(__doc__)
+        return 1
+    s = poll(state, extra, raw, site)
+    print(json.dumps({k: v for k, v in s.items() if k not in ("queued", "lookup")}))
+    for r in s.get("queued", []):
+        print("QUEUED\t" + r)
+    for r in s.get("lookup", []):
+        print("LOOKUP\t" + r)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
