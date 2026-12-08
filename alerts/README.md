@@ -41,3 +41,19 @@ State lives in `/mnt/project-files/auto-apply/` (the project's shared folder), n
 | `alert_queue.tsv` | Roles ready to apply to, in the `apply_queue.tsv` column format, group `A`. |
 
 Tests: `python3 tests/run.py` (cases in `tests/test_alerts.py`). Add a fixture whenever a new alert format appears.
+
+## Hourly list poll (the roles Discord job bots post)
+
+Most CS-career Discord job bots repost the SimplifyJobs, vanshb03 and speedyapply GitHub lists. The site reads those
+lists once a day; `alerts/lists.py` reads them every hour so a new role reaches the apply loop within the hour.
+
+1. Export applied companies (`Applications!A:A` of the Claude Jobs sheet) to a scratch `applied.txt`, as in step 3 above.
+2. `git pull`, then `python3 -m alerts.lists poll --applied applied.txt`. It downloads the intern lists, skips every
+   listing id already in `lists_seen.tsv`, applies Veer's rules (internship, Summer 2027 or undated, UK/Canada/US, US
+   software engineering only and never citizens-only, data roles only where the company has no software intern role,
+   one role per company, not already applied or queued) and appends kept roles to `alert_queue.tsv` (group `A`).
+   Roles whose list link is a short link or job board print as `LOOKUP`; find the employer posting and use
+   `python3 -m alerts.feed manual KEY URL "TITLE"` as in step 7, or `drop`.
+3. If anything printed `QUEUED`, tell the apply thread how many rows were added.
+
+The first run records every current listing as seen and only considers listings posted in the last two days.

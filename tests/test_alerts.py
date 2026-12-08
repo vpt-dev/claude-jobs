@@ -51,3 +51,51 @@ try:
     check(_r2["read"] == [] and _r2["skipped_seen"] == 2, "alerts: an email is never read twice", str(_r2))
 finally:
     _shutil.rmtree(_tmp)
+
+# Fast list poller (alerts/lists.py): what it keeps, and that a listing is only ever looked at once.
+from alerts import lists as _lists  # noqa: E402
+
+
+def _li(title, locs, company="Acme", sponsor="", terms=("Summer 2027",), url="https://job-boards.greenhouse.io/acme/jobs/1"):
+    return dict(key=company + title, src="simplify", company=company, title=title, locs=list(locs), url=url, posted="",
+                terms=list(terms), sponsor=sponsor)
+
+
+_j = lambda x, swe=frozenset(): _lists.judge(x, set(swe))[0]  # noqa: E731
+check(_j(_li("Software Engineer Intern", ["London, UK"])) == "", "lists: UK SWE kept")
+check(_j(_li("Data Science Intern", ["Toronto, ON, Canada"])) == "", "lists: Canada data role kept")
+check(_j(_li("Data Science Intern", ["Toronto, ON, Canada"]), {"acme"}) != "", "lists: data role dropped when the company has a SWE intern")
+check(_j(_li("Data Science Intern", ["New York, NY"])) != "", "lists: US data role dropped")
+check(_j(_li("Software Engineer Intern", ["Austin, TX"], sponsor="U.S. Citizenship is Required")) != "", "lists: US citizens-only dropped")
+check(_j(_li("Software Engineer Intern", ["Austin, TX"])) == "", "lists: US SWE kept")
+check(_j(_li("Software Engineer Intern", ["Bangalore, India"])) != "", "lists: other countries dropped")
+check(_j(_li("Software Engineer Intern", ["London, UK"], terms=("Fall 2026",))) != "", "lists: other terms dropped")
+check(_lists.clean_url("https://x.com/j/1?gh_jid=1&utm_source=Simplify&ref=Simplify") == "https://x.com/j/1?gh_jid=1", "lists: tracking tags removed")
+
+_tmp = _tempfile.mkdtemp()
+try:
+    _raw = _os.path.join(_tmp, "raw")
+    _os.mkdir(_raw)
+    _today = __import__("time").time()
+    _rows = [{"id": "a", "company_name": "Monzo", "title": "Software Engineer Intern", "locations": ["London, UK"], "active": True,
+              "url": "https://job-boards.greenhouse.io/monzo/jobs/9?utm_source=Simplify", "date_posted": int(_today), "terms": ["Summer 2027"]},
+             {"id": "b", "company_name": "Monzo", "title": "Data Intern", "locations": ["London, UK"], "active": True,
+              "url": "https://job-boards.greenhouse.io/monzo/jobs/8", "date_posted": int(_today), "terms": ["Summer 2027"]},
+             {"id": "c", "company_name": "Old Co", "title": "Software Engineer Intern", "locations": ["London, UK"], "active": True,
+              "url": "https://jobs.lever.co/old/1", "date_posted": int(_today) - 30 * 86400, "terms": ["Summer 2027"]}]
+    for _src, _path in _lists.JSON_LISTS:
+        with open(_os.path.join(_raw, _path.replace("/", "_")), "w") as _f:
+            _json.dump(_rows if _src == "simplify" else [], _f)
+    for _src, _path in _lists.MD_LISTS:
+        open(_os.path.join(_raw, _path.replace("/", "_")), "w").close()
+    _s1 = _lists.poll(_tmp, raw_dir=_raw, site=_tmp)
+    check(_s1["first_run"] and len(_s1["queued"]) == 1 and _s1["queued"][0].startswith("Monzo\tSoftware Engineer Intern"),
+          "lists: first run queues one recent role per company, SWE first", str(_s1))
+    _rows.append({"id": "d", "company_name": "Wise", "title": "Software Engineer Intern", "locations": ["London, UK"], "active": True,
+                  "url": "https://jobs.lever.co/wise/2", "date_posted": int(_today) - 30 * 86400, "terms": []})
+    with open(_os.path.join(_raw, _lists.JSON_LISTS[0][1].replace("/", "_")), "w") as _f:
+        _json.dump(_rows, _f)
+    _s2 = _lists.poll(_tmp, raw_dir=_raw, site=_tmp)
+    check(_s2["new"] == 1 and [q.split("\t")[0] for q in _s2["queued"]] == ["Wise"], "lists: later runs queue only unseen listings", str(_s2))
+finally:
+    _shutil.rmtree(_tmp)
