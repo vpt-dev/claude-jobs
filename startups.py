@@ -3,8 +3,8 @@
 
 Runs in GitHub Actions (the Claude cloud container cannot reach ycombinator.com). Every hour it:
   1. downloads the list of YC companies that are hiring (yc-oss/api, rebuilt daily from YC's directory),
-  2. reads one third of them (a different third each hour, so every company is read every 3 hours; YC answers
-     429 to anything faster than about one page a second) on their public jobs page, https://www.ycombinator.com/companies/<slug>/jobs
+  2. reads a quarter of them (a different quarter each hour, so every company is read every 4 hours; YC answers
+     429 to much more than one page a second) on their public jobs page, https://www.ycombinator.com/companies/<slug>/jobs
      (robots.txt allows these pages; only /companies?<query> is disallowed),
   3. keeps internships and co-ops, and writes them to data/startups/yc.json in the same shape as the
      SimplifyJobs listings.json, so alerts/lists.py reads it like any other list.
@@ -29,9 +29,9 @@ PAGE = "https://www.ycombinator.com/companies/{slug}/jobs"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "startups", "yc.json")
 UA = "Mozilla/5.0 (compatible; claude-jobs/1.0; +https://github.com/vpt-dev/claude-jobs)"
 INTERN = re.compile(r"\bintern(ship)?s?\b|co-?op\b|placement|summer 20\d\d", re.I)
-SLICES = 3
-GAP = 1.1          # seconds between page reads
-BUDGET = 13 * 60   # stop reading after this long, so a slow run never overlaps the next one
+SLICES = 4
+GAP = 0.8          # seconds between page reads
+BUDGET = 14 * 60   # stop reading after this long, so a slow run never overlaps the next one
 AGE = re.compile(r"(about|over|almost|less than)?\s*(\d+|an?|one)\s+(minute|hour|day|week|month|year)s?", re.I)
 UNIT_DAYS = {"minute": 0, "hour": 0, "day": 1, "week": 7, "month": 30, "year": 365}
 
