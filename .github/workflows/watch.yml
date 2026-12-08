@@ -29,7 +29,7 @@ jobs:
           if git fetch -q --depth=1 origin watch-data; then
             git worktree add -q state FETCH_HEAD
           else
-            mkdir state   # first run: no state yet
+            git worktree add -q --detach state && git -C state switch -q --orphan watch-data   # first run: empty branch
           fi
       - name: Read the career sites
         run: python3 watch.py --state state
@@ -39,7 +39,6 @@ jobs:
           cd state
           git config --global user.name "claude-jobs watcher"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          [ -e .git ] || { git init -q -b watch-data && git remote add origin "$(git -C .. remote get-url origin)"; }
           git add -A
           git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
           git commit -q -m "Watch career sites $(date -u +%Y-%m-%dT%H:%MZ)"
