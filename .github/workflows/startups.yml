@@ -1,0 +1,40 @@
+name: YC startup internships
+# Every hour, before the :27 list poll: read the public jobs page of every hiring YC company and write the
+# internships to data/startups/yc.json. The hourly list poller (alerts/lists.py, source "yc") reads that file
+# from main and queues what passes Veer's rules. See startups.py.
+on:
+  schedule:
+    - cron: "4 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [startup-feeds]
+    paths: [startups.py, .github/workflows/startups.yml]
+permissions:
+  contents: write
+concurrency:
+  group: startups
+  cancel-in-progress: false
+jobs:
+  yc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read YC company job pages
+        run: python3 startups.py
+      - name: Save the listings
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "claude-jobs watcher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/startups
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -q -m "YC internships $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1
