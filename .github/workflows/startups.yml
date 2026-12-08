@@ -1,13 +1,13 @@
 name: YC startup internships
 # Every hour, before the :27 list poll: read the public jobs page of every hiring YC company and write the
-# internships to data/startups/yc.json. The hourly list poller (alerts/lists.py, source "yc") reads that file
-# from main and queues what passes Veer's rules. See startups.py.
+# internships to yc.json on the startups-data branch (not main: every commit to main starts a Cloudflare
+# Pages build, and the free plan allows 500 a month). The hourly list poller (alerts/lists.py, source "yc") reads it and queues what passes Veer's rules. See startups.py.
 on:
   schedule:
     - cron: "4 * * * *"
   workflow_dispatch:
   push:
-    branches: [startup-feeds]
+    branches: [startups-data-branch]
     paths: [startups.py, .github/workflows/startups.yml]
 permissions:
   contents: write
@@ -23,18 +23,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Get the saved listings
+        run: |
+          if git fetch -q --depth=1 origin startups-data; then
+            git worktree add -q state FETCH_HEAD
+          else
+            git worktree add -q --detach state && git -C state switch -q --orphan startups-data   # first run: empty branch
+          fi
       - name: Read YC company job pages
-        run: python3 -u startups.py ${{ github.ref != 'refs/heads/main' && '--limit 120' || '' }}
+        run: python3 -u startups.py --out state/yc.json ${{ github.ref != 'refs/heads/main' && '--limit 120' || '' }}
       - name: Save the listings
         if: github.ref == 'refs/heads/main'
         run: |
-          git config user.name "claude-jobs watcher"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/startups
-          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          cd state
+          git config --global user.name "claude-jobs watcher"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
           git commit -q -m "YC internships $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5; do
-            git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && exit 0
-            sleep $((i * 7))
+          for i in 1 2 3; do
+            git push -q origin HEAD:refs/heads/startups-data && exit 0
+            git pull -q --rebase -X theirs origin startups-data; sleep 5
           done
           exit 1
