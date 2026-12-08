@@ -42,7 +42,7 @@ JSON_LISTS = [
     ("simplify", "SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json"),
     ("vanshb03", "vanshb03/Summer2027-Internships/dev/.github/scripts/listings.json"),
     # YC startups' internships, written hourly by startups.py in GitHub Actions (listings under "listings").
-    ("yc", "vpt-dev/claude-jobs/main/data/startups/yc.json"),
+    ("yc", "vpt-dev/claude-jobs/startups-data/yc.json"),
     # Roles first seen on the career sites whose job alerts are switched off (watch.py, every 30 minutes).
     ("ats-watch", "vpt-dev/claude-jobs/watch-data/new.json"),
 ]
