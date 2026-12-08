@@ -7,7 +7,7 @@ the files on the `job-feed` branch; fallback/JobFeed.gs copies them into a "Job 
 
   1. site/data.js + site/elig.js  the claude-jobs board, rebuilt daily by crawl.yml (lists, employer boards, eligibility)
   2. SimplifyJobs and vanshb03     the two big GitHub intern lists, read live so new roles appear within the hour
-  3. data/watch/new.json           career sites read every 30 minutes by watch.py, when that file exists
+  3. watch-data branch new.json    career sites read every 30 minutes by watch.py, when that file exists
 
 Usage: python3 -m fallback.feed [--site site] [--rules fallback/rules.json] [--state DIR] [--out DIR] [--offline]
 `--state` holds seen.json (the day each role first appeared). `--offline` skips the live lists (for tests).

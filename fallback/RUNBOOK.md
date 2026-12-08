@@ -8,7 +8,7 @@ tab in your Google Sheet, refreshed every hour, with one-click links and filter 
 | What | Where | How often | Cost |
 |---|---|---|---|
 | The board (lists, employer boards, eligibility) | `.github/workflows/crawl.yml` (and the Mac at 07:30 if it is on) | daily | free |
-| Career sites with alerts switched off | `.github/workflows/watch.yml` (once the ats-watch PR is merged) | every 30 min | free |
+| Career sites with alerts switched off | `.github/workflows/watch.yml` (once PR 5 is merged; finds on the `watch-data` branch) | every 30 min | free |
 | **The Job Feed** (board + live SimplifyJobs/vanshb03 lists + career-site finds, your rules) | `.github/workflows/job-feed.yml` → `job-feed` branch | hourly at :47 | free |
 | The sheet copying the feed in | `fallback/JobFeed.gs` in the Claude Jobs sheet | hourly | free |
 | LinkedIn/Indeed/Glassdoor alert emails → Alerts tab | `apps_script/Code.gs` (`setupAlerts`) | hourly | free |
