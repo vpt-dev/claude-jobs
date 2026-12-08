@@ -63,7 +63,7 @@ def read_board(seed, seen_urls):
     try:
         rows = crawl.FETCH[seed["ats"]](seed)
     except Exception as e:
-        return seed, [], f"{type(e).__name__} {getattr(e, 'code', '')}".strip()
+        return seed, [], f"{type(e).__name__} {getattr(e, 'code', '')} {str(e)[:80]}".strip()
     out, urls = [], set()
     for r in rows:
         if not r["url"] or r["url"] in urls or not crawl.wanted(r["title"]):
@@ -169,6 +169,7 @@ def main(argv):
     for board, rows, err in results:
         status[board] = f"error {err}" if err else f"ok {len(rows)}"
         if err:
+            print(f"{board}\t{status[board]}")
             continue
         baseline = board not in seen["boards"]
         if baseline:

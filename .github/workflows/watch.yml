@@ -34,7 +34,7 @@ jobs:
           git diff --cached --quiet && { echo "Nothing new."; exit 0; }
           git commit -q -m "Watch career sites $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4 5; do
-            git pull --rebase -q -X ours origin main && git push -q origin HEAD:main && exit 0
+            git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && exit 0
             sleep $((i * 7))
           done
           exit 1
