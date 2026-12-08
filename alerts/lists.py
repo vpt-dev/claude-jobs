@@ -41,6 +41,8 @@ G = "https://raw.githubusercontent.com/"
 JSON_LISTS = [
     ("simplify", "SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json"),
     ("vanshb03", "vanshb03/Summer2027-Internships/dev/.github/scripts/listings.json"),
+    # YC startups' internships, written hourly by startups.py in GitHub Actions (listings under "listings").
+    ("yc", "vpt-dev/claude-jobs/main/data/startups/yc.json"),
     # Roles first seen on the career sites whose job alerts are switched off (watch.py, every 30 minutes).
     ("ats-watch", "vpt-dev/claude-jobs/watch-data/new.json"),
 ]
@@ -51,6 +53,7 @@ MD_LISTS = [
     ("speedy-ai-intl", "speedyapply/2027-AI-College-Jobs/main/INTERN_INTL.md"),
 ]
 FIRST_RUN_DAYS = 2
+YC_MAX_AGE = 183
 TRACK = re.compile(r"^(utm_.*|ref|referrer|source|src|gh_src)$", re.I)
 SWE = re.compile(r"software|\bswe\b|\bsde\b|developer|full[- ]?stack|back[- ]?end|front[- ]?end|mobile|\bios\b|android|"
                  r"platform engineer|infrastructure engineer|devops|site reliability|\bsre\b|cloud engineer|systems engineer", re.I)
@@ -98,6 +101,8 @@ def listings(raw_dir=None, errors=None):
     for src, path in JSON_LISTS:
         try:
             data = json.loads(fetch(path, raw_dir))
+            if isinstance(data, dict):
+                data = data.get("listings", [])
         except Exception as e:  # one list failing never stops the others
             (errors if errors is not None else []).append(f"{src}: {e}")
             continue
@@ -153,6 +158,9 @@ def judge(x, site_swe):
         return why, set()
     if x["terms"] and not feed.terms_ok(x["terms"]):
         return "not summer 2027", set()
+    # YC postings carry no term; one up for over six months is most likely from an earlier cycle.
+    if x["src"] == "yc" and x["posted"] and x["posted"] < (datetime.date.today() - datetime.timedelta(days=YC_MAX_AGE)).isoformat():
+        return "YC posting over six months old", set()
     where = countries(x["locs"]) & {"UK", "CA", "US"}
     if not where:
         return "not UK, Canada or US", set()
@@ -160,7 +168,7 @@ def judge(x, site_swe):
     if not (where & {"UK", "CA"}):
         if not swe:
             return "US role that is not software engineering", where
-        if "Citizenship is Required" in x["sponsor"]:
+        if re.search(r"Citizenship is Required|citizen/visa only", x["sponsor"], re.I):
             return "US citizens only", where
     if not swe and DATA.search(x["title"]) and feed.norm(x["company"]) in site_swe:
         return "company has a software intern role", where
