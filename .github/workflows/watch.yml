@@ -1,7 +1,8 @@
 name: Watch career sites
 # Every 30 minutes: read the career sites whose job alerts are switched off (data/watch/boards.json) and
-# YC's job board, and commit roles seen for the first time to data/watch/new.json. The hourly list poller
-# (alerts/lists.py, source "ats-watch") reads that file and queues what passes Veer's rules.
+# record roles seen for the first time in new.json on the "watch-data" branch (kept off main so these
+# commits do not rebuild the website). The hourly list poller (alerts/lists.py, list "ats-watch") reads
+# https://raw.githubusercontent.com/vpt-dev/claude-jobs/watch-data/new.json and queues what passes Veer's rules.
 on:
   schedule:
     - cron: "9,39 * * * *"
@@ -17,24 +18,29 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Get the saved state
+        run: |
+          if git fetch -q --depth=1 origin watch-data; then
+            git worktree add -q state FETCH_HEAD
+          else
+            mkdir state   # first run: no state yet
+          fi
       - name: Read the career sites
-        run: python3 watch.py
-      - name: Save what was seen
+        run: python3 watch.py --state state
+      - name: Save the state
         if: github.ref == 'refs/heads/main'
         run: |
-          git config user.name "claude-jobs watcher"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/watch
-          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          cd state
+          git config --global user.name "claude-jobs watcher"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -e .git ] || { git init -q -b watch-data && git remote add origin "$(git -C .. remote get-url origin)"; }
+          git add -A
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
           git commit -q -m "Watch career sites $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5; do
-            git pull --rebase -q -X theirs origin main && git push -q origin HEAD:main && exit 0
-            sleep $((i * 7))
-          done
-          exit 1
+          git push -q origin HEAD:refs/heads/watch-data

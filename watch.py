@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Hourly watcher for career sites whose job alerts are switched off (mostly Workday), plus YC's job board.
+"""Hourly watcher for career sites whose job alerts are switched off (mostly Workday).
 
-Usage: python3 watch.py [--dry-run]
+Usage: python3 watch.py [--state DIR] [--dry-run]
 
 Reads every board in data/watch/boards.json through the same public endpoints crawl.py uses, keeps early-career
 technology roles (internships, placements, new grad) in the UK, Canada or the US, and records each posting's link
@@ -12,8 +12,9 @@ applies Veer's rules, dedupes and queues.
 The first time a board is read, its current roles are only recorded as seen (the daily site crawl already covers
 that backlog); only roles that appear after that are reported as new.
 
-Files (all in data/watch/):
-  boards.json   the boards to watch: company, ats, board (add or remove lines to change the list)
+Files: data/watch/boards.json lists the boards to watch (company, ats, board; add or remove lines to change the list).
+The state below lives in --state DIR. GitHub Actions keeps it on the "watch-data" branch, not main, so the
+every-30-minutes commits do not rebuild the website each time:
   seen.json     {"boards": {board: first read}, "urls": {posting link: first seen}}: never report a role twice
   new.json      roles first seen in the last 14 days, newest first (what the poller reads)
   status.json   per board: "ok N" or the last error, so broken boards can be fixed
@@ -22,25 +23,61 @@ Files (all in data/watch/):
 import concurrent.futures as cf
 import datetime
 import hashlib
-import html
 import json
 import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 
 import crawl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DIR = os.path.join(HERE, "data", "watch")
+DIR = os.path.join(HERE, "data", "watch")  # boards.json; state files go to --state DIR (default the same folder)
+STATE = DIR
 KEEP_DAYS = 14
 NAMES = {"UK": "United Kingdom", "CA": "Canada", "US": "United States"}
-YC_PAGES = ["https://www.ycombinator.com/jobs?job_type=internship",
-            "https://www.ycombinator.com/jobs/role/software-engineer?job_type=internship"]
-# Search terms for Workday boards: crawl.py's plus the usual new-grad wording.
-crawl.WD_TERMS = crawl.WD_TERMS + ("new grad", "university", "early careers", "entry level")
-BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+# Workday answers "429 Too Many Requests" when asked too fast, so Workday boards are read one request at a time,
+# with a pause, a short list of search terms and at most a few pages each. A board that still answers 429 is left
+# for the next run, and after a few 429s in a row the rest of the Workday boards wait for the next run too.
+WD_TERMS = ("intern", "co-op", "graduate", "new grad")
+WD_PAGES = 3
+WD_PAUSE = 2.0
+WD_GIVE_UP = 4
+
+
+class Busy(Exception):
+    pass
+
+
+def workday(seed):
+    host, site = seed["board"].split("/", 1)
+    tenant = host.split(".")[0]
+    base = f"https://{host}.myworkdayjobs.com"
+    out, seen = [], set()
+    for term in WD_TERMS:
+        for page in range(WD_PAGES):
+            time.sleep(WD_PAUSE)
+            try:
+                d = crawl.get(f"{base}/wday/cxs/{tenant}/{site}/jobs",
+                              {"appliedFacets": {}, "limit": 20, "offset": 20 * page, "searchText": term}, tries=1)
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    raise Busy() from e
+                raise
+            posts = d.get("jobPostings", [])
+            for j in posts:
+                path = j.get("externalPath", "")
+                if path and path not in seen:
+                    seen.add(path)
+                    r = crawl.job(seed, j.get("title", ""), [j.get("locationsText", "")], f"{base}/{site}{path}", crawl._days_ago(j.get("postedOn")))
+                    r["_detail"] = ("workday", f"{base}/wday/cxs/{tenant}/{site}{path}")
+                    out.append(r)
+            if len(posts) < 20:
+                break
+    return out
+
 
 
 def load(name, default):
@@ -50,8 +87,15 @@ def load(name, default):
         return default
 
 
-def save(name, data):
-    p = os.path.join(DIR, name)
+def load_state(name, default):
+    try:
+        return json.load(open(os.path.join(STATE, name), encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def save_state(name, data):
+    p = os.path.join(STATE, name)
     with open(p + ".tmp", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1, sort_keys=True, ensure_ascii=False)
         f.write("\n")
@@ -61,7 +105,9 @@ def save(name, data):
 def read_board(seed, seen_urls):
     """(seed, rows, error). Rows are wanted roles in UK/CA/US; postings not seen before get their detail page read."""
     try:
-        rows = crawl.FETCH[seed["ats"]](seed)
+        rows = workday(seed) if seed["ats"] == "workday" else crawl.FETCH[seed["ats"]](seed)
+    except Busy:
+        return seed, [], "busy 429 (left for the next run)"
     except Exception as e:
         return seed, [], f"{type(e).__name__} {getattr(e, 'code', '')} {str(e)[:80]}".strip()
     out, urls = [], set()
@@ -72,67 +118,15 @@ def read_board(seed, seen_urls):
         r["countries"] = crawl.countries(r["locations"], r["hints"])
         if r["url"] not in seen_urls and r.get("_detail") and r["countries"] != ["US"]:
             try:
+                time.sleep(WD_PAUSE)
                 crawl.detail(r)  # "3 Locations" -> the real places
                 r["countries"] = crawl.countries(r["locations"], r["hints"])
-                time.sleep(crawl.PAUSE)
             except Exception:
                 pass
         if r["countries"] and not set(r["countries"]) & set(NAMES):
             continue  # recognisably somewhere else
         out.append(r)
     return seed, out, ""
-
-
-def yc_rows():
-    """Internship listings on ycombinator.com/jobs. The page embeds its data as JSON (Inertia data-page)."""
-    out = []
-    for page in YC_PAGES:
-        req = urllib.request.Request(page, headers={"User-Agent": BROWSER_UA, "Accept": "text/html"})
-        with urllib.request.urlopen(req, timeout=crawl.TIMEOUT) as r:
-            body = r.read().decode("utf-8", "replace")
-        m = re.search(r'data-page="([^"]+)"', body)
-        jobs = []
-        if m:
-            data = json.loads(html.unescape(m.group(1)))
-            stack = [data]
-            while stack:  # find every dict that looks like a job posting, wherever the page keeps it
-                x = stack.pop()
-                if isinstance(x, dict):
-                    if x.get("title") and (x.get("url") or x.get("jobPath") or x.get("id")) and ("companyName" in x or "company" in x):
-                        jobs.append(x)
-                    stack.extend(x.values())
-                elif isinstance(x, list):
-                    stack.extend(x)
-        for j in jobs:
-            company = j.get("companyName") or j.get("company")
-            if isinstance(company, dict):
-                company = company.get("name")
-            url = j.get("url") or j.get("jobPath") or ""
-            if url.startswith("/"):
-                url = "https://www.ycombinator.com" + url
-            locs = j.get("locations") or [j.get("location") or ""]
-            if isinstance(locs, str):
-                locs = [p.strip() for p in locs.split(";")]
-            if not url or not company:
-                continue
-            out.append({"company": str(company), "title": j["title"], "locations": [str(l) for l in locs if l], "url": url,
-                        "posted": "", "pay": None, "ats": "yc", "board": "yc", "hints": [], "_desc": ""})
-        if not jobs:  # no embedded data: fall back to the links on the page
-            for path, slug in set(re.findall(r'href="(/companies/[\w-]+/jobs/[\w]+-([\w-]+))"', body)):
-                company = path.split("/")[2].replace("-", " ").title()
-                out.append({"company": company, "title": slug.replace("-", " ").title(), "locations": [], "url": "https://www.ycombinator.com" + path,
-                            "posted": "", "pay": None, "ats": "yc", "board": "yc", "hints": [], "_desc": ""})
-        time.sleep(1)
-    keep, urls = [], set()
-    for r in out:
-        if r["url"] in urls or not crawl.INTERN.search(r["title"]):
-            continue
-        urls.add(r["url"])
-        r["countries"] = crawl.countries(r["locations"], r["hints"])
-        if r["countries"] and not set(r["countries"]) & set(NAMES):
-            continue
-        keep.append(r)
-    return keep
 
 
 def listing(r, first_seen):
@@ -149,22 +143,35 @@ def listing(r, first_seen):
 
 
 def main(argv):
+    global STATE
     dry = "--dry-run" in argv
+    if "--state" in argv:
+        STATE = argv[argv.index("--state") + 1]
+        os.makedirs(STATE, exist_ok=True)
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     stamp = now.isoformat().replace("+00:00", "")
     boards = load("boards.json", [])
-    seen = load("seen.json", {"boards": {}, "urls": {}})
-    status = load("status.json", {})
-    new = load("new.json", [])
+    seen = load_state("seen.json", {"boards": {}, "urls": {}})
+    status = load_state("status.json", {})
+    new = load_state("new.json", [])
     seen_urls = seen["urls"]
     results = []
-    with cf.ThreadPoolExecutor(12) as pool:
-        for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), boards):
+    other = [b for b in boards if b["ats"] != "workday"]
+    with cf.ThreadPoolExecutor(6) as pool:
+        for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), other):
             results.append((seed["board"], rows, err))
-    try:
-        results.append(("yc", yc_rows(), ""))
-    except Exception as e:
-        results.append(("yc", [], f"{type(e).__name__} {getattr(e, 'code', '')}".strip()))
+    # Workday boards one at a time; those not reached this run are read first next run.
+    wd = sorted((b for b in boards if b["ats"] == "workday"), key=lambda b: seen.get("last_read", {}).get(b["board"], ""))
+    busy = 0
+    for seed in wd:
+        if busy >= WD_GIVE_UP:
+            print(f"{seed['board']}\tskipped: Workday is busy, next run")
+            continue
+        seed, rows, err = read_board(seed, seen_urls)
+        busy = busy + 1 if err.startswith("busy") else 0
+        if not err:
+            seen.setdefault("last_read", {})[seed["board"]] = stamp
+        results.append((seed["board"], rows, err))
     found = []
     for board, rows, err in results:
         status[board] = f"error {err}" if err else f"ok {len(rows)}"
@@ -188,9 +195,9 @@ def main(argv):
     bad = [b for b, _, e in results if e]
     print(json.dumps({"boards": len(results), "failed": len(bad), "new": len(found), "listed": len(new)}))
     if not dry:
-        save("seen.json", seen)
-        save("status.json", status)
-        save("new.json", new)
+        save_state("seen.json", seen)
+        save_state("status.json", status)
+        save_state("new.json", new)
     return 0
 
 
