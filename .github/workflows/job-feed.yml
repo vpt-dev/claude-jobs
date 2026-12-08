@@ -1,0 +1,48 @@
+name: Job feed
+# Every hour: join the board (site/), the live GitHub intern lists and the career-site finds (data/watch/new.json),
+# keep what fallback/rules.json allows, and publish feed.json + feed.csv on the `job-feed` branch. The Google Sheet's
+# Job Feed tab (fallback/JobFeed.gs) pulls that file hourly. Runs without Claude; free on a public repository.
+# Publishing on its own branch keeps main (and Cloudflare Pages builds) untouched.
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [no-claude-feed]
+    paths: [fallback/**, .github/workflows/job-feed.yml]
+permissions:
+  contents: write
+concurrency:
+  group: job-feed
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the last feed (for first-seen dates)
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          if git fetch -q --depth=1 origin job-feed 2>/dev/null; then
+            git show FETCH_HEAD:seen.json > "$RUNNER_TEMP/out/seen.json" 2>/dev/null || rm -f "$RUNNER_TEMP/out/seen.json"
+          fi
+      - name: Build the feed
+        run: python3 -m fallback.feed --state "$RUNNER_TEMP/out" --out "$RUNNER_TEMP/out"
+      - name: Publish on the job-feed branch
+        run: |
+          cd "$RUNNER_TEMP/out"
+          cat > README.md <<'MD'
+          # Job feed (built hourly by .github/workflows/job-feed.yml on main)
+          feed.json and feed.csv: roles to apply to, by fallback/rules.json. seen.json: the day each role first appeared.
+          This branch is rewritten every hour; do not commit to it.
+          MD
+          git init -q -b job-feed
+          git config user.name "claude-jobs feed"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Job feed $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" job-feed
