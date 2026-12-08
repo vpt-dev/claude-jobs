@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2026-12-08",
+   "addresses_tried": 17,
+   "boards_found": [
+    {
+     "company": "Relationrx",
+     "board": "ashby:relationrx",
+     "early_career_roles": 0,
+     "uk_or_canada": 0
+    }
+   ]
+  },
+  {
    "date": "2026-12-07",
    "addresses_tried": 1,
    "boards_found": []
@@ -147,18 +159,6 @@
      "company": "Workstream",
      "board": "greenhouse:workstream",
      "early_career_roles": 1,
-     "uk_or_canada": 0
-    }
-   ]
-  },
-  {
-   "date": "2026-11-26",
-   "addresses_tried": 25,
-   "boards_found": [
-    {
-     "company": "Prophet",
-     "board": "greenhouse:prophet",
-     "early_career_roles": 0,
      "uk_or_canada": 0
     }
    ]
