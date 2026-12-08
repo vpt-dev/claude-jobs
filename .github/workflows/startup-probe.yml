@@ -30,12 +30,12 @@ jobs:
           for f in sorted(glob.glob('out/*')):
               t=open(f,errors='replace').read()
               print('\n#####',os.path.basename(f),len(t))
-              if t[:1] in '[{':
+              if t[:1] and t[:1] in '[{':
                   d=json.loads(t); print('json items',len(d)); print(json.dumps(d[0])[:800]); continue
               for m in re.finditer(r'data-page="([^"]*)"',t):
-                  j=html.unescape(m.group(1)); print('DATA-PAGE',len(j)); print(j[:4000])
+                  j=html.unescape(m.group(1)); print('DATA-PAGE',len(j)); print(j[:6000])
               for m in re.finditer(r'<script[^>]*(id="__NEXT_DATA__"|type="application/(ld\+)?json")[^>]*>(.{0,4000})',t,re.S):
-                  print('SCRIPT',m.group(1),m.group(3)[:4000])
+                  print('SCRIPT',m.group(1),m.group(3)[:1500])
               if 'swelist' in f or 'workatastartup' in f: print(re.sub(r'\s+',' ',t)[:5000])
               print('intern mentions',len(re.findall('[Ii]ntern',t)))
           PY
