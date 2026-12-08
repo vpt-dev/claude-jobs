@@ -2,6 +2,11 @@
  "runs": [
   {
    "date": "2026-12-08",
+   "addresses_tried": 0,
+   "boards_found": []
+  },
+  {
+   "date": "2026-12-08",
    "addresses_tried": 17,
    "boards_found": [
     {
@@ -150,18 +155,6 @@
    "date": "2026-11-28",
    "addresses_tried": 6,
    "boards_found": []
-  },
-  {
-   "date": "2026-11-27",
-   "addresses_tried": 19,
-   "boards_found": [
-    {
-     "company": "Workstream",
-     "board": "greenhouse:workstream",
-     "early_career_roles": 1,
-     "uk_or_canada": 0
-    }
-   ]
   }
  ]
 }
