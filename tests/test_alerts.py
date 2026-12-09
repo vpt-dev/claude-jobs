@@ -76,6 +76,8 @@ check(_j(_li("Software Engineer Intern", ["London, England, GB"])) == "", "lists
 check(_j(_li("Software Engineer Intern", ["Toronto, ON, CA"])) == "", "lists: YC Toronto read")
 check(_j(_li("Software Engineer Intern", ["New York, NY, US"], sponsor="US citizen/visa only")) != "", "lists: YC citizen/visa only dropped")
 check(_j(_li("Software Engineer Intern", ["London, England, GB"], sponsor="US citizen/visa only")) == "", "lists: YC visa note ignored outside the US")
+check(_j(_li("Software Engineer Intern", ["London, UK"], url="https://apply.workable.com/acme/j/E8A0DF125D/apply")) != "",
+      "lists: Workable posting dropped")
 _old = dict(_li("Software Engineer Intern", ["Toronto, ON, CA"]), src="yc", posted="2025-01-01")
 check(_j(_old) != "", "lists: YC posting over six months old dropped")
 check(_j(_li("Software Engineer Intern", ["London, UK"], terms=("Fall 2026",))) != "", "lists: other terms dropped")
@@ -108,3 +110,12 @@ try:
     check(_s2["new"] == 1 and [q.split("\t")[0] for q in _s2["queued"]] == ["Wise"], "lists: later runs queue only unseen listings", str(_s2))
 finally:
     _shutil.rmtree(_tmp)
+
+# The poller treats any company in the apply log as done, not only applied ones.
+_d = _tempfile.mkdtemp()
+with open(_os.path.join(_d, "log.tsv"), "w", encoding="utf-8") as _f:
+    _f.write("when\tgroup\tid\tcompany\ttitle\tstatus\tnote\turl\n"
+             "2026-11-29T23:12:23Z\tU\tx\tJavelin Global Commodities\tSoftware Engineering Intern\tlater:question\t\t\n")
+check("javelinglobalcommodities" in _feed.logged_companies(_d), "feed: skipped/later companies count as logged")
+check("javelinglobalcommodities" not in _feed.applied_companies(_d), "feed: applied_companies still means applied")
+_shutil.rmtree(_d)
