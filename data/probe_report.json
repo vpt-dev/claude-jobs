@@ -1,6 +1,30 @@
 {
  "runs": [
   {
+   "date": "2026-12-09",
+   "addresses_tried": 315,
+   "boards_found": [
+    {
+     "company": "Sony Pictures Imageworks",
+     "board": "greenhouse:sonypicturesimageworks",
+     "early_career_roles": 2,
+     "uk_or_canada": 2
+    },
+    {
+     "company": "Archera",
+     "board": "greenhouse:archera",
+     "early_career_roles": 0,
+     "uk_or_canada": 0
+    },
+    {
+     "company": "Decoda Health",
+     "board": "ashby:decodahealth",
+     "early_career_roles": 0,
+     "uk_or_canada": 0
+    }
+   ]
+  },
+  {
    "date": "2026-12-08",
    "addresses_tried": 0,
    "boards_found": []
@@ -149,11 +173,6 @@
   {
    "date": "2026-11-29",
    "addresses_tried": 8,
-   "boards_found": []
-  },
-  {
-   "date": "2026-11-28",
-   "addresses_tried": 6,
    "boards_found": []
   }
  ]
