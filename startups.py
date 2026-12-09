@@ -3,8 +3,9 @@
 
 Runs in GitHub Actions (the Claude cloud container cannot reach ycombinator.com). Every hour it:
   1. downloads the list of YC companies that are hiring (yc-oss/api, rebuilt daily from YC's directory),
-  2. reads a quarter of them (a different quarter each hour, so every company is read every 4 hours; YC answers
-     429 to much more than one page a second) on their public jobs page, https://www.ycombinator.com/companies/<slug>/jobs
+  2. reads as many of them as fit in 14 minutes, the ones read longest ago first (about 230 to 370 an hour,
+     so every company is read every 4 to 7 hours; YC answers 429 to much more than one page a second) on their
+     public jobs page, https://www.ycombinator.com/companies/<slug>/jobs
      (robots.txt allows these pages; only /companies?<query> is disallowed),
   3. keeps internships and co-ops, and writes them to yc.json on the startups-data branch in the same shape as the
      SimplifyJobs listings.json, so alerts/lists.py reads it like any other list.
@@ -13,7 +14,7 @@ A posting keeps the date it was first seen here, so the poller can tell new role
 Work at a Startup (workatastartup.com) shows the same YC job postings behind a sign-in, so reading the public
 company pages covers it.
 
-Usage: python3 startups.py [--limit N] [--out FILE] [--slice K/N]
+Usage: python3 startups.py [--limit N] [--out FILE]
 """
 import datetime
 import html
@@ -29,7 +30,6 @@ PAGE = "https://www.ycombinator.com/companies/{slug}/jobs"
 OUT = "yc.json"
 UA = "Mozilla/5.0 (compatible; claude-jobs/1.0; +https://github.com/vpt-dev/claude-jobs)"
 INTERN = re.compile(r"\bintern(ship)?s?\b|co-?op\b|placement|summer 20\d\d", re.I)
-SLICES = 4
 GAP = 0.8          # seconds between page reads
 BUDGET = 14 * 60   # stop reading after this long, so a slow run never overlaps the next one
 AGE = re.compile(r"(about|over|almost|less than)?\s*(\d+|an?|one)\s+(minute|hour|day|week|month|year)s?", re.I)
@@ -104,19 +104,17 @@ def main(argv):
     limit = int(argv[argv.index("--limit") + 1]) if "--limit" in argv else 0
     out_path = argv[argv.index("--out") + 1] if "--out" in argv else OUT
     today = datetime.date.today()
-    if "--slice" in argv:
-        k, n = map(int, argv[argv.index("--slice") + 1].split("/"))
-    else:
-        k, n = datetime.datetime.now(datetime.timezone.utc).hour % SLICES, SLICES
     companies = json.loads(get(HIRING))
     companies = sorted((c for c in companies if c.get("slug") and c.get("isHiring", True)), key=lambda c: c["slug"])
     hiring = {c["slug"] for c in companies}
-    companies = companies[k::n]
+    old, read_at = [], {}
+    if os.path.exists(out_path):
+        prev = json.load(open(out_path, encoding="utf-8"))
+        old, read_at = prev.get("listings", []), prev.get("read_at", {})
+    # Never-read companies first, then the ones read longest ago.
+    companies.sort(key=lambda c: read_at.get(c["slug"], ""))
     if limit:
         companies = companies[:limit]
-    old = []
-    if os.path.exists(out_path):
-        old = json.load(open(out_path, encoding="utf-8")).get("listings", [])
     old_by_id = {x["id"]: x for x in old}
     found, errors, read = [], [], set()
     start = time.time()
@@ -129,6 +127,7 @@ def main(argv):
                 x["slug"] = c["slug"]
                 found.append(x)
             read.add(c["slug"])
+            read_at[c["slug"]] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M")
         except Exception as e:
             errors.append(f"{c['slug']}: {e}")
         if i % 100 == 0:
@@ -154,10 +153,10 @@ def main(argv):
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"source": "ycombinator.com company job pages", "hiring_companies": len(hiring),
-                   "listings": listings}, f, indent=1, ensure_ascii=False)
+                   "listings": listings, "read_at": {k: v for k, v in sorted(read_at.items()) if k in hiring}}, f, indent=1, ensure_ascii=False)
         f.write("\n")
     new = [x for x in found if x["id"] not in old_by_id]
-    print(f"slice {k}/{n}: {len(read)} of {len(companies)} YC companies read, {len(errors)} errors, "
+    print(f"{len(read)} of {len(hiring)} YC companies read, {len(errors)} errors, "
           f"{len(found)} internships here, {len(listings)} in the file, {len(new)} new.")
     for x in new[:50]:
         print("NEW\t" + "\t".join([x["company_name"], x["title"], "/".join(x["locations"]), x["url"], x["sponsorship"]]))
