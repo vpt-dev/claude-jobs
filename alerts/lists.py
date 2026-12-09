@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fast poller for the GitHub internship lists that most Discord job bots repost (SimplifyJobs, vanshb03, speedyapply).
+"""Fast poller for the GitHub internship lists that most Discord job bots repost (SimplifyJobs, vanshb03, speedyapply),
+plus the career-site watcher's finds (watch.py, list "ats-watch").
 
 The site reads these lists once a day. This reads them as often as it is run, finds listings it has not seen before,
 keeps the ones Veer would apply to and queues them straight into alert_queue.tsv, so new roles reach the apply loop
@@ -42,6 +43,8 @@ JSON_LISTS = [
     ("vanshb03", "vanshb03/Summer2027-Internships/dev/.github/scripts/listings.json"),
     # YC startups' internships, written hourly by startups.py in GitHub Actions (listings under "listings").
     ("yc", "vpt-dev/claude-jobs/startups-data/yc.json"),
+    # Roles first seen on the career sites whose job alerts are switched off (watch.py, every 30 minutes).
+    ("ats-watch", "vpt-dev/claude-jobs/watch-data/new.json"),
 ]
 MD_LISTS = [
     ("speedy-swe-us", "speedyapply/2027-SWE-College-Jobs/main/README.md"),

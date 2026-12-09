@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Hourly watcher for career sites whose job alerts are switched off (mostly Workday).
+
+Usage: python3 watch.py [--state DIR] [--dry-run]
+
+Reads every board in data/watch/boards.json through the same public endpoints crawl.py uses, keeps early-career
+technology roles (internships, placements, new grad) in the UK, Canada or the US, and records each posting's link
+the first time it is seen. Roles seen for the first time are written to data/watch/new.json in the same shape as
+the SimplifyJobs listings.json, so the hourly list poller (alerts/lists.py) reads it like any other intern list and
+applies Veer's rules, dedupes and queues.
+
+The first time a board is read, its current roles are only recorded as seen (the daily site crawl already covers
+that backlog); only roles that appear after that are reported as new.
+
+Files: data/watch/boards.json lists the boards to watch (company, ats, board; add or remove lines to change the list).
+The state below lives in --state DIR. GitHub Actions keeps it on the "watch-data" branch, not main, so the
+every-30-minutes commits do not rebuild the website each time:
+  seen.json     {"boards": {board: first read}, "urls": {posting link: first seen}}: never report a role twice
+  new.json      roles first seen in the last 14 days, newest first (what the poller reads)
+  status.json   per board: "ok N" or the last error, so broken boards can be fixed
+--dry-run       read and report, change no files.
+"""
+import concurrent.futures as cf
+import datetime
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+
+import crawl
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIR = os.path.join(HERE, "data", "watch")  # boards.json; state files go to --state DIR (default the same folder)
+STATE = DIR
+KEEP_DAYS = 14
+NAMES = {"UK": "United Kingdom", "CA": "Canada", "US": "United States"}
+# Workday answers "429 Too Many Requests" when asked too fast, so Workday boards are read one request at a time,
+# with a pause, a short list of search terms and at most a few pages each. A board that still answers 429 is left
+# for the next run, and after a few 429s in a row the rest of the Workday boards wait for the next run too.
+WD_TERMS = ("intern", "co-op", "graduate", "new grad")
+WD_PAGES = 3
+WD_PAUSE = 2.0
+WD_GIVE_UP = 4
+
+
+class Busy(Exception):
+    pass
+
+
+def workday(seed):
+    host, site = seed["board"].split("/", 1)
+    tenant = host.split(".")[0]
+    base = f"https://{host}.myworkdayjobs.com"
+    out, seen = [], set()
+    for term in WD_TERMS:
+        for page in range(WD_PAGES):
+            time.sleep(WD_PAUSE)
+            try:
+                d = crawl.get(f"{base}/wday/cxs/{tenant}/{site}/jobs",
+                              {"appliedFacets": {}, "limit": 20, "offset": 20 * page, "searchText": term}, tries=1)
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    raise Busy() from e
+                raise
+            posts = d.get("jobPostings", [])
+            for j in posts:
+                path = j.get("externalPath", "")
+                if path and path not in seen:
+                    seen.add(path)
+                    r = crawl.job(seed, j.get("title", ""), [j.get("locationsText", "")], f"{base}/{site}{path}", crawl._days_ago(j.get("postedOn")))
+                    r["_detail"] = ("workday", f"{base}/wday/cxs/{tenant}/{site}{path}")
+                    out.append(r)
+            if len(posts) < 20:
+                break
+    return out
+
+
+
+def load(name, default):
+    try:
+        return json.load(open(os.path.join(DIR, name), encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def load_state(name, default):
+    try:
+        return json.load(open(os.path.join(STATE, name), encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def save_state(name, data):
+    p = os.path.join(STATE, name)
+    with open(p + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, sort_keys=True, ensure_ascii=False)
+        f.write("\n")
+    os.replace(p + ".tmp", p)
+
+
+def read_board(seed, seen_urls):
+    """(seed, rows, error). Rows are wanted roles in UK/CA/US; postings not seen before get their detail page read."""
+    try:
+        rows = workday(seed) if seed["ats"] == "workday" else crawl.FETCH[seed["ats"]](seed)
+    except Busy:
+        return seed, [], "busy 429 (left for the next run)"
+    except Exception as e:
+        return seed, [], f"{type(e).__name__} {getattr(e, 'code', '')} {str(e)[:80]}".strip()
+    out, urls = [], set()
+    for r in rows:
+        if not r["url"] or r["url"] in urls or not crawl.wanted(r["title"]):
+            continue
+        urls.add(r["url"])
+        r["countries"] = crawl.countries(r["locations"], r["hints"])
+        if r["url"] not in seen_urls and r.get("_detail") and r["countries"] != ["US"]:
+            try:
+                time.sleep(WD_PAUSE)
+                crawl.detail(r)  # "3 Locations" -> the real places
+                r["countries"] = crawl.countries(r["locations"], r["hints"])
+            except Exception:
+                pass
+        if r["countries"] and not set(r["countries"]) & set(NAMES):
+            continue  # recognisably somewhere else
+        out.append(r)
+    return seed, out, ""
+
+
+def listing(r, first_seen):
+    """A role in the SimplifyJobs listings.json shape that alerts/lists.py reads."""
+    locs = list(r["locations"])
+    named = " ".join(locs)
+    for c in r.get("countries") or []:
+        if c in NAMES and NAMES[c] not in named:
+            locs.append(NAMES[c])  # so the poller can tell the country even when the board only says "Toronto"
+    ts = int(datetime.datetime.fromisoformat(first_seen).replace(tzinfo=datetime.timezone.utc).timestamp())
+    return {"id": "watch-" + hashlib.sha1(r["url"].encode()).hexdigest()[:12], "company_name": r["company"], "title": r["title"],
+            "locations": locs, "url": r["url"], "date_posted": ts, "first_seen": first_seen, "posted": r.get("posted") or "",
+            "source": f"{r['ats']}:{r['board']}", "active": True, "is_visible": True, "terms": [], "sponsorship": ""}
+
+
+def main(argv):
+    global STATE
+    dry = "--dry-run" in argv
+    if "--state" in argv:
+        STATE = argv[argv.index("--state") + 1]
+        os.makedirs(STATE, exist_ok=True)
+    now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+    stamp = now.isoformat().replace("+00:00", "")
+    boards = load("boards.json", [])
+    seen = load_state("seen.json", {"boards": {}, "urls": {}})
+    status = load_state("status.json", {})
+    new = load_state("new.json", [])
+    seen_urls = seen["urls"]
+    results = []
+    other = [b for b in boards if b["ats"] != "workday"]
+    with cf.ThreadPoolExecutor(6) as pool:
+        for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), other):
+            results.append((seed["board"], rows, err))
+    # Workday boards one at a time; those not reached this run are read first next run.
+    wd = sorted((b for b in boards if b["ats"] == "workday"), key=lambda b: seen.get("last_read", {}).get(b["board"], ""))
+    busy = 0
+    for seed in wd:
+        if busy >= WD_GIVE_UP:
+            print(f"{seed['board']}\tskipped: Workday is busy, next run")
+            continue
+        seed, rows, err = read_board(seed, seen_urls)
+        busy = busy + 1 if err.startswith("busy") else 0
+        if not err:
+            seen.setdefault("last_read", {})[seed["board"]] = stamp
+        results.append((seed["board"], rows, err))
+    found = []
+    for board, rows, err in results:
+        status[board] = f"error {err}" if err else f"ok {len(rows)}"
+        if err:
+            print(f"{board}\t{status[board]}")
+            continue
+        baseline = board not in seen["boards"]
+        if baseline:
+            seen["boards"][board] = stamp[:10]
+        for r in rows:
+            if r["url"] in seen_urls:
+                continue
+            seen_urls[r["url"]] = stamp[:10]
+            if not baseline:
+                found.append(listing(r, stamp))
+        print(f"{board}\t{status[board]}{' (first read: recorded as seen)' if baseline else ''}")
+    cutoff = (now - datetime.timedelta(days=KEEP_DAYS)).isoformat()
+    new = sorted(found + [x for x in new if x.get("first_seen", "") >= cutoff[:19]], key=lambda x: x["first_seen"], reverse=True)
+    for x in found:
+        print(f"NEW\t{x['company_name']}\t{x['title']}\t{'/'.join(x['locations'])}\t{x['url']}")
+    bad = [b for b, _, e in results if e]
+    print(json.dumps({"boards": len(results), "failed": len(bad), "new": len(found), "listed": len(new)}))
+    if not dry:
+        save_state("seen.json", seen)
+        save_state("status.json", status)
+        save_state("new.json", new)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
