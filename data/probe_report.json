@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2026-12-10",
+   "addresses_tried": 38,
+   "boards_found": [
+    {
+     "company": "StepStone",
+     "board": "greenhouse:stepstone",
+     "early_career_roles": 7,
+     "uk_or_canada": 1
+    }
+   ]
+  },
+  {
    "date": "2026-12-09",
    "addresses_tried": 315,
    "boards_found": [
@@ -169,11 +181,6 @@
      "uk_or_canada": 2
     }
    ]
-  },
-  {
-   "date": "2026-11-29",
-   "addresses_tried": 8,
-   "boards_found": []
   }
  ]
 }
