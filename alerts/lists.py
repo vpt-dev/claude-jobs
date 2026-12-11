@@ -54,6 +54,7 @@ MD_LISTS = [
 ]
 FIRST_RUN_DAYS = 2
 YC_MAX_AGE = 183
+WORKABLE = re.compile(r"^https?://([a-z0-9-]+\.)?workable\.com/", re.I)
 TRACK = re.compile(r"^(utm_.*|ref|referrer|source|src|gh_src)$", re.I)
 SWE = re.compile(r"software|\bswe\b|\bsde\b|developer|full[- ]?stack|back[- ]?end|front[- ]?end|mobile|\bios\b|android|"
                  r"platform engineer|infrastructure engineer|devops|site reliability|\bsre\b|cloud engineer|systems engineer", re.I)
@@ -174,6 +175,8 @@ def judge(x, site_swe):
         return "company has a software intern role", where
     if not swe and not DATA.search(x["title"]):
         return "not software or data", where
+    if WORKABLE.search(x["url"]):
+        return "Workable posting (handover: avoid Workable)", where
     if identity.no_read(x["url"]) or identity.is_indirect(x["url"]):
         return "", where  # kept, but the employer's own posting still has to be found
     return "", where
@@ -210,7 +213,9 @@ def poll(state, extra=None, raw_dir=None, site=None):
             unique.append(x)
     consider = [x for x in unique if not first_run or (x["posted"] and x["posted"] >= cutoff)]
     site_swe = site_swe_companies(site or os.path.join(ROOT, "site"))
-    done = feed.applied_companies(state, extra)
+    # Any company already in the apply log counts, not only applied ones: skipped or left-for-Veer rows were
+    # looked at already, and queueing them again only makes the apply thread skip them again.
+    done = feed.applied_companies(state, extra) | feed.logged_companies(state)
     leads = feed.load_leads(state)
     lead_keys = {l["key"] for l in leads}
     summary = {"first_run": first_run, "listings": len(all_rows), "new": len(fresh), "considered": len(consider),
