@@ -1,12 +1,20 @@
 {
  "adobe.wd5/external_experienced": "error busy 429 (left for the next run)",
- "cisco.wd5/Cisco_Careers": "error busy 429 (left for the next run)",
+ "boeing.wd1/EXTERNAL_CAREERS": "error busy 429 (left for the next run)",
+ "cisco.wd5/Cisco_Careers": "ok 10",
  "expedia.wd108/search": "ok 0",
- "intel.wd1/External": "error busy 429 (left for the next run)",
- "micron.wd1/External": "error busy 429 (left for the next run)",
+ "hp.wd5/ExternalCareerSite": "ok 7",
+ "hpe.wd5/ACJobSite": "error busy 429 (left for the next run)",
+ "hpe.wd5/Jobsathpe": "error busy 429 (left for the next run)",
+ "intel.wd1/External": "ok 31",
+ "marvell.wd1/MarvellCareers": "error busy 429 (left for the next run)",
+ "micron.wd1/External": "ok 17",
  "nasdaq": "ok 2",
  "nasdaq.wd1/Global_External_Site": "error busy 429 (left for the next run)",
  "nvidia.wd5/NVIDIAExternalCareerSite": "ok 53",
- "pg.wd5/1000": "error busy 429 (left for the next run)",
- "tencent.wd1/Tencent_Careers": "error busy 429 (left for the next run)"
+ "pg.wd5/1000": "ok 33",
+ "pwc.wd3/Global_Campus_Careers": "error busy 429 (left for the next run)",
+ "pwc.wd3/Global_Experienced_Careers": "error busy 429 (left for the next run)",
+ "target.wd5/targetcareers": "ok 1",
+ "tencent.wd1/Tencent_Careers": "ok 28"
 }
