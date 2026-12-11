@@ -54,6 +54,7 @@ first and leaves the rest for the next run.
 | `data/sources.json` | The usual number of listings per source, for spotting a source that has broken. |
 | `data/manual.json` | Roles added by hand. |
 | `apps_script/Code.gs` | The Google Sheet backend for the tracker. Deployed by hand; holds no secrets in this repo. |
+| `fallback/` | The no-Claude job feed: `feed.py` (hourly via `job-feed.yml`, published on the `job-feed` branch), `rules.json`, the sheet script `JobFeed.gs` and `RUNBOOK.md`. |
 
 ## Tests
 

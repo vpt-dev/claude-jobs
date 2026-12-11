@@ -1,0 +1,40 @@
+# No-Claude job feed (fallback/feed.py). Run through tests/run.py, which supplies check() and ROOT.
+import sys as _sys
+
+_sys.path.insert(0, ROOT)
+from fallback import feed as _fb  # noqa: E402
+
+_rules = {"types": ["Internship"], "countries": ["UK", "CA", "US"], "us_software_only": True, "us_citizens_only_ok": False,
+          "categories": ["Software", "Data & AI"], "terms_ok": ["Summer 2027", "2027 start"], "undated_ok": True,
+          "drop_ruled_out": True, "keep_days": 120}
+
+
+def _row(company, title, countries, url, fit="U", terms=(), sponsor="", posted="2026-12-01"):
+    return dict(company=company, title=title, locs=["x"], countries=list(countries), type="", cat="", url=url, posted=posted,
+                pay="", tier="", sponsor=sponsor, srcs=["t"], terms=list(terms), id="", seen="", deadline="", fit=fit, fit_note="")
+
+
+_j = _fb.judge
+check(_j(_row("A", "Software Engineer Intern", ["UK"], "u"), _rules) == "", "fallback: UK SWE intern kept")
+check(_j(_row("A", "Data Science Intern", ["US"], "u"), _rules) == "US non-software", "fallback: US data role dropped")
+check(_j(_row("A", "Data Science Intern", ["CA"], "u"), _rules) == "", "fallback: Canada data role kept")
+check(_j(_row("A", "Quant Research Intern", ["UK"], "u"), _rules) == "category", "fallback: quant dropped")
+check(_j(_row("A", "Software Engineer, New Grad", ["UK"], "u"), _rules) == "type", "fallback: new grad dropped by default")
+check(_j(_row("A", "Software Engineer Intern", ["DE"], "u"), _rules) == "country", "fallback: other countries dropped")
+check(_j(_row("A", "Software Engineer Intern", ["UK"], "u", terms=["Fall 2026"]), _rules) == "term", "fallback: wrong term dropped")
+check(_j(_row("A", "Software Engineer Intern", ["US"], "u", sponsor="Citizens only"), _rules) == "US citizens only", "fallback: US citizens only")
+check(_j(_row("A", "Software Engineer Intern", ["UK"], "u", fit="X"), _rules) == "ruled out", "fallback: ruled out dropped")
+check(_j(_row("A", "Senior Software Engineer Intern", ["UK"], "u"), _rules) != "", "fallback: senior dropped")
+check(_fb.ats_of("https://boards.greenhouse.io/x/jobs/1") == ("Greenhouse", "no"), "fallback: Greenhouse needs no login")
+check(_fb.ats_of("https://x.wd5.myworkdayjobs.com/en-US/y/job/1") == ("Workday", "yes"), "fallback: Workday needs login")
+
+# One pick per company: software beats data; UK/Canada beats the US.
+_fb.from_site = lambda site: [_row("Acme", "Data Science Intern", ["UK"], "https://a/1"),
+                              _row("Acme", "Software Engineer Intern", ["UK"], "https://a/2"),
+                              _row("Beta", "Software Engineer Intern", ["US"], "https://b/1"),
+                              _row("Beta", "Software Engineer Intern", ["CA"], "https://b/2"),
+                              _row("Beta", "Software Engineer Intern", ["CA"], "https://b/2")]
+_out = _fb.build("unused", _rules, {}, live=False)
+_picks = {r["company"]: r["link"] for r in _out if r["pick"]}
+check(len(_out) == 4, "fallback: duplicate link counted once", len(_out))
+check(_picks == {"Acme": "https://a/2", "Beta": "https://b/2"}, "fallback: one pick per company", _picks)

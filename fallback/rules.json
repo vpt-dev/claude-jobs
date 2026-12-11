@@ -1,0 +1,13 @@
+{
+  "about": "Who the Job Feed sheet is for. Edit and push; the next hourly run uses the new rules. See fallback/RUNBOOK.md.",
+  "types": ["Internship"],
+  "countries": ["UK", "CA", "US"],
+  "us_software_only": true,
+  "us_citizens_only_ok": false,
+  "categories": ["Software", "Data & AI"],
+  "data_only_if_no_software_role": true,
+  "terms_ok": ["Summer 2027", "2027 start"],
+  "undated_ok": true,
+  "drop_ruled_out": true,
+  "keep_days": 120
+}
