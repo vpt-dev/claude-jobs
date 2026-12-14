@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2026-12-14",
+   "addresses_tried": 326,
+   "boards_found": [
+    {
+     "company": "Hudson River Trading",
+     "board": "greenhouse:wehrtyou",
+     "early_career_roles": 11,
+     "uk_or_canada": 8
+    }
+   ]
+  },
+  {
    "date": "2026-12-13",
    "addresses_tried": 11,
    "boards_found": [
@@ -174,18 +186,6 @@
      "board": "greenhouse:aon3d",
      "early_career_roles": 1,
      "uk_or_canada": 1
-    }
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "addresses_tried": 15,
-   "boards_found": [
-    {
-     "company": "Huntress",
-     "board": "greenhouse:huntress",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
     }
    ]
   }
