@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2026-12-15",
+   "addresses_tried": 123,
+   "boards_found": [
+    {
+     "company": "Amplitude",
+     "board": "ashby:amplitude",
+     "early_career_roles": 0,
+     "uk_or_canada": 0
+    }
+   ]
+  },
+  {
    "date": "2026-12-14",
    "addresses_tried": 326,
    "boards_found": [
@@ -174,18 +186,6 @@
      "board": "ashby:thumbtack",
      "early_career_roles": 0,
      "uk_or_canada": 0
-    }
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "addresses_tried": 4,
-   "boards_found": [
-    {
-     "company": "Aon3d",
-     "board": "greenhouse:aon3d",
-     "early_career_roles": 1,
-     "uk_or_canada": 1
     }
    ]
   }
