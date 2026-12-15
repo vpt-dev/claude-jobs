@@ -34,8 +34,12 @@ jobs:
           if git fetch -q --depth=1 origin watch-data 2>/dev/null; then
             git show FETCH_HEAD:new.json > "$RUNNER_TEMP/watch_new.json" 2>/dev/null || rm -f "$RUNNER_TEMP/watch_new.json"
           fi
+          # YC startups (startups.yml) live on the startups-data branch.
+          if git fetch -q --depth=1 origin startups-data 2>/dev/null; then
+            git show FETCH_HEAD:yc.json > "$RUNNER_TEMP/yc.json" 2>/dev/null || rm -f "$RUNNER_TEMP/yc.json"
+          fi
       - name: Build the feed
-        run: python3 -m fallback.feed --state "$RUNNER_TEMP/out" --out "$RUNNER_TEMP/out" --watch "$RUNNER_TEMP/watch_new.json"
+        run: python3 -m fallback.feed --state "$RUNNER_TEMP/out" --out "$RUNNER_TEMP/out" --watch "$RUNNER_TEMP/watch_new.json" --yc "$RUNNER_TEMP/yc.json"
       - name: Publish on the job-feed branch
         run: |
           cd "$RUNNER_TEMP/out"

@@ -7,7 +7,10 @@ the files on the `job-feed` branch; fallback/JobFeed.gs copies them into a "Job 
 
   1. site/data.js + site/elig.js  the claude-jobs board, rebuilt daily by crawl.yml (lists, employer boards, eligibility)
   2. SimplifyJobs and vanshb03     the two big GitHub intern lists, read live so new roles appear within the hour
-  3. watch-data branch new.json    career sites read every 30 minutes by watch.py, when that file exists
+  3. watch-data branch new.json    career sites read every 30 minutes by watch.py
+  4. startups-data branch yc.json  YC startups' job pages (Work at a Startup), read hourly by startups.py
+  (swelist republishes the SimplifyJobs list; Wellfound blocks automated reading, so its alert emails are read
+  by JobFeed.gs instead.)
 
 Usage: python3 -m fallback.feed [--site site] [--rules fallback/rules.json] [--state DIR] [--out DIR] [--offline]
 `--state` holds seen.json (the day each role first appeared). `--offline` skips the live lists (for tests).
@@ -39,12 +42,13 @@ SWE = re.compile(r"software|\bswe\b|\bsde\b|developer|full[- ]?stack|back[- ]?en
                  r"platform engineer|infrastructure engineer|devops|site reliability|\bsre\b|cloud engineer|systems engineer|"
                  r"programm|technology intern|\bit\b intern", re.I)
 DATA = re.compile(r"data|machine learning|\bml\b|\bai\b|analytics|artificial intelligence|research scien|applied scien", re.I)
-QUANT = re.compile(r"\bquant|trader\b|trading|quantitative|\bstrats?\b|actuar", re.I)
+QUANT = re.compile(r"\bquant(?!um)|trader\b|trading|quantitative|\bstrats?\b|actuar", re.I)
 NEWGRAD = re.compile(r"new grad|graduate|entry[- ]level|early career|junior|associate|full[- ]time|\b20(2[6-9]) start", re.I)
 INTERN = F.ROLE
 NOT_TECH = dict(F.BLOCK)["non-tech"]
 SENIOR = dict(F.BLOCK)["senior"]
 PHD = dict(F.BLOCK)["phd"]
+OTHER_TERM = re.compile(r"(winter|fall|autumn|spring|summer)\W{0,3}(20\d\d)|(20\d\d)\W{0,3}(winter|fall|autumn|spring|summer)", re.I)
 TRACK = re.compile(r"^(utm_.*|ref|referrer|source|src|gh_src)$", re.I)
 FIT = {"M": "Match", "C": "Maybe", "U": "Unknown", "X": "Ruled out"}
 
@@ -150,17 +154,17 @@ def from_live(errors):
     return out
 
 
-def from_watch(path):
-    """Roles found by watch.py (ats-watch): a list in the SimplifyJobs listings.json shape, plus first_seen/posted."""
+def from_watch(path, label="career site"):
+    """Roles found by watch.py or startups.py: a list (or {"listings": [...]}) in the SimplifyJobs listings.json shape."""
     try:
         data = json.load(open(path, encoding="utf-8"))
     except Exception:
         return []
     if isinstance(data, dict):
-        data = data.get("roles") or data.get("jobs") or [v for v in data.values() if isinstance(v, dict)]
+        data = data.get("listings") or data.get("roles") or data.get("jobs") or []
     out = []
     for x in data if isinstance(data, list) else []:
-        if not isinstance(x, dict) or not x.get("url"):
+        if not isinstance(x, dict) or not x.get("url") or x.get("active") is False:
             continue
         locs = x.get("locations") or x.get("locs") or ([x["location"]] if x.get("location") else [])
         if isinstance(locs, str):
@@ -169,9 +173,9 @@ def from_watch(path):
         out.append(dict(company=x.get("company_name") or x.get("company") or "", title=x.get("title", ""), locs=locs,
                         countries=places.countries(locs), type="", cat="", url=clean_url(x["url"]),
                         posted=str(x.get("posted") or x.get("first_seen") or "")[:10], pay="", tier="",
-                        sponsor="Citizens only" if "Citizenship" in sp else "", srcs=["career site"],
+                        sponsor="Citizens only" if re.search(r"citizen", sp, re.I) else "", srcs=[label],
                         terms=[t for t in (x.get("terms") or []) if t and t != "N/A"], id="", seen="", deadline="", fit="U",
-                        fit_note="Not read yet: found on the career site."))
+                        fit_note=f"Not read yet: found on {label}."))
     return out
 
 
@@ -194,6 +198,10 @@ def judge(x, rules):
     if not where:
         return "country"
     x["countries"] = where
+    m = OTHER_TERM.search(t)
+    if x["type"] == "Internship" and m and not any(ok.lower() in (m.group(1) or m.group(4) or "").lower() + " " + (m.group(2) or m.group(3) or "")
+                                                 for ok in rules["terms_ok"]):
+        return "term"
     if x["type"] == "Internship" and x["terms"]:
         if not any(any(ok.lower() in term.lower() for ok in rules["terms_ok"]) for term in x["terms"]):
             return "term"
@@ -214,11 +222,11 @@ def score(x):
     return (F.pref(x["title"], x["countries"]), {"M": 3, "C": 2, "U": 1}.get(x["fit"], 0), x["posted"] or x["first_seen"])
 
 
-def build(site, rules, seen, live=True, watch=None, errors=None):
+def build(site, rules, seen, live=True, extra=(), errors=None):
     errors = errors if errors is not None else []
     first_run = not seen
     rows, by_url = [], {}
-    sources = [from_site(site)] + ([from_live(errors)] if live else []) + ([from_watch(watch)] if watch else [])
+    sources = [from_site(site)] + ([from_live(errors)] if live else []) + [from_watch(p, lab) for p, lab in extra]
     for src in sources:
         for x in src:
             if not x["url"] or not x["company"] or not x["title"]:
@@ -275,7 +283,8 @@ def main(argv=None):
     ap.add_argument("--rules", default=os.path.join(ROOT, "fallback", "rules.json"))
     ap.add_argument("--state", default=os.path.join(ROOT, "..", "work", "feed"))
     ap.add_argument("--out", default=os.path.join(ROOT, "..", "work", "feed"))
-    ap.add_argument("--watch", default=os.path.join(ROOT, "data", "watch", "new.json"))
+    ap.add_argument("--watch", action="append", default=[], help="career-site finds (watch.py new.json); repeatable")
+    ap.add_argument("--yc", action="append", default=[], help="YC startup roles (startups.py yc.json); repeatable")
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args(argv)
     rules = json.load(open(a.rules))
@@ -284,7 +293,8 @@ def main(argv=None):
     sp = os.path.join(a.state, "seen.json")
     seen = json.load(open(sp)) if os.path.exists(sp) else {}
     errors = []
-    rows = build(a.site, rules, seen, live=not a.offline, watch=a.watch if os.path.exists(a.watch) else None, errors=errors)
+    extra = [(p, "career site") for p in a.watch if os.path.exists(p)] + [(p, "YC") for p in a.yc if os.path.exists(p)]
+    rows = build(a.site, rules, seen, live=not a.offline, extra=extra, errors=errors)
     if len(rows) < 20:
         print(f"Only {len(rows)} roles: refusing to publish a feed this thin.", errors)
         return 1

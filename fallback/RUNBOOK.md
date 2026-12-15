@@ -1,7 +1,14 @@
 # If Claude runs out: the no-Claude job feed
 
-Everything that **finds** jobs runs free on GitHub without Claude. Only the applying is by hand. You get a "Job Feed"
-tab in your Google Sheet, refreshed every hour, with one-click links and filter buttons.
+Everything that **finds** jobs runs free on GitHub and in your Google account without Claude. Only the applying is by
+hand. Your Claude Jobs sheet becomes the one place to look:
+
+- **Job Feed** tab: every role worth applying to, from the board, the GitHub lists, YC startups, career sites *and*
+  every job-alert email in your "Job Alerts" label, with one ★ pick per company and filter buttons. Hourly.
+- **Updates** tab: what companies emailed you about your applications (received, online test, interview, rejected,
+  offer, finish your application), newest first, with a link to each email. Hourly.
+- **One email a day** (about 7am): what needs action, what changed, and the new ★ roles to apply to, with links.
+  You no longer need to read the company or alert emails themselves.
 
 ## What keeps running on its own
 
@@ -9,8 +16,10 @@ tab in your Google Sheet, refreshed every hour, with one-click links and filter 
 |---|---|---|---|
 | The board (lists, employer boards, eligibility) | `.github/workflows/crawl.yml` (and the Mac at 07:30 if it is on) | daily | free |
 | Career sites with alerts switched off | `.github/workflows/watch.yml` (once PR 5 is merged; finds on the `watch-data` branch) | every 30 min | free |
-| **The Job Feed** (board + live SimplifyJobs/vanshb03 lists + career-site finds, your rules) | `.github/workflows/job-feed.yml` → `job-feed` branch | hourly at :47 | free |
-| The sheet copying the feed in | `fallback/JobFeed.gs` in the Claude Jobs sheet | hourly | free |
+| YC startups (Work at a Startup) | `.github/workflows/startups.yml` → `startups-data` branch | hourly | free |
+| **The Job Feed** (board + live SimplifyJobs/vanshb03 lists + career sites + YC, your rules) | `.github/workflows/job-feed.yml` → `job-feed` branch | hourly at :47 | free |
+| The sheet copying the feed in, reading alert and company emails | `fallback/JobFeed.gs` + `fallback/Inbox.gs` in the Claude Jobs sheet | hourly | free |
+| Daily digest email to you | `fallback/Inbox.gs` (`sendDigest`) | daily, about 7am | free |
 | LinkedIn/Indeed/Glassdoor alert emails → Alerts tab | `apps_script/Code.gs` (`setupAlerts`) | hourly | free |
 
 No GitHub secrets or API keys are needed. The repository is public, so GitHub Actions minutes are free and unlimited.
@@ -23,10 +32,13 @@ the automatic applying. Nothing needs switching off; they simply stop running.
 1. Open the **Claude Jobs** Google Sheet.
 2. **Extensions > Apps Script**. On the left, click **+ > Script** and name it `JobFeed`.
 3. Delete what is in the new file, paste in all of [`fallback/JobFeed.gs`](JobFeed.gs), and press **Save** (disk icon).
-4. In the toolbar's function menu pick **setupJobFeed**, then **Run**. Google asks for permission the first time:
+4. Add a second script the same way, named `Inbox`, and paste in all of [`fallback/Inbox.gs`](Inbox.gs). Save.
+5. In the toolbar's function menu pick **setupJobFeed**, then **Run**. Google asks for permission the first time:
    **Review permissions > your account > Advanced > Go to (project) > Allow**. It needs to read the feed URL, edit
-   this spreadsheet and run hourly.
-5. Back in the sheet you have a **Job Feed** tab. Done: it refreshes itself every hour.
+   this spreadsheet, read your Gmail (it never changes, labels or deletes mail), send you the daily digest, and run
+   on a timer. The first run takes a minute or two.
+6. Back in the sheet you have **Job Feed** and **Updates** tabs. Done: they refresh every hour and the digest arrives
+   each morning. (Skip step 4 if you only want the feed.)
 
 Optional saved views (Data > Filter views): in Apps Script click **Services (+)**, add **Google Sheets API**, then run
 **addJobFeedFilterViews**. You get:
@@ -50,7 +62,11 @@ at the top to the Claude Jobs sheet's id (`1PeE7a4Wo3h4Q1Z5hGmpa_GoSuP5Pf_lbSB6C
 - Autofill: the free **Simplify Copilot** Chrome extension fills most of Greenhouse/Lever/Workday forms from your CV.
 - Your standard answers (phone, address, graduation dates, work rights) are in
   `auto-apply/answers.tsv` / `written_answers.pdf` in the project files; copy them into Simplify's profile once.
-- Also glance at the **Alerts** tab and your Gmail "Job Alerts" label for roles that only arrive by email.
+- Roles from alert emails show "email: <sender>" under Sources. Their links go to the board that sent them
+  (LinkedIn, Glassdoor…); the posting itself has not been read, so Fit says Unknown.
+- **Updates**: Needs action = yes for online tests, interviews, offers and unfinished applications. Tick **Done** once
+  handled and it leaves the digest. Any company in Updates counts as applied in the Job Feed.
+- To change the digest time, edit `DIGEST_HOUR` at the top of Inbox.gs and run **setupInbox** again.
 
 ## Changing the rules
 

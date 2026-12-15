@@ -22,6 +22,8 @@ check(_j(_row("A", "Quant Research Intern", ["UK"], "u"), _rules) == "category",
 check(_j(_row("A", "Software Engineer, New Grad", ["UK"], "u"), _rules) == "type", "fallback: new grad dropped by default")
 check(_j(_row("A", "Software Engineer Intern", ["DE"], "u"), _rules) == "country", "fallback: other countries dropped")
 check(_j(_row("A", "Software Engineer Intern", ["UK"], "u", terms=["Fall 2026"]), _rules) == "term", "fallback: wrong term dropped")
+check(_j(_row("A", "iOS Engineer, Internship (Summer 2026)", ["US"], "u"), _rules) == "term", "fallback: other term in title dropped")
+check(_j(_row("A", "Software Engineer Intern - 2027 Summer", ["US"], "u"), _rules) == "", "fallback: '2027 Summer' kept")
 check(_j(_row("A", "Software Engineer Intern", ["US"], "u", sponsor="Citizens only"), _rules) == "US citizens only", "fallback: US citizens only")
 check(_j(_row("A", "Software Engineer Intern", ["UK"], "u", fit="X"), _rules) == "ruled out", "fallback: ruled out dropped")
 check(_j(_row("A", "Senior Software Engineer Intern", ["UK"], "u"), _rules) != "", "fallback: senior dropped")
@@ -38,3 +40,18 @@ _out = _fb.build("unused", _rules, {}, live=False)
 _picks = {r["company"]: r["link"] for r in _out if r["pick"]}
 check(len(_out) == 4, "fallback: duplicate link counted once", len(_out))
 check(_picks == {"Acme": "https://a/2", "Beta": "https://b/2"}, "fallback: one pick per company", _picks)
+
+# YC (startups.py yc.json) and career-site (watch.py new.json) files.
+import json as _json
+import os as _os
+import tempfile as _tempfile
+_d = _tempfile.mkdtemp()
+_p = _os.path.join(_d, "yc.json")
+_json.dump({"listings": [{"company_name": "Bree", "title": "Software Engineer (Co-op)", "locations": ["Toronto, ON"],
+                          "url": "https://www.ycombinator.com/companies/bree/jobs/1", "sponsorship": "US citizen/visa only",
+                          "active": True, "terms": []},
+                         {"company_name": "Old", "title": "SWE Intern", "locations": ["NYC"], "url": "https://x/2", "active": False}]},
+           open(_p, "w"))
+_yc = _fb.from_watch(_p, "YC")
+check(len(_yc) == 1 and _yc[0]["srcs"] == ["YC"] and _yc[0]["sponsor"] == "Citizens only", "fallback: YC file read, inactive skipped", _yc)
+check(_fb.category("Quantum Software Intern") == "Software", "fallback: quantum is not quant")

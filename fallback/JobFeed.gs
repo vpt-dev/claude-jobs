@@ -87,9 +87,11 @@ function setupJobFeed() {
     s.setColumnFilterCriteria(jfCol(pair[0]), pair[1] ? SpreadsheetApp.newFilterCriteria().setHiddenValues([pair[1]]).build() : null);
   });
 
+  ss.setActiveSheet(sh);
+  // Inbox.gs (alert emails, company updates, daily digest) sets the hourly refresh up together with its own.
+  if (typeof setupInbox === 'function') { setupInbox(); ss.setActiveSheet(sh); return; }
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'refreshJobFeed') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('refreshJobFeed').timeBased().everyHours(1).create();
-  ss.setActiveSheet(sh);
   Logger.log('Job Feed is set up and refreshes every hour.');
 }
 
@@ -131,6 +133,7 @@ function refreshJobFeed() {
   oldRows.forEach(function (r) { if (r[iId] && (r[iApplied] === true || r[iNotes])) mine[r[iId]] = r; });
 
   const applied = jfAppliedCompanies();
+  if (typeof inUpdateCompanies === 'function') { const u = inUpdateCompanies(); Object.keys(u).forEach(function (k) { applied[k] = true; }); }
   const ticked = {};
   Object.keys(mine).forEach(function (id) { if (mine[id][iApplied] === true) ticked[jfNorm(mine[id][jfCol('Company') - 1])] = true; });
 
@@ -145,6 +148,26 @@ function refreshJobFeed() {
     seen[id] = true;
     table.push(row);
   });
+  // Roles from job-alert emails (Inbox.gs) that the feed does not already have. A company with no ★ pick in the
+  // feed gets one from its best email role (software first).
+  if (typeof inEmailRoles === 'function') {
+    const iCo = jfCol('Company') - 1, iRole = jfCol('Role') - 1, iPick = jfCol('★ Pick') - 1, have = {}, picked = {};
+    table.forEach(function (r) { have[jfNorm(r[iCo]) + '|' + jfNorm(r[iRole])] = true; if (r[iPick]) picked[jfNorm(r[iCo])] = true; });
+    inEmailRoles().sort(function (a, b) { return (a.category === 'Software' ? 0 : 1) - (b.category === 'Software' ? 0 : 1); }).forEach(function (d) {
+      const k = jfNorm(d.company) + '|' + jfNorm(d.role);
+      if (have[k] || seen[d.id]) return;
+      have[k] = true;
+      const c = jfNorm(d.company);
+      if (!picked[c]) { d.pick = '★'; picked[c] = true; }
+      const row = JF.HEAD.map(function (name) { const f = JF.FROM_FEED[name]; return f ? jfPlain(d[f]) : ''; });
+      const m = mine[d.id];
+      row[iApplied] = m ? m[iApplied] === true : false;
+      row[iNotes] = m ? m[iNotes] : '';
+      row[jfCol('Applied at company') - 1] = (applied[c] || ticked[c]) ? 'yes' : '';
+      seen[d.id] = true;
+      table.push(row);
+    });
+  }
   // Rows you ticked or wrote on stay, even after the role leaves the feed.
   Object.keys(mine).forEach(function (id) {
     if (seen[id]) return;
