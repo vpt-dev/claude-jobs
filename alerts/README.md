@@ -41,3 +41,34 @@ State lives in `/mnt/project-files/auto-apply/` (the project's shared folder), n
 | `alert_queue.tsv` | Roles ready to apply to, in the `apply_queue.tsv` column format, group `A`. |
 
 Tests: `python3 tests/run.py` (cases in `tests/test_alerts.py`). Add a fixture whenever a new alert format appears.
+
+## Hourly list poll (the roles Discord job bots post)
+
+Most CS-career Discord job bots repost the SimplifyJobs, vanshb03 and speedyapply GitHub lists. The site reads those
+lists once a day; `alerts/lists.py` reads them every hour so a new role reaches the apply loop within the hour.
+
+1. Export applied companies (`Applications!A:A` of the Claude Jobs sheet) to a scratch `applied.txt`, as in step 3 above.
+2. `git pull`, then `python3 -m alerts.lists poll --applied applied.txt`. It downloads the intern lists, skips every
+   listing id already in `lists_seen.tsv`, applies Veer's rules (internship, Summer 2027 or undated, UK/Canada/US, US
+   software engineering only and never citizens-only, data roles only where the company has no software intern role,
+   one role per company, not already applied or queued) and appends kept roles to `alert_queue.tsv` (group `A`).
+   Roles whose list link is a short link or job board print as `LOOKUP`; find the employer posting and use
+   `python3 -m alerts.feed manual KEY URL "TITLE"` as in step 7, or `drop`.
+3. If anything printed `QUEUED`, tell the apply thread how many rows were added.
+
+The first run records every current listing as seen and only considers listings posted in the last two days.
+
+### YC startups (Work at a Startup)
+
+`startups.py` runs hourly in GitHub Actions (`.github/workflows/startups.yml`, at :04) because the Claude cloud
+container can't reach ycombinator.com. Each hour it reads the public jobs pages of as many hiring YC companies as fit
+in 14 minutes, the ones read longest ago first (YC slows its replies, so that is about 230 to 370 of ~1,470; every
+company comes round every 4 to 7 hours), keeps internships and co-ops, and commits them to `yc.json` on the `startups-data` branch
+(not main, where every commit starts a Cloudflare Pages build). The poller reads that file as list `yc`: the usual rules
+apply, plus "US citizen/visa only" counts as citizens-only in the US, and a YC posting up for over six months is
+skipped as an earlier cycle. Work at a Startup shows the same postings behind a sign-in, so this covers it.
+Applying to a YC posting needs a YC account (Google sign-in works).
+
+swelist.com needs no feed of its own: it republishes the SimplifyJobs lists that this poller already reads.
+Wellfound blocks automated reading (robots.txt disallows its job pages and it runs a bot check), so it is covered
+by Wellfound's own job-alert emails, which land under the "Job Alerts" Gmail label like the other alerts.

@@ -21,6 +21,15 @@ https://claude-jobs.pages.dev (Cloudflare Pages serves the `site/` folder on eve
 8. `pipeline/assemble.py` and `tests/page_check.js` — write `site/` and run the page's own script against it. A dataset
    that shrank sharply, or a page that fails its checks, is not published.
 
+## Career-site watcher
+
+`watch.py` reads the career sites whose job alerts are switched off (`data/watch/boards.json`, mostly Workday) every
+30 minutes from `.github/workflows/watch.yml`, and from a Mac via `tools/watch_mac.sh` (install with
+`tools/install_watch_mac.sh`). Roles seen for the first time go to `new.json` on the `watch-data` branch (kept off
+`main` so it does not rebuild the site); `alerts/lists.py` reads that as list `ats-watch` and queues what passes the
+rules. Workday answers GitHub's runners with 429 after a few boards, so each run reads the boards read longest ago
+first and leaves the rest for the next run.
+
 ## The rules the code keeps
 
 - **One vacancy, one row.** `identity.py` keys a vacancy by its requisition on the employer's system. The same title in

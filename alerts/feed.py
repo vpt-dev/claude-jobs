@@ -121,6 +121,13 @@ def applied_companies(state, extra=None):
     return out
 
 
+def logged_companies(state):
+    """Every company with any row in the apply log, whatever its status (applied, skipped, left for Veer)."""
+    out = {norm(r[3]) for r in read_tsv(os.path.join(state, "log.tsv")) if len(r) > 3 and r[0] != "when"}
+    out.discard("")
+    return out
+
+
 def log_status(state):
     """The latest apply-log status per company, so a queued row can say e.g. that a sign-in is pending."""
     out = {}

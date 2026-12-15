@@ -269,6 +269,7 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     <details class="card" id="fy-watch">
       <summary><b>Sites to check by hand</b> <span id="fy-watch-n" class="sync"></span></summary>
       <p>These sites do not allow automated reading, so their roles cannot be pulled into the lists below. Open each one yourself every few days. Press “Checked” and the date is remembered on this device.</p>
+      <p class="sync">No longer listed because email job alerts now cover them: LinkedIn (UK, Canada, US), Indeed UK, Glassdoor, Handshake, Gradcracker, Bright Network, Google, Meta, Apple, Amazon, Microsoft, IBM, Bloomberg, JPMorgan, Barclays, HSBC, RBC, TD and Scotiabank. Watch the Job Alerts label in Gmail instead.</p>
       <ul class="watch" id="fy-watch-list"></ul>
     </details>
     <div id="fy-groups"></div>
@@ -354,7 +355,7 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     <h2>Dates</h2>
     <p>“First listed” is the day a role first appeared here, which is what “new” means on this site. Posting dates come from the source and many roles have none. Closing dates are read from the posting when it states one.</p>
     <h2>Where the listings come from</h2>
-    <p>Employer job boards read directly (Greenhouse, Lever, Ashby, SmartRecruiters, Workable and Workday), the Reed listings service for the UK, and public lists on GitHub: SimplifyJobs, vanshb03, speedyapply, zshah101, sndsh404, negarprh, northwesternfintech, LorenzoLaCorte, Emjumaev, frogg, the Toronto AI/ML radar, Francklin9999, quant-scraper, aprameyak, michelleokolie, mazentalsam, dreamworkhq and grind-fyi. LinkedIn, Indeed, Glassdoor, Trackr, Gradcracker, Bright Network, Bloomberg and Revolut do not allow automated reading and are listed under “Sites to check by hand”.</p>
+    <p>Employer job boards read directly (Greenhouse, Lever, Ashby, SmartRecruiters, Workable and Workday), the Reed listings service for the UK, and public lists on GitHub: SimplifyJobs, vanshb03, speedyapply, zshah101, sndsh404, negarprh, northwesternfintech, LorenzoLaCorte, Emjumaev, frogg, the Toronto AI/ML radar, Francklin9999, quant-scraper, aprameyak, michelleokolie, mazentalsam, dreamworkhq and grind-fyi. LinkedIn, Indeed, Glassdoor, Gradcracker, Bright Network and Bloomberg do not allow automated reading, so they reach you as email job alerts instead. Sites with no alert option, such as Trackr and Revolut, are listed under “Sites to check by hand”.</p>
   </footer>
 </div>
 <div id="tip" role="tooltip"></div>
@@ -941,19 +942,12 @@ $('fy-audit').addEventListener('click', e => { const b = e.target.closest('[data
   fySave(); paintFY(); $('v-for-you').scrollIntoView({behavior:'smooth'}); });
 /* ---------- sites that must be checked by hand ---------- */
 const WATCH = [
-  ['Bloomberg', 'https://bloomberg.avature.net/careers/SearchJobs/intern', 'Internships and graduate roles. Its terms bar automated tools.'],
   ['Revolut', 'https://www.revolut.com/careers/', 'Puts a security check in front of automated visitors.'],
   ['Citadel and Citadel Securities', 'https://www.citadel.com/careers/open-opportunities/students/internships/', 'Own careers site. Roles are listed here from public lists, but the postings are not read.'],
   ['D. E. Shaw', 'https://www.deshaw.com/careers/internships', 'Own careers site. Not read automatically.'],
   ['Spotify', 'https://www.lifeatspotify.com/students', 'Own careers site. Not read automatically.'],
-  ['Google', 'https://www.google.com/about/careers/applications/students/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['Meta', 'https://www.metacareers.com/students', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['Apple', 'https://www.apple.com/careers/uk/students.html', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['Amazon', 'https://www.amazon.jobs/en-gb/business_categories/student-programs', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['Microsoft', 'https://careers.microsoft.com/v2/global/en/students', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['Netflix', 'https://explore.jobs.netflix.net/careers', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['Tesla', 'https://www.tesla.com/careers/internships', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['IBM', 'https://www.ibm.com/careers', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['Uber', 'https://www.uber.com/careers/university', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['Palantir', 'https://www.palantir.com/careers/students/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['Google DeepMind', 'https://deepmind.google/careers/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
@@ -961,27 +955,15 @@ const WATCH = [
   ['Wise', 'https://wise.jobs/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['Ocado Technology', 'https://careers.ocadogroup.com/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['Goldman Sachs', 'https://www.goldmansachs.com/careers/students', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['JPMorgan', 'https://careers.jpmorgan.com/global/en/students', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['Morgan Stanley', 'https://www.morganstanley.com/careers/students-graduates', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['Barclays', 'https://search.jobs.barclays/internships', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['HSBC', 'https://www.hsbc.com/careers/students-and-graduates', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['UBS', 'https://www.ubs.com/global/en/careers/early-careers.html', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['BlackRock', 'https://careers.blackrock.com/early-careers/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['Two Sigma', 'https://careers.twosigma.com/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['G-Research', 'https://www.gresearch.com/vacancies/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['IMC Trading', 'https://www.imc.com/eu/careers/students-and-graduates', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
   ['Optiver', 'https://optiver.com/working-at-optiver/career-opportunities/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['RBC', 'https://jobs.rbc.com/ca/en/students', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['TD', 'https://jobs.td.com/en-CA/students-recent-grads/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['Scotiabank', 'https://jobs.scotiabank.com/', 'Own careers site, not read by this site. Some of its roles arrive through public lists; check here for the rest.'],
-  ['Handshake', 'https://app.joinhandshake.co.uk/', 'Behind your university login, so nothing on it can be read here. Employers post to chosen universities only.'],
   ['Your university careers portal', '', 'Employers post there directly. This site cannot see it.'],
   ['Trackr: UK tech', 'https://app.the-trackr.com/uk-tech', 'Opening and closing dates for UK tech internships. Terms bar automated collection.'],
-  ['Gradcracker', 'https://www.gradcracker.com/search/technology-it/work-placements-internships', 'UK technology placements and internships. Blocks automated visitors.'],
-  ['Bright Network', 'https://www.brightnetwork.co.uk/application-deadlines/jobs/internships/technology/', 'UK technology internship deadlines. Human check on entry.'],
-  ['LinkedIn: UK', 'https://www.linkedin.com/jobs/search/?keywords=2027%20intern&location=United%20Kingdom', 'Terms bar scraping.'],
-  ['LinkedIn: Canada', 'https://www.linkedin.com/jobs/search/?keywords=2027%20intern&location=Canada', 'Terms bar scraping.'],
-  ['Indeed: UK', 'https://uk.indeed.com/jobs?q=2027+intern', 'Terms bar scraping.'],
   ['Indeed: Canada', 'https://ca.indeed.com/jobs?q=2027+intern', 'Terms bar scraping.'],
 ];
 const WK = 'ecj-watch-v1';
