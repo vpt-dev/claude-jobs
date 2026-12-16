@@ -100,6 +100,8 @@ DEFAULT_SETTINGS = {
     "submit_mode": "review",
     "review_expiry_hours": 48,
     "parallel_with_legacy": True,
+    "legacy_log": "",
+    "legacy_answers": "",
     "rules": {
         "one_per_company": True,
         "no_quant": True,

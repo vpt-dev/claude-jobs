@@ -14,6 +14,7 @@ from . import answers as A
 from . import cards as C
 from . import greenhouse as GH
 from . import db as D
+from . import filler as F
 from . import importer as I
 
 ACTORS = ("veer", "claude", "local-model", "jobd", "schedule")
@@ -209,6 +210,8 @@ def build_parser():
     cs = s.add_parser("card"); cs.add_argument("id", type=int)
     ca = s.add_parser("card-answer"); ca.add_argument("id", type=int); ca.add_argument("field"); ca.add_argument("value")
     ap = s.add_parser("approve"); ap.add_argument("id", type=int)
+    fl = s.add_parser("fill"); fl.add_argument("id", type=int); fl.add_argument("--show", action="store_true", help="visible browser")
+    sb = s.add_parser("submit"); sb.add_argument("id", type=int); sb.add_argument("--show", action="store_true")
     sk = s.add_parser("skip"); sk.add_argument("id", type=int); sk.add_argument("--reason", default="")
     al = s.add_parser("ask-local"); al.add_argument("prompt"); al.add_argument("--model")
     return p
@@ -278,6 +281,10 @@ def dispatch(con, argv):
     if a.cmd == "inbox":
         return run_inbox(con)
     if a.cmd == "tick":
+        for key, fn in (("legacy_log", I.import_log), ("legacy_answers", I.import_answers)):
+            path = D.get_setting(con, key)
+            if path and os.path.exists(os.path.expanduser(path)):
+                fn(con, os.path.expanduser(path))
         done = run_inbox(con)
         D.log(con, "schedule", "run", "tick", {"inbox": done})
         con.commit()
@@ -293,6 +300,10 @@ def dispatch(con, argv):
     if a.cmd == "approve":
         C.set_state(con, a.id, "approved", who)
         return {"approved": a.id}
+    if a.cmd == "fill":
+        return F.fill(con, a.id, headless=not a.show, actor=who)
+    if a.cmd == "submit":
+        return F.submit(con, a.id, headless=not a.show, actor=who)
     if a.cmd == "skip":
         C.set_state(con, a.id, "skipped", who, a.reason)
         return {"skipped": a.id}

@@ -104,3 +104,33 @@ check(JC.dispatch(_con, ["card", str(_p["card"])])["state"] == "approved", "jobd
 JA.add(_con, "Why do you want to work at Notion?", "I use Notion daily.", company="Notion")
 check(JA.match(_con, "Why do you want to work at Beta?", "Beta")["kind"] == "new", "jobd: company-specific answers never cross companies")
 check(JA.match(_con, "Why do you want to work at Notion?", "Notion")["kind"] == "saved", "jobd: company-specific answer reused for the same company")
+
+# Browser filler against a local copy of a Greenhouse-style form (runs only where Playwright and Chrome exist).
+try:
+    import playwright.sync_api  # noqa: F401
+    _chrome = _os.environ.get("JOBD_CHROME") or next((c for c in ("/usr/bin/google-chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome") if _os.path.exists(c)), None)
+except ImportError:
+    _chrome = None
+if _chrome:
+    _os.environ["JOBD_CHROME"] = _chrome
+    open("/tmp/cv.pdf", "wb").write(b"%PDF-1.4 test")
+    _q = JC.dispatch(_con, ["plan", "https://job-boards.greenhouse.io/formco/jobs/1", "--company", "Formco", "--json", _os.path.join(ROOT, "tests", "fixtures", "greenhouse_job.json")])
+    _con.execute("UPDATE cards SET url=? WHERE id=?", ("file://" + _os.path.join(ROOT, "tests", "fixtures", "greenhouse_form.html"), _q["card"]))
+    _con.commit()
+    _r = JC.dispatch(_con, ["fill", str(_q["card"])])
+    check(_r["state"] == "review" and _os.path.exists(_r["screenshot"]), "jobd: filler fills and stops for review", str(_r))
+    check(set(_r["problems"]) <= {"Will you now or in the future require sponsorship to work in the United States?", "Why do you want to work at Acme?", "GitHub Profile", "Cover Letter"},
+          "jobd: filler filled every answered field", str(_r["problems"]))
+    try:
+        JC.dispatch(_con, ["submit", str(_q["card"])])
+        check(False, "jobd: submit refused before approval")
+    except ValueError:
+        pass
+    JC.dispatch(_con, ["card-answer", str(_q["card"]), "question_4", "Yes"])
+    JC.dispatch(_con, ["card-answer", str(_q["card"]), "question_6", "I like what Formco builds."])
+    JC.dispatch(_con, ["approve", str(_q["card"])])
+    _s = JC.dispatch(_con, ["submit", str(_q["card"])])
+    check(_s["state"] == "submitted", "jobd: approved card submitted and confirmed", str(_s))
+    check(JC.explain(_con, "formco")["applications"][0]["origin"] == "jobd", "jobd: submission recorded")
+else:
+    print("jobd: browser filler test skipped (no Playwright/Chrome)")

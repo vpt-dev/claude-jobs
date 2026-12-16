@@ -60,12 +60,14 @@ Run from the repository root: `python3 -m jobd.jobctl [--as ACTOR] COMMAND ...` 
 | `history --actor A` | recent changes and notes |
 | `snapshot` | rewrite `state/status.json` and `state/today.md` |
 | `inbox` | run queued command files from `inbox/` |
-| `tick` | what launchd runs: inbox, then snapshot |
+| `tick` | what launchd runs: re-import the legacy log and answers (settings `legacy_log`, `legacy_answers`), inbox, then snapshot |
 | `plan URL --company C --title T --json F` | build a review card for a Greenhouse job from its public API (no browser, nothing sent); `--json` uses a saved API answer |
 | `cards --state S` | list review cards (planned, review, approved, submitted, skipped...) with counts of new and near answers |
 | `card ID` | one card: every field, the answer, where it came from, and what still waits on Veer |
 | `card-answer ID FIELD VALUE` | set one answer (field id or label); it is saved to the answer bank |
 | `approve ID` | Veer only: approve a filled card with no open required questions; only then may it be submitted |
+| `fill ID --show` | open the card's form in Chrome (profile in `JOBD_HOME/chrome-profile`), fill it, screenshot it, stop before Submit; card -> review |
+| `submit ID --show` | approved cards only: re-fill, check every value matches the card, press the form's Submit, confirm; CAPTCHA/security code -> blocked + handoff |
 | `skip ID --reason R` | drop a card |
 | `ask-local PROMPT --model M` | ask the local model (Ollama at `OLLAMA_URL`, model `JOBD_LOCAL_MODEL`); both sides logged |
 
@@ -76,6 +78,10 @@ Run from the repository root: `python3 -m jobd.jobctl [--as ACTOR] COMMAND ...` 
 - **Run a command (folder access only):** write `~/jobd-data/inbox/<time>-<name>.json` containing
   `{"actor": "claude", "argv": ["pause"]}`; the next tick (within 5 minutes) runs it and writes the result to
   `inbox/done/<same name>`.
+- **Review in chat (current way of working):** Veer does everything by chatting with Claude; the site is
+  read-only. Claude runs `plan` and `fill`, shows Veer the card (`card ID`: every question, answer and source,
+  new ones first), applies his edits with `card-answer`, and runs `--as veer approve ID` then `submit ID` only
+  when Veer has said to submit that card in his own words.
 - **Start of every Claude session on jobd:** read `state/today.md`, then `jobctl handoff list`.
 
 ## Status
