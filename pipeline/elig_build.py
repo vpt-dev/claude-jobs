@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Judge every UK, Canada and unknown-location internship against the candidate profile.
+"""Judge every UK, Canada, unknown-location and US software internship against the candidate profile.
 
 Usage: python3 pipeline/elig_build.py jobs.json work_dir data_dir site/elig.js [profile.json]
 
@@ -7,11 +7,16 @@ For each role the newest evidence is used: the requirement sentences stored by t
 (work_dir/elig_crawl.json) or by the posting checker (data_dir/evidence.json). The result is one of
 four states, kept apart from how well the posting was read:
 
-  window.ELIG[id] = [state, quality, reason, sentence, checked, kind, deadline, rolling, failed]
+  window.ELIG[id] = [state, quality, reason, sentence, checked, kind, deadline, rolling, failed, closed, ats, login]
 
   state    M published match | C conditional | U unknown | X explicit mismatch
   quality  full | partial | none          (none = the posting has not been read)
   failed   the day the posting could last not be opened, if it could not
+  closed   the day the employer's system said the posting no longer exists, if it did
+  ats      the application system behind the link (pipeline/apply.py), login: none | google | account | unknown
+
+It also picks one role per company (pipeline/apply.py) into window.PICKS, and writes the apply feed next to
+elig.js: apply_feed.json, one record per role in scope with its application system and whether it needs a login.
 
 A role is never ruled out without a sentence from its posting or title, and a posting that was not
 read is "unknown", never a match and never a mismatch.
@@ -27,6 +32,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import eligibility as E  # noqa: E402
 from targets import better, in_scope, load  # noqa: E402
+import apply as AP  # noqa: E402
 
 MONTHS = "January February March April May June July August September October November December".split()
 
@@ -73,6 +79,31 @@ def shown(text, ev):
     return text[:340]
 
 
+def write_feed(path, rows, elig, pick, today):
+    """apply_feed.json: what the auto-apply runs read instead of the page. One record per role in scope, open ones only.
+
+    Queue = state in M/C/U, pick true, login none or google, sorted by closing date (then first listed)."""
+    roles = []
+    for r in rows:
+        e = elig[r[18]]
+        due = e[6] or r[20] or ""
+        if e[0] == "X" or e[9] or (due and due < today):
+            continue  # ruled out or closed
+        ats = AP.ats_of(r[6])
+        roles.append({"id": r[18], "company": r[0], "title": r[1], "url": r[6], "other_urls": r[22], "places": r[2], "countries": r[3],
+                      "field": r[5], "state": e[0], "reason": e[2], "read": e[1], "checked": e[4], "could_not_open": e[8],
+                      "closing": due, "rolling": bool(e[7]), "posted": r[7], "first_listed": r[19],
+                      "ats": ats, "login": AP.login_of(r[6], ats), "pick": r[18] in pick})
+    roles.sort(key=lambda x: (not x["pick"], x["closing"] or "9999", "".join(chr(0x10FFFF - ord(c)) for c in x["first_listed"] or "")))
+    feed = {"built": today, "about": "Internships in For you scope (UK, Canada, country not stated, US software only), closed and ruled-out roles left out. "
+            "state M/C/U = match, conditional, unknown. login: none, google, account or unknown. pick: this company's one "
+            "role to apply to (Software Engineer first, no quant). See pipeline/elig_build.py.", "roles": roles}
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, path)
+
+
 def main():
     jobs, work, data, out_path = sys.argv[1:5]
     prof = E.load_profile(sys.argv[5] if len(sys.argv) > 5 else None)
@@ -95,20 +126,31 @@ def main():
         failed = store["tried"].get(jid, "")
         if ev and failed and failed <= ev.get("checked", ""):
             failed = ""
+        closed = store.get("closed", {}).get(jid, "")
+        if closed and ev and closed <= ev.get("checked", ""):
+            closed = ""  # read again since, so it is back
         out[jid] = [res["state"], quality, res["reason"], shown(res["evidence"], ev), (ev or {}).get("checked", ""), res["kind"],
-                    r[20] or (ev or {}).get("deadline", ""), 1 if (ev or {}).get("rolling") else 0, failed]
+                    r[20] or (ev or {}).get("deadline", ""), 1 if (ev or {}).get("rolling") else 0, failed, closed]
+        ats = AP.ats_of(r[6])
+        out[jid] += [ats, AP.login_of(r[6], ats)]
         states[res["state"]] += 1
         quals[quality] += 1
-    info = {"date": datetime.date.today().isoformat(), "reader": E.EXTRACT_VERSION, "profile": describe(prof),
+    today = datetime.date.today().isoformat()
+    scoped = [r for r in rows if r[18] in out]
+    pick = AP.picks(scoped, out, today)
+    info = {"date": today, "reader": E.EXTRACT_VERSION, "profile": describe(prof),
             "states": dict(states), "quality": dict(quals)}
     tmp = out_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write("window.ELIG=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
         f.write("window.ELIG_INFO=" + json.dumps(info, ensure_ascii=False) + ";\n")
+        f.write("window.PICKS=" + json.dumps(sorted(pick), separators=(",", ":")) + ";\n")
     os.replace(tmp, out_path)
+    write_feed(os.path.join(os.path.dirname(out_path) or ".", "apply_feed.json"), scoped, out, pick, today)
     names = {"M": "published match", "C": "conditional", "U": "unknown", "X": "explicit mismatch"}
     print("internships judged:", len(out), "|", ", ".join(f"{names[k]} {states.get(k, 0)}" for k in "MCUX"),
-          "| read in full", quals.get("full", 0), "partly", quals.get("partial", 0), "not read", quals.get("none", 0))
+          "| read in full", quals.get("full", 0), "partly", quals.get("partial", 0), "not read", quals.get("none", 0),
+          "| closed", sum(1 for v in out.values() if v[9]), "| company picks", len(pick))
 
 
 if __name__ == "__main__":

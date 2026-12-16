@@ -9,6 +9,9 @@ the result holds its requirement sentences, any closing date, when it was read a
   full     the employer system's own data for that exact posting (or its structured job data)
   partial  text taken from a general web page, which may include unrelated wording
 
+Postings the employer's system says no longer exist (not found on Greenhouse, Lever, Ashby, SmartRecruiters or Workday,
+or a page that says the job is closed) are listed under "closed", so the site can mark them closed.
+
 A page is only accepted when it is recognisably the posting asked for. Postings that cannot be
 read are left out, so the site shows them as not read rather than guessing.
 """
@@ -37,6 +40,19 @@ _FILLER = set("intern internship interns summer winter fall autumn spring coop p
 
 def host(u):
     return urllib.parse.urlparse(u).netloc.lower()
+
+
+# A page or API answer saying the posting is gone. Kept narrow: only wording that means this posting, not "some roles may close".
+CLOSED_TEXT = re.compile(r"(job|position|posting|vacancy|role|requisition|page you are looking for)[^.]{0,40}(is )?(no longer (available|accepting|open|active|exists?)|"
+                         r"(has been|was) (filled|closed|removed|taken down)|has expired|doesn'?t exist|does not exist|could not be found)|"
+                         r"no longer accepting applications|this job has expired|applications? (for this (role|position|job) )?(are|is) (now )?closed", re.I)
+# Systems whose own data answers "not found" for a posting that has been taken down.
+GONE_CODES = {404, 410}
+GONE_HOSTS = re.compile(r"greenhouse\.io|lever\.co|smartrecruiters\.com|ashbyhq\.com|myworkdayjobs\.com|workable\.com")
+
+
+class Closed(Exception):
+    """The employer's system says this posting no longer exists."""
 
 
 class NotAllowed(Exception):
@@ -116,12 +132,17 @@ def describe(url, title="", hop=0):
             i = seg.index("job", 1)
             site, rest = seg[i - 1], "/".join(seg[i + 1:])
             j = get(f"https://{h}/wday/cxs/{h.split('.')[0]}/{site}/job/{rest}")
-            return j.get("jobPostingInfo", {}).get("jobDescription", ""), url, "full"
+            info = j.get("jobPostingInfo", {})
+            if info and info.get("canApply") is False and not info.get("jobDescription"):
+                raise Closed(url)
+            return info.get("jobDescription", ""), url, "full"
         return "", url, "none"
 
     m = re.search(r"jobs\.smartrecruiters\.com/([\w-]+)/(\d+)", url)
     if m:
         j = get(f"https://api.smartrecruiters.com/v1/companies/{m.group(1)}/postings/{m.group(2)}")
+        if j.get("active") is False:
+            raise Closed(url)
         sec = j.get("jobAd", {}).get("sections", {})
         return "\n".join("<p>" + (v.get("text") or "") + "</p>" for v in sec.values() if isinstance(v, dict)), url, "full"
 
@@ -143,6 +164,8 @@ def describe(url, title="", hop=0):
     # A general page: drop navigation and scripts, then require that it is recognisably this posting.
     body = re.sub(r"(?is)<(script|style|noscript|nav|header|footer|aside|form|svg)\b.*?</\1>", " ", raw)
     plain = text(body)
+    if len(plain) < 4000 and CLOSED_TEXT.search(plain):
+        raise Closed(final)  # a short page that says the posting is gone
     if len(plain) > 1500 and LOOKS_LIKE_A_POSTING.search(plain) and is_this_job(title, plain):
         return body, final, "partial"
     return "", final, "none"
@@ -154,7 +177,11 @@ def check(target):
     title = target[2] if len(target) > 2 else ""
     try:
         desc, final, quality = describe(url, title)
+    except Closed:
+        return jid, None, "closed", None
     except urllib.error.HTTPError as e:
+        if e.code in GONE_CODES and GONE_HOSTS.search(host(getattr(e, "filename", None) or url) or host(url)):
+            return jid, None, "closed", None
         # The employer's site refused the read, but a short link has still told us where the posting lives.
         end = getattr(e, "filename", None) or ""
         return jid, None, f"HTTP {e.code}", end if SHORT_LINK.search(host(url)) and host(end) and host(end) != host(url) else None
@@ -178,7 +205,7 @@ def main():
     targets = json.load(open(sys.argv[1]))
     if "--limit" in sys.argv:
         targets = targets[: int(sys.argv[sys.argv.index("--limit") + 1])]
-    out, why, links = {}, {}, {}
+    out, why, links, closed = {}, {}, {}, {}
     start, total = time.time(), max(1, len(targets))
     with cf.ThreadPoolExecutor(8) as ex:
         for n, (jid, res, err, moved) in enumerate(ex.map(check, targets), 1):
@@ -187,10 +214,12 @@ def main():
             if res is not None:
                 out[jid] = res
             else:
+                if err == "closed":
+                    closed[jid] = 1
                 why[err] = why.get(err, 0) + 1
             progress(n, total, len(out), n - len(out), start)
     sys.stderr.write("\n")
-    json.dump({"checked": time.strftime("%Y-%m-%d"), "total": len(targets), "read": out, "not_read": why, "links": links}, open(sys.argv[2], "w"), ensure_ascii=False)
+    json.dump({"checked": time.strftime("%Y-%m-%d"), "total": len(targets), "read": out, "not_read": why, "links": links, "closed": closed}, open(sys.argv[2], "w"), ensure_ascii=False)
     full = sum(1 for r in out.values() if r["quality"] == "full")
     print(f"postings {len(targets)} | read in full {full} | partly read {len(out) - full} | not readable {len(targets) - len(out)} {why}")
 

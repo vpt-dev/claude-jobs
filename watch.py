@@ -15,10 +15,13 @@ that backlog); only roles that appear after that are reported as new.
 Files: data/watch/boards.json lists the boards to watch (company, ats, board; add or remove lines to change the list).
 The state below lives in --state DIR. GitHub Actions keeps it on the "watch-data" branch, not main, so the
 every-30-minutes commits do not rebuild the website each time:
-  seen.json     {"boards": {board: first read}, "urls": {posting link: first seen}}: never report a role twice
+  seen.json     {"boards": {board: first read}, "urls": {posting link: first seen}}: never report a role twice;
+                also "last_read"/"last_try" per board (Workday boards are read in order of last try) and "busy", the
+                number of 429 answers in a row per board
   new.json      roles first seen in the last 14 days, newest first (what the poller reads)
   status.json   per board: "ok N" or the last error, so broken boards can be fixed
 --dry-run       read and report, change no files.
+Exit status 3 means every Workday board refused this connection (429), so a fresh connection is worth trying.
 """
 import concurrent.futures as cf
 import datetime
@@ -44,14 +47,18 @@ NAMES = {"UK": "United Kingdom", "CA": "Canada", "US": "United States"}
 WD_TERMS = ("intern", "co-op", "graduate", "new grad")
 WD_PAGES = 3
 WD_PAUSE = 2.0
-WD_GIVE_UP = 4
+WD_GIVE_UP = 4      # 429s in a row from sites that usually answer: Workday is turning this connection away
+WD_MAX_BUSY = 8     # 429s in one pass, all told: never keep knocking on a connection that is refused
 
 
 class Busy(Exception):
     pass
 
 
-def workday(seed):
+SEEN_BOARDS = set()  # boards read before: only their new pages are needed
+
+
+def workday(seed, seen_urls=None):
     host, site = seed["board"].split("/", 1)
     tenant = host.split(".")[0]
     base = f"https://{host}.myworkdayjobs.com"
@@ -67,15 +74,17 @@ def workday(seed):
                     raise Busy() from e
                 raise
             posts = d.get("jobPostings", [])
+            fresh = False
             for j in posts:
                 path = j.get("externalPath", "")
                 if path and path not in seen:
                     seen.add(path)
+                    fresh = fresh or f"{base}/{site}{path}" not in (seen_urls or ())
                     r = crawl.job(seed, j.get("title", ""), [j.get("locationsText", "")], f"{base}/{site}{path}", crawl._days_ago(j.get("postedOn")))
                     r["_detail"] = ("workday", f"{base}/wday/cxs/{tenant}/{site}{path}")
                     out.append(r)
-            if len(posts) < 20:
-                break
+            if len(posts) < 20 or (seen_urls is not None and not fresh):
+                break  # the last page, or nothing on this page is new: the next page will not be either
     return out
 
 
@@ -105,7 +114,7 @@ def save_state(name, data):
 def read_board(seed, seen_urls):
     """(seed, rows, error). Rows are wanted roles in UK/CA/US; postings not seen before get their detail page read."""
     try:
-        rows = workday(seed) if seed["ats"] == "workday" else crawl.FETCH[seed["ats"]](seed)
+        rows = workday(seed, seen_urls if seed["board"] in SEEN_BOARDS else None) if seed["ats"] == "workday" else crawl.FETCH[seed["ats"]](seed)
     except Busy:
         return seed, [], "busy 429 (left for the next run)"
     except Exception as e:
@@ -155,20 +164,34 @@ def main(argv):
     status = load_state("status.json", {})
     new = load_state("new.json", [])
     seen_urls = seen["urls"]
+    SEEN_BOARDS.update(seen["boards"])
     results = []
     other = [b for b in boards if b["ats"] != "workday"]
     with cf.ThreadPoolExecutor(6) as pool:
         for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), other):
             results.append((seed["board"], rows, err))
-    # Workday boards one at a time; those not reached this run are read first next run.
-    wd = sorted((b for b in boards if b["ats"] == "workday"), key=lambda b: seen.get("last_read", {}).get(b["board"], ""))
-    busy = 0
+    # Workday boards one at a time, the ones tried longest ago first, so a board that keeps answering 429 goes to the back
+    # of the queue instead of blocking the rest (sorting by the last good read kept those few at the front of every run).
+    if "busy" not in seen:  # first run of this version: sites whose last read was a 429 count as turning runners away
+        seen["busy"] = {b: 2 for b, v in status.items() if v.startswith("error busy")}
+    tried, streak = seen.setdefault("last_try", {}), seen["busy"]
+    wd = sorted((b for b in boards if b["ats"] == "workday"), key=lambda b: tried.get(b["board"]) or seen.get("last_read", {}).get(b["board"], ""))
+    busy = all_busy = wd_ok = 0
     for seed in wd:
-        if busy >= WD_GIVE_UP:
+        if busy >= WD_GIVE_UP or all_busy >= WD_MAX_BUSY:
             print(f"{seed['board']}\tskipped: Workday is busy, next run")
             continue
+        known_busy = streak.get(seed["board"], 0) >= 2  # this site turns runners away on its own; it says nothing about the rest
         seed, rows, err = read_board(seed, seen_urls)
-        busy = busy + 1 if err.startswith("busy") else 0
+        tried[seed["board"]] = stamp
+        if err.startswith("busy"):
+            streak[seed["board"]] = streak.get(seed["board"], 0) + 1
+            busy = busy if known_busy else busy + 1
+            all_busy += 1
+        else:
+            streak.pop(seed["board"], None)
+            busy = 0
+            wd_ok += 1
         if not err:
             seen.setdefault("last_read", {})[seed["board"]] = stamp
         results.append((seed["board"], rows, err))
@@ -198,7 +221,8 @@ def main(argv):
         save_state("seen.json", seen)
         save_state("status.json", status)
         save_state("new.json", new)
-    return 0
+    # Exit 3: Workday read nothing on this connection. The GitHub workflow then moves to a fresh runner (another address).
+    return 3 if wd and not wd_ok else 0
 
 
 if __name__ == "__main__":
