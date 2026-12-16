@@ -443,7 +443,7 @@ function chips(el, key, idx, opts){
 }
 chips('f-country','country',C.ctry,[['US','US'],['UK','UK'],['CA','Canada'],['??','Not stated']]);
 chips('f-type','type',C.type,[['Internship','Internship'],['New Grad','New grad']]);
-chips('f-cat','cat',C.cat,[['Software','Software'],['Data, AI & Stats','Data, AI & stats'],['Quant','Quant'],['Hardware','Hardware'],['Product','Product'],['Other','Other']]);
+chips('f-cat','cat',C.cat,[['Software','Software'],['Data, AI & Stats','Data, AI & stats'],['Quant','Quant'],['Hardware','Hardware'],['Product','Product'],['Analyst','Analyst & research'],['Other','Other']]);
 chips('f-tier','tier',C.tier,[['FAANG+','Big tech'],['Quant firm','Quant firm']]);
 (function(){ const m=new Map(); for(const r of D) for(const l of r[2]) m.set(l,(m.get(l)||0)+1);
   $('loclist').innerHTML=[...m].sort((a,b)=>b[1]-a[1]).slice(0,150).map(([l])=>`<option value="${esc(l)}">`).join('');

@@ -27,6 +27,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+import crawl  # noqa: E402
 import identity  # noqa: E402
 import places  # noqa: E402
 from alerts import feed as F  # noqa: E402
@@ -97,7 +98,8 @@ def category(title, cat=""):
         return "Data & AI"
     if cat == "Software":
         return "Software"
-    return "Other"
+    f = crawl.field(title)
+    return f if f in ("Hardware", "Product", "Analyst") else "Other"
 
 
 def kind(title, typ=""):
@@ -181,6 +183,22 @@ def from_watch(path, label="career site"):
 
 # ---------------- rules ----------------
 
+def shown(x, show):
+    """Whether a role that fails the apply rules is still listed (rules.json "show": every technical role, Dec 2026).
+    Such rows never get the ★ pick; their "fit_note" starts with why they are not an apply pick."""
+    if not show or x["type"] not in show.get("types", []):
+        return False
+    if F.AGENCIES.search(x["company"] or "") or SENIOR.search(x["title"]) or NOT_TECH.search(x["title"]):
+        return False
+    if x["category"] not in show.get("categories", []):
+        return False
+    where = [c for c in x["countries"] if c in show.get("countries", []) or c == "??"]
+    if not where:
+        return False
+    x["countries"] = where
+    return not (show.get("drop_ruled_out") and x["fit"] == "X")
+
+
 def judge(x, rules):
     """The reason this role is left out, or '' to keep it."""
     t = x["title"]
@@ -236,16 +254,18 @@ def build(site, rules, seen, live=True, extra=(), errors=None):
                 have = by_url[k]
                 have["srcs"] = sorted(set(have["srcs"]) | set(x["srcs"]))
                 continue
-            if judge(x, rules):
+            why = judge(x, rules)
+            if why and not shown(x, rules.get("show")):
                 by_url[k] = x  # remembered so a duplicate from another list is not judged again
                 x["dropped"] = True
                 continue
+            x["not_pick"] = why
             x["id"] = x["id"] or identity.job_id(k)
             by_url[k] = x
             rows.append(x)
     # The same role on two lists under different links: one company + title + country counts once.
     uniq, kept = set(), []
-    for x in rows:
+    for x in sorted(rows, key=lambda x: bool(x.get("not_pick"))):  # an apply-rule copy wins over a listed-only one
         k = (F.norm(x["company"]), F.ntitle(x["title"]), ",".join(sorted(x["countries"])))
         if k not in uniq:
             uniq.add(k)
@@ -261,6 +281,8 @@ def build(site, rules, seen, live=True, extra=(), errors=None):
     best = {}
     for x in kept:
         c = F.norm(x["company"])
+        if x.get("not_pick"):
+            continue  # listed for information only: outside the apply rules
         if c and (c not in best or score(x) > score(best[c])):
             best[c] = x
     recent = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
@@ -270,7 +292,8 @@ def build(site, rules, seen, live=True, extra=(), errors=None):
         out.append(dict(id=x["id"], pick="★" if best.get(F.norm(x["company"])) is x else "", new="NEW" if x["first_seen"] >= recent else "",
                         company=x["company"], role=x["title"], category=x["category"], type=x["type"],
                         countries=", ".join(x["countries"]), locations="; ".join(x["locs"][:4]) + (" …" if len(x["locs"]) > 4 else ""),
-                        fit=FIT.get(x["fit"], "Unknown"), fit_note=(x["fit_note"] or "")[:200], posted=x["posted"] or "",
+                        fit=FIT.get(x["fit"], "Unknown"),
+                        fit_note=((f"Not an apply pick ({x['not_pick']}). " if x.get("not_pick") else "") + (x["fit_note"] or ""))[:200], posted=x["posted"] or "",
                         first_seen=x["first_seen"], deadline=x["deadline"] or "", big_name=x["tier"] or "", pay=x["pay"] or "",
                         ats=ats, login=login, link=x["url"], sources=", ".join(x["srcs"][:4])))
     out.sort(key=lambda r: (r["pick"] != "★", -int(r["first_seen"].replace("-", "")), r["company"].lower()))

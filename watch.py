@@ -18,7 +18,7 @@ every-30-minutes commits do not rebuild the website each time:
   seen.json     {"boards": {board: first read}, "urls": {posting link: first seen}}: never report a role twice;
                 also "last_read"/"last_try" per board (Workday boards are read in order of last try) and "busy", the
                 number of 429 answers in a row per board
-  new.json      roles first seen in the last 14 days, newest first (what the poller reads)
+  new.json      roles first seen in the last 45 days, newest first (what the poller reads)
   status.json   per board: "ok N" or the last error, so broken boards can be fixed
 --dry-run       read and report, change no files.
 --workday-every MIN   read the Workday boards only when the last Workday pass was at least MIN minutes ago, so the
@@ -43,16 +43,21 @@ import crawl
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(HERE, "data", "watch")  # boards.json; state files go to --state DIR (default the same folder)
 STATE = DIR
-KEEP_DAYS = 14
+KEEP_DAYS = 45  # the site's daily build reads new.json too (pipeline/fetch.sh), so finds stay a while
 NAMES = {"UK": "United Kingdom", "CA": "Canada", "US": "United States"}
 # Workday answers "429 Too Many Requests" when asked too fast, so Workday boards are read one request at a time,
 # with a pause, a short list of search terms and at most a few pages each. A board that still answers 429 is left
 # for the next run, and after a few 429s in a row the rest of the Workday boards wait for the next run too.
-WD_TERMS = ("intern", "co-op", "graduate", "new grad")
+WD_TERMS = ("intern", "co-op", "graduate", "new grad", "early career", "phd")
 WD_PAGES = 3
 WD_PAUSE = 2.0
 WD_GIVE_UP = 4      # 429s in a row from sites that usually answer: Workday is turning this connection away
 WD_MAX_BUSY = 8     # 429s in one pass, all told: never keep knocking on a connection that is refused
+
+
+# Hiring systems added Dec 2026 that are searched by keyword (crawl.SEARCH_TERMS): each board costs several requests.
+SEARCHED = {"oracle", "jibe", "eightfold", "ukg", "successfactors", "icims"}
+SEARCH_EVERY = 55  # minutes: about hourly, given the 15-minute passes
 
 
 class Busy(Exception):
@@ -174,7 +179,9 @@ def listing(r, first_seen):
     ts = int(datetime.datetime.fromisoformat(first_seen).replace(tzinfo=datetime.timezone.utc).timestamp())
     return {"id": "watch-" + hashlib.sha1(r["url"].encode()).hexdigest()[:12], "company_name": r["company"], "title": r["title"],
             "locations": locs, "url": r["url"], "date_posted": ts, "first_seen": first_seen, "posted": r.get("posted") or "",
-            "source": f"{r['ats']}:{r['board']}", "active": True, "is_visible": True, "terms": [], "sponsorship": ""}
+            "source": f"{r['ats']}:{r['board']}", "active": True,
+            # tags so readers can filter: the apply side keeps its own rules (software, internships, no quant)
+            "category": crawl.field(r["title"]), "type": "Internship" if crawl.INTERN.search(r["title"]) else "New Grad", "is_visible": True, "terms": [], "sponsorship": ""}
 
 
 def main(argv):
@@ -198,9 +205,16 @@ def main(argv):
     if "--skip-workday" in argv:
         boards = [b for b in boards if b["ats"] != "workday"]
     other = [b for b in boards if b["ats"] != "workday"]
+    # Systems read by keyword search (several requests a board) are read at most every SEARCH_EVERY minutes each,
+    # so the 15-minute passes stay short and polite; the one-request boards (Greenhouse, Lever...) are read every pass.
+    last = seen.setdefault("last_read", {})
+    due = (now - datetime.timedelta(minutes=SEARCH_EVERY)).isoformat().replace("+00:00", "")
+    other = [b for b in other if b["ats"] not in SEARCHED or last.get(b["board"], "") <= due]
     with cf.ThreadPoolExecutor(6) as pool:  # 6 at a time: ~1,300 boards over a few minutes, spread over 5 services
         for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), other):
             results.append((seed["board"], rows, err))
+            if seed["ats"] in SEARCHED and not err.startswith("busy"):
+                last[seed["board"]] = stamp
     # Workday boards one at a time, the ones tried longest ago first, so a board that keeps answering 429 goes to the back
     # of the queue instead of blocking the rest (sorting by the last good read kept those few at the front of every run).
     if "busy" not in seen:  # first run of this version: sites whose last read was a 429 count as turning runners away

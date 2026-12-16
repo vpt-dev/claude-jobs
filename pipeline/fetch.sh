@@ -49,5 +49,7 @@ get grind_uk.md grind-fyi/Software-Internships-UK/HEAD/README.md
 get grind_ca.md grind-fyi/Software-Internships-Canada/HEAD/README.md
 get grind_uk_ng.md grind-fyi/Software-NewGrad-UK/HEAD/README.md
 get grind_ca_ng.md grind-fyi/Software-NewGrad-Canada/HEAD/README.md
+# Roles the career-site watcher (watch.py) found in the last 45 days, on its own branch.
+get watch_new.json vpt-dev/claude-jobs/watch-data/new.json
 echo fetched
 mv "$STATUS.new" "$STATUS"
