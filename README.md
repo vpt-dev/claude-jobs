@@ -25,10 +25,13 @@ https://claude-jobs.pages.dev (Cloudflare Pages serves the `site/` folder on eve
 
 `watch.py` reads the career sites whose job alerts are switched off (`data/watch/boards.json`, mostly Workday) every
 30 minutes from `.github/workflows/watch.yml`, and from a Mac via `tools/watch_mac.sh` (install with
-`tools/install_watch_mac.sh`). Roles seen for the first time go to `new.json` on the `watch-data` branch (kept off
+`tools/install_watch_mac.sh`). GitHub starts this repository's scheduled runs only about twice a day, so one run of
+`watch.yml` makes a pass every 30 minutes for about 5.5 hours and then starts the next run itself; the schedule only
+restarts that chain if it breaks (repository variable `WATCH_LOOP=off` turns the chain off). Roles seen for the first time go to `new.json` on the `watch-data` branch (kept off
 `main` so it does not rebuild the site); `alerts/lists.py` reads that as list `ats-watch` and queues what passes the
-rules. Workday answers GitHub's runners with 429 after a few boards, so each run reads the boards read longest ago
-first and leaves the rest for the next run.
+rules. Workday answers GitHub's runners with 429 after a few boards, so each pass reads the boards tried longest ago
+first and leaves the rest for the next pass; a site that keeps answering 429 goes to the back of the queue and no
+longer stops the pass, and a board read before is only paged until a page holds nothing new.
 
 ## The rules the code keeps
 
