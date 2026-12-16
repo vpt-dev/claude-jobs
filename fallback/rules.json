@@ -9,5 +9,12 @@
   "terms_ok": ["Summer 2027", "2027 start"],
   "undated_ok": true,
   "drop_ruled_out": true,
-  "keep_days": 120
+  "keep_days": 120,
+  "show": {
+    "about": "Listed too, without a pick: every technical early-career role (Veer, 16 Dec 2026). Delete this block to list apply picks only.",
+    "types": ["Internship", "New Grad"],
+    "countries": ["UK", "CA", "US"],
+    "categories": ["Software", "Data & AI", "Quant", "Hardware", "Product", "Analyst"],
+    "drop_ruled_out": false
+  }
 }

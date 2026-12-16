@@ -55,3 +55,15 @@ _json.dump({"listings": [{"company_name": "Bree", "title": "Software Engineer (C
 _yc = _fb.from_watch(_p, "YC")
 check(len(_yc) == 1 and _yc[0]["srcs"] == ["YC"] and _yc[0]["sponsor"] == "Citizens only", "fallback: YC file read, inactive skipped", _yc)
 check(_fb.category("Quantum Software Intern") == "Software", "fallback: quantum is not quant")
+
+# "show": every technical role is listed, but only apply-rule roles get the pick.
+_show = dict(_rules, show={"types": ["Internship", "New Grad"], "countries": ["UK", "CA", "US"],
+                           "categories": ["Software", "Data & AI", "Quant", "Hardware", "Product", "Analyst"]})
+_fb.from_site = lambda site: [_row("Qco", "Quant Research Intern", ["UK"], "https://q/1"),
+                              _row("Gco", "Software Engineer, New Grad", ["US"], "https://g/1"),
+                              _row("Mco", "Marketing Intern", ["UK"], "https://m/1"),
+                              _row("Sco", "Software Engineer Intern", ["UK"], "https://s/1")]
+_out = _fb.build("unused", _show, {}, live=False)
+check({r["company"] for r in _out} == {"Qco", "Gco", "Sco"}, "fallback show: technical roles listed, non-tech not", [r["company"] for r in _out])
+check({r["company"] for r in _out if r["pick"]} == {"Sco"}, "fallback show: only apply-rule roles picked", [(r["company"], r["pick"]) for r in _out])
+check(all(r["fit_note"].startswith("Not an apply pick") for r in _out if r["company"] != "Sco"), "fallback show: note says why no pick")
