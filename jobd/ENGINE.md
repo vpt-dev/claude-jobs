@@ -37,6 +37,7 @@ fails if a `jobctl` command is missing from the command table below.
 | `events` | decision and change log (who, what, why) |
 | `handoffs` | notes between the local model, Claude and Veer |
 | `conversation` | what Veer said to each assistant, so the other can catch up |
+| `cards` | review cards: one per prepared application, with every field, its answer and source |
 | `settings` | `paused`, `submit_mode`, `review_expiry_hours`, `parallel_with_legacy`, `rules.*` |
 
 ## Commands
@@ -60,6 +61,12 @@ Run from the repository root: `python3 -m jobd.jobctl [--as ACTOR] COMMAND ...` 
 | `snapshot` | rewrite `state/status.json` and `state/today.md` |
 | `inbox` | run queued command files from `inbox/` |
 | `tick` | what launchd runs: inbox, then snapshot |
+| `plan URL --company C --title T --json F` | build a review card for a Greenhouse job from its public API (no browser, nothing sent); `--json` uses a saved API answer |
+| `cards --state S` | list review cards (planned, review, approved, submitted, skipped...) with counts of new and near answers |
+| `card ID` | one card: every field, the answer, where it came from, and what still waits on Veer |
+| `card-answer ID FIELD VALUE` | set one answer (field id or label); it is saved to the answer bank |
+| `approve ID` | Veer only: approve a filled card with no open required questions; only then may it be submitted |
+| `skip ID --reason R` | drop a card |
 | `ask-local PROMPT --model M` | ask the local model (Ollama at `OLLAMA_URL`, model `JOBD_LOCAL_MODEL`); both sides logged |
 
 ## Driving jobd from Claude
@@ -73,5 +80,8 @@ Run from the repository root: `python3 -m jobd.jobctl [--as ACTOR] COMMAND ...` 
 
 ## Status
 
-Phase 1a (this file's first version): database, read-only import, answer bank, jobctl, snapshot, inbox,
-launchd tick. Next: Greenhouse and Ashby fillers that stop before Submit, then the review page.
+Phase 1a: database, read-only import, answer bank, jobctl, snapshot, inbox, launchd tick.
+Phase 1b: review cards planned from the Greenhouse boards API (`rules.py` answers from facts, rules and the bank;
+answer sources: profile, policy, saved, near, new, skip). Personal facts live in `JOBD_HOME/facts.json`
+(template `jobd/facts.example.json`).
+Next: the browser filler that fills a card's form and stops before Submit, then the review page.

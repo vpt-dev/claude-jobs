@@ -11,6 +11,8 @@ import sys
 import urllib.request
 
 from . import answers as A
+from . import cards as C
+from . import greenhouse as GH
 from . import db as D
 from . import importer as I
 
@@ -29,6 +31,8 @@ def status(con):
     last_runs = con.execute("SELECT subject, MAX(at) at FROM events WHERE kind='run' GROUP BY subject").fetchall()
     errors = con.execute("SELECT at, subject, detail FROM events WHERE kind='error' ORDER BY id DESC LIMIT 5").fetchall()
     handoffs = con.execute("SELECT COUNT(*) FROM handoffs WHERE status='open'").fetchone()[0]
+    C.ensure(con)
+    cards = con.execute("SELECT state, COUNT(*) n FROM cards GROUP BY state").fetchall()
     return {
         "at": D.now(),
         "paused": D.get_setting(con, "paused"),
@@ -36,6 +40,7 @@ def status(con):
         "parallel_with_legacy": D.get_setting(con, "parallel_with_legacy"),
         "roles": {r["state"]: r["n"] for r in roles},
         "applications_by_status": {r["status"]: r["n"] for r in apps},
+        "review_cards": {r["state"]: r["n"] for r in cards},
         "answer_bank": con.execute("SELECT COUNT(*) FROM answers WHERE approved=1").fetchone()[0],
         "open_handoffs": handoffs,
         "last_runs": {r["subject"]: r["at"] for r in last_runs},
@@ -84,6 +89,7 @@ def snapshot(con):
              f"- Paused: {'yes' if st['paused'] else 'no'} · submit mode: {st['submit_mode']} (never submits without Veer)",
              f"- Roles by state: {st['roles'] or 'none yet'}",
              f"- Applications on record: {sum(st['applications_by_status'].values())}",
+             f"- Review cards: {st['review_cards'] or 'none yet'}",
              f"- Answer bank: {st['answer_bank']} saved answers",
              f"- Open handoffs: {st['open_handoffs']}", ""]
     if st["recent_errors"]:
@@ -141,6 +147,42 @@ def ask_local(con, prompt, actor, model=None):
     return reply
 
 
+# ---- planning a review card -----------------------------------------------------------------
+
+def load_facts():
+    path = os.path.join(D.home(), "facts.json")
+    if not os.path.exists(path):
+        raise ValueError(f"no facts file at {path}: copy jobd/facts.example.json there and fill it in")
+    with open(path) as f:
+        facts = json.load(f)
+    if facts.get("cv_path"):
+        facts["cv_path"] = os.path.expanduser(facts["cv_path"])
+    return facts
+
+
+def plan(con, url, company=None, title=None, saved_json=None, actor="jobd"):
+    """Build a review card for a Greenhouse job from its public API (no browser, nothing sent)."""
+    if D.get_setting(con, "paused"):
+        return {"paused": True}
+    p = GH.parse_url(url)
+    if not p:
+        raise ValueError("not a Greenhouse job link (other systems come later)")
+    board, job, eu = p
+    if saved_json:
+        with open(saved_json) as f:
+            data = json.load(f)
+    else:
+        data = GH.fetch(board, job, eu)
+    company = company or (data.get("company_name") or board)
+    title = title or data.get("title") or ""
+    card, dup = C.create(con, company, title, GH.EMBED.format(eu=eu, board=board, job=job), "greenhouse",
+                         GH.country_of(data), GH.questions(data), load_facts(), role_key=f"gh:{board}:{job}", actor=actor)
+    if dup:
+        return {"skipped": "one application per company", "found": dup}
+    c = C.get(con, card)
+    return {"card": card, "company": company, "title": title, "fields": len(c["fields"]), "waiting_on_veer": c["waiting_on_veer"]}
+
+
 # ---- dispatch --------------------------------------------------------------------------------
 
 def build_parser():
@@ -161,6 +203,13 @@ def build_parser():
     sy = s.add_parser("say"); sy.add_argument("text")
     hi = s.add_parser("history"); hi.add_argument("--actor"); hi.add_argument("--limit", type=int, default=30)
     s.add_parser("snapshot"); s.add_parser("inbox"); s.add_parser("tick")
+    pg = s.add_parser("plan"); pg.add_argument("url"); pg.add_argument("--company"); pg.add_argument("--title")
+    pg.add_argument("--json", help="saved API answer instead of fetching")
+    cl = s.add_parser("cards"); cl.add_argument("--state")
+    cs = s.add_parser("card"); cs.add_argument("id", type=int)
+    ca = s.add_parser("card-answer"); ca.add_argument("id", type=int); ca.add_argument("field"); ca.add_argument("value")
+    ap = s.add_parser("approve"); ap.add_argument("id", type=int)
+    sk = s.add_parser("skip"); sk.add_argument("id", type=int); sk.add_argument("--reason", default="")
     al = s.add_parser("ask-local"); al.add_argument("prompt"); al.add_argument("--model")
     return p
 
@@ -233,6 +282,20 @@ def dispatch(con, argv):
         D.log(con, "schedule", "run", "tick", {"inbox": done})
         con.commit()
         return {"inbox": done, "snapshot": snapshot(con)}
+    if a.cmd == "plan":
+        return plan(con, a.url, a.company, a.title, a.json, who)
+    if a.cmd == "cards":
+        return C.listing(con, a.state)
+    if a.cmd == "card":
+        return C.get(con, a.id)
+    if a.cmd == "card-answer":
+        return C.set_answer(con, a.id, a.field, a.value, who)
+    if a.cmd == "approve":
+        C.set_state(con, a.id, "approved", who)
+        return {"approved": a.id}
+    if a.cmd == "skip":
+        C.set_state(con, a.id, "skipped", who, a.reason)
+        return {"skipped": a.id}
     if a.cmd == "ask-local":
         return ask_local(con, a.prompt, who, a.model)
     raise SystemExit(f"unknown command {a.cmd}")

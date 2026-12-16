@@ -40,10 +40,20 @@ def _best(rows, company):
     return rows[0]
 
 
+# Questions about one company ("Why do you want to work at X?") are only reused for that same company.
+COMPANY_ONLY = re.compile(r"\bwhy\b|interest(ed)? in|motivat|excit|what draws|passionate about", re.I)
+
+
 def match(con, question, company=None):
     n = norm(question, company)
     if not n:
         return {"kind": "new"}
+    if COMPANY_ONLY.search(question or ""):
+        rows = con.execute("SELECT * FROM answers WHERE norm=? AND approved=1 AND lower(company)=lower(?)", (n, company or "")).fetchall()
+        if rows:
+            r = _best(rows, company)
+            return {"kind": "saved", "answer": r["answer"], "from_question": r["question"], "from_company": r["company"], "score": 1.0}
+        return {"kind": "new", "note": "company-specific question: never reused from another company"}
     rows = con.execute("SELECT * FROM answers WHERE norm=? AND approved=1", (n,)).fetchall()
     if rows:
         r = _best(rows, company)
