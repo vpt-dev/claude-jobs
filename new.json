@@ -1,6 +1,84 @@
 [
  {
   "active": true,
+  "category": "Product",
+  "company_name": "Robinhood",
+  "date_posted": 1797455905,
+  "first_seen": "2026-12-16T21:18:25",
+  "id": "watch-d0feb7b16074",
+  "is_visible": true,
+  "locations": [
+   "New York, NY",
+   "United States"
+  ],
+  "posted": "2026-12-09",
+  "source": "greenhouse:robinhood",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Associate Product Manager",
+  "type": "New Grad",
+  "url": "https://boards.greenhouse.io/robinhood/jobs/8469698?t=gh_src=&gh_jid=8469698"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Anduril",
+  "date_posted": 1797455905,
+  "first_seen": "2026-12-16T21:18:25",
+  "id": "watch-e146ac5e23e3",
+  "is_visible": true,
+  "locations": [
+   "Washington, District of Columbia, United States"
+  ],
+  "posted": "2026-12-16",
+  "source": "greenhouse:andurilindustries",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2027 Software Engineer Intern - Connected Warfare",
+  "type": "Internship",
+  "url": "https://boards.greenhouse.io/andurilindustries/jobs/5275839007?gh_jid=5275839007"
+ },
+ {
+  "active": true,
+  "category": "Data, AI & Stats",
+  "company_name": "Red Bull",
+  "date_posted": 1797455905,
+  "first_seen": "2026-12-16T21:18:25",
+  "id": "watch-e80005de060a",
+  "is_visible": true,
+  "locations": [
+   "Harrison, NJ",
+   "United States"
+  ],
+  "posted": "2026-12-16",
+  "source": "smartrecruiters:RedBull",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2027 Internship, Summer - Data Analytics & CRM",
+  "type": "Internship",
+  "url": "https://jobs.smartrecruiters.com/RedBull/744000167524309"
+ },
+ {
+  "active": true,
+  "category": "Data, AI & Stats",
+  "company_name": "Boston Scientific",
+  "date_posted": 1797455905,
+  "first_seen": "2026-12-16T21:18:25",
+  "id": "watch-c23ec45859fd",
+  "is_visible": true,
+  "locations": [
+   "Maple Grove US-MN, United States |  N/A"
+  ],
+  "posted": "2026-12-16",
+  "source": "eightfold:bostonscientific.eightfold.ai|bostonscientific.com",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Urology Biostatistics Intern",
+  "type": "Internship",
+  "url": "https://bostonscientific.eightfold.ai/careers/job/563602814129935"
+ },
+ {
+  "active": true,
   "category": "Hardware",
   "company_name": "Qualcomm",
   "date_posted": 1797455006,
