@@ -100,3 +100,13 @@ labelled by hand) and the place, identity, text and crawler tests. Add a case wh
 
 No key belongs in this repository. The Reed key is read from the file named by `REED_KEY_FILE` (default `../reed_key.txt`)
 or the `REED_API_KEY` secret in Actions. `.gitignore` excludes key files, but a zip of the surrounding folder does not.
+
+## Sign in with Google (no passphrase on each device)
+
+`functions/api/[[path]].js` is a Cloudflare Pages Function. The Tracker's "Sign in with Google" button goes to
+`/api/login`; Google sends back a signed ID token, the function checks it is the allowed Gmail address and sets a
+400-day session cookie. After that the page sends its sheet calls (sync, updates, phone alerts) to `/api/gs`, and the
+function adds the passphrase and forwards them to the Apps Script web app, so neither the address nor the passphrase
+is on any device. Settings (Cloudflare Pages > claude-jobs > Settings > Variables and Secrets, Production):
+`GS_URL`, `GS_PASS` (Secret), `GOOGLE_CLIENT_ID`, `ALLOWED_EMAIL`. Connecting by hand still works. Checks:
+`node tests/test_signin.mjs`.

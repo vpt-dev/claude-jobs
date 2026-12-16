@@ -315,12 +315,15 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     <p class="sync" id="sync"></p>
     <div class="card" id="gscard" hidden>
       <h2>Sync between your devices</h2>
-      <p>Connect your Google Sheet once on each device and the tracker follows you. Paste the web app address from the sheet's Apps Script, and the passphrase you set there.</p>
+      <p id="gs-sso" hidden>Sign in once on each device and the tracker, inbox updates and phone alerts follow you. <a class="btn" id="gs-signin" href="/api/login">Sign in with Google</a></p>
+      <details id="gs-manual"><summary>Connect by hand with the web app address and passphrase</summary>
+      <p>Paste the web app address from the sheet's Apps Script, and the passphrase you set there.</p>
       <form id="gsform" class="tools">
         <input type="url" id="gsurl" placeholder="https://script.google.com/macros/s/…/exec" aria-label="Web app address" required style="flex:1;min-width:14rem">
         <input type="password" id="gspass" placeholder="Passphrase" aria-label="Passphrase" required minlength="8" autocomplete="off">
         <button class="btn" type="submit">Connect</button>
       </form>
+      </details>
     </div>
     <div class="card" id="upcard" hidden>
       <h2>Updates from your inbox <small id="up-n" class="sync"></small></h2>
@@ -548,7 +551,34 @@ const GS_ERR = {
   wrong_passphrase: 'The passphrase does not match the one in your Apps Script.',
   not_set_up: 'Set a passphrase of 8 or more characters in the Apps Script, then deploy it again.',
   busy: 'The sheet was busy. It will try again shortly.',
+  signed_out: 'You were signed out. Sign in again below.',
+  not_set_up_proxy: 'Google sign-in is not set up on the site yet.',
 };
+const SIGNIN_ERR = {not_allowed: 'That Google account is not allowed to use this tracker.', not_set_up: 'Google sign-in is not set up on the site yet.',
+  access_denied: 'Sign-in was cancelled.', expired: 'Sign-in took too long. Try again.'};
+// With Google sign-in, the site's /api/gs adds the passphrase server-side; a hand-made connection posts straight to the sheet.
+async function gsPost(body){
+  if (gs && gs.proxy) {
+    const r = await fetch('/api/gs', {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    if (r.status === 401) { gs = null; mode = 'local'; paintSync(); throw Object.assign(new Error('signed_out'), {code: 'signed_out'}); }
+    return r.json();
+  }
+  const r = await fetch(gs.url, {method:'POST', body: JSON.stringify(Object.assign({pass: gs.pass}, body))});
+  return r.json();
+}
+window.cjSheet = {connected: () => !!gs, post: body => gs ? gsPost(body) : Promise.reject(new Error('not_connected'))};
+let ssoReady = false;
+async function ssoCheck(){ // Pages Functions answer /api/me on the live site; anywhere else this quietly finds nothing.
+  if (!STANDALONE || typeof fetch !== 'function' || !/^https?:$/.test(location.protocol)) return false;
+  try {
+    const r = await fetch('/api/me', {credentials:'same-origin', cache:'no-store'});
+    if (!r.ok || !/json/.test(r.headers.get('Content-Type') || '')) return false;
+    const j = await r.json(); ssoReady = !!j.ready;
+    const m = /[?&]signin=([\w-]+)/.exec(location.search);
+    if (m) { syncNote = SIGNIN_ERR[m[1]] || 'Sign-in did not work (' + m[1] + '). Try again.'; history.replaceState(null, '', location.pathname + location.hash); }
+    return !!j.signed;
+  } catch (e) { return false; }
+}
 function queueSync(){ if (!gs) return; clearTimeout(gsTimer); gsTimer = setTimeout(gsSync, 1500); }
 async function gsSync(){
   if (!gs) return;
@@ -559,8 +589,7 @@ async function gsSync(){
   const before = JSON.stringify(store.apps) + JSON.stringify(store.prefs.saved);
   try {
     const sentDone = Object.keys(up.pending);
-    const r = await fetch(gs.url, {method:'POST', body: JSON.stringify({pass: gs.pass, op:'sync', apps, gone: sentGone, prefs: sentPt ? store.prefs : null, pt: sentPt, done: sentDone})});
-    const j = await r.json();
+    const j = await gsPost({op:'sync', apps, gone: sentGone, prefs: sentPt ? store.prefs : null, pt: sentPt, done: sentDone});
     if (!j.ok) throw Object.assign(new Error(j.error), {code: j.error});
     sent.forEach(id => { if (!store.apps[id] || store.apps[id].ts === stamp[id]) delete q.dirty[id]; });
     for (const id in sentGone) if (q.gone[id] === sentGone[id]) delete q.gone[id];
@@ -594,6 +623,7 @@ $('gsform').addEventListener('submit', e => { e.preventDefault();
   setInterval(() => { if (!document.hidden) gsSync(); }, 60000);
 });
 document.addEventListener('click', e => { if (e.target.id !== 'gsoff') return;
+  if (gs && gs.proxy) fetch('/api/logout', {method:'POST', credentials:'same-origin'}).catch(() => {});
   gs = null; try { localStorage.removeItem(CFG); } catch (err) {} mode = 'local'; syncNote = 'Disconnected. Your tracker is still saved on this device.'; paintSync(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) gsSync(); });
 if (STANDALONE) { $('sheetlink').href = 'https://docs.google.com/spreadsheets/'; }
@@ -656,17 +686,21 @@ function setApp(id, patch){
 function setPrefs(patch){ Object.assign(store.prefs, patch); if (gs) store.q.pt = Date.now(); saveLocal(); write('prefs', remote && remote.prefs, store.prefs); queueSync(); }
 function paintSync(){
   $('sync').innerHTML = (mode==='synced' ? '<b>Synced to your Claude account.</b> Open this page on any device where you are signed in and your tracker follows you.'
-    : mode==='sheet' ? '<b>Synced with your Google Sheet.</b> Connect the same sheet on your other devices and the tracker follows you. <button class="link" type="button" id="gsoff">Disconnect this device</button>'
+    : mode==='sheet' ? '<b>Synced with your Google Sheet.</b> ' + (gs && gs.proxy ? 'Sign in on your other devices and the tracker follows you. <button class="link" type="button" id="gsoff">Sign out on this device</button>' : 'Connect the same sheet on your other devices and the tracker follows you. <button class="link" type="button" id="gsoff">Disconnect this device</button>')
     : mode==='wait' ? 'Connecting…'
-    : STANDALONE ? '<b>Saved on this device only.</b> Connect your Google Sheet below to sync between devices.'
+    : STANDALONE ? '<b>Saved on this device only.</b> ' + (ssoReady ? 'Sign in below to sync with your Google Sheet.' : 'Connect your Google Sheet below to sync between devices.')
     : '<b>Saved on this device only.</b> Account sync is not available in this view.') + (syncNote ? ' ' + (syncNote.indexOf('<button') > 0 ? syncNote : esc(syncNote)) : '');
   $('gscard').hidden = !(STANDALONE && !gs);
+  $('gs-sso').hidden = !ssoReady; $('gs-manual').open = !ssoReady;
 }
 function settleVisit(){ if (settleVisit.done) return; settleVisit.done = true;
   prevVisit = store.prefs.lastVisit || ''; if (prevVisit !== today()) setPrefs({lastVisit: today(), prevVisit}); else prevVisit = store.prefs.prevVisit || '';
   render(); }
 async function connect(){
-  if (STANDALONE) { if (gs) { mode = 'wait'; paintSync(); gsSync(); setInterval(() => { if (!document.hidden) gsSync(); }, 60000); } else { paintSync(); settleVisit(); } return; }
+  if (STANDALONE) { if (!gs && await ssoCheck()) { gs = {proxy: true}; try { dispatchEvent(new Event('cj-sheet')); } catch (e) {}
+      let carried = null; try { carried = localStorage.getItem('ecj-sso-v1'); localStorage.setItem('ecj-sso-v1', '1'); } catch (e) {}
+      if (!carried) for (const id in store.apps) { store.q.dirty[id] = 1; if (!store.apps[id].ts) store.apps[id].ts = 1; } } // first sign-in on a device carries its tracker over
+    if (gs) { mode = 'wait'; paintSync(); gsSync(); setInterval(() => { if (!document.hidden) gsSync(); }, 60000); } else { paintSync(); settleVisit(); } return; }
   mode = 'wait'; paintSync();
   const giveUp = setTimeout(() => { if (mode==='wait') { mode='local'; paintSync(); settleVisit(); } }, 10000);
   try {

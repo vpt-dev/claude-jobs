@@ -1,7 +1,7 @@
 /* Service worker for the home-screen app: keeps the last good copy of the site for offline use,
    and shows push alerts. Same-origin files are fetched fresh first (the server answers 304 when
    nothing changed) and the stored copy is used only when the network fails or is too slow. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'cj-' + VERSION;
 const FONT_CACHE = 'cj-fonts';
 const CORE = ['./', 'index.html', 'data.js', 'elig.js', 'app.js', 'app.css', 'manifest.webmanifest',
@@ -41,6 +41,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
+    if (url.pathname.startsWith('/api/')) return; // sign-in and sheet calls always go to the network
     if (req.mode === 'navigate') { e.respondWith(fresh(req, 'index.html')); return; }
     const key = url.pathname.replace(/^\//, '') || 'index.html';
     e.respondWith(fresh(req, key));
