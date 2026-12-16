@@ -1,7 +1,9 @@
 #!/bin/bash
 # Run the career-site watcher on this Mac and publish its state to the "watch-data" branch.
 # Workday refuses most requests from GitHub's runners (429), but answers a home connection read slowly,
-# so this Mac does the reading. Installed as a 30-minute launchd job by tools/install_watch_mac.sh.
+# so this Mac does the reading. Installed as a 15-minute launchd job by tools/install_watch_mac.sh; it reads only the Workday boards, at most every
+# 30 minutes and slowly (one board at a time, stopping at the first run of 429s), so the home connection is never pushed.
+# GitHub's runner reads every other board every 15 minutes.
 # Uses a separate worktree (../claude-jobs-watch-state), so it never touches the main checkout's files.
 set -u
 # The installer copies this script out of the repository and passes the clone's path, so the clone's own files stay untouched.
@@ -25,9 +27,15 @@ if [ ! -e "$STATE/.git" ]; then
     git -C "$REPO" worktree add -q --detach "$STATE" && git -C "$STATE" switch -q --orphan watch-data
   fi
 fi
-git -C "$STATE" pull -q --rebase origin watch-data 2>/dev/null
-python3 "$CODE/watch.py" --state "$STATE" || exit 1
+git -C "$STATE" pull -q --rebase -X theirs origin watch-data 2>/dev/null || git -C "$STATE" rebase --abort 2>/dev/null
+python3 "$CODE/watch.py" --state "$STATE" --workday-every 30 --only-workday || exit 1
 git -C "$STATE" add -A
 git -C "$STATE" diff --cached --quiet && exit 0
-git -C "$STATE" commit -q -m "Watch career sites $(date -u +%Y-%m-%dT%H:%MZ)"
-git -C "$STATE" push -q origin HEAD:refs/heads/watch-data
+git -C "$STATE" commit -q -m "Watch career sites $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
+# GitHub's runner saves to the same branch every few minutes too: on a clash, take its commit and replay ours.
+for i in 1 2 3; do
+  git -C "$STATE" push -q origin HEAD:refs/heads/watch-data && exit 0
+  git -C "$STATE" pull -q --rebase -X theirs origin watch-data || git -C "$STATE" rebase --abort 2>/dev/null
+  sleep 5
+done
+exit 1
