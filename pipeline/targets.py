@@ -7,6 +7,7 @@
 What is stored (data_dir/evidence.json):
   read   job id -> the requirement sentences of its posting, when it was read and how well
   tried  job id -> the day a posting could not be read (retried after RETRY_DAYS)
+  closed job id -> the day the employer's system said the posting no longer exists (not opened again)
 
 A posting is read again when its record is older than about ten days or was made by an older
 version of the reader, so a posting that changes or closes is noticed. Short links that led to an
@@ -57,9 +58,17 @@ def better(a, b):
     return b if rank(b) > rank(a) else a
 
 
+# In the US only software internships are wanted (Veer, Dec 2026: "in the USA apply only to SWE roles"), so only those
+# are read and judged there. Keep this in step with US_FIELDS in pipeline/template.html.
+US_FIELDS = {"Software"}
+
+
 def in_scope(r):
-    """Internships in the UK or Canada, and those whose country could not be worked out."""
-    return r[4] == "Internship" and (set(r[3]) & {"UK", "CA", "??"})
+    """Internships in the UK or Canada, those whose country could not be worked out, and software internships in the US."""
+    if r[4] != "Internship":
+        return False
+    c = set(r[3])
+    return bool(c & {"UK", "CA", "??"}) or ("US" in c and r[5] in US_FIELDS)
 
 
 def main():
@@ -84,6 +93,8 @@ def main():
                 continue
             if age(store["tried"].get(jid), today) < RETRY_DAYS:
                 continue
+            if jid in store.get("closed", {}):
+                continue  # the posting had been taken down; it is not opened again
             # Never read first, then the oldest records.
             want.append(((0, "") if not best else (1, best.get("checked", "")), [jid, url, r[1]]))
         want.sort(key=lambda w: w[0])
@@ -105,15 +116,22 @@ def main():
                 key = ID.vkey(moved)
                 if key:
                     rid = ID.job_id(key)  # the next build files this role under the employer's own posting
+            closed = store.setdefault("closed", {})
             if jid in new["read"]:
                 store["read"][rid] = new["read"][jid]
                 store["tried"].pop(jid, None)
                 store["tried"].pop(rid, None)
+                closed.pop(jid, None)
+                closed.pop(rid, None)
+            elif jid in (new.get("closed") or {}):
+                closed[jid] = today.isoformat()  # the employer's system says the posting is gone
+                store["tried"][jid] = today.isoformat()
             else:
                 store["tried"][jid] = today.isoformat()
         # Forget postings that have not been listed, and so not re-read, for a long time.
         store["read"] = {k: v for k, v in store["read"].items() if age(v.get("checked"), today) <= KEEP_DAYS}
         store["tried"] = {k: v for k, v in store["tried"].items() if age(v, today) <= KEEP_DAYS}
+        store["closed"] = {k: v for k, v in store.get("closed", {}).items() if age(v, today) <= KEEP_DAYS}
         store["checked"] = today.isoformat()
         json.dump(store, open(os.path.join(data, "evidence.json"), "w"), ensure_ascii=False, indent=0, sort_keys=True)
         json.dump(links, open(os.path.join(data, "links.json"), "w"), indent=0, sort_keys=True)
