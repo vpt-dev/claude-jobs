@@ -8,7 +8,9 @@ name: Watch career sites
 # reads every 30 minutes for about 5.5 hours, saving after each pass, then starts the next run itself (workflow_dispatch,
 # which GitHub does not delay). The schedule below only restarts the chain if it ever breaks. Set the repository
 # variable WATCH_LOOP to "off" to go back to one pass per run. Workday turns GitHub's runners away after a few boards,
-# so each pass reads the boards tried longest ago first; tools/watch_mac.sh does the same from a Mac (home connection).
+# so each pass reads the boards tried longest ago first, and when Workday refuses this runner's address altogether the
+# run hands over to a fresh runner after 10 minutes. tools/watch_mac.sh does the same from a Mac (home connection),
+# which Workday answers far more often.
 on:
   schedule:
     - cron: "9,39 * * * *"
@@ -59,9 +61,16 @@ jobs:
             echo "::group::Pass $pass of $PASSES ($(date -u +%H:%MZ))"
             # The Mac watcher may have saved since the last pass.
             git -C state pull -q --rebase -X theirs origin watch-data 2>/dev/null || true
-            python3 watch.py --state state || echo "watch.py failed on this pass"
+            rc=0; python3 watch.py --state state || rc=$?
+            [ "$rc" -ne 0 ] && [ "$rc" -ne 3 ] && echo "watch.py failed on this pass"
             if [ "$MAIN" = true ]; then save || echo "Could not save this pass."; fi
             echo "::endgroup::"
+            if [ "$rc" -eq 3 ] && [ "$pass" -lt "$PASSES" ]; then
+              # Workday refuses this runner's address. Waiting here would keep the same address, so stop after a pause
+              # and let the next run (a new runner, usually a new address) carry on.
+              echo "Workday refused every board from this runner: moving to a fresh runner in 10 minutes."
+              sleep 600; break
+            fi
             if [ "$pass" -lt "$PASSES" ]; then
               wait=$(( 1800 - ($(date +%s) - start) )); [ "$wait" -lt 60 ] && wait=60
               sleep "$wait"

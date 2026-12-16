@@ -21,6 +21,7 @@ every-30-minutes commits do not rebuild the website each time:
   new.json      roles first seen in the last 14 days, newest first (what the poller reads)
   status.json   per board: "ok N" or the last error, so broken boards can be fixed
 --dry-run       read and report, change no files.
+Exit status 3 means every Workday board refused this connection (429), so a fresh connection is worth trying.
 """
 import concurrent.futures as cf
 import datetime
@@ -46,7 +47,8 @@ NAMES = {"UK": "United Kingdom", "CA": "Canada", "US": "United States"}
 WD_TERMS = ("intern", "co-op", "graduate", "new grad")
 WD_PAGES = 3
 WD_PAUSE = 2.0
-WD_GIVE_UP = 4
+WD_GIVE_UP = 4      # 429s in a row from sites that usually answer: Workday is turning this connection away
+WD_MAX_BUSY = 8     # 429s in one pass, all told: never keep knocking on a connection that is refused
 
 
 class Busy(Exception):
@@ -174,9 +176,9 @@ def main(argv):
         seen["busy"] = {b: 2 for b, v in status.items() if v.startswith("error busy")}
     tried, streak = seen.setdefault("last_try", {}), seen["busy"]
     wd = sorted((b for b in boards if b["ats"] == "workday"), key=lambda b: tried.get(b["board"]) or seen.get("last_read", {}).get(b["board"], ""))
-    busy = 0
+    busy = all_busy = wd_ok = 0
     for seed in wd:
-        if busy >= WD_GIVE_UP:
+        if busy >= WD_GIVE_UP or all_busy >= WD_MAX_BUSY:
             print(f"{seed['board']}\tskipped: Workday is busy, next run")
             continue
         known_busy = streak.get(seed["board"], 0) >= 2  # this site turns runners away on its own; it says nothing about the rest
@@ -185,9 +187,11 @@ def main(argv):
         if err.startswith("busy"):
             streak[seed["board"]] = streak.get(seed["board"], 0) + 1
             busy = busy if known_busy else busy + 1
+            all_busy += 1
         else:
             streak.pop(seed["board"], None)
             busy = 0
+            wd_ok += 1
         if not err:
             seen.setdefault("last_read", {})[seed["board"]] = stamp
         results.append((seed["board"], rows, err))
@@ -217,7 +221,8 @@ def main(argv):
         save_state("seen.json", seen)
         save_state("status.json", status)
         save_state("new.json", new)
-    return 0
+    # Exit 3: Workday read nothing on this connection. The GitHub workflow then moves to a fresh runner (another address).
+    return 3 if wd and not wd_ok else 0
 
 
 if __name__ == "__main__":
