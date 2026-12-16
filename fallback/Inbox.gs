@@ -202,7 +202,7 @@ function inEmailRoles() {
 
 /* ---------------- 2. company emails → Updates ---------------- */
 const NOT_JOB_MAIL = /\.edu\b|\.ac\.uk\b|admission|graduate school|gradapp|credential|transcript|wes\.org|\bets\.org|tutor|vidyalearning|parentsquare|nextdoor|bbb\.org|okta|password|verification code|verify your|one-time|security alert|sign-in|signed in/i;
-const STATUS = [
+const IN_STATUS = [
   ['Offer', /pleased to (extend|offer)|offer (letter|of employment)|we('d| would) like to offer you|congratulations[^.]{0,80}offer/i],
   ['Rejected', /unfortunately|not (to )?(be )?(moving|move|proceed|progress)(ing)? forward|not (to )?proceed|other candidates|regret to|not been successful|were not successful|decided not to|no longer (under consideration|being considered)|position has been filled|not (be )?(selected|progressing)|unable to (offer|move|find a good match)|move in a different direction|pursue other|not a match|does not meet/i],
   ['Test done', /thanks? (you )?for (taking|completing)|submission confirmation|successfully (completed|submitted) (the|your) (assessment|challenge|test)/i],
@@ -215,7 +215,7 @@ const ACTION = {'Offer': 'yes', 'Online test': 'yes', 'Interview': 'yes', 'Finis
 
 function inStatus(subject, text) {
   const s = subject + '\n' + text;
-  for (let i = 0; i < STATUS.length; i++) if (STATUS[i][1].test(s)) return STATUS[i][0];
+  for (let i = 0; i < IN_STATUS.length; i++) if (IN_STATUS[i][1].test(s)) return IN_STATUS[i][0];
   return /application|candidacy|your (status|interest)/i.test(subject) ? 'Update' : '';
 }
 function inUpdateCompany(from, subject, text) {
