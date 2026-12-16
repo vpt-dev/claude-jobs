@@ -89,6 +89,18 @@ def workday(seed, seen_urls=None):
 
 
 
+def greenhouse_light(seed):
+    """Greenhouse without descriptions: the watcher only needs titles, places and links, and with ~500 boards read
+    every half hour the full descriptions (crawl.greenhouse) would be hundreds of MB a pass."""
+    d = crawl.get(f"https://boards-api.greenhouse.io/v1/boards/{seed['board']}/jobs")
+    return [crawl.job(seed, j.get("title", ""), [(j.get("location") or {}).get("name", "")], j.get("absolute_url", ""),
+                      j.get("first_published") or j.get("updated_at"), hints=[o.get("location") or o.get("name") for o in j.get("offices") or []])
+            for j in d.get("jobs", [])]
+
+
+FETCH = dict(crawl.FETCH, greenhouse=greenhouse_light)
+
+
 def load(name, default):
     try:
         return json.load(open(os.path.join(DIR, name), encoding="utf-8"))
@@ -114,7 +126,7 @@ def save_state(name, data):
 def read_board(seed, seen_urls):
     """(seed, rows, error). Rows are wanted roles in UK/CA/US; postings not seen before get their detail page read."""
     try:
-        rows = workday(seed, seen_urls if seed["board"] in SEEN_BOARDS else None) if seed["ats"] == "workday" else crawl.FETCH[seed["ats"]](seed)
+        rows = workday(seed, seen_urls if seed["board"] in SEEN_BOARDS else None) if seed["ats"] == "workday" else FETCH[seed["ats"]](seed)
     except Busy:
         return seed, [], "busy 429 (left for the next run)"
     except Exception as e:
@@ -167,7 +179,7 @@ def main(argv):
     SEEN_BOARDS.update(seen["boards"])
     results = []
     other = [b for b in boards if b["ats"] != "workday"]
-    with cf.ThreadPoolExecutor(6) as pool:
+    with cf.ThreadPoolExecutor(12) as pool:
         for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), other):
             results.append((seed["board"], rows, err))
     # Workday boards one at a time, the ones tried longest ago first, so a board that keeps answering 429 goes to the back
