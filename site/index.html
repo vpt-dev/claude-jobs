@@ -106,6 +106,16 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .tag.chk{color:var(--warn);border:1px dashed var(--warn);background:transparent}
 .tag.fit{background:var(--accent);color:var(--accent-ink)}
 .tag.no{color:var(--warn);border:1px solid var(--warn);background:transparent}
+.tag.pick{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.tag.how{border:1px solid var(--line);background:transparent;font-family:var(--mono);font-size:11.5px}
+.tag.how.acct{color:var(--warn);border-color:var(--warn)}
+.updates{list-style:none;padding:0;margin:8px 0 0}
+.updates li{border-top:1px solid var(--line);padding:9px 0;display:grid;gap:3px}
+.updates li.done{opacity:.55}
+.updates .up-h{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.updates .up-s{font-weight:600}
+.updates .up-s.act{color:var(--warn)}
+.updates .up-g{color:var(--muted);font-size:13.5px}
 .pay{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;align-self:start}
 .pay.has{color:var(--pay);background:var(--pay-bg);border-radius:6px;padding:2px 8px}
 .pay.est{color:var(--pay);border:1px dashed var(--pay);border-radius:6px;padding:2px 8px;white-space:normal;max-width:210px}
@@ -270,11 +280,13 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
   <section class="view" id="v-for-you" hidden>
     <div class="card">
       <h2>Summer 2027 internships for you</h2>
-      <p>Every UK and Canada internship is compared with the facts below, using sentences from the posting itself. Nothing is taken out on a guess: a posting that has not been read is “unknown”, and a role is only ruled out when its title or posting states something you do not meet. Roles outside the places and fields you choose are counted at the bottom, one press away.</p>
+      <p>Every UK and Canada internship, and every software internship in the US, is compared with the facts below, using sentences from the posting itself. Nothing is taken out on a guess: a posting that has not been read is “unknown”, and a role is only ruled out when its title or posting states something you do not meet. Roles outside the places and fields you choose are counted at the bottom, one press away.</p>
       <ul class="facts" id="fy-facts"></ul>
       <fieldset style="margin-bottom:10px"><legend>Places</legend><div class="chips" id="fy-place"></div></fieldset>
       <fieldset style="margin-bottom:10px"><legend>Fields</legend><div class="chips" id="fy-field"></div></fieldset>
       <label class="check"><input type="checkbox" id="fy-done" checked> Hide roles I have applied to or dismissed</label>
+      <label class="check"><input type="checkbox" id="fy-one"> Only each company’s pick (one role per company: Software Engineer first, then the closest; no quant)</label>
+      <p class="sync">Each role shows the system you apply through and whether it needs an account. “No login” forms can be filled straight away; “Google sign-in” ones need a Google account; “Account needed” ones need a password set up first. The same list, for the auto-apply runs, is at <a href="apply_feed.json">apply_feed.json</a>.</p>
     </div>
     <details class="card" id="fy-watch">
       <summary><b>Sites to check by hand</b> <span id="fy-watch-n" class="sync"></span></summary>
@@ -289,7 +301,7 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
   <section class="view" id="v-tests" hidden>
     <div class="card">
       <h2>Practice for online assessments and technical tests</h2>
-      <p>UK and Canada tech internships at firms known for coding tests or technical interviews. None is ruled out for you; none is a confirmed match either (those are on For you). Most firms send one test per candidate a cycle, so one or two applications per firm is enough. Write down what each test asked.</p>
+      <p>UK and Canada tech internships, and US software internships, at firms known for coding tests or technical interviews. None is ruled out for you; none is a confirmed match either (those are on For you). Most firms send one test per candidate a cycle, so one or two applications per firm is enough. Write down what each test asked.</p>
       <fieldset style="margin-bottom:10px"><legend>Kind of firm</legend><div class="chips" id="oa-kind"></div></fieldset>
       <fieldset style="margin-bottom:10px"><legend>Country</legend><div class="chips" id="oa-ctry"></div></fieldset>
       <label class="check"><input type="checkbox" id="oa-one" checked> One role per firm (soonest closing, best-read posting)</label>
@@ -303,12 +315,22 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     <p class="sync" id="sync"></p>
     <div class="card" id="gscard" hidden>
       <h2>Sync between your devices</h2>
-      <p>Connect your Google Sheet once on each device and the tracker follows you. Paste the web app address from the sheet's Apps Script, and the passphrase you set there.</p>
+      <p id="gs-sso" hidden>Sign in once on each device and the tracker, inbox updates and phone alerts follow you. <a class="btn" id="gs-signin" href="/api/login">Sign in with Google</a></p>
+      <details id="gs-manual"><summary>Connect by hand with the web app address and passphrase</summary>
+      <p>Paste the web app address from the sheet's Apps Script, and the passphrase you set there.</p>
       <form id="gsform" class="tools">
         <input type="url" id="gsurl" placeholder="https://script.google.com/macros/s/…/exec" aria-label="Web app address" required style="flex:1;min-width:14rem">
         <input type="password" id="gspass" placeholder="Passphrase" aria-label="Passphrase" required minlength="8" autocomplete="off">
         <button class="btn" type="submit">Connect</button>
       </form>
+      </details>
+    </div>
+    <div class="card" id="upcard" hidden>
+      <h2>Updates from your inbox <small id="up-n" class="sync"></small></h2>
+      <p>What companies have emailed about your applications, read from the Updates tab of your Google Sheet (filled in by its inbox script). Ones that need you come first. “Done” ticks the row in the sheet too.</p>
+      <label class="check"><input type="checkbox" id="up-done" checked> Hide updates marked done</label>
+      <ul class="updates" id="up-list"></ul>
+      <button class="btn more" id="up-more" type="button" hidden>Show more</button>
     </div>
     <div class="card">
       <h2>Your pipeline</h2>
@@ -317,7 +339,8 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     </div>
     <div class="card">
       <h2>Applications</h2>
-      <p>Set a status on any role from the Board and it appears here. Notes and dates save as you leave each field, and each change is written to the Applications tab of your Google Sheet. The site is the master copy, so edit here, not in the sheet.</p>
+      <p id="ro-note" class="sync" hidden><b>View only for now.</b> Statuses come from your Google Sheet; to change one, tell Claude.</p>
+      <p id="rw-note">Set a status on any role from the Board and it appears here. Notes and dates save as you leave each field, and each change is written to the Applications tab of your Google Sheet. The site is the master copy, so edit here, not in the sheet.</p>
       <div class="tools">
         <button class="btn" id="push" type="button" hidden>Update Google Sheet now</button>
         <a class="btn ghost" id="sheetlink" href="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit" target="_blank" rel="noopener" style="text-decoration:none">Open the sheet</a>
@@ -389,8 +412,12 @@ const TODAY_ISO = TODAY.toISOString().slice(0,10);
 const C = {co:0,ti:1,locs:2,ctry:3,type:4,cat:5,url:6,date:7,pay:8,annual:9,tier:10,spons:11,srcs:12,above:13,est:14,bar:15,deg:16,terms:17,id:18,seen:19,due:20,req:21,alts:22,cur:23};
 const NAMES = {US:'United States',UK:'United Kingdom',CA:'Canada','??':'Location not stated'};
 const FX = {USD:1, GBP:1.27, CAD:0.73}, SYM = {USD:'$', GBP:'£', CAD:'C$'};
-/* What each posting says about who can apply: window.ELIG[id] = [state, how well read, reason, sentence, checked, kind, closing date, rolling, could not open] */
-const EL = window.ELIG || {}, EI = window.ELIG_INFO || {}, HEALTH = window.HEALTH || null;
+/* What each posting says about who can apply: window.ELIG[id] = [state, how well read, reason, sentence, checked, kind, closing date, rolling, could not open,
+   taken down, application system, login]. window.PICKS: each company's one role to apply to (pipeline/apply.py). */
+const EL = window.ELIG || {}, EI = window.ELIG_INFO || {}, HEALTH = window.HEALTH || null, PICK = new Set(window.PICKS || []);
+// Read-only (Veer, 16 Dec 2026): the page only shows listings and statuses; changes are made by asking Claude,
+// which writes the sheet. Set to false to bring back the status menus, employer-check menus, notes, dates and Done buttons.
+const READ_ONLY = true;
 const STATUS = ['Saved','Applied','Online test','Interview','Offer','Rejected','Not interested'];
 const DONE = new Set(['Applied','Online test','Interview','Offer','Rejected','Not interested']);
 const BYID = new Map();
@@ -470,7 +497,7 @@ function filtered(){
   else if(st.sort==='co') out.sort((a,b)=>a[0].localeCompare(b[0]));
   return out;
 }
-const statusSelect = (id, cur) => `<select data-app="${id}" aria-label="Application status" class="${cur?'on':''}"><option value="">Track this role…</option>${STATUS.map(s=>`<option${s===cur?' selected':''}>${s}</option>`).join('')}</select>`;
+const statusSelect = (id, cur) => READ_ONLY ? (cur ? `<span class="tag">${esc(cur)}</span>` : '') : `<select data-app="${id}" aria-label="Application status" class="${cur?'on':''}"><option value="">Track this role…</option>${STATUS.map(s=>`<option${s===cur?' selected':''}>${s}</option>`).join('')}</select>`;
 const DEGL = d => d===4?'PhD only':(d&2)?"Master's named":'';
 function payBox(r){
   const cur = r[C.cur] || 'USD', sym = SYM[cur] || '$', native = Math.round(r[C.annual] / (FX[cur] || 1) / 1000);
@@ -528,7 +555,34 @@ const GS_ERR = {
   wrong_passphrase: 'The passphrase does not match the one in your Apps Script.',
   not_set_up: 'Set a passphrase of 8 or more characters in the Apps Script, then deploy it again.',
   busy: 'The sheet was busy. It will try again shortly.',
+  signed_out: 'You were signed out. Sign in again below.',
+  not_set_up_proxy: 'Google sign-in is not set up on the site yet.',
 };
+const SIGNIN_ERR = {not_allowed: 'That Google account is not allowed to use this tracker.', not_set_up: 'Google sign-in is not set up on the site yet.',
+  access_denied: 'Sign-in was cancelled.', expired: 'Sign-in took too long. Try again.'};
+// With Google sign-in, the site's /api/gs adds the passphrase server-side; a hand-made connection posts straight to the sheet.
+async function gsPost(body){
+  if (gs && gs.proxy) {
+    const r = await fetch('/api/gs', {method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    if (r.status === 401) { gs = null; mode = 'local'; paintSync(); throw Object.assign(new Error('signed_out'), {code: 'signed_out'}); }
+    return r.json();
+  }
+  const r = await fetch(gs.url, {method:'POST', body: JSON.stringify(Object.assign({pass: gs.pass}, body))});
+  return r.json();
+}
+window.cjSheet = {connected: () => !!gs, post: body => gs ? gsPost(body) : Promise.reject(new Error('not_connected'))};
+let ssoReady = false;
+async function ssoCheck(){ // Pages Functions answer /api/me on the live site; anywhere else this quietly finds nothing.
+  if (!STANDALONE || typeof fetch !== 'function' || !/^https?:$/.test(location.protocol)) return false;
+  try {
+    const r = await fetch('/api/me', {credentials:'same-origin', cache:'no-store'});
+    if (!r.ok || !/json/.test(r.headers.get('Content-Type') || '')) return false;
+    const j = await r.json(); ssoReady = !!j.ready;
+    const m = /[?&]signin=([\w-]+)/.exec(location.search);
+    if (m) { syncNote = SIGNIN_ERR[m[1]] || 'Sign-in did not work (' + m[1] + '). Try again.'; history.replaceState(null, '', location.pathname + location.hash); }
+    return !!j.signed;
+  } catch (e) { return false; }
+}
 function queueSync(){ if (!gs) return; clearTimeout(gsTimer); gsTimer = setTimeout(gsSync, 1500); }
 async function gsSync(){
   if (!gs) return;
@@ -538,8 +592,8 @@ async function gsSync(){
   sent.forEach(id => { if (store.apps[id]) { apps[id] = store.apps[id]; stamp[id] = store.apps[id].ts; } });
   const before = JSON.stringify(store.apps) + JSON.stringify(store.prefs.saved);
   try {
-    const r = await fetch(gs.url, {method:'POST', body: JSON.stringify({pass: gs.pass, op:'sync', apps, gone: sentGone, prefs: sentPt ? store.prefs : null, pt: sentPt})});
-    const j = await r.json();
+    const sentDone = Object.keys(up.pending);
+    const j = await gsPost({op:'sync', apps, gone: sentGone, prefs: sentPt ? store.prefs : null, pt: sentPt, done: sentDone});
     if (!j.ok) throw Object.assign(new Error(j.error), {code: j.error});
     sent.forEach(id => { if (!store.apps[id] || store.apps[id].ts === stamp[id]) delete q.dirty[id]; });
     for (const id in sentGone) if (q.gone[id] === sentGone[id]) delete q.gone[id];
@@ -551,6 +605,9 @@ async function gsSync(){
     saveLocal(); mode = 'sheet'; syncNote = '';
     if (Array.isArray(j.alerts)) { const a = JSON.stringify(j.alerts); let old = '[]'; try { old = localStorage.getItem(ALK) || '[]'; } catch (e) {}
       if (a !== old) { try { localStorage.setItem(ALK, a); } catch (e) {} if (j.alerts.length) syncNote = 'New roles arrived from your job alerts. <button class="link" type="button" onclick="location.reload()">Reload to see them</button>'; } }
+    if (Array.isArray(j.updates)) { // a Code.gs without updates leaves this out, and the card stays hidden
+      sentDone.forEach(id => delete up.pending[id]);
+      up.rows = j.updates; up.saveLocal(); paintUpdates(); }
   } catch (e) {
     mode = 'sheet';
     syncNote = GS_ERR[e && e.code] || 'The sheet could not be reached just now. Changes are kept on this device and will be sent when it is back.';
@@ -570,9 +627,43 @@ $('gsform').addEventListener('submit', e => { e.preventDefault();
   setInterval(() => { if (!document.hidden) gsSync(); }, 60000);
 });
 document.addEventListener('click', e => { if (e.target.id !== 'gsoff') return;
+  if (gs && gs.proxy) fetch('/api/logout', {method:'POST', credentials:'same-origin'}).catch(() => {});
   gs = null; try { localStorage.removeItem(CFG); } catch (err) {} mode = 'local'; syncNote = 'Disconnected. Your tracker is still saved on this device.'; paintSync(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) gsSync(); });
 if (STANDALONE) { $('sheetlink').href = 'https://docs.google.com/spreadsheets/'; }
+
+/* ---------- updates from the inbox (the sheet's Updates tab, written by fallback/Inbox.gs; sent with each sync) ---------- */
+const UPK = 'ecj-updates-v1', UP_ACT = {'Offer':'Offer', 'Interview':'Interview', 'Online test':'Online test', 'Rejected':'Rejected', 'Received':'Applied', 'Test done':'Online test'};
+const up = {rows: [], pending: {}, hideDone: true, shown: 25,
+  saveLocal(){ try { localStorage.setItem(UPK, JSON.stringify({rows: this.rows, pending: this.pending})); } catch (e) {} }};
+try { const j = JSON.parse(localStorage.getItem(UPK) || 'null'); if (j) { up.rows = Array.isArray(j.rows) ? j.rows : []; up.pending = j.pending || {}; } } catch (e) {}
+const coKey = s => String(s || '').toLowerCase().replace(/\b(inc|llc|ltd|limited|plc|corp|corporation|group|the)\b/g, '').replace(/[^a-z0-9]/g, '');
+/* A tracked role at the same company whose status is behind what the email says. */
+function upTracked(u){ const want = UP_ACT[u.s]; if (!want) return null; const k = coKey(u.c); if (k.length < 2) return null;
+  for (const id in store.apps) { const a = store.apps[id]; if (coKey(a.c) === k && STATUS.indexOf(a.s) < STATUS.indexOf(want) && a.s !== 'Not interested') return {id, a, want}; }
+  return null; }
+function paintUpdates(){
+  const rows = up.rows || [], isDone = u => u.done || up.pending[u.id];
+  $('upcard').hidden = !rows.length;
+  if (!rows.length) return;
+  const act = rows.filter(u => u.a && !isDone(u)).length;
+  $('up-n').textContent = act ? `${act} need${act === 1 ? 's' : ''} you` : 'nothing needs you';
+  $('up-done').checked = up.hideDone;
+  const list = rows.filter(u => !(up.hideDone && isDone(u))).sort((x, y) => (!!(y.a && !isDone(y)) - !!(x.a && !isDone(x))) || String(y.d).localeCompare(String(x.d)));
+  $('up-list').innerHTML = list.length ? list.slice(0, up.shown).map(u => { const t = upTracked(u);
+    return `<li class="${isDone(u) ? 'done' : ''}"><div class="up-h"><span class="sync">${esc(u.d)}</span><b>${esc(u.c || 'Unknown company')}</b><span class="up-s${u.a && !isDone(u) ? ' act' : ''}">${esc(u.s)}${u.a ? ' · needs action' : ''}</span></div>
+      <div>${esc(u.sub)}</div>${u.g ? `<div class="up-g">${esc(u.g)}</div>` : ''}
+      <div class="up-h">${/^https:\/\/mail\.google\.com\//.test(u.u) ? `<a href="${esc(u.u)}" target="_blank" rel="noopener">Open email</a>` : ''}
+        ${isDone(u) || READ_ONLY ? '' : `<button class="link" type="button" data-updone="${esc(u.id)}">Done</button>`}
+        ${t && !READ_ONLY ? `<button class="link" type="button" data-upset="${esc(t.id)}" data-upto="${esc(t.want)}">Set “${esc(t.a.t)}” to ${esc(t.want)}</button>` : ''}</div></li>`; }).join('')
+    : '<li class="sync">Nothing left: every update is marked done.</li>';
+  $('up-more').hidden = list.length <= up.shown;
+}
+$('up-list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.updone) { up.pending[b.dataset.updone] = 1; up.saveLocal(); paintUpdates(); queueSync(); }
+  else if (b.dataset.upset) { setApp(b.dataset.upset, {s: b.dataset.upto}); paintTracker(); paintUpdates(); } });
+$('up-done').addEventListener('change', e => { up.hideDone = e.target.checked; paintUpdates(); });
+$('up-more').addEventListener('click', () => { up.shown += 25; paintUpdates(); });
 
 /* ---------- storage: synced to the account when possible, else this device ---------- */
 const LS = 'ecj-tracker-v1';
@@ -599,17 +690,22 @@ function setApp(id, patch){
 function setPrefs(patch){ Object.assign(store.prefs, patch); if (gs) store.q.pt = Date.now(); saveLocal(); write('prefs', remote && remote.prefs, store.prefs); queueSync(); }
 function paintSync(){
   $('sync').innerHTML = (mode==='synced' ? '<b>Synced to your Claude account.</b> Open this page on any device where you are signed in and your tracker follows you.'
-    : mode==='sheet' ? '<b>Synced with your Google Sheet.</b> Connect the same sheet on your other devices and the tracker follows you. <button class="link" type="button" id="gsoff">Disconnect this device</button>'
+    : mode==='sheet' ? '<b>Synced with your Google Sheet.</b> ' + (gs && gs.proxy ? 'Sign in on your other devices and the tracker follows you. <button class="link" type="button" id="gsoff">Sign out on this device</button>' : 'Connect the same sheet on your other devices and the tracker follows you. <button class="link" type="button" id="gsoff">Disconnect this device</button>')
     : mode==='wait' ? 'Connecting…'
-    : STANDALONE ? '<b>Saved on this device only.</b> Connect your Google Sheet below to sync between devices.'
+    : STANDALONE ? '<b>Saved on this device only.</b> ' + (ssoReady ? 'Sign in below to sync with your Google Sheet.' : 'Connect your Google Sheet below to sync between devices.')
     : '<b>Saved on this device only.</b> Account sync is not available in this view.') + (syncNote ? ' ' + (syncNote.indexOf('<button') > 0 ? syncNote : esc(syncNote)) : '');
   $('gscard').hidden = !(STANDALONE && !gs);
+  $('ro-note').hidden = !READ_ONLY; $('rw-note').hidden = READ_ONLY;
+  $('gs-sso').hidden = !ssoReady; $('gs-manual').open = !ssoReady;
 }
 function settleVisit(){ if (settleVisit.done) return; settleVisit.done = true;
   prevVisit = store.prefs.lastVisit || ''; if (prevVisit !== today()) setPrefs({lastVisit: today(), prevVisit}); else prevVisit = store.prefs.prevVisit || '';
   render(); }
 async function connect(){
-  if (STANDALONE) { if (gs) { mode = 'wait'; paintSync(); gsSync(); setInterval(() => { if (!document.hidden) gsSync(); }, 60000); } else { paintSync(); settleVisit(); } return; }
+  if (STANDALONE) { if (!gs && await ssoCheck()) { gs = {proxy: true}; try { dispatchEvent(new Event('cj-sheet')); } catch (e) {}
+      let carried = null; try { carried = localStorage.getItem('ecj-sso-v1'); localStorage.setItem('ecj-sso-v1', '1'); } catch (e) {}
+      if (!carried) for (const id in store.apps) { store.q.dirty[id] = 1; if (!store.apps[id].ts) store.apps[id].ts = 1; } } // first sign-in on a device carries its tracker over
+    if (gs) { mode = 'wait'; paintSync(); gsSync(); setInterval(() => { if (!document.hidden) gsSync(); }, 60000); } else { paintSync(); settleVisit(); } return; }
   mode = 'wait'; paintSync();
   const giveUp = setTimeout(() => { if (mode==='wait') { mode='local'; paintSync(); settleVisit(); } }, 10000);
   try {
@@ -703,10 +799,11 @@ function paintTracker(){
   if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#apps') && /TEXTAREA|INPUT/.test(document.activeElement.tagName)) return; // don't redraw under the cursor
   $('apps').innerHTML = ids.length ? STATUS.filter(s=>by[s].length).map(s => `<h3>${s} (${by[s].length})</h3>` + by[s].sort((a,b)=>(store.apps[b].up||'').localeCompare(store.apps[a].up||'')).map(id => { const a = store.apps[id];
     return `<div class="app"><div><div class="co">${esc(a.c)}${BYID.has(id)?'':' · no longer listed'}</div><a class="ti" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.t)}</a><div class="meta"><span>${esc(a.l)}</span></div></div>
-      ${statusSelect(id, a.s)}<input type="date" data-date="${id}" value="${esc(a.ad||'')}" aria-label="Date applied">
+      ${READ_ONLY ? `<span class="tag">${esc(a.s)}</span>${a.ad ? `<span class="sync">Applied ${esc(a.ad)}</span>` : ''}${a.n ? `<p class="sync">${esc(a.n)}</p>` : ''}</div>` :
+      `${statusSelect(id, a.s)}<input type="date" data-date="${id}" value="${esc(a.ad||'')}" aria-label="Date applied">
       <textarea data-note="${id}" placeholder="Notes: recruiter, referral, test link, next step" aria-label="Notes">${esc(a.n||'')}</textarea>
-      <button class="link rm" type="button" data-rm="${id}">Stop tracking</button></div>`; }).join('')).join('')
-    : '<div class="empty">Nothing tracked yet. On the Board, use “Track this role…” on any listing.</div>';
+      <button class="link rm" type="button" data-rm="${id}">Stop tracking</button></div>`}`; }).join('')).join('')
+    : '<div class="empty">' + (READ_ONLY ? 'Nothing tracked yet.' : 'Nothing tracked yet. On the Board, use “Track this role…” on any listing.') + '</div>';
 }
 function table(sep){
   const q = v => { v = String(v == null ? '' : v).replace(/[\r\n\t]+/g,' '); return sep===',' ? '"'+v.replace(/"/g,'""')+'"' : v; };
@@ -827,30 +924,35 @@ function paintCharts(){ paintHealth(); if (chartsDone) return; chartsDone = true
   $('c-open').innerHTML = openChart(); $('c-pay').innerHTML = payChart(); }
 
 /* ---------- For you ---------- */
-/* Scope: every internship in the UK or Canada, plus those whose country the listing does not state. Each is judged from its
+/* Scope: every internship in the UK or Canada, those whose country the listing does not state, and software internships in the
+   US (in the US only software roles are wanted; keep US_FIELDS in step with pipeline/targets.py). Each is judged from its
    posting (see elig.js). The chips below choose places and fields; they never remove a role for good. */
-const FYK = 'ecj-fy-v2';
-const fy = {place:['lon','gta','remote'], field:['sw','data'], done:true, open:{M:true,C:true,U:true,X:false}, shown:{M:40,C:40,U:40,X:40}};
-try { const j = JSON.parse(localStorage.getItem(FYK) || 'null'); if (j) { if (Array.isArray(j.place)) fy.place = j.place; if (Array.isArray(j.field)) fy.field = j.field; fy.done = j.done !== false; Object.assign(fy.open, j.open || {}); } } catch (e) {}
-const fySave = () => { try { localStorage.setItem(FYK, JSON.stringify({place:fy.place, field:fy.field, done:fy.done, open:fy.open})); } catch (e) {} };
-const PLACES = [['lon','London area'],['gta','Toronto area'],['remote','Remote, UK or Canada'],['uk','Elsewhere in the UK'],['ca','Elsewhere in Canada'],['unk','Country not stated']];
+const FYK = 'ecj-fy-v2', US_FIELDS = new Set(['Software']);
+const fy = {place:['lon','gta','remote','us'], field:['sw','data'], done:true, one:false, open:{M:true,C:true,U:true,N:false,X:false}, shown:{M:40,C:40,U:40,N:40,X:40}};
+try { const j = JSON.parse(localStorage.getItem(FYK) || 'null'); if (j) { if (Array.isArray(j.place)) fy.place = j.place; if (Array.isArray(j.field)) fy.field = j.field; fy.done = j.done !== false; fy.one = !!j.one; Object.assign(fy.open, j.open || {});
+  if (!j.us && !fy.place.includes('us')) fy.place.push('us'); } } catch (e) {} // the US place arrived later: switch it on once for saved settings
+const fySave = () => { try { localStorage.setItem(FYK, JSON.stringify({place:fy.place, field:fy.field, done:fy.done, one:fy.one, open:fy.open, us:1})); } catch (e) {} };
+const PLACES = [['lon','London area'],['gta','Toronto area'],['remote','Remote, UK or Canada'],['uk','Elsewhere in the UK'],['ca','Elsewhere in Canada'],['us','United States (software only)'],['unk','Country not stated']];
 const FIELDS = [['sw','Software'],['data','Data, AI and ML'],['quant','Quant research and trading'],['hw','Hardware'],['pm','Product'],['other','Other']];
 const FY_LON = /london|canary wharf|croydon|uxbridge|hounslow|wembley|ealing|kingston upon thames|westminster|shoreditch|paddington|king'?s cross|hammersmith|greenwich|stratford, (uk|london|england)/i;
 const FY_GTA = /toronto|mississauga|markham|brampton|vaughan|richmond hill|oakville|scarborough|north york|etobicoke|pickering|\bajax\b|whitby|oshawa|burlington, (on|canada)|milton, (on|canada)|newmarket|aurora, (on|canada)|thornhill|\bGTA\b/i;
 const FY_ENG = /developer|engineer|software|technolog|infrastructure|systems|platform|devops|security/i, FY_DATA = /\bdata\b|machine learning|\bml\b|\bai\b|analytics/i;
 function fyPlaces(r){ // which place chips a role belongs under; worked out when the listings are built
-  if (Array.isArray(r[24]) && r[24].length) return new Set(r[24]);
-  const c = r[C.ctry], o = new Set(), text = r[C.locs].join(' | '); // a role added from a job-alert email
+  const c = r[C.ctry];
+  if (Array.isArray(r[24]) && r[24].length) { const o = new Set(r[24]); if (c.includes('US') && US_FIELDS.has(r[C.cat])) o.add('us'); return o; }
+  const o = new Set(), text = r[C.locs].join(' | '); // a role added from a job-alert email, or a US role
   if (c.includes('UK')) o.add(FY_LON.test(text) ? 'lon' : 'uk');
   if (c.includes('CA')) o.add(FY_GTA.test(text) ? 'gta' : 'ca');
   if (/remote/i.test(text) && (c.includes('UK') || c.includes('CA'))) o.add('remote');
+  if (c.includes('US') && US_FIELDS.has(r[C.cat])) o.add('us');
   if (!o.size) o.add('unk');
   return o;
 }
 function fyField(r){ const k = r[C.cat], t = r[C.ti];
   return k === 'Software' ? 'sw' : k === 'Data, AI & Stats' ? 'data' : k === 'Hardware' ? 'hw' : k === 'Product' ? 'pm'
     : k === 'Quant' ? (FY_DATA.test(t) ? 'data' : FY_ENG.test(t) ? 'sw' : 'quant') : 'other'; }
-const fyAll = D.filter(r => r[C.type] === 'Internship' && r[C.ctry].some(c => c === 'UK' || c === 'CA' || c === '??'));
+const inScope = r => r[C.type] === 'Internship' && (r[C.ctry].some(c => c === 'UK' || c === 'CA' || c === '??') || (r[C.ctry].includes('US') && US_FIELDS.has(r[C.cat])));
+const fyAll = D.filter(inScope);
 fyAll.forEach(r => { r.fp = fyPlaces(r); r.ff = fyField(r); });
 /* Your own check with the employer is kept in the tracker note, so it syncs like everything else. */
 const CHECKS = ['Asked employer', 'Employer confirmed', 'Employer said no'], CHECK_RE = /^\[(Asked employer|Employer confirmed|Employer said no)(?: (\d{4}-\d{2}-\d{2}))?\]\s*/;
@@ -859,16 +961,19 @@ function setCheck(id, v){ const a = store.apps[id] || {}, rest = (a.n || '').rep
   setApp(id, {s: a.s || 'Saved', n: (v ? `[${v} ${today()}] ` : '') + rest}); }
 const NOREAD = /(^|\.)(csjobs\.ca|linkedin\.com|indeed\.com|glassdoor\.[a-z.]+|simplify\.jobs|dreamworkhq\.com|the-trackr\.com|gradcracker\.com|brightnetwork\.co\.uk|bloomberg\.com|bloomberg\.avature\.net|revolut\.com)$/;
 const hostOf = u => { try { return new URL(u).hostname.toLowerCase(); } catch (e) { return ''; } };
-const NONE = ['U','none','This role has not been judged yet.','','','','',0,''];
+const NONE = ['U','none','This role has not been judged yet.','','','','',0,'','','',''];
 /* Where a role sits, with the reason. Your own record from the employer outranks the reading of the posting; a closing date that has passed rules a role out. */
 function fyJudge(r){
   const e = EL[r[C.id]] || NONE, mine = myCheck(r[C.id]), due = e[6] || r[C.due] || '';
   let g = e[0], why = e[2], quote = e[3], badge = {M:'Match', C:'Conditional', U:'Unknown', X:'Mismatch'}[e[0]];
   if (mine && mine.v === 'Employer said no') { g = 'X'; badge = 'Ruled out by you'; why = `You recorded that the employer said no${mine.d ? ' on ' + fmtDay(mine.d) : ''}.`; quote = ''; }
   else if (due && due < TODAY_ISO) { g = 'X'; badge = 'Closed'; why = `Applications closed on ${fmtDay(due, 1)}.` + (e[0] !== 'U' ? ' Before that: ' + e[2] : ''); }
+  else if (e[9]) { g = 'X'; badge = 'Closed'; why = `The employer’s system said this posting no longer exists when it was checked on ${fmtDay(e[9], 1)}.`; quote = ''; }
   else if (mine && mine.v === 'Employer confirmed') { g = 'M'; badge = 'Confirmed by you'; why = `You recorded that the employer confirmed you can apply${mine.d ? ' on ' + fmtDay(mine.d) : ''}. The posting: ` + e[2]; }
   else if (mine && g !== 'X') why = `You asked the employer${mine.d ? ' on ' + fmtDay(mine.d) : ''}; no answer recorded yet. ` + why;
-  return {g, why, quote, badge, e, due, cls: badge === 'Confirmed by you' ? 'Y' : g};
+  // A link only a list carries, on a site that cannot be read: nothing can be said about it, and most such links have closed.
+  if (g === 'U' && e[1] === 'none' && NOREAD.test(hostOf(r[C.url])) && !(r[C.alts] || []).some(u => !NOREAD.test(hostOf(u)))) g = 'N';
+  return {g, why, quote, badge, e, due, cls: badge === 'Confirmed by you' ? 'Y' : g === 'N' ? 'U' : g};
 }
 function readLine(r, e){
   const d = e[4] ? ', checked ' + fmtDay(e[4]) : '';
@@ -882,14 +987,21 @@ function fyRow(r){
   return `<li class="job">
     <div><div class="co">${esc(r[C.co])}</div><a class="ti" href="${esc(r[C.url])}" target="_blank" rel="noopener">${esc(r[C.ti])}</a></div>
     ${payBox(r)}
-    <div class="meta"><span>${esc(placeText(r))}</span>${isNew(r)?'<span class="tag new">New</span>':''}${dueTag(j.due)}<span>${ageLabel(r)}</span>${reqNo(r)}${otherLinks(r)}</div>
+    <div class="meta"><span>${esc(placeText(r))}</span>${isNew(r)?'<span class="tag new">New</span>':''}${PICK.has(r[C.id])?'<span class="tag pick" data-tip="The one role to apply to at this company: Software Engineer first, then the closest to it; no quant roles.">Company pick</span>':''}${howTag(j.e)}${dueTag(j.due)}<span>${ageLabel(r)}</span>${reqNo(r)}${otherLinks(r)}</div>
     <p class="why"><span class="st ${j.cls}">${esc(j.badge)}</span>${esc(j.why)}</p>
     ${j.quote ? `<blockquote class="quote">${esc(j.quote)}</blockquote>` : ''}
     <div class="src">${readLine(r, j.e)}</div>
     <div class="track">${statusSelect(r[C.id], a&&a.s)}
-      <select data-check="${r[C.id]}" aria-label="Your own check with the employer" class="${mine?'on':''}"><option value="">Checked with the employer?</option>${CHECKS.map(c=>`<option${mine&&mine.v===c?' selected':''}>${c}</option>`).join('')}</select></div>
+      ${READ_ONLY ? (mine ? `<span class="tag">${esc(mine.v)}</span>` : '') : `<select data-check="${r[C.id]}" aria-label="Your own check with the employer" class="${mine?'on':''}"><option value="">Checked with the employer?</option>${CHECKS.map(c=>`<option${mine&&mine.v===c?' selected':''}>${c}</option>`).join('')}</select>`}</div>
   </li>`;
 }
+const ATS_NAME = {greenhouse:'Greenhouse', ashby:'Ashby', lever:'Lever', smartrecruiters:'SmartRecruiters', workable:'Workable', bamboohr:'BambooHR', workday:'Workday',
+  oracle:'Oracle', icims:'iCIMS', eightfold:'Eightfold', ultipro:'UKG', taleo:'Taleo', avature:'Avature', successfactors:'SuccessFactors', jazzhr:'JazzHR', rippling:'Rippling',
+  recruitee:'Recruitee', dayforce:'Dayforce', paylocity:'Paylocity', jobvite:'Jobvite', breezy:'Breezy', pinpoint:'Pinpoint', teamtailor:'Teamtailor', personio:'Personio',
+  cornerstone:'Cornerstone', jibe:'Jibe', oleeo:'Oleeo', dover:'Dover', careerpuck:'CareerPuck', list:'List link', other:'Own site'};
+const LOGIN_NAME = {none:'no login', google:'Google sign-in', account:'account needed', unknown:''};
+function howTag(e){ if (!e || !e[10]) return ''; const l = LOGIN_NAME[e[11]] || '';
+  return `<span class="tag how${e[11] === 'account' ? ' acct' : ''}">${esc(ATS_NAME[e[10]] || e[10])}${l ? ' · ' + l : ''}</span>`; }
 const QRANK = {full:0, partial:1, none:2};
 /* Order inside a group: a closing date still ahead comes first, soonest first; then how well the posting was read; then newest. */
 function fyOrder(a, b){
@@ -900,19 +1012,22 @@ const GROUPS = [
   ['M', 'Published match', 'The posting names your situation and nothing in it conflicts. Still read it before you apply.'],
   ['C', 'Conditional', 'It turns on something not settled: usually whether your master’s place counts, or exact dates.'],
   ['U', 'Unknown', 'The posting sets no rule on year of study, or it has not been read. Nothing here has been ruled out.'],
+  ['N', 'List links that cannot be checked', 'Known only from a list whose links this site may not open, and with no employer posting found. Most of these have closed: open the employer’s own careers page to confirm before applying.'],
   ['X', 'Ruled out, with the reason', 'The title or posting states something you do not meet, the closing date has passed, or you recorded a no. Check any you care about.'],
 ];
 function fyLists(){
   const inPlace = r => fy.place.some(p => r.fp.has(p)), inField = r => fy.field.includes(r.ff);
   const done = r => DONE.has((store.apps[r[C.id]]||{}).s);
-  const out = {M:[], C:[], U:[], X:[], offPlace:0, offField:0, hiddenDone:0};
+  const out = {M:[], C:[], U:[], N:[], X:[], offPlace:0, offField:0, hiddenDone:0, notPick:0};
   for (const r of fyAll) {
     if (!inField(r)) { out.offField++; continue; }
     if (!inPlace(r)) { out.offPlace++; continue; }
     if (fy.done && done(r)) { out.hiddenDone++; continue; }
-    r.j = fyJudge(r); out[r.j.g].push(r);
+    r.j = fyJudge(r);
+    if (fy.one && r.j.g !== 'X' && !PICK.has(r[C.id])) { out.notPick++; continue; }
+    out[r.j.g].push(r);
   }
-  for (const g of 'MCUX') out[g].sort(fyOrder);
+  for (const g of 'MCUNX') out[g].sort(fyOrder);
   return out;
 }
 function chipRow(el, opts, picked, countOf){
@@ -924,19 +1039,20 @@ function paintFY(){
     + '<li>If any of this is wrong, tell Claude or edit profile.json in the repository; every role is judged again at the next refresh.</li>';
   chipRow('fy-place', PLACES, fy.place, v => fyAll.filter(r => r.fp.has(v)).length);
   chipRow('fy-field', FIELDS, fy.field, v => fyAll.filter(r => r.ff === v).length);
-  $('fy-done').checked = fy.done;
+  $('fy-done').checked = fy.done; $('fy-one').checked = fy.one;
   const L = fyLists();
   $('fy-groups').innerHTML = GROUPS.map(([g, name, note]) => { const rows = L[g], n = fy.shown[g], left = rows.length - n;
     return `<details class="fy-g" data-g="${g}"${fy.open[g] ? ' open' : ''}><summary class="fy-sec"><h3>${name} <small style="font-family:var(--mono);font-weight:400">${num(rows.length)}</small></h3><p>${note}</p></summary>
       <ul class="list">${rows.length ? rows.slice(0, n).map(fyRow).join('') : '<li class="empty">None in the places and fields selected.</li>'}</ul>
       ${left > 0 ? `<button class="btn more" type="button" data-more="${g}">Show ${Math.min(40, left)} more</button>` : ''}</details>`; }).join('');
-  const us = D.filter(r => r[C.type] === 'Internship' && !r[C.ctry].some(c => c === 'UK' || c === 'CA' || c === '??')).length;
+  const us = D.filter(r => r[C.type] === 'Internship' && !inScope(r)).length;
   $('fy-audit').innerHTML = `<h2>Not shown above</h2><p>Every role this tab leaves out, and why. None of these has been judged unsuitable; they are outside what you asked to see.</p>
     <table class="audit">
       <tr><td>Internships in fields you have not selected</td><td>${num(L.offField)}</td><td><button class="link" type="button" data-all="field">Show every field</button></td></tr>
       <tr><td>Internships in places you have not selected</td><td>${num(L.offPlace)}</td><td><button class="link" type="button" data-all="place">Show every place</button></td></tr>
       <tr><td>Roles you have applied to or dismissed</td><td>${num(L.hiddenDone)}</td><td><button class="link" type="button" data-all="done">Show them</button></td></tr>
-      <tr><td>Internships in the US only, where you have no right to work</td><td>${num(us)}</td><td><a href="#board">On the Board</a></td></tr>
+      ${fy.one ? `<tr><td>Other roles at a company whose pick is shown</td><td>${num(L.notPick)}</td><td><button class="link" type="button" data-all="one">Show every role</button></td></tr>` : ''}
+      <tr><td>US internships outside software (in the US you apply to software roles only)</td><td>${num(us)}</td><td><a href="#board">On the Board</a></td></tr>
       <tr><td>Graduate roles rather than internships</td><td>${num(D.length - D.filter(r => r[C.type] === 'Internship').length)}</td><td><a href="#board">On the Board</a></td></tr>
     </table>`;
 }
@@ -945,10 +1061,11 @@ $('fy-place').addEventListener('click', e => { const b = e.target.closest('.chip
 $('fy-field').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return;
   const i = fy.field.indexOf(b.dataset.v); i < 0 ? fy.field.push(b.dataset.v) : fy.field.splice(i, 1); fySave(); paintFY(); });
 $('fy-done').addEventListener('change', e => { fy.done = e.target.checked; fySave(); paintFY(); });
+$('fy-one').addEventListener('change', e => { fy.one = e.target.checked; fySave(); paintFY(); });
 $('fy-groups').addEventListener('click', e => { const b = e.target.closest('[data-more]'); if (!b) return; fy.shown[b.dataset.more] += 40; paintFY(); });
 $('fy-groups').addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('details[data-g]'); if (!d) return; fy.open[d.dataset.g] = d.open; fySave(); }, true);
 $('fy-audit').addEventListener('click', e => { const b = e.target.closest('[data-all]'); if (!b) return;
-  if (b.dataset.all === 'field') fy.field = FIELDS.map(f => f[0]); else if (b.dataset.all === 'place') fy.place = PLACES.map(f => f[0]); else fy.done = false;
+  if (b.dataset.all === 'field') fy.field = FIELDS.map(f => f[0]); else if (b.dataset.all === 'place') fy.place = PLACES.map(f => f[0]); else if (b.dataset.all === 'one') fy.one = false; else fy.done = false;
   fySave(); paintFY(); $('v-for-you').scrollIntoView({behavior:'smooth'}); });
 /* ---------- sites that must be checked by hand ---------- */
 const WATCH = [
@@ -999,11 +1116,11 @@ const OA_KINDS = [
   ['bank', 'Banks', /\b(goldman|jpmorgan|jp morgan|morgan stanley|barclays|citi|hsbc|bank of america|deutsche bank|ubs|rbc|royal bank|td|scotiabank|bmo|bank of montreal|cibc|lseg)\b/i],
 ];
 const OA_TECH = new Set(['Software','Data, AI & Stats','Quant','Hardware']);
-const oa = {kind: OA_KINDS.map(k => k[0]), ctry: ['UK','CA'], one: true, done: true};
+const oa = {kind: OA_KINDS.map(k => k[0]), ctry: ['UK','CA','US'], one: true, done: true};
 function oaKind(r){ for (const [k,, re] of OA_KINDS) if (re.test(r[C.co])) return k; return ''; }
 /* Unknown or conditional for you: never ruled out, never already a match. */
-const oaAll = D.filter(r => r[C.type] === 'Internship' && OA_TECH.has(r[C.cat]) && r[C.ctry].some(c => c === 'UK' || c === 'CA')
-  && EL[r[C.id]] && (EL[r[C.id]][0] === 'U' || EL[r[C.id]][0] === 'C')).map(r => (r.ok = oaKind(r), r)).filter(r => r.ok);
+const oaAll = D.filter(r => r[C.type] === 'Internship' && OA_TECH.has(r[C.cat]) && (r[C.ctry].some(c => c === 'UK' || c === 'CA') || (r[C.ctry].includes('US') && US_FIELDS.has(r[C.cat])))
+  && EL[r[C.id]] && (EL[r[C.id]][0] === 'U' || EL[r[C.id]][0] === 'C') && !EL[r[C.id]][9]).map(r => (r.ok = oaKind(r), r)).filter(r => r.ok);
 function oaList(){
   const done = r => DONE.has((store.apps[r[C.id]]||{}).s);
   let rows = oaAll.filter(r => oa.kind.includes(r.ok) && r[C.ctry].some(c => oa.ctry.includes(c)) && !(oa.done && done(r)));
@@ -1011,12 +1128,14 @@ function oaList(){
   const rank = r => { const e = EL[r[C.id]], due = e[6] || r[C.due] || '';
     return [due && due >= TODAY_ISO ? due : '9', {full:0, partial:1, none:2}[e[1]], r[C.cat] === 'Hardware' ? 1 : 0]; };
   rows.sort((a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return when(a) < when(b) ? 1 : -1; });
-  if (oa.one) { const seen = new Set(); rows = rows.filter(r => { const k = r[C.co].toLowerCase().replace(/[^a-z]/g,'').slice(0,8); if (seen.has(k)) return false; seen.add(k); return true; }); }
+  if (oa.one) { const firm = r => r[C.co].toLowerCase().replace(/[^a-z]/g,'').slice(0,8), picked = new Set(rows.filter(r => PICK.has(r[C.id])).map(firm)), seen = new Set();
+    // The company's pick (Software Engineer first) when it is among these roles, otherwise the first in the order above.
+    rows = rows.filter(r => { const k = firm(r); if (seen.has(k) || (picked.has(k) && !PICK.has(r[C.id]))) return false; seen.add(k); return true; }); }
   return rows;
 }
 function paintOA(){
   chipRow('oa-kind', OA_KINDS.map(k => [k[0], k[1]]), oa.kind, v => oaAll.filter(r => r.ok === v).length);
-  chipRow('oa-ctry', [['UK','UK'],['CA','Canada']], oa.ctry, v => oaAll.filter(r => r[C.ctry].includes(v)).length);
+  chipRow('oa-ctry', [['UK','UK'],['CA','Canada'],['US','US (software)']], oa.ctry, v => oaAll.filter(r => r[C.ctry].includes(v)).length);
   $('oa-one').checked = oa.one; $('oa-done').checked = oa.done;
   const rows = oaList();
   $('oa-count').textContent = `${num(rows.length)} ${oa.one ? 'firms' : 'roles'} shown, from ${num(oaAll.length)} roles at these firms.`;
@@ -1041,7 +1160,7 @@ $('stats').innerHTML = [
   [num(D.length),'open roles'],[num(count(C.type,'Internship')),'internships'],[num(count(C.type,'New Grad')),'new grad'],
   [num(D.filter(r=>r[C.bar]).length),'clear the pay band or likely to'],[num(week),'first listed this week']
 ].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
-paintSaved(); paintSync(); paintTracker(); route(); render(); connect();
+paintSaved(); paintSync(); paintTracker(); paintUpdates(); route(); render(); connect();
 setTimeout(settleVisit, 6000);
 </script>
 </body>
