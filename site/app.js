@@ -11,7 +11,9 @@
     if (vp && !/maximum-scale/.test(vp.content)) vp.content += ', maximum-scale=1';
   }
   const CFG = 'ecj-sync-v1';
-  const sheet = () => { try { return JSON.parse(localStorage.getItem(CFG) || 'null'); } catch (e) { return null; } };
+  // Connected either by Google sign-in (the page's window.cjSheet goes through /api/gs) or by hand (address + passphrase).
+  const sheet = () => { if (window.cjSheet && window.cjSheet.connected()) return {page: true};
+    try { return JSON.parse(localStorage.getItem(CFG) || 'null'); } catch (e) { return null; } };
   const $ = id => document.getElementById(id);
 
   /* ---------- offline copy and updates ---------- */
@@ -62,8 +64,8 @@
   async function call(op, extra) {
     const gs = sheet();
     if (!gs) throw new Error('Connect your Google Sheet first (Sync between your devices, above).');
-    const r = await fetch(gs.url, {method: 'POST', body: JSON.stringify(Object.assign({pass: gs.pass, op}, extra || {}))});
-    const j = await r.json();
+    const j = gs.page ? await window.cjSheet.post(Object.assign({op}, extra || {}))
+      : await fetch(gs.url, {method: 'POST', body: JSON.stringify(Object.assign({pass: gs.pass, op}, extra || {}))}).then(r => r.json());
     if (!j.ok) throw new Error(j.error === 'no_push' || j.error === 'unknown_op'
       ? 'The sheet does not have Push.gs yet, or the web app was not redeployed as a new version.' : (j.error || 'The sheet did not answer.'));
     return j;
@@ -138,6 +140,7 @@
     view.insertBefore(card, gscard ? gscard.nextSibling : view.firstChild);
     paintAlerts();
     const form = $('gsform'); if (form) form.addEventListener('submit', () => setTimeout(paintAlerts, 1500));
+    addEventListener('cj-sheet', () => { paintAlerts(); opened(); });
   }
 
   function opened() {
