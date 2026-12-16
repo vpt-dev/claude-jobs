@@ -1,0 +1,14 @@
+{
+ "about": "Sign-in seen on application forms, where it differs from the usual for that system (pipeline/apply.py). Workday sites are keyed tenant.wdN. none = guest form, google = Sign in with Google offered, account = email and password. From auto-apply/ATS_NOTES.md, Dec 2026.",
+ "workday": {
+  "asml.wd3": "google", "draftkings.wd1": "google", "kla.wd1": "google", "martinmarietta.wd5": "google", "mbda.wd3": "google",
+  "rockwellautomation.wd1": "google", "roche.wd3": "google", "workday.wd5": "google",
+  "baxter.wd1": "none", "generac.wd5": "none", "genpt.wd1": "none", "jbtm.wd108": "none", "proofpoint.wd5": "none",
+  "selinc.wd1": "none", "talentmanagementsolution.wd3": "none"
+ },
+ "hosts": {
+  "tal.net": "account",
+  "citadelsecurities.com": "none",
+  "tesla.com": "none"
+ }
+}

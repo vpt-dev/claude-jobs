@@ -8,6 +8,11 @@
  * then Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone.
  * Paste the web app URL and the same passphrase into the site's Tracker tab.
  *
+ * Updates: if the sheet also has the inbox script (fallback/Inbox.gs), the last 300 rows of its Updates tab (what
+ * companies emailed about your applications) are sent back with each sync and shown in the site's Tracker tab;
+ * pressing Done there ticks the row's Done box here. After pasting a new version of this file, use
+ * Deploy > Manage deployments > Edit > Version: New version, so the web app address stays the same.
+ *
  * Job alerts: run setupAlerts once from this editor (Run menu). Every hour it reads the
  * job-alert emails LinkedIn, Indeed and Glassdoor send you and lists the roles on the
  * Alerts tab, which the job board then shows. It only opens emails from those senders.
@@ -119,7 +124,8 @@ function sync(req) {
     state.gone = trimmed;
     meta.getRange(1, 1).setValue(JSON.stringify(state));
   }
-  return {ok: true, apps: apps, prefs: state.prefs || null, pt: num(state.pt), alerts: alertRows(ss)};
+  if (Array.isArray(req.done) && req.done.length) markUpdatesDone(ss, req.done.slice(0, 200));
+  return {ok: true, apps: apps, prefs: state.prefs || null, pt: num(state.pt), alerts: alertRows(ss), updates: updateRows(ss)};
 }
 
 
@@ -225,4 +231,30 @@ function alertRows(ss) {
     const hex = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_1, r[0]).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('').slice(0, 10);
     return [r[1], r[2], r[3] ? [r[3]] : [], [ctry], type, cat, r[4], r[6], '', 0, '', '', [r[5] + ' alert'], 0, 0, 0, 0, [], 'al' + hex];
   });
+}
+
+
+/* ---------------- Updates from your inbox (the Updates tab, written by fallback/Inbox.gs) ---------------- */
+const UPD_TAB = 'Updates';
+const UPD_SEND = 300;   // newest rows sent to the site
+// Columns: Date, Company, Status, Needs action, Done, Subject, What it says, Open email, From, ID
+
+function updateRows(ss) {
+  const sh = ss.getSheetByName(UPD_TAB);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const n = Math.min(sh.getLastRow() - 1, UPD_SEND);
+  return sh.getRange(2, 1, n, 10).getDisplayValues().filter(function (r) { return r[9]; }).map(function (r) {
+    return {d: r[0], c: r[1], s: r[2], a: r[3] === 'yes' ? 1 : 0, done: String(r[4]).toUpperCase() === 'TRUE' ? 1 : 0,
+            sub: r[5], g: r[6], u: /^https:\/\/mail\.google\.com\//.test(r[7]) ? r[7] : '', id: r[9]};
+  });
+}
+
+/** Tick the Done box of the Updates rows with these email IDs. */
+function markUpdatesDone(ss, ids) {
+  const sh = ss.getSheetByName(UPD_TAB);
+  if (!sh || sh.getLastRow() < 2) return;
+  const want = {};
+  ids.forEach(function (id) { if (/^[\w-]{6,40}$/.test(String(id))) want[id] = true; });
+  const col = sh.getRange(2, 10, sh.getLastRow() - 1, 1).getValues();
+  col.forEach(function (r, i) { if (want[r[0]]) sh.getRange(i + 2, 5).setValue(true); });
 }

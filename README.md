@@ -17,9 +17,24 @@ https://claude-jobs.pages.dev (Cloudflare Pages serves the `site/` folder on eve
 5. `probe.py` — looks for the employer boards behind roles known only from lists.
 6. `pipeline/targets.py` and `check_postings.py` — read postings that have no stored evidence, or whose evidence is over
    about ten days old. Sites that rule out automated reading (`identity.NO_READ`) are never opened.
-7. `pipeline/elig_build.py` — judges every UK, Canada and unplaced internship against `profile.json`.
+7. `pipeline/elig_build.py` — judges every UK, Canada and unplaced internship, and every US software internship (in the US
+   only software roles are wanted), against `profile.json`. It also picks one role per company and writes the apply feed
+   (see below).
 8. `pipeline/assemble.py` and `tests/page_check.js` — write `site/` and run the page's own script against it. A dataset
    that shrank sharply, or a page that fails its checks, is not published.
+
+## Apply feed
+
+`site/apply_feed.json` (https://claude-jobs.pages.dev/apply_feed.json) is what the auto-apply runs read instead of the page:
+one record per open role in For you scope, with its eligibility state and reason, closing date, the application system
+behind the link (`ats`), whether it needs a login (`login`: none, google, account, unknown) and `pick`, the one role to
+apply to at that company (Software Engineer first, then the closest; no quant; in the US software engineering only). The
+queue is a filter: `pick` true, `login` none or google, sorted by closing date. Logic in `pipeline/apply.py`; sign-in seen
+on particular sites (mostly Workday tenants with Google sign-in or guest apply) goes in `data/login.json`.
+
+Postings that the employer's system reports as gone (not found on Greenhouse, Lever, Ashby, SmartRecruiters or Workday, or a
+page that says the job is closed) are kept in `evidence.json` under `closed`, shown as Closed on the site and left out of
+the feed. Links only a list carries, on sites this site may not open, sit in their own For you group.
 
 ## Career-site watcher
 
@@ -53,7 +68,8 @@ first and leaves the rest for the next run.
 | `data/first_seen.json` | The day each role first appeared here ("new" on the site means this). |
 | `data/sources.json` | The usual number of listings per source, for spotting a source that has broken. |
 | `data/manual.json` | Roles added by hand. |
-| `apps_script/Code.gs` | The Google Sheet backend for the tracker. Deployed by hand; holds no secrets in this repo. |
+| `apps_script/Code.gs` | The Google Sheet backend for the tracker. Deployed by hand; holds no secrets in this repo. It also sends the sheet's Updates tab (company emails, from `fallback/Inbox.gs`) to the Tracker tab. |
+| `data/login.json` | Sign-in seen on particular application sites, where it differs from the usual for that system. |
 | `fallback/` | The no-Claude job feed: `feed.py` (hourly via `job-feed.yml`, published on the `job-feed` branch), `rules.json`, the sheet scripts `JobFeed.gs` (Job Feed tab) and `Inbox.gs` (alert emails, Updates tab, daily digest) and `RUNBOOK.md`. |
 
 ## Tests
