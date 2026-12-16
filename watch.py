@@ -170,7 +170,9 @@ def main(argv):
             results.append((seed["board"], rows, err))
     # Workday boards one at a time, the ones tried longest ago first, so a board that keeps answering 429 goes to the back
     # of the queue instead of blocking the rest (sorting by the last good read kept those few at the front of every run).
-    tried, streak = seen.setdefault("last_try", {}), seen.setdefault("busy", {})
+    if "busy" not in seen:  # first run of this version: sites whose last read was a 429 count as turning runners away
+        seen["busy"] = {b: 2 for b, v in status.items() if v.startswith("error busy")}
+    tried, streak = seen.setdefault("last_try", {}), seen["busy"]
     wd = sorted((b for b in boards if b["ats"] == "workday"), key=lambda b: tried.get(b["board"]) or seen.get("last_read", {}).get(b["board"], ""))
     busy = 0
     for seed in wd:
