@@ -26,7 +26,7 @@ for c in cases:
     check(good, "eligibility: " + c["name"], f"-> {r['state']}/{r['kind']}: {r['reason']}")
 print(f"eligibility cases: {len(cases)}")
 
-for extra in ("test_text.py", "test_identity.py", "test_places.py", "test_crawl.py", "test_build.py", "test_alerts.py"):
+for extra in ("test_text.py", "test_identity.py", "test_places.py", "test_crawl.py", "test_build.py", "test_alerts.py", "test_fallback.py"):
     path = os.path.join(ROOT, "tests", extra)
     if os.path.exists(path):
         ns = {"check": check, "ROOT": ROOT}
