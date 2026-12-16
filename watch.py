@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hourly watcher for career sites whose job alerts are switched off (mostly Workday).
 
-Usage: python3 watch.py [--state DIR] [--dry-run]
+Usage: python3 watch.py [--state DIR] [--dry-run] [--workday-every MIN] [--only-workday | --skip-workday]
 
 Reads every board in data/watch/boards.json through the same public endpoints crawl.py uses, keeps early-career
 technology roles (internships, placements, new grad) in the UK, Canada or the US, and records each posting's link
@@ -21,6 +21,10 @@ every-30-minutes commits do not rebuild the website each time:
   new.json      roles first seen in the last 14 days, newest first (what the poller reads)
   status.json   per board: "ok N" or the last error, so broken boards can be fixed
 --dry-run       read and report, change no files.
+--workday-every MIN   read the Workday boards only when the last Workday pass was at least MIN minutes ago, so the
+                other boards can be read every 15 minutes while Workday (which answers 429 to fast readers) stays slow.
+--only-workday / --skip-workday   read only / all but the Workday boards. Any service that answers 429 has the rest
+                of its boards left for the next pass.
 Exit status 3 means every Workday board refused this connection (429), so a fresh connection is worth trying.
 """
 import concurrent.futures as cf
@@ -123,12 +127,22 @@ def save_state(name, data):
     os.replace(p + ".tmp", p)
 
 
+BUSY_ATS = set()  # job-board services that answered 429 this pass: leave the rest of their boards for the next pass
+
+
 def read_board(seed, seen_urls):
     """(seed, rows, error). Rows are wanted roles in UK/CA/US; postings not seen before get their detail page read."""
+    if seed["ats"] != "workday" and seed["ats"] in BUSY_ATS:
+        return seed, [], "busy 429 (service asked to slow down; left for the next pass)"
     try:
         rows = workday(seed, seen_urls if seed["board"] in SEEN_BOARDS else None) if seed["ats"] == "workday" else FETCH[seed["ats"]](seed)
     except Busy:
         return seed, [], "busy 429 (left for the next run)"
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            BUSY_ATS.add(seed["ats"])  # never keep knocking on a service that asks us to slow down
+            return seed, [], "busy 429 (service asked to slow down; left for the next pass)"
+        return seed, [], f"HTTPError {e.code} {str(e)[:80]}".strip()
     except Exception as e:
         return seed, [], f"{type(e).__name__} {getattr(e, 'code', '')} {str(e)[:80]}".strip()
     out, urls = [], set()
@@ -169,6 +183,7 @@ def main(argv):
     if "--state" in argv:
         STATE = argv[argv.index("--state") + 1]
         os.makedirs(STATE, exist_ok=True)
+    wd_every = int(argv[argv.index("--workday-every") + 1]) if "--workday-every" in argv else 0
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     stamp = now.isoformat().replace("+00:00", "")
     boards = load("boards.json", [])
@@ -178,8 +193,12 @@ def main(argv):
     seen_urls = seen["urls"]
     SEEN_BOARDS.update(seen["boards"])
     results = []
+    if "--only-workday" in argv:  # Veer's Mac: only Workday needs a home connection; the rest is read from GitHub
+        boards = [b for b in boards if b["ats"] == "workday"]
+    if "--skip-workday" in argv:
+        boards = [b for b in boards if b["ats"] != "workday"]
     other = [b for b in boards if b["ats"] != "workday"]
-    with cf.ThreadPoolExecutor(12) as pool:
+    with cf.ThreadPoolExecutor(6) as pool:  # 6 at a time: ~1,300 boards over a few minutes, spread over 5 services
         for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), other):
             results.append((seed["board"], rows, err))
     # Workday boards one at a time, the ones tried longest ago first, so a board that keeps answering 429 goes to the back
@@ -188,6 +207,10 @@ def main(argv):
         seen["busy"] = {b: 2 for b, v in status.items() if v.startswith("error busy")}
     tried, streak = seen.setdefault("last_try", {}), seen["busy"]
     wd = sorted((b for b in boards if b["ats"] == "workday"), key=lambda b: tried.get(b["board"]) or seen.get("last_read", {}).get(b["board"], ""))
+    last_wd = seen.get("workday_pass", "")
+    if wd_every and last_wd and last_wd > (now - datetime.timedelta(minutes=wd_every)).isoformat().replace("+00:00", ""):
+        print(f"Workday boards: last pass {last_wd}, next one due after {wd_every} minutes")
+        wd = []
     busy = all_busy = wd_ok = 0
     for seed in wd:
         if busy >= WD_GIVE_UP or all_busy >= WD_MAX_BUSY:
@@ -207,6 +230,8 @@ def main(argv):
         if not err:
             seen.setdefault("last_read", {})[seed["board"]] = stamp
         results.append((seed["board"], rows, err))
+    if wd_ok:
+        seen["workday_pass"] = stamp  # a pass refused outright (429s) does not count, so another reader may try
     found = []
     for board, rows, err in results:
         status[board] = f"error {err}" if err else f"ok {len(rows)}"
