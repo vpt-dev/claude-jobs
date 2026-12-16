@@ -1,11 +1,14 @@
 {
  "adobe.wd5/external_experienced": "error busy 429 (left for the next run)",
  "boeing.wd1/EXTERNAL_CAREERS": "error busy 429 (left for the next run)",
+ "cadence.wd1/External_Careers": "error busy 429 (left for the next run)",
+ "cadence.wd1/Univ_Careers": "error busy 429 (left for the next run)",
  "cisco.wd5/Cisco_Careers": "ok 10",
  "db.wd3/DBWebsite": "error busy 429 (left for the next run)",
  "dbs.wd3/DBS_Careers": "error busy 429 (left for the next run)",
  "dbs.wd3/External": "error busy 429 (left for the next run)",
  "expedia.wd108/search": "ok 0",
+ "hitachi.wd1/hitachi": "error busy 429 (left for the next run)",
  "hp.wd5/ExternalCareerSite": "ok 7",
  "hpe.wd5/ACJobSite": "error busy 429 (left for the next run)",
  "hpe.wd5/Jobsathpe": "error busy 429 (left for the next run)",
@@ -22,10 +25,14 @@
  "pwc.wd3/Global_Campus_Careers": "error busy 429 (left for the next run)",
  "pwc.wd3/Global_Experienced_Careers": "error busy 429 (left for the next run)",
  "pwc.wd3/US_Entry_Level_Careers": "error busy 429 (left for the next run)",
+ "qualcomm.wd12/External": "ok 0",
+ "qualcomm.wd5/External": "error busy 429 (left for the next run)",
  "rakuten.wd1/External": "error HTTPError 404 HTTP Error 404: Not Found",
  "rakuten.wd1/RakutenAmericas": "error busy 429 (left for the next run)",
  "target.wd5/targetcareers": "ok 1",
  "tencent.wd1/Tencent_Careers": "ok 28",
  "tmobile.wd1/External": "error busy 429 (left for the next run)",
- "vanguard.wd5/vanguard_external": "error busy 429 (left for the next run)"
+ "vanguard.wd5/vanguard_external": "error busy 429 (left for the next run)",
+ "visa.wd5/Visa": "error busy 429 (left for the next run)",
+ "visa.wd5/Visa_Early_Careers": "error busy 429 (left for the next run)"
 }

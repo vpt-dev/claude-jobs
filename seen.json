@@ -9,15 +9,19 @@
   "nasdaq.wd1/Global_External_Site": "2026-12-12",
   "nvidia.wd5/NVIDIAExternalCareerSite": "2026-12-10",
   "pg.wd5/1000": "2026-12-11",
+  "qualcomm.wd12/External": "2026-12-16",
   "target.wd5/targetcareers": "2026-12-11",
   "tencent.wd1/Tencent_Careers": "2026-12-11"
  },
  "busy": {
   "adobe.wd5/external_experienced": 3,
   "boeing.wd1/EXTERNAL_CAREERS": 3,
+  "cadence.wd1/External_Careers": 1,
+  "cadence.wd1/Univ_Careers": 1,
   "db.wd3/DBWebsite": 1,
   "dbs.wd3/DBS_Careers": 1,
   "dbs.wd3/External": 1,
+  "hitachi.wd1/hitachi": 1,
   "hpe.wd5/ACJobSite": 3,
   "hpe.wd5/Jobsathpe": 3,
   "ing.wd3/ICSGBLCOR": 1,
@@ -27,9 +31,12 @@
   "pwc.wd3/Global_Campus_Careers": 3,
   "pwc.wd3/Global_Experienced_Careers": 3,
   "pwc.wd3/US_Entry_Level_Careers": 1,
+  "qualcomm.wd5/External": 1,
   "rakuten.wd1/RakutenAmericas": 1,
   "tmobile.wd1/External": 1,
-  "vanguard.wd5/vanguard_external": 1
+  "vanguard.wd5/vanguard_external": 1,
+  "visa.wd5/Visa": 1,
+  "visa.wd5/Visa_Early_Careers": 1
  },
  "last_read": {
   "cisco.wd5/Cisco_Careers": "2026-12-11T08:00:50",
@@ -40,15 +47,19 @@
   "nasdaq.wd1/Global_External_Site": "2026-12-12T16:02:40",
   "nvidia.wd5/NVIDIAExternalCareerSite": "2026-12-10T01:26:46",
   "pg.wd5/1000": "2026-12-11T08:00:50",
+  "qualcomm.wd12/External": "2026-12-16T17:56:09",
   "target.wd5/targetcareers": "2026-12-11T08:00:50",
   "tencent.wd1/Tencent_Careers": "2026-12-11T08:00:50"
  },
  "last_try": {
   "adobe.wd5/external_experienced": "2026-12-16T17:39:17",
   "boeing.wd1/EXTERNAL_CAREERS": "2026-12-16T17:39:17",
+  "cadence.wd1/External_Careers": "2026-12-16T17:56:09",
+  "cadence.wd1/Univ_Careers": "2026-12-16T17:56:09",
   "db.wd3/DBWebsite": "2026-12-16T17:49:53",
   "dbs.wd3/DBS_Careers": "2026-12-16T17:52:13",
   "dbs.wd3/External": "2026-12-16T17:52:13",
+  "hitachi.wd1/hitachi": "2026-12-16T17:56:09",
   "hpe.wd5/ACJobSite": "2026-12-16T17:39:17",
   "hpe.wd5/Jobsathpe": "2026-12-16T17:39:17",
   "ing.wd3/ICSGBLCOR": "2026-12-16T17:52:13",
@@ -58,10 +69,14 @@
   "pwc.wd3/Global_Campus_Careers": "2026-12-16T17:39:17",
   "pwc.wd3/Global_Experienced_Careers": "2026-12-16T17:39:17",
   "pwc.wd3/US_Entry_Level_Careers": "2026-12-16T17:39:17",
+  "qualcomm.wd12/External": "2026-12-16T17:56:09",
+  "qualcomm.wd5/External": "2026-12-16T17:56:09",
   "rakuten.wd1/External": "2026-12-16T17:52:13",
   "rakuten.wd1/RakutenAmericas": "2026-12-16T17:52:13",
   "tmobile.wd1/External": "2026-12-16T17:49:53",
-  "vanguard.wd5/vanguard_external": "2026-12-16T17:49:53"
+  "vanguard.wd5/vanguard_external": "2026-12-16T17:49:53",
+  "visa.wd5/Visa": "2026-12-16T17:56:09",
+  "visa.wd5/Visa_Early_Careers": "2026-12-16T17:56:09"
  },
  "urls": {
   "https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/Bangalore-India/ASIC-Engineer---Spring-Internship-hiring_2032859-1": "2026-12-11",
