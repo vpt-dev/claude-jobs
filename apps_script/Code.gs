@@ -34,6 +34,11 @@ function doPost(e) {
   try { req = JSON.parse(e.postData.contents); } catch (err) { return out({ok: false, error: 'bad_request'}); }
   if (PASSPHRASE === 'change-me' || PASSPHRASE.length < 8) return out({ok: false, error: 'not_set_up'});
   if (!req || req.pass !== PASSPHRASE) { Utilities.sleep(1500); return out({ok: false, error: 'wrong_passphrase'}); }
+  // Phone alerts for the home-screen app live in Push.gs.
+  if (/^push-/.test(String(req.op || ''))) {
+    if (typeof pushOp !== 'function') return out({ok: false, error: 'no_push'});
+    try { return out(pushOp(req)); } catch (err) { return out({ok: false, error: 'server', detail: String(err).slice(0, 200)}); }
+  }
   const lock = LockService.getScriptLock();
   try { lock.waitLock(20000); } catch (err) { return out({ok: false, error: 'busy'}); }
   try { return out(sync(req)); }
