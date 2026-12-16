@@ -30,6 +30,19 @@ https://claude-jobs.pages.dev (Cloudflare Pages serves the `site/` folder on eve
 rules. Workday answers GitHub's runners with 429 after a few boards, so each run reads the boards read longest ago
 first and leaves the rest for the next run.
 
+## The iPhone app
+
+The site installs as an app: open https://claude-jobs.pages.dev in Safari, press Share, then **Add to Home Screen**.
+Opened from the home screen it runs full screen with a bottom tab bar and pull to refresh (`site/app.js`, `site/app.css`),
+keeps the last copy for use with no signal (`site/sw.js`), and can show **phone alerts** for new ★ company picks and
+application updates. Alerts are Web Push sent by `apps_script/Push.gs` in the Claude Jobs sheet every 15 minutes: no Apple
+developer account, no server and no GitHub secrets. The signing key is made on the phone and kept in the script's
+properties; `tests/test_push.js` checks the encryption and signing against Node's crypto.
+
+The home-screen app keeps its own storage, separate from Safari, so connect the sheet once inside the app
+(Tracker > Sync between your devices), then Tracker > Phone alerts > Turn on alerts. The sheet needs `Push.gs` added
+next to `Code.gs` and the web app redeployed as a new version (Deploy > Manage deployments > edit > New version).
+
 ## The rules the code keeps
 
 - **One vacancy, one row.** `identity.py` keys a vacancy by its requisition on the employer's system. The same title in
@@ -54,6 +67,8 @@ first and leaves the rest for the next run.
 | `data/sources.json` | The usual number of listings per source, for spotting a source that has broken. |
 | `data/manual.json` | Roles added by hand. |
 | `apps_script/Code.gs` | The Google Sheet backend for the tracker. Deployed by hand; holds no secrets in this repo. |
+| `apps_script/Push.gs` | Phone alerts for the home-screen app (Web Push from the sheet). |
+| `site/app.js`, `site/app.css`, `site/sw.js`, `site/manifest.webmanifest`, `site/icons/` | The home-screen app layer; `pipeline/assemble.py` leaves them as they are. |
 | `fallback/` | The no-Claude job feed: `feed.py` (hourly via `job-feed.yml`, published on the `job-feed` branch), `rules.json`, the sheet scripts `JobFeed.gs` (Job Feed tab) and `Inbox.gs` (alert emails, Updates tab, daily digest) and `RUNBOOK.md`. |
 
 ## Tests
