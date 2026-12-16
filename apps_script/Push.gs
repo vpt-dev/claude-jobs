@@ -194,42 +194,44 @@ function wpUnB64u(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); whil
 function wpHkdf(salt, ikm, info, len) { const prk = WP_IO.hmac(salt, ikm); return WP_IO.hmac(prk, info.concat([1])).slice(0, len); }
 
 /* P-256 */
+// Apps Script's parser rejects BigInt literals such as 0n, so the small constants are made here.
+const WP_0 = BigInt(0), WP_1 = BigInt(1), WP_2 = BigInt(2), WP_3 = BigInt(3), WP_4 = BigInt(4), WP_8 = BigInt(8), WP_120 = BigInt(120), WP_127 = BigInt(127);
 const WP_P = BigInt('0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff');
 const WP_N = BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551');
 const WP_B = BigInt('0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b');
 const WP_G = [BigInt('0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296'), BigInt('0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5')];
-function wpMod(a, m) { a %= m; return a < 0n ? a + m : a; }
-function wpInv(a, m) { let r0 = wpMod(a, m), r1 = m, s0 = 1n, s1 = 0n; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return wpMod(s0, m); }
+function wpMod(a, m) { a %= m; return a < WP_0 ? a + m : a; }
+function wpInv(a, m) { let r0 = wpMod(a, m), r1 = m, s0 = WP_1, s1 = WP_0; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return wpMod(s0, m); }
 // Jacobian coordinates; a = -3.
 function wpDbl(P) {
   const [X, Y, Z] = P, p = WP_P;
-  if (!Y || !Z) return [0n, 1n, 0n];
-  const d = wpMod(Y * Y, p), s = wpMod(4n * X * d, p), z2 = wpMod(Z * Z, p), m = wpMod(3n * (X - z2) * (X + z2), p);
-  const x3 = wpMod(m * m - 2n * s, p);
-  return [x3, wpMod(m * (s - x3) - 8n * d * d, p), wpMod(2n * Y * Z, p)];
+  if (!Y || !Z) return [WP_0, WP_1, WP_0];
+  const d = wpMod(Y * Y, p), s = wpMod(WP_4 * X * d, p), z2 = wpMod(Z * Z, p), m = wpMod(WP_3 * (X - z2) * (X + z2), p);
+  const x3 = wpMod(m * m - WP_2 * s, p);
+  return [x3, wpMod(m * (s - x3) - WP_8 * d * d, p), wpMod(WP_2 * Y * Z, p)];
 }
 function wpAdd(P, Q) {
   if (!P[2]) return Q; if (!Q[2]) return P;
   const p = WP_P, z1 = wpMod(P[2] * P[2], p), z2 = wpMod(Q[2] * Q[2], p);
   const u1 = wpMod(P[0] * z2, p), u2 = wpMod(Q[0] * z1, p), s1 = wpMod(P[1] * z2 * Q[2], p), s2 = wpMod(Q[1] * z1 * P[2], p);
-  if (u1 === u2) return s1 === s2 ? wpDbl(P) : [0n, 1n, 0n];
+  if (u1 === u2) return s1 === s2 ? wpDbl(P) : [WP_0, WP_1, WP_0];
   const h = wpMod(u2 - u1, p), r = wpMod(s2 - s1, p), h2 = wpMod(h * h, p), h3 = wpMod(h * h2, p), v = wpMod(u1 * h2, p);
-  const x3 = wpMod(r * r - h3 - 2n * v, p);
+  const x3 = wpMod(r * r - h3 - WP_2 * v, p);
   return [x3, wpMod(r * (v - x3) - s1 * h3, p), wpMod(h * P[2] * Q[2], p)];
 }
 function wpMul(k, A) {
-  let R = [0n, 1n, 0n], Q = [A[0], A[1], 1n];
-  for (let i = BigInt(k.toString(2).length) - 1n; i >= 0n; i--) { R = wpDbl(R); if ((k >> i) & 1n) R = wpAdd(R, Q); }
+  let R = [WP_0, WP_1, WP_0], Q = [A[0], A[1], WP_1];
+  for (let i = BigInt(k.toString(2).length) - WP_1; i >= WP_0; i--) { R = wpDbl(R); if ((k >> i) & WP_1) R = wpAdd(R, Q); }
   if (!R[2]) throw new Error('point at infinity');
   const zi = wpInv(R[2], WP_P), zi2 = wpMod(zi * zi, WP_P);
   return [wpMod(R[0] * zi2, WP_P), wpMod(R[1] * zi2 * zi, WP_P)];
 }
-function wpOnCurve(Pt) { const [x, y] = Pt, p = WP_P; return wpMod(y * y - (x * x * x - 3n * x + WP_B), p) === 0n; }
+function wpOnCurve(Pt) { const [x, y] = Pt, p = WP_P; return wpMod(y * y - (x * x * x - WP_3 * x + WP_B), p) === WP_0; }
 function wpNum(b) { return BigInt('0x' + (b.map(function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join('') || '0')); }
 function wpBytes(n, len) { let h = n.toString(16); while (h.length < len * 2) h = '0' + h; const o = []; for (let i = 0; i < len * 2; i += 2) o.push(parseInt(h.slice(i, i + 2), 16)); return o; }
 function wpPub(Pt) { return [4].concat(wpBytes(Pt[0], 32), wpBytes(Pt[1], 32)); }
 function wpPoint(b) { if (b.length !== 65 || b[0] !== 4) throw new Error('bad public key'); const Pt = [wpNum(b.slice(1, 33)), wpNum(b.slice(33))]; if (!wpOnCurve(Pt)) throw new Error('key not on curve'); return Pt; }
-function wpNewKey() { let d = 0n; while (d === 0n || d >= WP_N) d = wpNum(WP_IO.random(32)); return {d: d, pub: wpPub(wpMul(d, WP_G))}; }
+function wpNewKey() { let d = WP_0; while (d === WP_0 || d >= WP_N) d = wpNum(WP_IO.random(32)); return {d: d, pub: wpPub(wpMul(d, WP_G))}; }
 // ECDSA P-256 / SHA-256, r||s. The nonce is hedged: HMAC of the key and fresh randomness, so a weak random source alone cannot leak the key.
 function wpSign(dBytes, msg) {
   const d = wpNum(dBytes), e = wpNum(WP_IO.sha256(msg));
@@ -268,8 +270,8 @@ function wpAesBlock(w, inp) {
   return s;
 }
 function wpGmul(x, y) {
-  const R = BigInt('0xe1') << 120n; let z = 0n, v = y;
-  for (let i = 127n; i >= 0n; i--) { if ((x >> i) & 1n) z ^= v; v = (v & 1n) ? (v >> 1n) ^ R : v >> 1n; }
+  const R = BigInt('0xe1') << WP_120; let z = WP_0, v = y;
+  for (let i = WP_127; i >= WP_0; i--) { if ((x >> i) & WP_1) z ^= v; v = (v & WP_1) ? (v >> WP_1) ^ R : v >> WP_1; }
   return z;
 }
 function wpGcm(key, iv, pt) {
@@ -280,7 +282,7 @@ function wpGcm(key, iv, pt) {
     const ks = wpAesBlock(w, ctr(2 + i / 16));
     for (let j = i; j < Math.min(i + 16, pt.length); j++) ct.push(pt[j] ^ ks[j - i]);
   }
-  let g = 0n;
+  let g = WP_0;
   for (let i = 0; i < ct.length; i += 16) { const blk = ct.slice(i, i + 16); while (blk.length < 16) blk.push(0); g = wpGmul(g ^ wpNum(blk), H); }
   g = wpGmul(g ^ BigInt(ct.length * 8), H);
   const tag = wpBytes(g ^ wpNum(wpAesBlock(w, ctr(1))), 16);
