@@ -26,6 +26,7 @@ import socket
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import eligibility as E
@@ -36,14 +37,18 @@ TIMEOUT = 25
 PAUSE = 0.4       # seconds between requests to the same host
 STALE_DAYS = 14   # how long a failed board's last known rows are kept
 # Raise this when the filters or stored fields change, so the next automatic refresh re-crawls every board.
-CRAWL_VERSION = 3
+CRAWL_VERSION = 4
 
 INTERN = re.compile(r"\bintern(ship)?s?\b|co-?op\b|placement|summer (analyst|associate|engineer|developer|technolog\w*|student|program(me)?|scheme)|"
-                    r"year in industry|off[- ]?cycle|spring (week|insight)|insight (week|program(me)?|day)|thesis|stagiaire|\bstage (en|de|d')|"
+                    r"year in industry|off[- ]?cycle|spring (week|insight)|insight (week|program(me)?|day)|thesis|stagiaire|\bstage (en|de|d')|^stage\s*[-–:]|"
                     r"working student|werkstudent|vacation (scheme|placement|student)|"
                     r"\bstudents?\b(?! (success|services?|affairs|recruit\w*|loans?|advis\w*|support|experience|life|engagement|accounts?|financ\w*|housing|union|outcomes|records))", re.I)
 EARLY = re.compile(INTERN.pattern + r"|new grad|graduate|early career|entry[- ]level|university|campus|junior|\bjr\b|apprentice|trainee|"
-                   r"associate (software|engineer|product manager)|\bapm\b|\b20(26|27) (start|grad)", re.I)
+                   r"associate (software|engineer|product manager)|\bapm\b|\b20(26|27|28) (start|grad)|"
+                   # widened Dec 2026 (Veer: "absolutely anything technical", incl. AI PhD / ML roles):
+                   r"\bph\.?d\b|doctoral|post-?doc|\bresiden(cy|t)\b|\bfellow(ship)?s?\b|rotation(al)? program|"
+                   r"analyst (program(me)?|development|class)|\b20(27|28) (analyst|associate)|"
+                   r"\b(engineer|developer|analyst|scientist|researcher|programmer|technologist)\s*,?\s*(I|1)\b(?!\s*[-/]\s*(II|2))", re.I)
 # Seniority words. Not applied to explicit internship titles: "Product Manager Intern" and
 # "Software Engineer Intern - 4 months" are internships.
 SENIOR = re.compile(r"\bsenior\b|\bsr\.?\b|\bstaff\b|principal|director|(?<!product )(?<!program )(?<!project )\bmanager\b|\blead\b|head of|\bvp\b|"
@@ -52,7 +57,9 @@ TECH = re.compile(r"software|engineer|developer|data|machine learning|\bml\b|\ba
                   r"firmware|fpga|security|cyber|devops|\bsre\b|product (manager|management|owner|analyst|design)|actuar|\bit\b|information technology|"
                   r"technolog|technical|\bqa\b|quality assurance|\btest(ing|er)?\b|\bux\b|\bui\b|cloud|network|systems?\b|infrastructure|\bweb\b|mobile|"
                   r"digital|comput|programm|automation|robot|analytics|business intelligence|platform|solutions (engineer|architect)|electronic|electrical|"
-                  r"embedded|semiconductor|mathemat|physics|informati(cs|que)|logiciel|d[ée]veloppeu|donn[ée]es", re.I)
+                  r"embedded|semiconductor|mathemat|physics|informati(cs|que)|logiciel|d[ée]veloppeu|donn[ée]es|"
+                  r"algorithm|operations research|econometric|bioinformatic|computational|\bnlp\b|vision|\bllm|genai|deep learning|"
+                  r"silicon|\bbi\b|model(l)?ing|speech|simulation|geospatial|\bgis\b|\basic\b|\brtl\b|verification|photonic|quantum|aerospace|avionics|mechatronic|risk model", re.I)
 
 
 def wanted(title):
@@ -60,6 +67,26 @@ def wanted(title):
     if not EARLY.search(title) or not TECH.search(title):
         return False
     return bool(INTERN.search(title)) or not SENIOR.search(title)
+
+
+def field(title):
+    """The field of a role, as the site shows it: Quant, "Data, AI & Stats", Hardware, Product, Software or Other."""
+    t = " " + title.lower() + " "
+    if re.search(r"quant(?!um)|trader|trading|algo(rithm)? dev|strats?\b|actuar", t):
+        return "Quant"
+    if re.search(r"machine learning|\bml\b|\bai\b|data scien|data analy|data engineer|analytics|statistic|research scientist|deep learning|\bnlp\b|computer vision|applied scien|\bllm|biostat|\bdata\b|genai|artificial intel", t):
+        return "Data, AI & Stats"
+    if re.search(r"hardware|fpga|asic|embedded|firmware|electrical|rtl|silicon|\bvlsi|circuit|analog|verification engineer|\bpcb|semiconductor|mechanical|robotics hardware|photonic|\brf\b", t):
+        return "Hardware"
+    if re.search(r"product manage|program manage|\bapm\b|\btpm\b|product owner|product analyst|project manage", t):
+        return "Product"
+    if re.search(r"software|developer|engineer|programm|full.?stack|front.?end|back.?end|\bweb\b|mobile|\bios\b|android|devops|\bsre\b|cloud|platform|"
+                 r"security|cyber|\bqa\b|\btest|infrastructure|systems?\b|\bit\b|technolog|technical|\bswe\b|\bsde\b|comput|automation|network|digital|"
+                 r"d[ée]veloppeu|logiciel", t):
+        return "Software"
+    if re.search(r"analyst|business intelligence|econom|\brisk\b|consult|operations research|research", t):
+        return "Analyst"  # analyst and research roles outside software and data (added Dec 2026)
+    return "Other"  # not guessed: a title that names no field is left unclassified
 
 
 def get(url, body=None, tries=3):
@@ -192,7 +219,7 @@ def workable(s):
     return out
 
 
-WD_TERMS = ("intern", "internship", "co-op", "graduate", "student", "placement", "early career")
+WD_TERMS = ("intern", "internship", "co-op", "graduate", "new grad", "student", "placement", "early career", "phd")
 
 
 def _days_ago(s):
@@ -227,7 +254,218 @@ def workday(s):
     return out
 
 
-FETCH = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "smartrecruiters": smartrecruiters, "workable": workable, "workday": workday}
+# ---- hiring systems added Dec 2026 (read by watch.py from GitHub; see data/watch/README.md) ----
+# Large employers on these systems are searched with a few early-career words instead of being read in full.
+SEARCH_TERMS = ("intern", "internship", "co-op", "graduate", "student", "phd")
+SEARCH_PAGES = 2
+
+
+def get_html(url, body=None, headers=None):
+    """Fetch a page as text (for systems that have no JSON feed)."""
+    h = {"User-Agent": UA, "Accept": "text/html,application/xhtml+xml"}
+    h.update(headers or {})
+    req = urllib.request.Request(url, data=body, headers=h)
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def _q(s):
+    return urllib.parse.quote(s, safe="")
+
+
+def oracle(s):
+    """Oracle Recruiting Cloud (JPMorgan, Texas Instruments, BNY, Honeywell...). board = "host/siteNumber"."""
+    host, site = s["board"].split("/", 1)
+    out, seen = [], set()
+    for term in SEARCH_TERMS:
+        for page in range(SEARCH_PAGES):
+            d = get(f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
+                    f"&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={site},limit=50,offset={50 * page},"
+                    f"keyword=%22{_q(term)}%22,sortBy=POSTING_DATES_DESC")
+            items = (d.get("items") or [{}])[0]
+            reqs = items.get("requisitionList") or []
+            for j in reqs:
+                jid = str(j.get("Id") or "")
+                if not jid or jid in seen:
+                    continue
+                seen.add(jid)
+                locs = [j.get("PrimaryLocation") or ""] + [x.get("Name") or "" for x in j.get("secondaryLocations") or []]
+                hints = ["iso:" + c for c in [j.get("PrimaryLocationCountry")] + [x.get("CountryCode") for x in j.get("secondaryLocations") or []] if c]
+                out.append(job(s, j.get("Title", ""), locs, f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{jid}",
+                               j.get("PostedDate") or "", hints=hints))
+            if len(reqs) < 50:
+                break
+            time.sleep(PAUSE)
+    return out
+
+
+def jibe(s):
+    """Career sites built on iCIMS Jibe (careers.garmin.com, jobs.keysight.com, careers.rivian.com...). board = host."""
+    out, seen = [], set()
+    for term in SEARCH_TERMS:
+        for page in range(1, SEARCH_PAGES + 1):
+            d = get(f"https://{s['board']}/api/jobs?keywords={_q(term)}&page={page}&limit=100&sortBy=posted_date&descending=true&internal=false")
+            jobs = d.get("jobs") or []
+            for w in jobs:
+                j = w.get("data") or w
+                slug = str(j.get("slug") or j.get("req_id") or "")
+                if not slug or slug in seen:
+                    continue
+                seen.add(slug)
+                locs = [j.get("full_location") or j.get("location_name") or ", ".join(x for x in [j.get("city"), j.get("state")] if x)]
+                hints = ["iso:" + j["country_code"]] if j.get("country_code") else [j.get("country")]
+                out.append(job(s, j.get("title", ""), locs, f"https://{s['board']}/jobs/{slug}?lang=en-us", (j.get("posted_date") or "")[:10], hints=hints))
+            if len(jobs) < 100:
+                break
+            time.sleep(PAUSE)
+    return out
+
+
+def eightfold(s):
+    """Eightfold career sites (Microsoft, Qualcomm, Lockheed Martin...). board = "host" or "host|domain"."""
+    host, _, domain = s["board"].partition("|")
+    if not domain:
+        t = host.split(".")[0] if host.endswith("eightfold.ai") else host.split(".")[-2]
+        domain = t + ".com"
+    out, seen = [], set()
+    for term in SEARCH_TERMS:
+        for start in range(0, 10 * SEARCH_PAGES * 3, 10):
+            try:
+                d = get(f"https://{host}/api/apply/v2/jobs?domain={domain}&query={_q(term)}&start={start}&num=10&sort_by=timestamp")
+                pos = d.get("positions") or []
+            except urllib.error.HTTPError as e:
+                if e.code not in (403, 404):
+                    raise
+                d = get(f"https://{host}/api/pcsx/search?domain={domain}&query={_q(term)}&start={start}&sort_by=timestamp")
+                pos = (d.get("data") or d).get("positions") or []
+            for j in pos:
+                jid = str(j.get("id") or "")
+                if not jid or jid in seen:
+                    continue
+                seen.add(jid)
+                locs = j.get("locations") or j.get("standardizedLocations") or [j.get("location") or ""]
+                ts = j.get("t_create") or j.get("postedTs")
+                posted = time.strftime("%Y-%m-%d", time.gmtime(ts)) if isinstance(ts, (int, float)) and ts > 0 else ""
+                url = j.get("canonicalPositionUrl") or j.get("positionUrl") or f"/careers/job/{jid}"
+                if url.startswith("/"):
+                    url = f"https://{host}{url}"
+                out.append(job(s, j.get("name", ""), locs, url, posted))
+            if len(pos) < 10:
+                break
+            time.sleep(PAUSE)
+    return out
+
+
+def bamboohr(s):
+    """BambooHR (small and mid-size firms). board = the company's bamboohr.com subdomain."""
+    d = get(f"https://{s['board']}.bamboohr.com/careers/list")
+    out = []
+    for j in d.get("result") or []:
+        loc = j.get("atsLocation") or j.get("location") or {}
+        locs = [", ".join(x for x in [loc.get("city"), loc.get("state") or loc.get("province")] if x)]
+        out.append(job(s, j.get("jobOpeningName", ""), locs, f"https://{s['board']}.bamboohr.com/careers/{j.get('id')}",
+                       hints=[loc.get("country")]))
+    return out
+
+
+def ukg(s):
+    """UKG Pro / UltiPro recruiting. board = "host/TENANT/board-id"."""
+    host, tenant, bid = s["board"].split("/", 2)
+    base = f"https://{host}/{tenant}/JobBoard/{bid}"
+    out, seen = [], set()
+    for term in SEARCH_TERMS[:4]:
+        d = get(f"{base}/JobBoard/LoadSearchResults", {"opportunitySearch": {"Top": 100, "Skip": 0, "QueryString": term, "Filters": [],
+                "OrderBy": [{"Value": "postedDateDesc", "PropertyName": "PostedDate", "Ascending": False}]}})
+        for j in d.get("opportunities") or []:
+            jid = j.get("Id")
+            if not jid or jid in seen:
+                continue
+            seen.add(jid)
+            locs, hints = [], []
+            for l in j.get("Locations") or []:
+                a = l.get("Address") or {}
+                locs.append(", ".join(x for x in [a.get("City"), (a.get("State") or {}).get("Code")] if x) or l.get("LocalizedDescription") or "")
+                if (a.get("Country") or {}).get("Code"):
+                    hints.append("iso:" + a["Country"]["Code"])
+            out.append(job(s, j.get("Title", ""), locs, f"{base}/OpportunityDetail?opportunityId={jid}", (j.get("PostedDate") or "")[:10], hints=hints))
+        time.sleep(PAUSE)
+    return out
+
+
+def rippling(s):
+    """Rippling ATS. board = the company's slug on ats.rippling.com."""
+    d = get(f"https://api.rippling.com/platform/api/ats/v1/board/{s['board']}/jobs")
+    out = []
+    for j in d if isinstance(d, list) else d.get("items") or d.get("jobs") or []:
+        wl = j.get("workLocation") or {}
+        locs = [wl.get("label") or ""] + [x.get("name") or "" for x in j.get("locations") or [] if isinstance(x, dict)]
+        url = j.get("url") or f"https://ats.rippling.com/{s['board']}/jobs/{j.get('uuid') or j.get('id')}"
+        out.append(job(s, j.get("name") or j.get("title", ""), locs, url))
+    return out
+
+
+_SF_ROW = re.compile(r'<a[^>]+href="(/job/[^"]+)"[^>]*class="jobTitle-link[^"]*"[^>]*>(.*?)</a>(.*?)(?=<a[^>]+class="jobTitle-link|</table>|$)', re.S)
+
+
+def successfactors(s):
+    """SAP SuccessFactors career sites (L3Harris, Skyworks, Celestica, Capgemini...). board = host. HTML search pages."""
+    out, seen = [], set()
+    for term in SEARCH_TERMS:
+        for page in range(SEARCH_PAGES):
+            h = get_html(f"https://{s['board']}/search/?q={_q(term)}&sortColumn=referencedate&sortDirection=desc&startrow={25 * page}")
+            rows = _SF_ROW.findall(h)
+            for path, title, rest in rows:
+                if path in seen:
+                    continue
+                seen.add(path)
+                loc = re.search(r'class="jobLocation"[^>]*>(.*?)</span>', rest, re.S)
+                date = re.search(r'class="jobDate"[^>]*>(.*?)</span>', rest, re.S)
+                posted = ""
+                if date:
+                    try:
+                        posted = datetime.datetime.strptime(text(date.group(1)), "%b %d, %Y").date().isoformat()
+                    except ValueError:
+                        pass
+                out.append(job(s, text(title), [text(loc.group(1)) if loc else ""], f"https://{s['board']}{path}", posted))
+            if len(rows) < 25:
+                break
+            time.sleep(PAUSE)
+    return out
+
+
+_ICIMS_LINK = re.compile(r'href="(https?://[^"]+?/jobs/(\d+)/[^"/?]+/job)[^"]*"', re.I)
+
+
+def icims(s):
+    """Classic iCIMS career sites (careers-xxx.icims.com: General Dynamics, SIG, Peraton...). board = host. HTML."""
+    out, seen = [], set()
+    for term in SEARCH_TERMS:
+        for page in range(SEARCH_PAGES):
+            h = get_html(f"https://{s['board']}/jobs/search?ss=1&searchKeyword={_q(term)}&in_iframe=1&pr={page}")
+            links = list(_ICIMS_LINK.finditer(h))
+            fresh = 0
+            for n, m in enumerate(links):
+                url, jid = m.group(1), m.group(2)
+                if jid in seen:
+                    continue
+                seen.add(jid)
+                fresh += 1
+                chunk = h[m.end(): links[n + 1].start() if n + 1 < len(links) else m.end() + 3000]
+                tm = re.search(r"<h3[^>]*>(.*?)</h3>", chunk, re.S) or re.search(r'title="\d+ - ([^"]+)"', h[m.start(): m.end() + 400])
+                title = text(tm.group(1)) if tm else text(url.rsplit("/", 2)[-2].replace("-", " "))
+                lm = re.search(r"\b(US|CA|UK|GB)-([A-Z]{2})?-?([A-Za-z .'-]{2,40})", text(chunk))
+                locs = [lm.group(0)] if lm else []
+                hints = ["iso:" + ("GB" if lm.group(1) == "UK" else lm.group(1))] if lm else []
+                out.append(job(s, title, locs, url, hints=hints))
+            if not fresh or len(links) < 20:
+                break
+            time.sleep(PAUSE)
+    return out
+
+
+FETCH = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "smartrecruiters": smartrecruiters, "workable": workable, "workday": workday,
+         "oracle": oracle, "jibe": jibe, "eightfold": eightfold, "bamboohr": bamboohr, "ukg": ukg, "rippling": rippling,
+         "successfactors": successfactors, "icims": icims}
 
 
 def countries(locs, hints=()):

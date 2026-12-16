@@ -27,21 +27,7 @@ LINKS = stored("links.json", {})
 PARSED = collections.Counter()  # listings read from each source, before any merging
 
 
-def classify(title):
-    t = " " + title.lower() + " "
-    if re.search(r"quant|trader|trading|algo(rithm)? dev|strats?\b|actuar", t):
-        return "Quant"
-    if re.search(r"machine learning|\bml\b|\bai\b|data scien|data analy|data engineer|analytics|statistic|research scientist|deep learning|\bnlp\b|computer vision|applied scien|\bllm|biostat|\bdata\b|genai|artificial intel", t):
-        return "Data, AI & Stats"
-    if re.search(r"hardware|fpga|asic|embedded|firmware|electrical|rtl|silicon|\bvlsi|circuit|analog|verification engineer|\bpcb|semiconductor|mechanical|robotics hardware|photonic|\brf\b", t):
-        return "Hardware"
-    if re.search(r"product manage|program manage|\bapm\b|\btpm\b|product owner|product analyst|project manage", t):
-        return "Product"
-    if re.search(r"software|developer|engineer|programm|full.?stack|front.?end|back.?end|\bweb\b|mobile|\bios\b|android|devops|\bsre\b|cloud|platform|"
-                 r"security|cyber|\bqa\b|\btest|infrastructure|systems?\b|\bit\b|technolog|technical|\bswe\b|\bsde\b|comput|automation|network|digital|"
-                 r"d[ée]veloppeu|logiciel", t):
-        return "Software"
-    return "Other"  # not guessed: a title that names no field is left unclassified
+from crawl import field as classify  # noqa: E402  (one list of fields, shared with the career-site watcher)
 
 
 SIMPLIFY_CAT = {"Software": "Software", "Software Engineering": "Software", "AI/ML/Data": "Data, AI & Stats",
@@ -506,6 +492,19 @@ for _fn in ("ats_jobs.json", "reed_jobs.json"):
             x.get("type") or "Internship", (x.get("posted") or "")[:10] or None, salary=pay_from(x.get("pay")),
             default_country="UK" if reed else "??", evidence=ev, deadline=x.get("deadline") or "",
             countries=(x.get("countries") or ["??"]) if "quality" in x and not reed else None)
+
+# ---- career sites read every 15-30 minutes by watch.py (watch-data branch new.json; added Dec 2026) ----
+# Mostly the same employers as the crawl above, plus hiring systems the crawl does not read (Oracle, iCIMS, Eightfold,
+# SuccessFactors, UKG, BambooHR, Rippling). Every technical field is kept; the apply side keeps its own rules.
+if os.path.exists(f"{RAW}/watch_new.json"):
+    try:
+        _watch = json.load(open(f"{RAW}/watch_new.json"))
+    except ValueError:
+        _watch = []
+    for x in _watch if isinstance(_watch, list) else []:
+        add("career-site watcher", x.get("company_name", ""), x.get("title", ""), x.get("locations") or [], x.get("url", ""),
+            x.get("type") or "Internship", (x.get("posted") or x.get("first_seen") or "")[:10] or None, cat=x.get("category"),
+            default_country="??")
 
 # ---- collected by hand from employer career sites ----
 import os

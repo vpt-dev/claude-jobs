@@ -1,0 +1,79 @@
+# Readers for the hiring systems added in Dec 2026 (Oracle, Jibe, Eightfold, BambooHR, UKG, Rippling, SuccessFactors, iCIMS),
+# checked against saved reply shapes, plus the widened "anything technical" title filter. Run through tests/run.py.
+import crawl
+
+for t in ["Research Scientist Intern (PhD)", "Quantitative Researcher - PhD Graduate", "AI Residency Program 2027", "Software Engineer I",
+          "Postdoctoral Researcher, Machine Learning", "2027 Technology Analyst Program", "Machine Learning Fellow", "Analyst I, Data Engineering"]:
+    check(crawl.wanted(t), "crawl (widened): keeps " + t)
+for t in ["Software Engineer II", "Senior Software Engineer I", "Marketing Fellow", "Senior Fellow, Strategy"]:
+    check(not crawl.wanted(t), "crawl (widened): drops " + t)
+for t, f in [("Quant Trader Intern", "Quant"), ("Quantum Computing Intern", "Software"), ("Business Analyst Intern", "Analyst"),
+             ("Machine Learning Engineer Intern", "Data, AI & Stats"), ("FPGA Engineer Intern", "Hardware"), ("Software Engineer Intern", "Software")]:
+    check(crawl.field(t) == f, f"crawl: field of {t}", crawl.field(t))
+
+_real_get, _real_html, _real_pause = crawl.get, crawl.get_html, crawl.PAUSE
+crawl.PAUSE = 0
+REPLIES = {}
+
+
+def _fake_get(url, body=None, tries=3):
+    for k, v in REPLIES.items():
+        if k in url:
+            return v(url, body) if callable(v) else v
+    return {}
+
+
+crawl.get = _fake_get
+crawl.get_html = lambda url, body=None, headers=None: _fake_get(url) or ""
+try:
+    REPLIES = {"recruitingCEJobRequisitions": lambda u, b: {"items": [{"TotalJobsCount": 2, "requisitionList": [
+        {"Id": "210813440", "Title": "2027 Software Engineer Program - Summer Intern", "PostedDate": "2026-12-01",
+         "PrimaryLocation": "London, United Kingdom", "PrimaryLocationCountry": "GB", "secondaryLocations": []},
+        {"Id": "210813441", "Title": "Quantitative Research Summer Associate", "PostedDate": "2026-12-02",
+         "PrimaryLocation": "New York, NY, United States", "PrimaryLocationCountry": "US", "secondaryLocations": [{"Name": "Toronto, ON, Canada", "CountryCode": "CA"}]}]}]}}
+    rows = crawl.oracle({"company": "JPMorgan", "ats": "oracle", "board": "jpmc.fa.oraclecloud.com/CX_1001"})
+    check(len(rows) == 2 and rows[0]["url"] == "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210813440",
+          "oracle: rows and links", str(rows[:1]))
+    check(crawl.countries(rows[1]["locations"], rows[1]["hints"]) in (["US", "CA"], ["CA", "US"]), "oracle: countries from codes", str(rows[1]))
+
+    REPLIES = {"/api/jobs": {"totalCount": 1, "jobs": [{"data": {"slug": "22576", "title": "Software Engineer Intern - Summer 2027",
+               "full_location": "Olathe, KS, United States", "country_code": "US", "posted_date": "2026-12-03T00:00:00+0000"}}]}}
+    rows = crawl.jibe({"company": "Garmin", "ats": "jibe", "board": "careers.garmin.com"})
+    check(len(rows) == 1 and rows[0]["url"] == "https://careers.garmin.com/jobs/22576?lang=en-us" and rows[0]["posted"] == "2026-12-03", "jibe: rows", str(rows))
+
+    REPLIES = {"/api/apply/v2/jobs": {"count": 1, "positions": [{"id": 446722706002, "name": "Machine Learning Engineering Intern",
+               "locations": ["San Diego, California, United States"], "t_create": 1765000000, "canonicalPositionUrl": "https://careers.qualcomm.com/careers/job/446722706002"}]}}
+    rows = crawl.eightfold({"company": "Qualcomm", "ats": "eightfold", "board": "qualcomm.eightfold.ai"})
+    check(len(rows) == 1 and rows[0]["url"].endswith("/446722706002") and rows[0]["posted"].startswith("2025"), "eightfold: rows", str(rows))
+
+    REPLIES = {"bamboohr.com/careers/list": {"result": [{"id": "681", "jobOpeningName": "Data Analyst Co-op",
+               "atsLocation": {"city": "Toronto", "province": "Ontario", "country": "Canada"}}]}}
+    rows = crawl.bamboohr({"company": "Kawartha", "ats": "bamboohr", "board": "kawartha"})
+    check(rows[0]["url"] == "https://kawartha.bamboohr.com/careers/681" and crawl.countries(rows[0]["locations"], rows[0]["hints"]) == ["CA"], "bamboohr: rows", str(rows))
+
+    REPLIES = {"LoadSearchResults": {"totalCount": 1, "opportunities": [{"Id": "abc-1", "Title": "Engineering Intern", "PostedDate": "2026-12-04T10:00:00Z",
+               "Locations": [{"Address": {"City": "Spokane", "State": {"Code": "WA"}, "Country": {"Code": "USA"}}}]}]}}
+    rows = crawl.ukg({"company": "Avista", "ats": "ukg", "board": "recruiting2.ultipro.com/DEN1011DCEC/2615a3dd"})
+    check(rows and rows[0]["url"] == "https://recruiting2.ultipro.com/DEN1011DCEC/JobBoard/2615a3dd/OpportunityDetail?opportunityId=abc-1"
+          and crawl.countries(rows[0]["locations"], rows[0]["hints"]) == ["US"], "ukg: rows", str(rows))
+
+    REPLIES = {"api.rippling.com": [{"uuid": "u1", "name": "Robotics Software Intern", "url": "https://ats.rippling.com/4ag/jobs/u1", "workLocation": {"label": "Ottawa, ON, Canada"}}]}
+    rows = crawl.rippling({"company": "4AG Robotics", "ats": "rippling", "board": "4ag"})
+    check(rows and rows[0]["url"] == "https://ats.rippling.com/4ag/jobs/u1", "rippling: rows", str(rows))
+
+    SF = ('<table><tr class="data-row"><td><span><a href="/job/Salt-Lake-City-Associate-Software-Engineer-UT-84116/1458805500/" class="jobTitle-link">'
+          'Associate, Software Engineer</a></span></td><td><span class="jobLocation">Salt Lake City, UT, US, 84116</span></td>'
+          '<td><span class="jobDate">Dec 1, 2026</span></td></tr></table>')
+    REPLIES = {"/search/?q=": SF}
+    rows = crawl.successfactors({"company": "L3Harris", "ats": "successfactors", "board": "jobs.l3harris.com"})
+    check(len(rows) == 1 and rows[0]["title"] == "Associate, Software Engineer" and rows[0]["posted"] == "2026-12-01"
+          and rows[0]["url"] == "https://jobs.l3harris.com/job/Salt-Lake-City-Associate-Software-Engineer-UT-84116/1458805500/", "successfactors: rows", str(rows))
+
+    IC = ('<div class="row"><a href="https://careers-gdms.icims.com/jobs/90612/software-engineer-intern/job?in_iframe=1" class="iCIMS_Anchor" title="90612 - Software Engineer Intern">'
+          '<h3>Software Engineer Intern</h3></a><div class="col-xs-6 header left"><span>US-AZ-Scottsdale</span></div></div>')
+    REPLIES = {"/jobs/search": IC}
+    rows = crawl.icims({"company": "General Dynamics Mission Systems", "ats": "icims", "board": "careers-gdms.icims.com"})
+    check(len(rows) == 1 and rows[0]["title"] == "Software Engineer Intern" and crawl.countries(rows[0]["locations"], rows[0]["hints"]) == ["US"],
+          "icims: rows", str(rows))
+finally:
+    crawl.get, crawl.get_html, crawl.PAUSE = _real_get, _real_html, _real_pause
