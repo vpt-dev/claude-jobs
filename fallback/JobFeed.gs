@@ -79,13 +79,7 @@ function setupJobFeed() {
   refreshJobFeed();
 
   // Slicers: the filter buttons along the top. Click one, tick what to show.
-  sh.getSlicers().forEach(function (s) { s.remove(); });
-  const range = jfDataRange(sh);
-  JF.SLICERS.forEach(function (pair, i) {
-    const s = sh.insertSlicer(range, 1, 1, 8 + i * 158, 4);
-    s.setTitle(pair[0]);
-    s.setColumnFilterCriteria(jfCol(pair[0]), pair[1] ? SpreadsheetApp.newFilterCriteria().setHiddenValues([pair[1]]).build() : null);
-  });
+  jfSlicers(sh, jfDataRange(sh), true);
 
   ss.setActiveSheet(sh);
   // Inbox.gs (alert emails, company updates, daily digest) sets the hourly refresh up together with its own.
@@ -93,6 +87,23 @@ function setupJobFeed() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'refreshJobFeed') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('refreshJobFeed').timeBased().everyHours(1).create();
   Logger.log('Job Feed is set up and refreshes every hour.');
+}
+
+// Puts the slicers on `range`. Slicers on one sheet must all cover the same rows, so moving them one at a time
+// fails ("Two slicers can either have zero or all common rows"): remove them all and add them back, keeping
+// whatever each one was filtering unless `fresh` (setup) asks for the defaults.
+function jfSlicers(sh, range, fresh) {
+  const old = sh.getSlicers(), want = range.getA1Notation();
+  if (!fresh && old.length === JF.SLICERS.length && old.every(function (s) { return s.getRange().getA1Notation() === want; })) return;
+  const kept = {};
+  old.forEach(function (s) { if (!fresh) kept[s.getTitle()] = s.getFilterCriteria(); s.remove(); });
+  JF.SLICERS.forEach(function (pair, i) {
+    const s = sh.insertSlicer(range, 1, 1, 8 + i * 158, 4);
+    s.setTitle(pair[0]);
+    const c = pair[0] in kept ? kept[pair[0]] :
+      (pair[1] ? SpreadsheetApp.newFilterCriteria().setHiddenValues([pair[1]]).build() : null);
+    s.setColumnFilterCriteria(jfCol(pair[0]), c);
+  });
 }
 
 function jfDataRange(sh) {
@@ -184,7 +195,7 @@ function refreshJobFeed() {
   if (extra > 0) sh.getRange(h + table.length + 1, iApplied + 1, extra, 1).removeCheckboxes();
 
   const range = jfDataRange(sh);
-  sh.getSlicers().forEach(function (s) { s.setRange(range); });
+  jfSlicers(sh, range, false);
   sh.getRange(1, n + 1).setValue('Updated ' + Utilities.formatDate(new Date(), ss.getSpreadsheetTimeZone(), 'd MMM HH:mm') +
     ' · ' + feed.rows + ' roles, ' + feed.picks + ' companies · feed built ' + feed.generated);
   return table.length;
