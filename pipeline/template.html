@@ -339,7 +339,8 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     </div>
     <div class="card">
       <h2>Applications</h2>
-      <p>Set a status on any role from the Board and it appears here. Notes and dates save as you leave each field, and each change is written to the Applications tab of your Google Sheet. The site is the master copy, so edit here, not in the sheet.</p>
+      <p id="ro-note" class="sync" hidden><b>View only for now.</b> Statuses come from your Google Sheet; to change one, tell Claude.</p>
+      <p id="rw-note">Set a status on any role from the Board and it appears here. Notes and dates save as you leave each field, and each change is written to the Applications tab of your Google Sheet. The site is the master copy, so edit here, not in the sheet.</p>
       <div class="tools">
         <button class="btn" id="push" type="button" hidden>Update Google Sheet now</button>
         <a class="btn ghost" id="sheetlink" href="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit" target="_blank" rel="noopener" style="text-decoration:none">Open the sheet</a>
@@ -414,6 +415,9 @@ const FX = {USD:1, GBP:1.27, CAD:0.73}, SYM = {USD:'$', GBP:'£', CAD:'C$'};
 /* What each posting says about who can apply: window.ELIG[id] = [state, how well read, reason, sentence, checked, kind, closing date, rolling, could not open,
    taken down, application system, login]. window.PICKS: each company's one role to apply to (pipeline/apply.py). */
 const EL = window.ELIG || {}, EI = window.ELIG_INFO || {}, HEALTH = window.HEALTH || null, PICK = new Set(window.PICKS || []);
+// Read-only (Veer, 16 Dec 2026): the page only shows listings and statuses; changes are made by asking Claude,
+// which writes the sheet. Set to false to bring back the status menus, employer-check menus, notes, dates and Done buttons.
+const READ_ONLY = true;
 const STATUS = ['Saved','Applied','Online test','Interview','Offer','Rejected','Not interested'];
 const DONE = new Set(['Applied','Online test','Interview','Offer','Rejected','Not interested']);
 const BYID = new Map();
@@ -493,7 +497,7 @@ function filtered(){
   else if(st.sort==='co') out.sort((a,b)=>a[0].localeCompare(b[0]));
   return out;
 }
-const statusSelect = (id, cur) => `<select data-app="${id}" aria-label="Application status" class="${cur?'on':''}"><option value="">Track this role…</option>${STATUS.map(s=>`<option${s===cur?' selected':''}>${s}</option>`).join('')}</select>`;
+const statusSelect = (id, cur) => READ_ONLY ? (cur ? `<span class="tag">${esc(cur)}</span>` : '') : `<select data-app="${id}" aria-label="Application status" class="${cur?'on':''}"><option value="">Track this role…</option>${STATUS.map(s=>`<option${s===cur?' selected':''}>${s}</option>`).join('')}</select>`;
 const DEGL = d => d===4?'PhD only':(d&2)?"Master's named":'';
 function payBox(r){
   const cur = r[C.cur] || 'USD', sym = SYM[cur] || '$', native = Math.round(r[C.annual] / (FX[cur] || 1) / 1000);
@@ -650,8 +654,8 @@ function paintUpdates(){
     return `<li class="${isDone(u) ? 'done' : ''}"><div class="up-h"><span class="sync">${esc(u.d)}</span><b>${esc(u.c || 'Unknown company')}</b><span class="up-s${u.a && !isDone(u) ? ' act' : ''}">${esc(u.s)}${u.a ? ' · needs action' : ''}</span></div>
       <div>${esc(u.sub)}</div>${u.g ? `<div class="up-g">${esc(u.g)}</div>` : ''}
       <div class="up-h">${/^https:\/\/mail\.google\.com\//.test(u.u) ? `<a href="${esc(u.u)}" target="_blank" rel="noopener">Open email</a>` : ''}
-        ${isDone(u) ? '' : `<button class="link" type="button" data-updone="${esc(u.id)}">Done</button>`}
-        ${t ? `<button class="link" type="button" data-upset="${esc(t.id)}" data-upto="${esc(t.want)}">Set “${esc(t.a.t)}” to ${esc(t.want)}</button>` : ''}</div></li>`; }).join('')
+        ${isDone(u) || READ_ONLY ? '' : `<button class="link" type="button" data-updone="${esc(u.id)}">Done</button>`}
+        ${t && !READ_ONLY ? `<button class="link" type="button" data-upset="${esc(t.id)}" data-upto="${esc(t.want)}">Set “${esc(t.a.t)}” to ${esc(t.want)}</button>` : ''}</div></li>`; }).join('')
     : '<li class="sync">Nothing left: every update is marked done.</li>';
   $('up-more').hidden = list.length <= up.shown;
 }
@@ -691,6 +695,7 @@ function paintSync(){
     : STANDALONE ? '<b>Saved on this device only.</b> ' + (ssoReady ? 'Sign in below to sync with your Google Sheet.' : 'Connect your Google Sheet below to sync between devices.')
     : '<b>Saved on this device only.</b> Account sync is not available in this view.') + (syncNote ? ' ' + (syncNote.indexOf('<button') > 0 ? syncNote : esc(syncNote)) : '');
   $('gscard').hidden = !(STANDALONE && !gs);
+  $('ro-note').hidden = !READ_ONLY; $('rw-note').hidden = READ_ONLY;
   $('gs-sso').hidden = !ssoReady; $('gs-manual').open = !ssoReady;
 }
 function settleVisit(){ if (settleVisit.done) return; settleVisit.done = true;
@@ -794,10 +799,11 @@ function paintTracker(){
   if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#apps') && /TEXTAREA|INPUT/.test(document.activeElement.tagName)) return; // don't redraw under the cursor
   $('apps').innerHTML = ids.length ? STATUS.filter(s=>by[s].length).map(s => `<h3>${s} (${by[s].length})</h3>` + by[s].sort((a,b)=>(store.apps[b].up||'').localeCompare(store.apps[a].up||'')).map(id => { const a = store.apps[id];
     return `<div class="app"><div><div class="co">${esc(a.c)}${BYID.has(id)?'':' · no longer listed'}</div><a class="ti" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.t)}</a><div class="meta"><span>${esc(a.l)}</span></div></div>
-      ${statusSelect(id, a.s)}<input type="date" data-date="${id}" value="${esc(a.ad||'')}" aria-label="Date applied">
+      ${READ_ONLY ? `<span class="tag">${esc(a.s)}</span>${a.ad ? `<span class="sync">Applied ${esc(a.ad)}</span>` : ''}${a.n ? `<p class="sync">${esc(a.n)}</p>` : ''}</div>` :
+      `${statusSelect(id, a.s)}<input type="date" data-date="${id}" value="${esc(a.ad||'')}" aria-label="Date applied">
       <textarea data-note="${id}" placeholder="Notes: recruiter, referral, test link, next step" aria-label="Notes">${esc(a.n||'')}</textarea>
-      <button class="link rm" type="button" data-rm="${id}">Stop tracking</button></div>`; }).join('')).join('')
-    : '<div class="empty">Nothing tracked yet. On the Board, use “Track this role…” on any listing.</div>';
+      <button class="link rm" type="button" data-rm="${id}">Stop tracking</button></div>`}`; }).join('')).join('')
+    : '<div class="empty">' + (READ_ONLY ? 'Nothing tracked yet.' : 'Nothing tracked yet. On the Board, use “Track this role…” on any listing.') + '</div>';
 }
 function table(sep){
   const q = v => { v = String(v == null ? '' : v).replace(/[\r\n\t]+/g,' '); return sep===',' ? '"'+v.replace(/"/g,'""')+'"' : v; };
@@ -986,7 +992,7 @@ function fyRow(r){
     ${j.quote ? `<blockquote class="quote">${esc(j.quote)}</blockquote>` : ''}
     <div class="src">${readLine(r, j.e)}</div>
     <div class="track">${statusSelect(r[C.id], a&&a.s)}
-      <select data-check="${r[C.id]}" aria-label="Your own check with the employer" class="${mine?'on':''}"><option value="">Checked with the employer?</option>${CHECKS.map(c=>`<option${mine&&mine.v===c?' selected':''}>${c}</option>`).join('')}</select></div>
+      ${READ_ONLY ? (mine ? `<span class="tag">${esc(mine.v)}</span>` : '') : `<select data-check="${r[C.id]}" aria-label="Your own check with the employer" class="${mine?'on':''}"><option value="">Checked with the employer?</option>${CHECKS.map(c=>`<option${mine&&mine.v===c?' selected':''}>${c}</option>`).join('')}</select>`}</div>
   </li>`;
 }
 const ATS_NAME = {greenhouse:'Greenhouse', ashby:'Ashby', lever:'Lever', smartrecruiters:'SmartRecruiters', workable:'Workable', bamboohr:'BambooHR', workday:'Workday',
