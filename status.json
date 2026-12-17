@@ -212,7 +212,7 @@
  "arcadion": "ok 0",
  "arcboatcompany": "ok 4",
  "arcesiumllc": "ok 3",
- "archera": "error busy 429 (service asked to slow down; left for the next pass)",
+ "archera": "ok 0",
  "architect": "ok 1",
  "arcinstitute": "ok 5",
  "arcteryx.com": "ok 1",
@@ -873,7 +873,7 @@
  "gocardless": "ok 0",
  "gofishdigital": "ok 1",
  "gofundme": "ok 7",
- "golf": "error busy 429 (service asked to slow down; left for the next pass)",
+ "golf": "ok 0",
  "goliathgroup": "ok 0",
  "gomaterials": "ok 0",
  "goodfire": "ok 1",
@@ -1332,7 +1332,7 @@
  "pathrobotics": "ok 1",
  "patreon": "ok 1",
  "pattern": "ok 1",
- "paypal.eightfold.ai|paypal.com": "error busy 429 (service asked to slow down; left for the next pass)",
+ "paypal.eightfold.ai|paypal.com": "ok 8",
  "paypal.wd1/jobs": "error busy 429 (left for the next run)",
  "pdtpartners": "ok 3",
  "pelico": "ok 0",
@@ -1888,5 +1888,5 @@
  "zscaler": "ok 0",
  "zus-health": "ok 0",
  "zyngacareers": "ok 2",
- "zyngaearlycareers": "error busy 429 (service asked to slow down; left for the next pass)"
+ "zyngaearlycareers": "ok 0"
 }
