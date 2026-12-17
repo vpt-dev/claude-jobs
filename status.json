@@ -175,7 +175,7 @@
  "amax-1": "ok 1",
  "ambral": "ok 0",
  "amca": "error HTTPError 404 HTTP Error 404: Not Found",
- "amd.wd1/External": "error HTTPError 422 HTTP Error 422: Unprocessable Entity",
+ "amd.wd1/External": "error busy 429 (left for the next run)",
  "amendconsulting": "ok 3",
  "americas-cookmedical.icims.com": "error HTTPError 504 HTTP Error 504: Gateway Time-out",
  "amii": "ok 0",
