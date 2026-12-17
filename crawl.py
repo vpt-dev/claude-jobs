@@ -404,7 +404,8 @@ def rippling(s):
     return out
 
 
-_SF_ROW = re.compile(r'<a[^>]+href="(/job/[^"]+)"[^>]*class="jobTitle-link[^"]*"[^>]*>(.*?)</a>(.*?)(?=<a[^>]+class="jobTitle-link|</table>|$)', re.S)
+# The title link's attributes come in either order (class before or after href) on different sites.
+_SF_ROW = re.compile(r'<a(?=[^>]*class="jobTitle-link)[^>]*href="(/job/[^"]+)"[^>]*>(.*?)</a>(.*?)(?=<a[^>]*class="jobTitle-link|</table>|$)', re.S)
 
 
 def successfactors(s):
