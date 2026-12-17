@@ -213,7 +213,7 @@ def main(argv):
     with cf.ThreadPoolExecutor(6) as pool:  # 6 at a time: ~1,300 boards over a few minutes, spread over 5 services
         for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), other):
             results.append((seed["board"], rows, err))
-            if seed["ats"] in SEARCHED and not err.startswith("busy"):
+            if seed["ats"] in SEARCHED and not err.startswith("busy"):  # a site that errors also waits an hour
                 last[seed["board"]] = stamp
     # Workday boards one at a time, the ones tried longest ago first, so a board that keeps answering 429 goes to the back
     # of the queue instead of blocking the rest (sorting by the last good read kept those few at the front of every run).
