@@ -2,9 +2,6 @@ name: Probe readers
 # Manual check of which hiring-system readers work from a GitHub runner (tools/probe_readers.py). Changes nothing.
 on:
   workflow_dispatch:
-  push:
-    branches: [watch-every-company]
-    paths: [tools/probe_readers.py, crawl.py, watch.py]
 jobs:
   probe:
     runs-on: ubuntu-latest

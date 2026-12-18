@@ -63,6 +63,9 @@ WD_HOSTS = 3        # Workday hosts read at the same time (one board at a time o
 # Hiring systems added Dec 2026 that are searched by keyword (crawl.SEARCH_TERMS): each board costs several requests.
 SEARCHED = {"oracle", "jibe", "eightfold", "ukg", "successfactors", "icims", "amazon", "apple", "google", "tiktok"}
 SEARCH_EVERY = 55  # minutes: about hourly, given the 15-minute passes
+# iCIMS and Jibe started refusing GitHub's runners (504s / timeouts from 17 Dec) after hourly keyword searches of
+# ~200 sites: read them every 3 hours instead.
+ATS_EVERY = {"icims": 180, "jibe": 180}
 # data/watch/wide_boards.json: ~11,000 smaller Greenhouse/Ashby/Lever/SmartRecruiters boards from open-jobs
 # (tools/wide_boards.py). Each is read about every WIDE_EVERY minutes, at most WIDE_PER_PASS per pass, longest-unread first.
 WIDE_EVERY = 180
@@ -298,7 +301,8 @@ def main(argv):
     # so the 15-minute passes stay short and polite; the one-request boards (Greenhouse, Lever...) are read every pass.
     last = seen.setdefault("last_read", {})
     due = (now - datetime.timedelta(minutes=SEARCH_EVERY)).isoformat().replace("+00:00", "")
-    other = [b for b in other if b["ats"] not in SEARCHED or last.get(b["board"], "") <= due]
+    slow_due = {a: (now - datetime.timedelta(minutes=m)).isoformat().replace("+00:00", "") for a, m in ATS_EVERY.items()}
+    other = [b for b in other if b["ats"] not in SEARCHED or last.get(b["board"], "") <= slow_due.get(b["ats"], due)]
     if "--only-workday" not in argv:
         have = {(b["ats"], b["board"].lower()) for b in boards if not b.get("slow")}
         wide_due = (now - datetime.timedelta(minutes=WIDE_EVERY)).isoformat().replace("+00:00", "")

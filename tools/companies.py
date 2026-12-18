@@ -314,6 +314,16 @@ def main(argv):
         w.writerows(rows)
     with open(os.path.join(out_dir, "discovered.json"), "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join(json.dumps(b, ensure_ascii=False) for b in discovered) + "\n]\n")
+    # Coverage: of the early-career roles seen in the last 30 days, how many are at companies whose own site is read.
+    month = (datetime.date.today() - datetime.timedelta(days=30)).isoformat()
+    recent = [r for r in rows if r["last_seen"] >= month]
+    gaps = [r for r in recent if not r["watch"].startswith("watched")]
+    cover = {"built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "companies": len(rows),
+             "companies_hiring_last_30_days": len(recent), "of_those_watched_directly": len(recent) - len(gaps),
+             "not_watched": [{"company": r["company"], "roles_seen": r["roles_seen"], "careers_site": r["careers_site"], "why": r["watch"]}
+                             for r in sorted(gaps, key=lambda r: -r["roles_seen"])[:200]]}
+    with open(os.path.join(out_dir, "coverage.json"), "w", encoding="utf-8") as f:
+        json.dump(cover, f, ensure_ascii=False, indent=1)
     by = collections.Counter(r["watch"].split(" (")[0] for r in rows)
     print(json.dumps({"companies": len(rows), "discovered_boards": len(discovered),
                       "discovered_by_ats": collections.Counter(b["ats"] for b in discovered), "watch": by}))
