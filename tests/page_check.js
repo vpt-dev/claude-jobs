@@ -25,7 +25,20 @@ ctx.window = ctx; ctx.window.matchMedia = () => ({matches: true});
 if (process.env.TRACKED) store['ecj-tracker-v1'] = process.env.TRACKED;
 vm.createContext(ctx);
 for (const f of ['data.js', 'elig.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, {filename: f});
-vm.runInContext(inline + '\n;globalThis.__t = {D, C, EL, store, filtered, st, render, paintTracker, rehome, BYID, up, paintUpdates, route};', ctx, {filename: 'index.html'});
+/* Applications to test "my status" with, made from the data itself: one on a listed role (by id), one whose role has left
+   the board but whose company still has roles, and one the sheet holds without a board id (matched by its link). */
+const J = ctx.JOBS || [], perCo = new Map();
+J.forEach(r => perCo.set(r[0], (perCo.get(r[0]) || 0) + 1));
+const key = n => String(n).toLowerCase().replace(/[^a-z0-9]/g, '');
+const pick = (ok) => J.find(r => perCo.get(r[0]) >= 3 && key(r[0]).length > 3 && /^https?:/.test(r[6]) && ok(r));
+const rId = pick(() => true), rCo = pick(r => key(r[0]) !== key(rId[0])), rLink = pick(r => key(r[0]) !== key(rId[0]) && key(r[0]) !== key(rCo[0]));
+if (!process.env.TRACKED && !process.env.NO_APPS && rId && rCo && rLink) {
+  store['ecj-tracker-v1'] = JSON.stringify({apps: {
+    [rId[18]]: {s: 'Online test', c: rId[0], t: rId[1], ty: rId[4], l: '', u: rId[6], up: '2026-12-10'},
+    'gone00000001': {s: 'Applied', c: rCo[0], t: 'A role that has since closed', ty: 'Internship', l: '', u: 'https://example.invalid/closed-role', up: '2026-12-01'}}});
+  store['ecj-extra-v1'] = JSON.stringify([{c: rLink[0], t: rLink[1], ty: rLink[4], l: '', s: 'Rejected', ad: '', up: '1 Dec 2026', n: '', u: rLink[6] + '/apply'}]);
+}
+vm.runInContext(inline + '\n;globalThis.__t = {D, C, EL, store, filtered, st, render, paintTracker, rehome, BYID, up, paintUpdates, route, myStatus, mineIndex};', ctx, {filename: 'index.html'});
 const t = ctx.__t, fails = [];
 const check = (ok, label, detail) => { if (!ok) fails.push(label + (detail ? ' -> ' + detail : '')); };
 const broken = h => (h.match(/[\s\S]{0,120}(undefined|NaN|\[object)[\s\S]{0,60}/) || [''])[0];
@@ -34,9 +47,38 @@ check(t.D.every(r => r.length >= 24), 'every row has the new columns');
 t.render();
 check(els['list'].innerHTML.length > 1000 && !/undefined|NaN|\[object/.test(els['list'].innerHTML), 'no broken values on the Board', broken(els['list'].innerHTML));
 check(/roles$/.test(els['count'].textContent), 'Board count is drawn', els['count'].textContent);
-// each sort and a few filters run without error
-for (const sort of ['new', 'pay', 'co']) { t.st.sort = sort; check(t.filtered().length > 0, 'sort ' + sort); }
-t.st.sort = 'new';
+check(/^[\d,]+ roles$/.test(els['count'].textContent), 'Board count is a plain number of roles', els['count'].textContent);
+check(!/id="stats"|id="saved"|id="sort"|id="pay"|id="bar"|id="visa"|id="deg"/.test(html), 'the number tiles, saved searches and extra filters are gone');
+check((els['list'].innerHTML.match(/<a class="ti" href="https?:/g) || []).length >= 50, 'every listing drawn carries its link');
+// the basic filters
+const total = t.D.length, order = t.filtered();
+check(order.length === total, 'no filter set shows every role');
+check(order.slice(0, 300).every((r, i) => i === 0 || (order[i - 1][7] || order[i - 1][19] || '') >= (r[7] || r[19] || '')), 'newest first');
+t.st.country = ['UK']; const uk = t.filtered().length; check(uk > 0 && uk < total, 'country filter', String(uk)); t.st.country = [];
+t.st.type = ['Internship']; const it = t.filtered().length; check(it > 0 && it < total, 'role type filter', String(it)); t.st.type = [];
+t.st.cat = ['Software']; const sw = t.filtered().length; check(sw > 0 && sw < total, 'field filter', String(sw)); t.st.cat = [];
+t.st.age = 7; const wk = t.filtered().length; check(wk < total, 'posted filter', String(wk)); t.st.age = 0;
+t.st.q = 'london'; const ldn = t.filtered().length; check(ldn > 0 && ldn < total, 'search finds a place', String(ldn)); t.st.q = '';
+// my status on each listing
+if (process.env.NO_APPS) {
+  check(t.myStatus(t.D[0]) === null && !/class="mine/.test(els['list'].innerHTML) && !els['st-note'].hidden, 'with no applications loaded, no status is shown and the note says why');
+} else if (!process.env.TRACKED && rId && rCo && rLink) {
+  t.mineIndex();
+  const sId = t.myStatus(rId), sLink = t.myStatus(rLink), others = t.D.filter(r => key(r[0]) === key(rCo[0])), free = t.D.find(r => ![rId, rCo, rLink].some(x => key(x[0]) === key(r[0])));
+  check(sId.own && sId.s === 'Online test', 'a tracked role shows its own status', JSON.stringify(sId));
+  check(sLink.own && sLink.s === 'Rejected', 'a sheet row with no board id is matched by its link', JSON.stringify(sLink));
+  check(others.length >= 3 && others.every(r => { const m = t.myStatus(r); return !m.own && m.s === 'Applied'; }), 'other roles at a company applied to say so');
+  check(free && t.myStatus(free).s === '' && !t.myStatus(free).own, 'a role at an untouched company is not applied');
+  check(els['st-note'].hidden, 'the sign-in note is hidden once applications are loaded');
+  t.st.mine = 'done'; const done = t.filtered(); t.st.mine = 'todo'; const todo = t.filtered(); t.st.mine = 'all';
+  check(done.length + todo.length === total && done.includes(rId) && done.includes(rLink) && others.every(r => done.includes(r)) && todo.includes(free), 'the status filter splits applied from not applied', done.length + ' + ' + todo.length);
+  t.st.q = rCo[0].toLowerCase(); t.render(); t.st.q = '';
+  check(/Applied to another role here/.test(els['list'].innerHTML), 'the company-level status is drawn');
+  t.render();
+  t.paintTracker();
+  check(els['apps'].innerHTML.includes('A role that has since closed') && /Rejected \(1\)/.test(els['apps'].innerHTML) && els['ntrack'].textContent == 3, 'the Tracker lists every application, with or without a board id', String(els['ntrack'].textContent));
+}
+console.log(`my status: ${process.env.NO_APPS ? 'no applications loaded' : 'checked with three test applications'}`);
 t.st.country = ['??']; const unk = t.filtered().length; t.st.country = [];
 console.log(`roles ${t.D.length} | board rows with country not stated: ${unk}`);
 // The page has only the Board and the Tracker; the For you, OA and Insights tabs were removed (18 Dec 2026).
