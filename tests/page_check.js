@@ -45,7 +45,7 @@ if (!process.env.TRACKED && !process.env.NO_APPS && rId && rCo && rLink) {
     'gone00000001': {s: 'Applied', c: rCo[0], t: 'A role that has since closed', ty: 'Internship', l: '', u: 'https://example.invalid/closed-role', up: '2026-12-01'}}});
   store['ecj-extra-v1'] = JSON.stringify([{c: rLink[0], t: rLink[1], ty: rLink[4], l: '', s: 'Rejected', ad: '', up: '1 Dec 2026', n: '', u: rLink[6] + '/apply'}]);
 }
-vm.runInContext(inline + '\n;globalThis.__t = {D, ALL, stampOf, ageLabel, asDay, statusDay, BUILT, C, EL, store, filtered, st, render, paintTracker, rehome, BYID, up, paintUpdates, route, myStatus, mineIndex, AGES, HAS_HOUR, FX, sankey, bucketOf};', ctx, {filename: 'index.html'});
+vm.runInContext(inline + '\n;globalThis.__t = {D, ALL, stampOf, ageLabel, asDay, statusDay, CITY, cityParts, cityLabel, N_REMOTE, calDays, paintCal, calTip, BUILT, C, EL, store, filtered, st, render, paintTracker, rehome, BYID, up, paintUpdates, route, myStatus, mineIndex, AGES, HAS_HOUR, FX, sankey, bucketOf};', ctx, {filename: 'index.html'});
 const t = ctx.__t, fails = [];
 const check = (ok, label, detail) => { if (!ok) fails.push(label + (detail ? ' -> ' + detail : '')); };
 const broken = h => (h.match(/[\s\S]{0,120}(undefined|NaN|\[object)[\s\S]{0,60}/) || [''])[0];
@@ -94,6 +94,49 @@ check(hr.every(r => t.stampOf(r) && Date.now() - t.stampOf(r) <= 36e5) && (!t.D.
 const dayOnly = Object.assign(t.ALL[60].slice(), {25: '', 19: '2026-11-05'});
 check(/added \d{1,2} \w{3}( \d{4})?,? \d\d:\d\d$/.test(t.ageLabel(rNew)) && /added 5 Nov( 2026)?$/.test(t.ageLabel(dayOnly)) && !/\d\d:\d\d/.test(t.ageLabel(dayOnly)), 'a listing says the date and time it was added', t.ageLabel(rNew) + ' | ' + t.ageLabel(dayOnly));
 check(!/class="tag new"/.test(els['list'].innerHTML) && !/undefined|Invalid/.test(t.ageLabel(Object.assign(t.ALL[60].slice(), {25: '', 19: '', 7: ''}))), 'the "New" tag is gone and a role with no dates still reads cleanly');
+// the city filter: each location boils down to a town, filed under its country; Remote is one more choice beside the towns
+const town = l => t.cityParts(l).find(Boolean) || '';
+check(town('Hybrid - New York, NY') === 'new york' && town('US, CA, Santa Clara') === 'santa clara' && town('United States, Washington, Redmond') === 'redmond' && town('Greater London, United Kingdom') === 'london'
+  && town('🇨🇦 Toronto, Ontario, Canada') === 'toronto' && town('Washington, D.C.') === 'washington, dc' && town('Remote in USA') === '' && town('United Kingdom') === '' && town('4 locationsNew York, NY') === 'new york',
+  'a location in any wording gives its town', ['Hybrid - New York, NY', 'US, CA, Santa Clara', 'Washington, D.C.', 'Remote in USA'].map(town).join(' | '));
+{
+  const lon = t.CITY.get('london|UK'), tor = t.CITY.get('toronto|CA'), ny = t.CITY.get('new york|US');
+  check(lon && tor && ny && lon.n > 50 && tor.n > 50 && ny.n > 50 && t.cityLabel(lon) === 'London' && t.cityLabel(ny) === 'New York', 'London, Toronto and New York are towns on the board', JSON.stringify([lon, tor, ny]));
+  check(/data-k="city" data-v="remote"/.test(els['f-city'].innerHTML) && /data-v="london\|UK"/.test(els['f-city'].innerHTML) && /<optgroup label="United Kingdom">/.test(els['city-more'].innerHTML) && !broken(els['f-city'].innerHTML + els['city-more'].innerHTML),
+    'the city filter offers Remote, the biggest towns and a list of the rest', broken(els['f-city'].innerHTML + els['city-more'].innerHTML));
+  const total = t.filtered().length;
+  t.st.city = ['london|UK']; const inLon = t.filtered();
+  check(lon && inLon.length === lon.n && inLon.length < total && inLon.every(r => /london|canary wharf|ldn/i.test(r[2].join(' '))), 'picking London lists the London roles only', inLon.length + ' of ' + total);
+  t.st.city = ['remote']; const rem = t.filtered();
+  check(rem.length === t.N_REMOTE && rem.length > 0 && rem.every(r => /remote|home[- ]based|work from home|virtual|t[ée]l[ée]travail/i.test(r[2].join(' '))), 'picking Remote lists the remote roles only', String(rem.length));
+  t.st.city = ['london|UK', 'remote']; const both = t.filtered().length;
+  check(both >= Math.max(inLon.length, rem.length) && both <= inLon.length + rem.length, 'London and Remote together list either', String(both));
+  t.st.city = [];
+  const other = [...t.CITY.values()].find(o => o.n >= 2 && !els['f-city'].innerHTML.includes('data-v="' + o.k + '"'));
+  (handlers['city-more:change'] || []).forEach(fn => fn({target: {value: other.k}}));
+  check(t.st.city.length === 1 && t.st.city[0] === other.k && els['f-city'].innerHTML.includes('data-v="' + other.k + '"') && t.filtered().length === other.n, 'a town chosen from the list is added to the filter and gets a chip', other.k);
+  (handlers['reset:click'] || []).forEach(fn => fn({}));
+  check(t.st.city.length === 0 && t.filtered().length === total, 'Clear all filters clears the city filter');
+  check(/<aside[\s\S]*id="f-city"[\s\S]*<\/aside>/.test(html) && html.indexOf('id="cal"') > html.indexOf('</aside>') && html.indexOf('id="cal"') < html.indexOf('<main>'), 'the city filter is in the sidebar and the calendar is its own block beside the list');
+}
+// the calendar: applications counted on the day applied, rejections and offers on the day the status was set
+if (process.env.NO_APPS) check(els['cal'].hidden === true, 'no calendar without applications');
+else if (!process.env.TRACKED) {
+  const cd = t.calDays();
+  check(cd.n === 3 && cd.undated === 2 && JSON.stringify(cd.d) === '{"2026-12-01":{"wait":1,"no":1,"yes":0}}', 'the calendar counts each application on its day', JSON.stringify(cd));
+  t.paintCal();
+  for (let i = 0; i < 60 && !/December 2026/.test(els['cal-m'].textContent); i++) (handlers['cal-prev:click'] || []).forEach(fn => fn({}));
+  const g = els['cal-grid'].innerHTML;
+  check(els['cal'].hidden === false && /December 2026/.test(els['cal-m'].textContent) && (g.match(/class="wd"/g) || []).length === 7 && (g.match(/class="cd[ "]/g) || []).length === 31 && (g.match(/<span><\/span>/g) || []).length === 1,
+    'the calendar draws December 2026 from a Tuesday', els['cal-m'].textContent);
+  check(/data-d="2026-12-01" aria-label="1 Dec: 1 applied, 1 rejected, 0 accepted"><span>1<\/span><span class="dots"><i class="b-wait"><\/i><i class="b-no"><\/i><\/span>/.test(g) && /data-d="2026-12-02" aria-label="2 Dec: nothing"/.test(g) && !broken(g),
+    'a day with activity is marked and named', (g.match(/.{0,40}2026-12-01.{0,160}/) || [''])[0] + broken(g));
+  check(els['cal-sum'].textContent === 'This month: 1 applied, 1 rejected, 0 accepted.' && /^2 applications have no applied date/.test(els['cal-note'].textContent) && els['cal-note'].hidden === false, 'the month is summed and applications with no applied date are owned up to', els['cal-sum'].textContent + ' ' + els['cal-note'].textContent);
+  t.calTip({dataset: {d: '2026-12-01'}, offsetLeft: 0, offsetTop: 0, offsetWidth: 30, offsetHeight: 30});
+  const tip = els['cal-tip'].innerHTML;
+  check(els['cal-tip'].hidden === false && /Tue,? 1 Dec/.test(tip) && /Applied<span>1<\/span>/.test(tip) && /Rejected<span>1<\/span>/.test(tip) && /Accepted<span>0<\/span>/.test(tip), 'the popup for a day gives the three counts', tip);
+  t.calTip(null); check(els['cal-tip'].hidden === true, 'the popup goes away');
+}
 check(t.asDay('2026-12-16') === '2026-12-16' && t.asDay('2026-12-16T09:00:00.000Z') === '2026-12-16' && t.asDay('1 Dec 2026') === '2026-12-01' && t.asDay('30 Nov 2026') === '2026-11-30' && t.asDay('46357') === '2026-12-01' && t.asDay('') === '' && t.asDay('soon') === '' && t.asDay('2026-13-40') === '', 'sheet dates in every form the sheet holds are read', [t.asDay('46357'), t.asDay('1 Dec 2026')].join(' '));
 check(/^30 Nov/.test(t.statusDay({s: 'Applied', ad: '', up: '30 Nov 2026'})) && /^2 Dec/.test(t.statusDay({s: 'Applied', ad: '2026-12-02', up: '2026-12-16'})) && /^16 Dec/.test(t.statusDay({s: 'Rejected', ad: '2026-12-02', up: '2026-12-16'})) && t.statusDay({s: 'Applied'}) === '', 'an application waiting shows the day applied, any other status the day it changed');
 check(/<script src="fresh\/data\.js"><\/script>\s*<script>window\.JOBS \|\| document\.write\('<script src="data\.js"><\\\/script>'\);<\/script>/.test(html), 'the page asks for the 30-minute copy first and falls back to the one published with the site');
