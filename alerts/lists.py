@@ -47,6 +47,8 @@ JSON_LISTS = [
     ("ats-watch", "vpt-dev/claude-jobs/watch-data/new.json"),
     # Job posts in Veer's Discord server, read by his own bot every 15 minutes (discord_feed.py).
     ("discord", "vpt-dev/claude-jobs/discord-data/discord.json"),
+    # New internships on InternDock (interndock.com), read hourly by interndock.py in GitHub Actions.
+    ("interndock", "vpt-dev/claude-jobs/interndock-data/interndock.json"),
 ]
 MD_LISTS = [
     ("speedy-swe-us", "speedyapply/2027-SWE-College-Jobs/main/README.md"),

@@ -148,3 +148,16 @@ with open(_os.path.join(_d, "log.tsv"), "w", encoding="utf-8") as _f:
 check("javelinglobalcommodities" in _feed.logged_companies(_d), "feed: skipped/later companies count as logged")
 check("javelinglobalcommodities" not in _feed.applied_companies(_d), "feed: applied_companies still means applied")
 _shutil.rmtree(_d)
+
+# InternDock: sitemap ids, slug titles and the JobPosting on a page.
+import interndock as _idk  # noqa: E402
+_u = "https://www.interndock.com/internships/amgen/software-engineer-intern-summer-2027-00027295-28d1-455c-a3d9-46ffbcac1237"
+check(_idk.page_id(_u) == "00027295-28d1-455c-a3d9-46ffbcac1237" and _idk.slug_title(_u) == ("amgen", "software engineer intern summer 2027"),
+      "interndock: id and slug title", str(_idk.slug_title(_u)))
+_page = ('<script type="application/ld+json">{"@type":"Organization","name":"Intern Dock"}</script>'
+         '<script type="application/ld+json">{"@type":"JobPosting","title":"Software Engineer Intern (Summer 2027)",'
+         '"datePosted":"2026-12-17T00:00:00+00:00","hiringOrganization":{"name":"Amgen"},"employmentType":"INTERN",'
+         '"jobLocation":{"@type":"Place","address":{"addressCountry":"US","addressLocality":"Thousand Oaks","addressRegion":"California"}}}</script>')
+_l = _idk.listing(_u, _idk.job_posting(_page))
+check(_l["company_name"] == "Amgen" and _l["locations"] == ["Thousand Oaks, California, US"] and _l["date_posted"] > 0
+      and _l["id"].startswith("interndock:"), "interndock: JobPosting becomes a listing", str(_l))
