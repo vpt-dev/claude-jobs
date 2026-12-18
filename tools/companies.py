@@ -183,7 +183,7 @@ class Directory:
         c = self.co.get(k)
         if c is None:
             c = self.co[k] = {"names": collections.Counter(), "countries": collections.Counter(), "boards": collections.Counter(),
-                              "sites": collections.Counter(), "sources": set(), "roles": 0, "roles_2027": 0, "last_seen": ""}
+                              "sites": collections.Counter(), "sources": set(), "roles": 0, "roles_2027": 0, "last_seen": "", "tech_now": 0}
         c["names"][name.strip()] += 1
         return c
 
@@ -225,7 +225,7 @@ def ts_date(v):
         return str(v or "")[:10]
 
 
-def build(offline=None):
+def build(offline=None, census=None):
     d = Directory()
     for name, label in (("simplify_intern.json", "simplify-intern"), ("simplify_newgrad.json", "simplify-newgrad")):
         for r in fetch(name, offline) or []:
@@ -248,6 +248,19 @@ def build(offline=None):
         d.board(b["company"], b["ats"], b["board"], "watch")
         watched[(b["ats"], b["board"].lower())] = "every 15-30 min"
     wide = {(b["ats"], b["board"].lower()) for b in load_json(os.path.join(ROOT, "data", "watch", "wide_boards.json"), [])}
+    # The census (tools/census.py) read every known board, including the ones Common Crawl found: a company with at least
+    # one tech or analyst role in the UK, US or Canada right now (any level) belongs on the list even if no list we read
+    # has shown one of its roles yet.
+    month = (datetime.date.today() - datetime.timedelta(days=30)).isoformat()
+    for v in (census or {}).values():
+        cc = [c for c in WANTED if (v.get("tech_cc") or {}).get(c)]
+        if not cc or (v.get("error") and v.get("last_tech", "") < month):
+            continue
+        c = d.get(v["company"])
+        if c is None:
+            continue
+        d.board(v["company"], v["ats"], v["board"], "census", cc)
+        c["tech_now"] += sum(v["tech_cc"].get(x, 0) for x in WANTED)
     alerts = load_json(os.path.join(ROOT, "data", "companies", "alerts.json"), {})
     alert_keys = {key(k): v for k, v in alerts.get("companies", {}).items()}
     return d, watched, wide, alert_keys
@@ -257,7 +270,8 @@ def main(argv):
     out_dir = argv[argv.index("--state") + 1] if "--state" in argv else os.path.join(ROOT, "data", "companies")
     offline = argv[argv.index("--offline") + 1] if "--offline" in argv else None
     os.makedirs(out_dir, exist_ok=True)
-    d, watched, wide, alert_keys = build(offline)
+    census = load_json(os.path.join(out_dir, "census.json"), {}) if "--state" in argv else {}
+    d, watched, wide, alert_keys = build(offline, census)
     rows, discovered = [], []
     have = set(watched) | wide
     for k, c in d.co.items():
@@ -277,7 +291,7 @@ def main(argv):
             if bl in [x.lower() for _, x in all_boards]:
                 continue
             all_boards.append((ats, board))
-            if ats in READABLE and (ats, board.lower()) not in have and c["roles"]:
+            if ats in READABLE and (ats, board.lower()) not in have and (c["roles"] or c["tech_now"]):
                 have.add((ats, board.lower()))
                 discovered.append({"company": name, "ats": ats, "board": board, "roles_seen": c["roles"], "countries": countries,
                                    "recent": c["last_seen"] >= RECENT})
@@ -294,13 +308,13 @@ def main(argv):
         site = c["sites"].most_common(1)[0][0] if c["sites"] else ""
         alert = alert_keys.get(k)
         rows.append({
-            "company": name, "countries": "/".join(countries), "roles_seen": c["roles"], "roles_2027_28": c["roles_2027"],
+            "company": name, "countries": "/".join(countries), "roles_seen": c["roles"], "tech_roles_now": c["tech_now"], "roles_2027_28": c["roles_2027"],
             "last_seen": c["last_seen"], "careers_site": site, "ats": ats,
             "boards": "; ".join(f"{a}:{b}" for a, b in all_boards[:6]), "watch": watch_state,
             "site_alerts": ALERTS.get(ats, "unknown") if ats else "unknown",
             "veer_signed_up": alert or "no", "sources": ", ".join(sorted(c["sources"]))[:200],
         })
-    rows.sort(key=lambda r: (-r["roles_2027_28"], -r["roles_seen"], r["company"].lower()))
+    rows.sort(key=lambda r: (-r["roles_2027_28"], -r["roles_seen"], -r["tech_roles_now"], r["company"].lower()))
     for b in load_json(os.path.join(ROOT, "data", "companies", "extra_boards.json"), []):
         if b["ats"] in READABLE and (b["ats"], b["board"].lower()) not in have:
             have.add((b["ats"], b["board"].lower()))

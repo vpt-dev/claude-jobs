@@ -216,3 +216,15 @@ try:
     check([x["url"] for x in _r] == ["https://lifeattiktok.com/search/9"], "crawl: tiktok reader keeps UK/US/CA", str(_r))
 finally:
     _crawl.get, _crawl._text, _crawl.PAUSE = _ob
+
+# tools/cc_boards.py + tools/census.py: boards found on the open web, counted for tech roles in the UK, US and Canada.
+import cc_boards as _cc  # noqa: E402
+import census as _cen  # noqa: E402
+check(_cc.board("https://boards.greenhouse.io/stripe/jobs/1", "greenhouse") == ("greenhouse", "stripe"), "cc_boards: greenhouse link")
+check(_cc.board("https://acme.bamboohr.com/careers/12", "bamboohr") == ("bamboohr", "acme")
+      and _cc.board("https://www.bamboohr.com/x", "bamboohr") is None, "cc_boards: bamboohr subdomain")
+check(_cc.board("https://ats.rippling.com/en-GB/acme/jobs/1", "rippling") == ("rippling", "acme"), "cc_boards: rippling slug")
+check(_cc.name("workday", "nvidia.wd5/NVIDIAExternalCareerSite") == "Nvidia", "cc_boards: name from tenant")
+_n = _cen.count([{"title": "Software Engineer", "locations": ["London, UK"]}, {"title": "Barista", "locations": ["Toronto, ON"]},
+                 {"title": "Data Analyst", "locations": ["Austin, TX"]}, {"title": "ML Engineer", "locations": ["Berlin, Germany"]}])
+check(_n[0] == 4 and _n[1] == 3 and _n[2] == {"UK": 1, "US": 1}, "census: counts tech roles by country", str(_n))
