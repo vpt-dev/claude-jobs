@@ -26,10 +26,14 @@ for c in cases:
     check(good, "eligibility: " + c["name"], f"-> {r['state']}/{r['kind']}: {r['reason']}")
 print(f"eligibility cases: {len(cases)}")
 
-for extra in ("test_text.py", "test_identity.py", "test_places.py", "test_crawl.py", "test_ats_more.py", "test_build.py", "test_alerts.py", "test_fallback.py", "test_apply.py", "test_scout.py", "test_jobd.py"):
+for extra in ("test_text.py", "test_identity.py", "test_places.py", "test_crawl.py", "test_ats_more.py", "test_build.py", "test_alerts.py", "test_fallback.py", "test_apply.py", "test_scout.py", "test_seen.py"):
     path = os.path.join(ROOT, "tests", extra)
     if os.path.exists(path):
         ns = {"check": check, "ROOT": ROOT}
         exec(compile(open(path).read(), path, "exec"), ns)
+# jobd (the local engine) keeps its checks on their own line so new tests above never conflict with it.
+_jobd = os.path.join(ROOT, "tests", "test_jobd.py")
+if os.path.exists(_jobd):
+    exec(compile(open(_jobd).read(), _jobd, "exec"), {"check": check, "ROOT": ROOT})
 print("ALL PASSED" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)

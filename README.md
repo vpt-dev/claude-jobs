@@ -70,8 +70,11 @@ next to `Code.gs` and the web app redeployed as a new version (Deploy > Manage d
   A posting that was not read is "unknown", never a match and never a mismatch.
 - **Four states, with evidence.** `eligibility.py` extracts whole requirement sentences and returns match, conditional,
   unknown or mismatch, with the sentence it rests on. How well the posting was read (full, partial, none) is separate.
-- **Nothing hidden silently.** The For you tab's place and field chips only choose what to show; everything left out is
-  counted with its reason.
+- **The page is deliberately plain.** Two tabs, Board and Tracker. The Board is the listing with its link, a few basic
+  filters, and your own status on every listing (applied, applied to another role at the company, or not applied), read
+  from the Google Sheet. The For you, OA and Insights tabs, the number tiles, saved searches and the extra filters were
+  removed on 18 Dec 2026 and are kept in `archive/site-v1/` with notes on putting each back. `site/elig.js` is still
+  built and checked on every refresh because the apply runs read it.
 
 ## Files
 

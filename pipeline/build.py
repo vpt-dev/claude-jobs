@@ -866,6 +866,11 @@ SEEN_PATH = os.path.join(DATA, "first_seen.json")
 first_seen = stored("first_seen.json", None)
 seeding = first_seen is None  # first run with this store: use the posting date so that not everything looks new
 first_seen = first_seen or {"ids": {}, "roles": {}}
+# The time (UTC, to the minute) a role first appeared, kept for roles that turn up from now on. The page's "Last hour"
+# filter reads it. The site is rebuilt every 30 minutes (refresh_fast.sh), so the time is at most that far out.
+seen_at = first_seen.setdefault("at", {})
+_now = datetime.datetime.now(datetime.timezone.utc)
+NOW, AT_SHOWN = _now.strftime("%Y-%m-%dT%H:%MZ"), (_now - datetime.timedelta(days=3)).strftime("%Y-%m-%dT%H:%MZ")
 ELIG_OUT, URL_INDEX = {}, {}
 DAY = datetime.timedelta(days=1)
 out = []
@@ -908,6 +913,8 @@ for j in merged.values():
     since = first_seen["ids"].get(jid) or first_seen["roles"].get(role)
     if not since:
         since = (posted if posted and posted <= TODAY.isoformat() else (TODAY - DAY).isoformat()) if seeding else TODAY.isoformat()
+        if not seeding:
+            seen_at[jid] = NOW
     first_seen["ids"][jid] = since
     first_seen["roles"][role] = min(since, first_seen["roles"].get(role, since))
     j["role"] = role
@@ -916,7 +923,8 @@ for j in merged.values():
                 s["text"] if s else "", round(s["annual"] * FX.get(cur, 1)) if s else 0, j["tier"], j["sponsor"], j["srcs"],
                 1 if above else 0, est, hp, j["deg"], j["terms"][:4], jid,
                 since, j.get("deadline") or (ev or {}).get("deadline") or "", ID.req_label(j["url"]), j["alts"], cur,
-                j["scope"] if j["type"] == "Internship" and set(j["countries"]) & {"UK", "CA", "??"} else []])
+                j["scope"] if j["type"] == "Internship" and set(j["countries"]) & {"UK", "CA", "??"} else [],
+                seen_at[jid] if seen_at.get(jid, "") >= AT_SHOWN else ""])  # column 25: first seen at, for the last three days only
     if ev is not None:
         ELIG_OUT[jid] = ev
     for u in [j["url"]] + j["alts"]:
@@ -928,7 +936,8 @@ json.dump({"checked": TODAY.isoformat(), "total": len(ELIG_OUT), "read": ELIG_OU
 json.dump(URL_INDEX, open(os.path.join(_dir, "url_index.json"), "w"))
 current, roles, keep_from = {r[18] for r in out}, {j["role"] for j in merged.values()}, (TODAY - 120 * DAY).isoformat()
 first_seen = {"ids": {k: v for k, v in first_seen["ids"].items() if k in current or v >= keep_from},
-              "roles": {k: v for k, v in first_seen["roles"].items() if k in roles or v >= keep_from}}
+              "roles": {k: v for k, v in first_seen["roles"].items() if k in roles or v >= keep_from},
+              "at": {k: v for k, v in seen_at.items() if v[:10] >= (TODAY - 10 * DAY).isoformat()}}
 os.makedirs(DATA, exist_ok=True)
 json.dump(first_seen, open(SEEN_PATH, "w"), separators=(",", ":"), sort_keys=True)
 

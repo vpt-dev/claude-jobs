@@ -35,12 +35,6 @@
   window.addEventListener('offline', () => bar('Offline: showing the copy saved on this phone.', null, null, 5000));
 
   /* ---------- app layout ---------- */
-  function shortLabels() {
-    document.querySelectorAll('nav.tabs a[data-v="tests"]').forEach(a => {
-      if (a.firstChild && a.firstChild.nodeType === 3) a.firstChild.textContent = 'OA tests';
-    });
-  }
-
   // The home-screen app has no reload button, so pulling down at the top of the page reloads it.
   function pullToRefresh() {
     let y0 = null, pulled = 0;
@@ -150,7 +144,7 @@
 
   function start() {
     addAlertsCard();
-    if (inApp) { shortLabels(); pullToRefresh(); }
+    if (inApp) pullToRefresh();
     opened();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) opened(); });
   }

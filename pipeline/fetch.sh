@@ -56,5 +56,7 @@ get notify_ds_us.md notify-careers/summer-2027-data-science-internships-us/HEAD/
 get jobbie.md jobbie-bot/Summer-2027-Tech-Internships/HEAD/README.md
 # Roles the career-site watcher (watch.py) found in the last 45 days, on its own branch.
 get watch_new.json vpt-dev/claude-jobs/watch-data/new.json
+# When each role was first seen, as the 30-minute refresh (refresh_fast.sh) last recorded it, on its own branch.
+get seen_live.json vpt-dev/claude-jobs/site-data/first_seen.json
 echo fetched
 mv "$STATUS.new" "$STATUS"

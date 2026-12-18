@@ -60,5 +60,5 @@ jobs:
           git config user.name "claude-jobs feed"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Job feed $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -q -m "Job feed $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" job-feed

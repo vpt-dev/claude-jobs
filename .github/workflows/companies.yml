@@ -1,0 +1,44 @@
+name: Company directory and board discovery
+# Every 6 hours: rebuild the company directory (every employer seen hiring early-career tech roles in the UK, US or
+# Canada) and discovered.json, the career boards found in posting links that the watcher does not list yet. Both are
+# saved on the watch-data branch (not main: every commit to main starts a Cloudflare Pages build), where watch.py reads
+# discovered.json on its next pass. So a company that shows up in any list, alert or feed gets its own careers site
+# watched within hours. See tools/companies.py.
+on:
+  schedule:
+    - cron: "21 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: watch-data-companies
+  cancel-in-progress: false
+jobs:
+  companies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the saved state
+        run: |
+          git fetch -q --depth=1 origin watch-data
+          git worktree add -q state FETCH_HEAD
+      - name: Build the company directory
+        run: python3 -u tools/companies.py --state state
+      - name: Save it
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd state
+          git config --global user.name "claude-jobs watcher"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add companies.json companies.csv discovered.json coverage.json
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -q -m "Company directory $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:refs/heads/watch-data && exit 0
+            git pull -q --rebase -X theirs origin watch-data; sleep 10
+          done
+          exit 1

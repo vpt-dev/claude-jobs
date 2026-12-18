@@ -130,7 +130,13 @@ function sync(req) {
     meta.getRange(1, 1).setValue(JSON.stringify(state));
   }
   if (Array.isArray(req.done) && req.done.length) markUpdatesDone(ss, req.done.slice(0, 200));
-  return {ok: true, apps: apps, prefs: state.prefs || null, pt: num(state.pt), alerts: alertRows(ss), updates: updateRows(ss)};
+  // Rows with no Board ID (added to the sheet by hand or by another writer) are sent too, for viewing only:
+  // the site shows them in the Tracker and uses them for "applied" on listings, and never writes them back.
+  const extraOut = extra.slice(0, MAX_APPS).map(function (r) {
+    return {c: plain(r[0]), t: plain(r[1]), ty: plain(r[2], 40), l: plain(r[3]), s: plain(r[4], 40), ad: plain(r[5], 20), up: plain(r[6], 20), n: note(r[7]),
+      u: /^https?:\/\//i.test(String(r[8] || '')) ? String(r[8]).slice(0, 1000) : ''};
+  }).filter(function (a) { return a.c && a.s; });
+  return {ok: true, apps: apps, extra: extraOut, prefs: state.prefs || null, pt: num(state.pt), alerts: alertRows(ss), updates: updateRows(ss)};
 }
 
 

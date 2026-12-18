@@ -53,6 +53,8 @@ python3 tests/run.py >"$WORK/tests.log" 2>&1 || { tail -5 "$WORK/tests.log"; fai
 step "Downloading the source lists"
 sh pipeline/fetch.sh "$RAW"
 cp data/manual.json "$RAW/manual.json"
+# The 30-minute refresh records the time each new role first appears; take those on, so this run does not date them later.
+python3 pipeline/seen_merge.py data/first_seen.json "$RAW/seen_live.json"
 
 if [ "$MODE" = "full" ]; then
   step "Crawling employer job boards (about an hour)"
