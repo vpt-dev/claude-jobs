@@ -26,7 +26,8 @@ if os.path.exists(hp):
     health = json.dumps(json.load(open(hp)), separators=(",", ":"))
 tmp = old + ".tmp"
 with open(tmp, "w", encoding="utf-8") as f:
-    f.write(f"window.SNAP={json.dumps(snap)};window.HEALTH={health};window.JOBS={raw};")
+    built = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")  # when this copy was made; the page shows it
+    f.write(f"window.SNAP={json.dumps(snap)};window.BUILT={json.dumps(built)};window.HEALTH={health};window.JOBS={raw};")
 os.replace(tmp, old)
 shutil.copyfile(tpl, f"{out}/index.html")
 print("jobs", len(d), "snapshot", snap)
