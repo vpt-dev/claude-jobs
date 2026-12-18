@@ -27,6 +27,13 @@ vm.createContext(ctx);
 for (const f of ['data.js', 'elig.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, {filename: f});
 /* Applications to test "my status" with, made from the data itself: one on a listed role (by id), one whose role has left
    the board but whose company still has roles, and one the sheet holds without a board id (matched by its link). */
+/* The 30-minute refresh stamps data.js with its build time and each new role with the time it was first seen (column 25).
+   A copy from before that has neither, so the check gives it a build time and stamps two roles: one found ten minutes ago,
+   one three hours ago. */
+if (typeof ctx.BUILT !== 'string') ctx.BUILT = new Date().toISOString();
+const stamp = ms => new Date(Date.now() - ms).toISOString().slice(0, 16) + 'Z';
+const rNew = (ctx.JOBS || [])[40], rOld = (ctx.JOBS || [])[41];
+if (rNew && rOld) { rNew[25] = stamp(10 * 60e3); rOld[25] = stamp(3 * 3600e3); }
 const J = (ctx.JOBS || []).filter(r => !['Hardware', 'Product', 'Other'].includes(r[5])), perCo = new Map(); // roles in these fields may not be listed, so they cannot carry a test status
 J.forEach(r => perCo.set(r[0], (perCo.get(r[0]) || 0) + 1));
 const key = n => String(n).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -38,7 +45,7 @@ if (!process.env.TRACKED && !process.env.NO_APPS && rId && rCo && rLink) {
     'gone00000001': {s: 'Applied', c: rCo[0], t: 'A role that has since closed', ty: 'Internship', l: '', u: 'https://example.invalid/closed-role', up: '2026-12-01'}}});
   store['ecj-extra-v1'] = JSON.stringify([{c: rLink[0], t: rLink[1], ty: rLink[4], l: '', s: 'Rejected', ad: '', up: '1 Dec 2026', n: '', u: rLink[6] + '/apply'}]);
 }
-vm.runInContext(inline + '\n;globalThis.__t = {D, ALL, C, EL, store, filtered, st, render, paintTracker, rehome, BYID, up, paintUpdates, route, myStatus, mineIndex, AGES, HAS_HOUR, FX, sankey, bucketOf};', ctx, {filename: 'index.html'});
+vm.runInContext(inline + '\n;globalThis.__t = {D, ALL, stampOf, ageLabel, BUILT, C, EL, store, filtered, st, render, paintTracker, rehome, BYID, up, paintUpdates, route, myStatus, mineIndex, AGES, HAS_HOUR, FX, sankey, bucketOf};', ctx, {filename: 'index.html'});
 const t = ctx.__t, fails = [];
 const check = (ok, label, detail) => { if (!ok) fails.push(label + (detail ? ' -> ' + detail : '')); };
 const broken = h => (h.match(/[\s\S]{0,120}(undefined|NaN|\[object)[\s\S]{0,60}/) || [''])[0];
@@ -75,6 +82,11 @@ check(JSON.stringify(days.filter(d => d >= 1)) === '[1,2,3,4,5,6,7,14,21,28]' &&
 let prev = -1, grows = true;
 for (let i = 0; i <= ANY; i++) { t.st.age = i; const n = t.filtered().length; if (n < prev) grows = false; prev = n; }
 check(grows && prev === total, 'each posted stop shows at least as many roles as the one before');
+check(t.HAS_HOUR && days[0] < 1 && t.BUILT instanceof Date && /\d{4}/.test(els['snap'].textContent) && /\d\d:\d\d/.test(els['snap'].textContent), 'a copy with a build time offers "Last hour" and shows when it was built', els['snap'].textContent);
+t.st.age = 0; const hr = t.filtered(); t.st.age = ANY;
+check(hr.every(r => t.stampOf(r) && Date.now() - t.stampOf(r) <= 36e5) && (!t.D.includes(rNew) || hr.includes(rNew)) && !hr.includes(rOld), '"Last hour" shows only roles first seen in the last hour', String(hr.length));
+check(/added here 1\d min ago$/.test(t.ageLabel(rNew)) && /added here 3 h ago$/.test(t.ageLabel(rOld)) && !/added here/.test(t.ageLabel(Object.assign(t.ALL[60].slice(), {25: ''}))), 'a role found in the last day says how long ago', t.ageLabel(rNew));
+check(/<script src="fresh\/data\.js"><\/script>\s*<script>window\.JOBS \|\| document\.write\('<script src="data\.js"><\\\/script>'\);<\/script>/.test(html), 'the page asks for the 30-minute copy first and falls back to the one published with the site');
 t.st.age = days.indexOf(7); const wk = t.filtered().length; check(wk < total, 'posted filter', String(wk)); t.st.age = ANY;
 // Pay sliders: one per country, each changing only that country's roles.
 const inC = (rows, c) => rows.filter(r => r[3].includes(c)).length, only = (rows, c) => rows.filter(r => r[3].length === 1 && r[3][0] === c).length;

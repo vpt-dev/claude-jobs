@@ -184,8 +184,8 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
           <select id="term"><option value="any">Any</option></select></fieldset>
         <fieldset><legend>Posted</legend>
           <div class="rng"><div class="rl"><label for="age">Show roles from</label><b id="age-l"></b></div>
-            <input type="range" id="age" min="0" max="10" step="1" value="10"></div>
-          <p class="hint" id="age-h" hidden>“Last hour” will appear here once the listings refresh every hour. They refresh once a day for now.</p></fieldset>
+            <input type="range" id="age" min="0" max="11" step="1" value="11"></div>
+          <p class="hint" id="age-h" hidden>“Last hour” is not available in this copy of the listings.</p></fieldset>
         <fieldset><legend>Pay a year, at least</legend>
           <div class="rng"><div class="rl"><label for="pay-US">United States</label><b id="pay-US-l"></b></div>
             <input type="range" id="pay-US" min="0" max="200" step="10" value="0"></div>
@@ -253,13 +253,15 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     <h2>Which roles count as one</h2>
     <p>A vacancy is identified by its requisition on the employer's system, so the same title in London and New York stays two roles, each with its own link. Lists that link through their own site are attached to an employer posting only when employer, title, type and town all agree.</p>
     <h2>Dates</h2>
-    <p>“First listed” is the day a role first appeared here, which is what “new” means on this site. Posting dates come from the source and many roles have none. Closing dates are read from the posting when it states one.</p>
+    <p>The listings are rebuilt about every 30 minutes. “First listed” is the day a role first appeared here, which is what “new” means on this site, and “Last hour” goes by the time it appeared here. Posting dates come from the source and many roles have none. Closing dates are read from the posting when it states one.</p>
     <h2>Where the listings come from</h2>
     <p>Employer job boards read directly (Greenhouse, Lever, Ashby, SmartRecruiters, Workable and Workday), the Reed listings service for the UK, and public lists on GitHub: SimplifyJobs, vanshb03, speedyapply, zshah101, sndsh404, negarprh, northwesternfintech, LorenzoLaCorte, Emjumaev, frogg, the Toronto AI/ML radar, Francklin9999, quant-scraper, aprameyak, michelleokolie, mazentalsam, dreamworkhq and grind-fyi. LinkedIn, Indeed, Glassdoor, Gradcracker, Bright Network and Bloomberg do not allow automated reading, so they reach you as email job alerts instead.</p>
   </footer>
 </div>
 
-<script src="data.js"></script>
+<!-- The listings: the copy rebuilt every 30 minutes, or the one published with the site when that cannot be had. -->
+<script src="fresh/data.js"></script>
+<script>window.JOBS || document.write('<script src="data.js"><\/script>');</script>
 <script src="elig.js"></script>
 <script>
 const ALL = window.JOBS || [];
@@ -311,16 +313,23 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;
 const num = n => n.toLocaleString('en-US');
 const today = () => new Date().toISOString().slice(0,10);
 const fmtDay = (d, y) => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB', Object.assign({day:'numeric',month:'short',timeZone:'UTC'}, y ? {year:'numeric'} : {}));
-$('snap').textContent = SNAPD.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-(function(){ const n = Math.round((TODAY - SNAPD)/864e5); if (n >= 2) { $('stale').hidden = false;
-  $('stale').textContent = `The listings were last refreshed ${n} days ago. The daily refresh may have stopped: on your Mac, open the claude-jobs folder and run refresh-quick. Closing dates and ages below are still counted from today.`; } })();
+/* When this copy of the listings was built. They are rebuilt every 30 minutes; a copy much older than that is said so. */
+const BUILT = (d => d && !isNaN(d) ? d : null)(typeof window.BUILT === 'string' ? new Date(window.BUILT) : null);
+$('snap').textContent = BUILT ? BUILT.toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})
+  : SNAPD.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+(function(){ const n = Math.round((TODAY - SNAPD)/864e5), h = BUILT ? Math.floor((Date.now() - BUILT)/36e5) : 0;
+  if (n >= 2) { $('stale').hidden = false;
+    $('stale').textContent = `The listings were last refreshed ${n} days ago. The refresh may have stopped: on your Mac, open the claude-jobs folder and run refresh-quick. Closing dates and ages below are still counted from today.`; }
+  else if (h >= 3) { $('stale').hidden = false;
+    $('stale').textContent = `The listings were last refreshed ${h} hours ago. They are normally rebuilt every 30 minutes, so the newest roles may be missing.`; } })();
 
 /* ---------- filters ---------- */
 const CTRY3 = ['US','UK','CA'];
-/* Posted is a slider from the newest roles out to four weeks, then any time. "Last hour" needs the time a role was first seen
-   (column 25, such as 2026-12-18T14:05Z) and an hourly refresh; until the data carries one, the slider starts at "Last day". */
+/* Posted is a slider from the newest roles out to four weeks, then any time. "Last hour" goes by the time a role was first seen
+   here (column 25, such as 2026-12-18T14:05Z), which the 30-minute refresh records. A copy of the listings from before that
+   refresh carries no build time, and the slider then starts at "Last day". */
 const stampOf = r => { const v = r[C.at], d = typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v) ? new Date(v) : null; return d && !isNaN(d) ? d : null; };
-const HAS_HOUR = D.some(r => !!stampOf(r));
+const HAS_HOUR = !!BUILT || D.some(r => !!stampOf(r));
 const AGES = (HAS_HOUR ? [[1/24,'Last hour']] : []).concat([[1,'Last day'],[2,'Last 2 days'],[3,'Last 3 days'],[4,'Last 4 days'],[5,'Last 5 days'],[6,'Last 6 days'],
   [7,'Last week'],[14,'Last 2 weeks'],[21,'Last 3 weeks'],[28,'Last 4 weeks'],[0,'Any time']]);
 const ANY_AGE = AGES.length - 1;
@@ -364,7 +373,10 @@ function daysOld(d){ return d ? Math.round((TODAY - new Date(d+'T00:00:00Z'))/86
 function ago(d){ const n=daysOld(d); return n<=0?'today':n===1?'1 day ago':n<60?n+' days ago':Math.round(n/30)+' months ago'; }
 /* The posting date when the source gives one, otherwise the day the role first appeared here. */
 const isDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(new Date(d + 'T00:00:00Z'));
-function ageLabel(r){ return isDay(r[C.date]) ? 'posted ' + ago(r[C.date]) : isDay(r[C.seen]) ? 'first listed ' + ago(r[C.seen]) : 'date unknown'; }
+function ageLabel(r){ return (isDay(r[C.date]) ? 'posted ' + ago(r[C.date]) : isDay(r[C.seen]) ? 'first listed ' + ago(r[C.seen]) : 'date unknown') + addedAgo(r); }
+/* A role that reached this site in the last day also says how long ago, to the minute the refresh saw it. */
+function addedAgo(r){ const d = stampOf(r), m = d ? Math.floor((Date.now() - d) / 6e4) : -1;
+  return m < 0 || m >= 1440 ? '' : ' · added here ' + (m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ago'); }
 const when = r => r[C.date] || r[C.seen] || '';
 let prevVisit = '';
 /* New means first listed here after your previous visit, whatever date the posting carries. */

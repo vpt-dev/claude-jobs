@@ -1,0 +1,50 @@
+name: 30-minute refresh
+# Every 30 minutes: download the source lists again, rebuild the listings (refresh_fast.sh, about a minute) and
+# publish data.js on the `site-data` branch. The page loads it through /fresh/data.js (functions/fresh/[[path]].js),
+# so new roles reach the site without a deploy and without a commit on main. The slow steps (employer-board crawl,
+# board discovery, reading each posting) stay with the daily refresh (crawl.yml), whose results this run builds on.
+# The branch also carries first_seen.json: the time each role first appeared, which the page's "Last hour" filter reads.
+on:
+  schedule:
+    - cron: "24,54 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fast-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Keep the last copy of each source list
+        # fetch.sh keeps the previous copy of a list that fails to download, so one bad download does not drop its roles.
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/raw
+          key: fast-raw-${{ github.run_id }}
+          restore-keys: fast-raw-
+      - name: Rebuild the listings
+        run: bash refresh_fast.sh "$RUNNER_TEMP/out" "$RUNNER_TEMP/raw"
+      - name: Publish on the site-data branch
+        run: |
+          cd "$RUNNER_TEMP/out"
+          cat > README.md <<'MD'
+          # Site data (rebuilt every 30 minutes by .github/workflows/fast-refresh.yml on main)
+          data.js: the listings the site shows, served to the page through /fresh/data.js.
+          first_seen.json: when each role was first seen. This branch is rewritten on every run; do not commit to it.
+          MD
+          git init -q -b site-data
+          git config user.name "claude-jobs refresh"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js first_seen.json README.md
+          git commit -q -m "Listings $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site-data
