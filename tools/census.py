@@ -35,7 +35,10 @@ import places  # noqa: E402
 RECHECK_DAYS = 7
 RETRY_FAILED_DAYS = 2
 WANTED = ("UK", "US", "CA")
-SKIP_ATS = {"workday", "amazon", "apple", "google", "tiktok", "meta", "tesla", "avature", "taleo", "jobvite", "dayforce"}
+SKIP_ATS = {"workday", "amazon", "apple", "google", "tiktok", "meta", "tesla", "avature", "taleo", "jobvite", "dayforce",
+            # Multi-page HTML or search readers (minutes per board). Their few hundred boards are big employers that are
+            # already in boards.json and watched; reading them here held up the thousands of one-request boards.
+            "oracle", "icims", "jibe", "eightfold", "successfactors", "ukg"}
 # One request per board: titles and places only. (The watcher's readers also fetch descriptions; not needed here.)
 
 
