@@ -17,11 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a plain board with two views (Board, Tracker). Filter rail on wide screens, collapsible on phones; one row per job, with your own status on the right. */
+/* Layout idea: a plain board with two views (Board, Tracker). Filter rail on wide screens, collapsible on phones; one block per job,
+   tinted by your own status: grey not applied, orange applied and waiting, red rejected, green accepted. */
 :root{
   --bg:#f3f5f7; --surface:#ffffff; --ink:#111a2c; --muted:#5a6578; --line:#d9dee6;
   --accent:#1f4fd8; --accent-ink:#ffffff; --pay:#0b7a52; --pay-bg:#e3f4ec; --chip:#e9edf3;
   --s1:#2a78d6; --warn:#b45309;
+  --none:#8a94a6; --none-bg:#eceef2; --none-ln:#cfd5de; --wait:#e8890c; --wait-bg:#fdf0df; --wait-ln:#f1cb95;
+  --no:#dc3c3d; --no-bg:#fde8e8; --no-ln:#f0b6b6; --yes:#0aac23; --yes-bg:#e2f5e6; --yes-ln:#a6dbb0;
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -31,6 +34,8 @@
     --bg:#0d1320; --surface:#151d2e; --ink:#e8ecf4; --muted:#9aa5b8; --line:#28334a;
     --accent:#7da2ff; --accent-ink:#0d1320; --pay:#5fd6a4; --pay-bg:#143327; --chip:#1f2a40;
     --s1:#3987e5; --warn:#fbbf24;
+    --none:#7b879c; --none-bg:#1b2334; --none-ln:#2f3b54; --wait:#f0a030; --wait-bg:#33260f; --wait-ln:#6b4a14;
+    --no:#e5595a; --no-bg:#351a1d; --no-ln:#6e2c30; --yes:#3cc257; --yes-bg:#12301c; --yes-ln:#1f5a30;
     color-scheme:dark;
   }
 }
@@ -38,6 +43,8 @@
   --bg:#0d1320; --surface:#151d2e; --ink:#e8ecf4; --muted:#9aa5b8; --line:#28334a;
   --accent:#7da2ff; --accent-ink:#0d1320; --pay:#5fd6a4; --pay-bg:#143327; --chip:#1f2a40;
   --s1:#3987e5; --warn:#fbbf24;
+  --none:#7b879c; --none-bg:#1b2334; --none-ln:#2f3b54; --wait:#f0a030; --wait-bg:#33260f; --wait-ln:#6b4a14;
+  --no:#e5595a; --no-bg:#351a1d; --no-ln:#6e2c30; --yes:#3cc257; --yes-bg:#12301c; --yes-ln:#1f5a30;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -71,6 +78,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .chip small{opacity:.75;font-family:var(--mono);font-size:11px;margin-left:4px}
 .chip .x{margin-left:6px;opacity:.7}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--none);margin-right:6px}
 .btn{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
 .link{font:inherit;background:none;border:0;color:var(--accent);padding:0;cursor:pointer;text-align:left;text-decoration:underline}
@@ -92,11 +100,24 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .tag.chk{color:var(--warn);border:1px dashed var(--warn);background:transparent}
 .tag.fit{background:var(--accent);color:var(--accent-ink)}
 .tag.no{color:var(--warn);border:1px solid var(--warn);background:transparent}
-.mine{flex:none;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1px solid var(--line);color:var(--muted)}
-.mine.on{background:var(--pay-bg);border-color:var(--pay-bg);color:var(--pay)}
-.mine.co{border-color:var(--pay);color:var(--pay);font-weight:500}
-.mine.act{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.mine.bad{color:var(--muted);text-decoration:line-through}
+.mine{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:13px;padding:3px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:70%}
+.mine i,.legend i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--none)}
+.b-wait i{background:var(--wait)} .b-no i{background:var(--no)} .b-yes i{background:var(--yes)}
+.mine.b-none{color:var(--muted);font-weight:500} .mine.b-wait{border-color:var(--wait-ln)} .mine.b-no{border-color:var(--no-ln)} .mine.b-yes{border-color:var(--yes-ln)}
+.job[class*="st-"]{border-left-width:5px;padding-left:10px}
+.job.st-none{background:var(--none-bg);border-color:var(--none-ln);border-left-color:var(--none)}
+.job.st-wait{background:var(--wait-bg);border-color:var(--wait-ln);border-left-color:var(--wait)}
+.job.st-no{background:var(--no-bg);border-color:var(--no-ln);border-left-color:var(--no)}
+.job.st-yes{background:var(--yes-bg);border-color:var(--yes-ln);border-left-color:var(--yes)}
+.job.co-wait{border-left-color:var(--wait)} .job.co-no{border-left-color:var(--no)} .job.co-yes{border-left-color:var(--yes)}
+.job .tag{background:rgba(125,138,160,.17)} .job .tag.new{background:var(--accent)} .job .tag.due,.job .tag.no{background:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.rng{display:grid;gap:0}
+.rng .rl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.rng .rl b{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;margin:0;height:30px;accent-color:var(--accent);background:transparent;cursor:pointer}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
 .ti::after{content:" \2197";font-weight:400;color:var(--muted)}
 .updates{list-style:none;padding:0;margin:8px 0 0}
 .updates li{border-top:1px solid var(--line);padding:9px 0;display:grid;gap:3px}
@@ -114,12 +135,15 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .sync b{color:var(--ink)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
 .card>p{color:var(--muted);margin:0 0 12px;max-width:70ch;font-size:14px}
-.funnel{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px}
-.funnel i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}
-.funnel b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.flow svg{display:block;width:100%;max-width:500px;height:auto;margin-bottom:8px}
+.flow text{font-family:var(--body);font-size:12px;fill:var(--ink)}
+.flow .n{font-weight:600}
+.flow .f-all{fill:var(--none)} .flow .f-wait{fill:var(--wait)} .flow .f-no{fill:var(--no)} .flow .f-yes{fill:var(--yes)}
+.flow .rb{fill-opacity:.3} .flow .rb:hover{fill-opacity:.5}
 .app{display:grid;grid-template-columns:1fr 150px 150px;gap:8px 12px;padding:12px 0;border-top:1px solid var(--line)}
 .app textarea{grid-column:1/-1}
 .app .rm{grid-column:1/-1;justify-self:start;font-size:13px}
+.app .mine{max-width:none;justify-self:start;align-self:start}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .card h3{font-size:14px;margin:0 0 6px;font-weight:600}
 footer{margin-top:32px;color:var(--muted);font-size:13px;max-width:75ch}
@@ -130,7 +154,6 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
   .app{grid-template-columns:1fr 1fr}
   .app>div:first-child{grid-column:1/-1}
 }
-@media (prefers-reduced-motion:no-preference){.funnel i{transition:width .2s}}
 .note{background:var(--surface);border:1px solid var(--warn);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 </style>
 </head>
@@ -153,30 +176,31 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
       <aside aria-label="Filters"><details id="fd"><summary>Filters</summary><div class="fbody">
         <fieldset><label class="l" for="q">Search</label>
           <input type="search" id="q" placeholder="Company, title or place"></fieldset>
-        <fieldset><label class="l" for="mine">My status</label>
-          <select id="mine">
-            <option value="all">All roles</option>
-            <option value="todo">Not applied yet</option>
-            <option value="done">Applied</option>
-          </select></fieldset>
+        <fieldset><legend>My status</legend><div class="chips" id="f-mine"></div></fieldset>
         <fieldset><legend>Country</legend><div class="chips" id="f-country"></div></fieldset>
         <fieldset><legend>Role type</legend><div class="chips" id="f-type"></div></fieldset>
         <fieldset><legend>Field</legend><div class="chips" id="f-cat"></div></fieldset>
         <fieldset><label class="l" for="term">Season or start</label>
           <select id="term"><option value="any">Any</option></select></fieldset>
-        <fieldset><label class="l" for="age">Posted</label>
-          <select id="age">
-            <option value="0">Any time</option>
-            <option value="1">Today or yesterday</option>
-            <option value="3">Last 3 days</option>
-            <option value="7">Last 7 days</option>
-            <option value="30">Last 30 days</option>
-          </select></fieldset>
+        <fieldset><legend>Posted</legend>
+          <div class="rng"><div class="rl"><label for="age">Show roles from</label><b id="age-l"></b></div>
+            <input type="range" id="age" min="0" max="10" step="1" value="10"></div>
+          <p class="hint" id="age-h" hidden>“Last hour” will appear here once the listings refresh every hour. They refresh once a day for now.</p></fieldset>
+        <fieldset><legend>Pay a year, at least</legend>
+          <div class="rng"><div class="rl"><label for="pay-US">United States</label><b id="pay-US-l"></b></div>
+            <input type="range" id="pay-US" min="0" max="200" step="10" value="0"></div>
+          <div class="rng"><div class="rl"><label for="pay-UK">United Kingdom</label><b id="pay-UK-l"></b></div>
+            <input type="range" id="pay-UK" min="0" max="120" step="5" value="0"></div>
+          <div class="rng"><div class="rl"><label for="pay-CA">Canada</label><b id="pay-CA-l"></b></div>
+            <input type="range" id="pay-CA" min="0" max="180" step="10" value="0"></div>
+          <label class="check"><input type="checkbox" id="nopay"> Keep roles that give no pay figure</label>
+          <p class="hint">Each slider only changes that country's roles. Hourly pay is scaled to a year; “est.” is taken from the firm's other listings.</p></fieldset>
         <button class="link" id="reset" type="button">Clear all filters</button>
       </div></details></aside>
 
       <main>
-        <div class="bar"><p id="count"></p></div>
+        <div class="bar"><p id="count"></p>
+          <div class="legend" id="legend" hidden><span><i></i>Not applied</span><span class="b-wait"><i></i>Applied</span><span class="b-no"><i></i>Rejected</span><span class="b-yes"><i></i>Accepted</span></div></div>
         <ul class="list" id="list"></ul>
         <button class="btn more" id="more" type="button">Show 60 more</button>
       </main>
@@ -206,8 +230,9 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     </div>
     <div class="card">
       <h2>Your pipeline</h2>
-      <p>Counts of the roles you are tracking, by stage.</p>
-      <div class="funnel" id="funnel"></div>
+      <p>Where every application you have sent stands now. The width of each band is the number of applications.</p>
+      <div class="flow" id="flow"></div>
+      <p class="hint" id="flow-n"></p>
     </div>
     <div class="card">
       <h2>Applications</h2>
@@ -237,22 +262,36 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
 <script src="data.js"></script>
 <script src="elig.js"></script>
 <script>
-const D = window.JOBS || [];
+const ALL = window.JOBS || [];
 /* Roles from the user's own job-alert emails, kept on this device between visits and added to the board. */
 const ALK = 'ecj-alerts-v1';
-(function(){ let added = false; try { const seen = new Set(D.map(r => (r[0]+'|'+r[1]).toLowerCase().replace(/[^a-z0-9|]/g,'')));
+(function(){ let added = false; try { const seen = new Set(ALL.map(r => (r[0]+'|'+r[1]).toLowerCase().replace(/[^a-z0-9|]/g,'')));
   (JSON.parse(localStorage.getItem(ALK) || '[]') || []).forEach(r => { const k = (r[0]+'|'+r[1]).toLowerCase().replace(/[^a-z0-9|]/g,'');
     if (Array.isArray(r) && r.length >= 19 && !seen.has(k)) { seen.add(k);
       if (r.length < 24) r = r.slice(0,19).concat([r[7] || '', '', '', [], '']); // rows from an older script: first listed, closing date, reference, other links, currency
-      D.push(r); added = true; } });
-  if (added) D.sort((a, b) => { const x = a[7] || a[19] || '', y = b[7] || b[19] || ''; return x < y ? 1 : x > y ? -1 : 0; }); } catch (e) {} })(); // newest first, as the build orders them
+      ALL.push(r); added = true; } });
+  if (added) ALL.sort((a, b) => { const x = a[7] || a[19] || '', y = b[7] || b[19] || ''; return x < y ? 1 : x > y ? -1 : 0; }); } catch (e) {} })(); // newest first, as the build orders them
 const SNAP = window.SNAP || new Date().toISOString().slice(0,10);
 const SNAPD = new Date(SNAP+'T00:00:00Z');
 /* Ages, closing dates and "new" are counted from the real date, not from the day the listings were built. */
 const TODAY = (d => d > SNAPD ? d : SNAPD)(new Date(new Date().toISOString().slice(0,10)+'T00:00:00Z'));
 const TODAY_ISO = TODAY.toISOString().slice(0,10);
-const C = {co:0,ti:1,locs:2,ctry:3,type:4,cat:5,url:6,date:7,pay:8,annual:9,tier:10,spons:11,srcs:12,above:13,est:14,bar:15,deg:16,terms:17,id:18,seen:19,due:20,req:21,alts:22,cur:23};
+const C = {co:0,ti:1,locs:2,ctry:3,type:4,cat:5,url:6,date:7,pay:8,annual:9,tier:10,spons:11,srcs:12,above:13,est:14,bar:15,deg:16,terms:17,id:18,seen:19,due:20,req:21,alts:22,cur:23,at:25};
 const NAMES = {US:'United States',UK:'United Kingdom',CA:'Canada','??':'Location not stated'};
+/* Hardware roles are left off the page (Veer, 18 Dec 2026: only coding, maths, data, analysis, research and quant work). The data
+   files still carry them, so nothing is lost. A role filed under Hardware whose title is plainly software, data or research work
+   is kept and shown under the field it belongs to. */
+const HW_KEEP = /\b(software|developer|programmer|swe|full[- ]?stack|back[- ]?end|devops|machine learning|deep learning|data scien\w*|data engineer\w*|research scien\w*|quant\w*)\b/i;
+const HW_MAYBE = /\b(ai|ml|data|algorithms?|computer vision|autonom\w*|simulation|cloud|security|compilers?|perception)\b/i;
+const HW_SURE = /\b(hardware|electrical|mechanical|rf|asic|fpga|analog|circuits?|silicon|verification|pcb|semiconductor|physical design|layout|manufactur\w*|process|test|validation|optical|photonics?|mechatronics?|power|thermal|materials?|rtl|vlsi|dft|signal integrity|device|packaging|technician|electronics?|chip|soc|cad|eda|hw|embedded|firmware|civil|structural|aerospace|industrial|chemical|quality|reliability|failure analysis|yield|equipment|facilities|field)\b/i;
+function listed(r){
+  if (r[C.cat] !== 'Hardware') return true;
+  const t = r[C.ti];
+  if (!HW_KEEP.test(t) && (!HW_MAYBE.test(t) || HW_SURE.test(t))) return false;
+  r[C.cat] = /\b(software|developer|programmer|swe|full[- ]?stack|back[- ]?end|devops)\b/i.test(t) ? 'Software' : /\b(ai|ml|data|machine learning|deep learning|computer vision|perception)\b/i.test(t) ? 'Data, AI & Stats' : 'Other';
+  return true;
+}
+const D = ALL.filter(listed);
 /* elig.js is what each posting says about who can apply (window.ELIG[id]; written by pipeline/elig_build.py and read by the
    apply runs). The page uses only item 6, the closing date read from the posting. */
 const EL = window.ELIG || {};
@@ -262,7 +301,7 @@ const READ_ONLY = true;
 const STATUS = ['Saved','Applied','Online test','Interview','Offer','Rejected','Not interested'];
 const DONE = new Set(['Applied','Online test','Interview','Offer','Rejected','Not interested']);
 const BYID = new Map();
-D.forEach(r => { r.s = (r[0]+' '+r[1]+' '+r[5]+' '+r[2].join(' ')).toLowerCase(); BYID.set(r[C.id], r); });
+ALL.forEach(r => { r.s = (r[0]+' '+r[1]+' '+r[5]+' '+r[2].join(' ')).toLowerCase(); BYID.set(r[C.id], r); }); // every role, listed or not, so a tracked one is still found
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num = n => n.toLocaleString('en-US');
@@ -273,25 +312,49 @@ $('snap').textContent = SNAPD.toLocaleDateString('en-GB',{day:'numeric',month:'l
   $('stale').textContent = `The listings were last refreshed ${n} days ago. The daily refresh may have stopped: on your Mac, open the claude-jobs folder and run refresh-quick. Closing dates and ages below are still counted from today.`; } })();
 
 /* ---------- filters ---------- */
-const DEF = {q:'',country:[],type:[],cat:[],age:0,term:'any',mine:'all'};
+const CTRY3 = ['US','UK','CA'];
+/* Posted is a slider from the newest roles out to four weeks, then any time. "Last hour" needs the time a role was first seen
+   (column 25, such as 2026-12-18T14:05Z) and an hourly refresh; until the data carries one, the slider starts at "Last day". */
+const stampOf = r => { const v = r[C.at], d = typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v) ? new Date(v) : null; return d && !isNaN(d) ? d : null; };
+const HAS_HOUR = D.some(r => !!stampOf(r));
+const AGES = (HAS_HOUR ? [[1/24,'Last hour']] : []).concat([[1,'Last day'],[2,'Last 2 days'],[3,'Last 3 days'],[4,'Last 4 days'],[5,'Last 5 days'],[6,'Last 6 days'],
+  [7,'Last week'],[14,'Last 2 weeks'],[21,'Last 3 weeks'],[28,'Last 4 weeks'],[0,'Any time']]);
+const ANY_AGE = AGES.length - 1;
+/* Pay has one slider per country, in that country's money, in thousands a year. Column 9 is yearly pay in US dollars. */
+const FX = {US:1, UK:1.27, CA:0.73}, SYM = {US:'$', UK:'£', CA:'C$'};
+const DEF = {q:'',country:[],type:[],cat:[],mine:[],age:ANY_AGE,term:'any',pay:{US:0,UK:0,CA:0},nopay:false};
 const st = JSON.parse(JSON.stringify(DEF)); let shown = 60;
 function count(idx, val){ let n=0; for(const r of D){ const v=r[idx]; if(Array.isArray(v)?v.includes(val):v===val) n++; } return n; }
+function chipClicks(el, key){ $(el).addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return;
+  const v=b.dataset.v, a=st[key], i=a.indexOf(v); i<0?a.push(v):a.splice(i,1); sync(); render(); }); }
 function chips(el, key, idx, opts){
   // a value no listing has yet (a field the next refresh will bring) gets no chip
   $(el).innerHTML = opts.map(([v,label]) => [v, label, count(idx,v)]).filter(o => o[2]).map(([v,label,n]) => `<button type="button" class="chip" aria-pressed="false" data-k="${key}" data-v="${esc(v)}">${esc(label)}<small>${num(n)}</small></button>`).join('');
-  $(el).addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return;
-    const v=b.dataset.v, a=st[key], i=a.indexOf(v); i<0?a.push(v):a.splice(i,1); sync(); render(); });
+  chipClicks(el, key);
 }
+const BNAME = {none:'Not applied', wait:'Applied', no:'Rejected', yes:'Accepted'};
+$('f-mine').innerHTML = Object.keys(BNAME).map(b => `<button type="button" class="chip b-${b}" aria-pressed="false" data-k="mine" data-v="${b}"><i></i>${BNAME[b]}</button>`).join('');
+chipClicks('f-mine', 'mine');
 chips('f-country','country',C.ctry,[['US','US'],['UK','UK'],['CA','Canada'],['??','Not stated']]);
 chips('f-type','type',C.type,[['Internship','Internship'],['New Grad','New grad']]);
-chips('f-cat','cat',C.cat,[['Software','Software'],['Data, AI & Stats','Data, AI & stats'],['Quant','Quant'],['Hardware','Hardware'],['Product','Product'],['Analyst','Analyst & research'],['Other','Other']]);
+chips('f-cat','cat',C.cat,[['Software','Software'],['Data, AI & Stats','Data, AI & stats'],['Quant','Quant'],['Product','Product'],['Analyst','Analyst & research'],['Other','Other']]);
 (function(){ const t=new Map(); for(const r of D) for(const x of r[C.terms]) t.set(x,(t.get(x)||0)+1);
   $('term').innerHTML='<option value="any">Any</option>'+[...t].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([x])=>`<option value="${esc(x)}">${esc(x)}</option>`).join(''); })();
+$('age').max = String(ANY_AGE); $('age-h').hidden = HAS_HOUR;
+function paintRanges(){ $('age-l').textContent = AGES[st.age][1]; for (const c of CTRY3) $('pay-'+c+'-l').textContent = st.pay[c] ? `${SYM[c]}${st.pay[c]}k or more` : 'Any pay'; }
 
 function sync(){ // push state into the controls
   document.querySelectorAll('.chip[data-k]').forEach(b=>b.setAttribute('aria-pressed', st[b.dataset.k].includes(b.dataset.v)));
-  for(const k of ['q','term','mine']) $(k).value = st[k];
-  $('age').value = String(st.age); shown = 60;
+  for(const k of ['q','term']) $(k).value = st[k];
+  $('age').value = String(st.age); for (const c of CTRY3) $('pay-'+c).value = String(st.pay[c]);
+  $('nopay').checked = st.nopay; paintRanges(); shown = 60;
+}
+/* A role passes the pay sliders if any country it is in lets it through: a slider left at "Any pay" lets everything in that
+   country through; a slider that is set wants a pay figure at or above it, or no figure at all when those are kept. */
+function payOk(r){
+  const cs = r[C.ctry].filter(c => c in FX);
+  if (!cs.some(c => st.pay[c])) return true;
+  return cs.some(c => !st.pay[c] || (r[C.annual] ? r[C.annual] / FX[c] >= st.pay[c] * 1000 : st.nopay));
 }
 function daysOld(d){ return d ? Math.round((TODAY - new Date(d+'T00:00:00Z'))/864e5) : 9999; }
 function ago(d){ const n=daysOld(d); return n<=0?'today':n===1?'1 day ago':n<60?n+' days ago':Math.round(n/30)+' months ago'; }
@@ -314,6 +377,11 @@ let extra = []; try { extra = JSON.parse(localStorage.getItem(XK) || '[]') || []
 const allApps = () => Object.keys(store.apps).map(id => [id, store.apps[id]]).concat(extra.map((a, i) => ['~' + i, a]));
 const appLink = u => linkKey(u).replace(/\/(apply|application)$/, '');
 const MINE_RANK = {'Offer':6, 'Interview':5, 'Online test':4, 'Applied':3, 'Rejected':2, 'Not interested':1};
+/* The four statuses shown, and the colour of each block: not applied (grey), applied and waiting (orange), rejected (red),
+   accepted (green). The sheet's finer stages fold into them; an online test or interview is still named on the pill. */
+const BUCKET = {'Applied':'wait', 'Online test':'wait', 'Interview':'wait', 'Offer':'yes', 'Rejected':'no', 'Not interested':'no'};
+const bucketOf = s => BUCKET[s] || 'none';
+const statusText = s => s === 'Online test' || s === 'Interview' ? 'Applied · ' + s.toLowerCase() : s === 'Not interested' ? s : BNAME[bucketOf(s)];
 let mine = {n: 0, byLink: new Map(), byCo: new Map()};
 function mineIndex(){
   const byLink = new Map(), byCo = new Map(), all = allApps();
@@ -331,24 +399,23 @@ function myStatus(r){
   const k = coKey(r[C.co]); a = k.length > 1 ? mine.byCo.get(k) : null;
   return {s: a ? a.s : '', own: false};
 }
-function statusTag(r){
-  const m = myStatus(r); if (!m) return '';
-  const kind = m.s === 'Rejected' || m.s === 'Not interested' ? ' bad' : m.s === 'Online test' || m.s === 'Interview' || m.s === 'Offer' ? ' act' : ' on';
-  if (m.own) return `<span class="mine${m.s === 'Saved' ? '' : kind}">${esc(m.s)}</span>`;
-  if (m.s) return `<span class="mine co">${m.s === 'Applied' ? 'Applied to another role here' : 'Another role here: ' + esc(m.s)}</span>`;
-  return '<span class="mine">Not applied</span>';
+function statusTag(m){
+  if (!m) return ''; const b = bucketOf(m.s);
+  return `<span class="mine b-${b}"><i></i>${m.own || b === 'none' ? statusText(m.s) : 'Other role: ' + statusText(m.s)}</span>`;
 }
 
 function filtered(){
   mineIndex();
-  const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean), age=(AGES[st.age]||[0])[0], now=Date.now();
   return D.filter(r=>{
     if(st.country.length && !r[C.ctry].some(c=>st.country.includes(c))) return false;
     if(st.type.length && !st.type.includes(r[C.type])) return false;
     if(st.cat.length && !st.cat.includes(r[C.cat])) return false;
     if(st.term!=='any' && !r[C.terms].includes(st.term)) return false;
-    if(st.age && daysOld(when(r))>st.age) return false;
-    if(st.mine!=='all'){ const m=myStatus(r), done=!!(m && DONE.has(m.s)); if((st.mine==='done')!==done) return false; }
+    if(age>=1 && daysOld(when(r))>age) return false;
+    if(age && age<1){ const d=stampOf(r); if(!d || now-d>36e5) return false; }
+    if(!payOk(r)) return false;
+    if(st.mine.length && mine.n){ const m=myStatus(r); if(!st.mine.includes(m.own ? bucketOf(m.s) : 'none')) return false; } // by this role's own status: another role at the company does not count
     for(const w of q) if(!r.s.includes(w)) return false;
     return true;
   });
@@ -356,15 +423,16 @@ function filtered(){
 const statusSelect = (id, cur) => READ_ONLY ? (cur ? `<span class="tag">${esc(cur)}</span>` : '') : `<select data-app="${id}" aria-label="Application status" class="${cur?'on':''}"><option value="">Track this role…</option>${STATUS.map(s=>`<option${s===cur?' selected':''}>${s}</option>`).join('')}</select>`;
 const placeText = r => r[C.locs].length ? r[C.locs].slice(0,3).join(' · ') + (r[C.locs].length>3?` +${r[C.locs].length-3} more`:'') : r[C.ctry].map(c=>NAMES[c]||c).join(', ');
 function row(r){
-  const sp = r[C.spons], a = store.apps[r[C.id]], due = (EL[r[C.id]] || [])[6] || r[C.due];
-  return `<li class="job">
-    <div class="head"><div class="co">${esc(r[C.co])}</div>${statusTag(r)}</div>
+  const sp = r[C.spons], a = store.apps[r[C.id]], due = (EL[r[C.id]] || [])[6] || r[C.due], m = myStatus(r), b = m ? bucketOf(m.s) : '';
+  // the block takes the colour of this role's own status; a role at a company applied to stays grey with that colour on its edge
+  return `<li class="job${m ? (m.own || b === 'none' ? ' st-' + b : ' st-none co-' + b) : ''}">
+    <div class="head"><div class="co">${esc(r[C.co])}</div>${statusTag(m)}</div>
     <a class="ti" href="${esc(r[C.url])}" target="_blank" rel="noopener">${esc(r[C.ti])}</a>
     <div class="meta"><span>${esc(placeText(r))}</span>
       ${isNew(r)?'<span class="tag new">New</span>':''}${dueTag(due)}
       <span class="tag">${r[C.type]==='New Grad'?'New grad':'Internship'}</span><span class="tag">${esc(r[C.cat])}</span>
       ${r[C.terms].slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
-      ${r[C.annual] && !r[C.est] ? `<span class="tag">${esc(r[C.pay])}</span>` : ''}
+      ${r[C.annual] && r[C.pay] ? `<span class="tag">${esc(r[C.pay])}${r[C.est] ? ' est.' : ''}</span>` : ''}
       ${sp?`<span class="tag${sp==='Sponsors'?'':' no'}">${esc(sp)}</span>`:''}
       <span>${ageLabel(r)}</span></div>
     ${READ_ONLY ? '' : `<div class="track">${statusSelect(r[C.id], a&&a.s)}</div>`}
@@ -376,13 +444,15 @@ function render(){
   $('list').innerHTML = f.length ? f.slice(0,shown).map(r => row(r)).join('')
     : '<li class="empty">No roles match these filters. Remove one, or clear them all.</li>';
   const left=f.length-shown; $('more').hidden = left<=0; $('more').textContent = `Show ${Math.min(60,left)} more`;
-  $('st-note').hidden = !!mine.n;
+  $('st-note').hidden = !!mine.n; $('legend').hidden = !mine.n;
   if (!mine.n) $('st-note').innerHTML = 'Your applications are not loaded on this device, so listings do not show where you have applied. <a href="#tracker">Sign in on the Tracker tab</a>.';
 }
 let t; const deb = fn => { clearTimeout(t); t=setTimeout(fn,120); };
 $('q').addEventListener('input', e=>deb(()=>{st.q=e.target.value; shown=60; render();}));
-for(const k of ['term','mine']) $(k).addEventListener('change', e=>{st[k]=e.target.value; shown=60; render();});
-$('age').addEventListener('change', e=>{st.age=+e.target.value; shown=60; render();});
+$('term').addEventListener('change', e=>{st.term=e.target.value; shown=60; render();});
+$('age').addEventListener('input', e=>{ st.age=Math.max(0, Math.min(ANY_AGE, Math.round(+e.target.value)||0)); paintRanges(); deb(()=>{shown=60; render();}); });
+for(const c of CTRY3) $('pay-'+c).addEventListener('input', e=>{ st.pay[c]=Math.max(0, +e.target.value||0); paintRanges(); deb(()=>{shown=60; render();}); });
+$('nopay').addEventListener('change', e=>{st.nopay=!!e.target.checked; shown=60; render();});
 $('more').addEventListener('click', ()=>{shown+=60; render();});
 $('reset').addEventListener('click', ()=>{ Object.assign(st, JSON.parse(JSON.stringify(DEF))); sync(); render(); });
 
@@ -589,7 +659,7 @@ let BYLINK = null, BYNAME = null;
 function rehome(){
   const lost = Object.keys(store.apps).filter(id => !BYID.has(id)); if (!lost.length) return 0;
   if (!BYLINK) { BYLINK = new Map(); BYNAME = new Map();
-    for (const r of D) { [r[C.url]].concat(r[C.alts] || []).forEach(u => BYLINK.set(linkKey(u), r));
+    for (const r of ALL) { [r[C.url]].concat(r[C.alts] || []).forEach(u => BYLINK.set(linkKey(u), r));
       const k = (r[C.co] + '|' + r[C.ti] + '|' + r[C.type]).toLowerCase(); BYNAME.set(k, BYNAME.has(k) ? null : r); } }
   let moved = 0;
   for (const id of lost) { const a = store.apps[id];
@@ -603,18 +673,49 @@ function rehome(){
   if (moved) { saveLocal(); queueSync(); }
   return moved;
 }
+/* Your pipeline as a flow: every application on the left, where it stands now on the right. The sheet keeps only the current
+   status of each application, so this shows where they are, not the path each one took to get there. */
+const TRACK = ['Offer','Interview','Online test','Applied','Rejected','Not interested','Saved'];
+const HEAD = {'Offer':'Accepted', 'Interview':'Applied, interview', 'Online test':'Applied, online test', 'Applied':'Applied, no reply yet'};
+function sankey(n){
+  const open = n.wait + n.test + n.talk, total = open + n.no + n.yes;
+  if (!total) return '<p class="sync">No applications to draw yet.</p>';
+  const W = 380, NW = 10, GAP = 20, T = 24, H0 = 210, X = [0, 150, 256], k = H0 / total, f = v => Math.round(v * 10) / 10;
+  const pct = v => { const p = v / total * 100; return (p < 1 ? 'under 1' : Math.round(p)) + '%'; };
+  const stack = items => { let y = T; return items.filter(i => i.v).map(i => { const o = Object.assign({y, h: Math.max(4, i.v * k)}, i); y += o.h + GAP; return o; }); };
+  const mid = stack([{name:'Waiting', v:open, b:'wait'}, {name:'Rejected', v:n.no, b:'no'}, {name:'Accepted', v:n.yes, b:'yes'}]);
+  const end = stack([{name:'No reply yet', v:n.wait, b:'wait'}, {name:'Online test', v:n.test, b:'wait'}, {name:'Interview', v:n.talk, b:'wait'}]);
+  const bottom = a => a.length ? a[a.length - 1].y + a[a.length - 1].h : T;
+  const H = Math.ceil(Math.max(T + H0, bottom(mid), bottom(end))) + 8;
+  const band = (x0, a0, a1, x1, o, tip) => { const xm = (x0 + x1) / 2;
+    return `<path class="rb f-${o.b}" d="M${x0} ${f(a0)}C${xm} ${f(a0)} ${xm} ${f(o.y)} ${x1} ${f(o.y)}L${x1} ${f(o.y + o.h)}C${xm} ${f(o.y + o.h)} ${xm} ${f(a1)} ${x0} ${f(a1)}Z"><title>${tip}</title></path>`; };
+  const node = (x, o) => `<rect class="f-${o.b}" x="${x}" y="${f(o.y)}" width="${NW}" height="${f(o.h)}" rx="2"><title>${o.name}: ${o.v} of ${total} (${pct(o.v)})</title></rect>`;
+  let out = '', y = T;
+  for (const m of mid) { out += band(NW, y, y + Math.max(1.5, m.v * k), X[1], m, `${m.name}: ${m.v} of ${total} (${pct(m.v)})`); y += m.v * k; }
+  const w = mid.find(m => m.b === 'wait');
+  if (w) { let y2 = w.y; for (const e of end) { const t = e.v / open * w.h; out += band(X[1] + NW, y2, y2 + Math.max(1.5, t), X[2], e, `${e.name}: ${e.v} of ${open} waiting`); y2 += t; } }
+  out += node(0, {name:'Applications', v:total, b:'all', y:T, h:H0}) + mid.map(m => node(X[1], m)).join('') + end.map(e => node(X[2], e)).join('');
+  out += `<text x="0" y="14" class="n">${total} application${total === 1 ? '' : 's'}</text>`;
+  out += mid.map(m => `<text x="${X[1] - 6}" y="${f(m.y + m.h / 2 + 4)}" text-anchor="end"><tspan class="n">${m.name}</tspan> ${m.v} · ${pct(m.v)}</text>`).join('');
+  out += end.map(e => `<text x="${X[2] + NW + 6}" y="${f(e.y + e.h / 2 + 4)}"><tspan class="n">${e.name}</tspan> ${e.v}</text>`).join('');
+  const say = `Of ${total} applications, ${open} are waiting (${end.map(e => e.v + ' ' + e.name.toLowerCase()).join(', ')}), ${n.no} rejected and ${n.yes} accepted.`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(say)}">${out}</svg>`;
+}
 function paintTracker(){
   rehome();
   const A = new Map(allApps()), ids = [...A.keys()], by = {}; STATUS.forEach(s=>by[s]=[]);
   ids.forEach(id => { const a = A.get(id); (by[a.s] || (by[a.s]=[])).push(id); });
   $('ntrack').textContent = ids.length ? ids.length : '';
-  const max = Math.max(1, ...STATUS.map(s=>by[s].length));
-  $('funnel').innerHTML = STATUS.map(s=>`<span>${s}</span><i style="width:${by[s].length/max*100}%"></i><b>${by[s].length}</b>`).join('');
+  const n = s => (by[s] || []).length;
+  $('flow').innerHTML = sankey({wait: n('Applied'), test: n('Online test'), talk: n('Interview'), no: n('Rejected'), yes: n('Offer')});
+  const left = [[n('Not interested'), 'marked not interested'], [n('Saved'), 'saved but not applied to']].filter(x => x[0]).map(x => x[0] + ' ' + x[1]);
+  $('flow-n').textContent = left.length ? `Not drawn: ${left.join(', ')}.` : '';
   if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#apps') && /TEXTAREA|INPUT/.test(document.activeElement.tagName)) return; // don't redraw under the cursor
-  const groups = STATUS.concat(Object.keys(by).filter(s => !STATUS.includes(s))); // a status typed by hand in the sheet still shows
-  $('apps').innerHTML = ids.length ? groups.filter(s=>by[s].length).map(s => `<h3>${esc(s)} (${by[s].length})</h3>` + by[s].sort((a,b)=>(A.get(b).up||'').localeCompare(A.get(a).up||'')).map(id => { const a = A.get(id), sheetOnly = id[0] === '~';
+  const groups = TRACK.concat(Object.keys(by).filter(s => !TRACK.includes(s))); // a status typed by hand in the sheet still shows
+  const pill = s => `<span class="mine b-${bucketOf(s)}"><i></i>${esc(s !== 'Saved' && STATUS.includes(s) ? statusText(s) : s)}</span>`;
+  $('apps').innerHTML = ids.length ? groups.filter(s=>by[s].length).map(s => `<h3>${esc(HEAD[s] || s)} (${by[s].length})</h3>` + by[s].sort((a,b)=>(A.get(b).up||'').localeCompare(A.get(a).up||'')).map(id => { const a = A.get(id), sheetOnly = id[0] === '~';
     return `<div class="app"><div><div class="co">${esc(a.c)}${sheetOnly || BYID.has(id)?'':' · no longer listed'}</div>${/^https?:\/\//i.test(a.u || '') ? `<a class="ti" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.t)}</a>` : `<b>${esc(a.t)}</b>`}<div class="meta"><span>${esc(a.l)}</span></div></div>
-      ${READ_ONLY || sheetOnly ? `<span class="tag">${esc(a.s)}</span>${a.ad ? `<span class="sync">Applied ${esc(a.ad)}</span>` : ''}${a.n ? `<p class="sync">${esc(a.n)}</p>` : ''}</div>` :
+      ${READ_ONLY || sheetOnly ? `${pill(a.s)}${a.ad ? `<span class="sync">Applied ${esc(a.ad)}</span>` : ''}${a.n ? `<p class="sync">${esc(a.n)}</p>` : ''}</div>` :
       `${statusSelect(id, a.s)}<input type="date" data-date="${id}" value="${esc(a.ad||'')}" aria-label="Date applied">
       <textarea data-note="${id}" placeholder="Notes: recruiter, referral, test link, next step" aria-label="Notes">${esc(a.n||'')}</textarea>
       <button class="link rm" type="button" data-rm="${id}">Stop tracking</button></div>`}`; }).join('')).join('')
@@ -672,7 +773,7 @@ function route(){ const VS = ['board','tracker'], v = VS.includes(location.hash.
 addEventListener('hashchange', route);
 
 if (window.matchMedia('(min-width:821px)').matches) $('fd').open = true;
-paintSync(); paintTracker(); paintUpdates(); route(); render(); connect();
+sync(); paintSync(); paintTracker(); paintUpdates(); route(); render(); connect();
 setTimeout(settleVisit, 6000);
 </script>
 </body>

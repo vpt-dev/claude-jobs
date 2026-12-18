@@ -27,7 +27,7 @@ vm.createContext(ctx);
 for (const f of ['data.js', 'elig.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, {filename: f});
 /* Applications to test "my status" with, made from the data itself: one on a listed role (by id), one whose role has left
    the board but whose company still has roles, and one the sheet holds without a board id (matched by its link). */
-const J = ctx.JOBS || [], perCo = new Map();
+const J = (ctx.JOBS || []).filter(r => r[5] !== 'Hardware'), perCo = new Map(); // hardware roles are not listed, so they cannot carry a test status
 J.forEach(r => perCo.set(r[0], (perCo.get(r[0]) || 0) + 1));
 const key = n => String(n).toLowerCase().replace(/[^a-z0-9]/g, '');
 const pick = (ok) => J.find(r => perCo.get(r[0]) >= 3 && key(r[0]).length > 3 && /^https?:/.test(r[6]) && ok(r));
@@ -38,17 +38,23 @@ if (!process.env.TRACKED && !process.env.NO_APPS && rId && rCo && rLink) {
     'gone00000001': {s: 'Applied', c: rCo[0], t: 'A role that has since closed', ty: 'Internship', l: '', u: 'https://example.invalid/closed-role', up: '2026-12-01'}}});
   store['ecj-extra-v1'] = JSON.stringify([{c: rLink[0], t: rLink[1], ty: rLink[4], l: '', s: 'Rejected', ad: '', up: '1 Dec 2026', n: '', u: rLink[6] + '/apply'}]);
 }
-vm.runInContext(inline + '\n;globalThis.__t = {D, C, EL, store, filtered, st, render, paintTracker, rehome, BYID, up, paintUpdates, route, myStatus, mineIndex};', ctx, {filename: 'index.html'});
+vm.runInContext(inline + '\n;globalThis.__t = {D, ALL, C, EL, store, filtered, st, render, paintTracker, rehome, BYID, up, paintUpdates, route, myStatus, mineIndex, AGES, HAS_HOUR, FX, sankey, bucketOf};', ctx, {filename: 'index.html'});
 const t = ctx.__t, fails = [];
 const check = (ok, label, detail) => { if (!ok) fails.push(label + (detail ? ' -> ' + detail : '')); };
 const broken = h => (h.match(/[\s\S]{0,120}(undefined|NaN|\[object)[\s\S]{0,60}/) || [''])[0];
 check(t.D.length > 5000, 'dataset loaded');
+// hardware roles are left off the page; the data still carries them, and a software or data role misfiled there is kept
+const hwAll = t.ALL.filter(r => !t.D.includes(r));
+check(t.D.every(r => r[5] !== 'Hardware') && !/data-v="Hardware"/.test(els['f-cat'].innerHTML), 'no hardware role or hardware filter on the Board');
+check(hwAll.every(r => r[5] === 'Hardware') && hwAll.length < t.ALL.length * 0.25, 'only hardware roles are left off', String(hwAll.length));
+check(!hwAll.some(r => /\bsoftware engineer/i.test(r[1])), 'a software engineer role filed under hardware stays listed', (hwAll.find(r => /\bsoftware engineer/i.test(r[1])) || [])[1]);
+check(hwAll.every(r => t.BYID.has(r[18])), 'a tracked role that is not listed is still known to the Tracker');
 check(t.D.every(r => r.length >= 24), 'every row has the new columns');
 t.render();
 check(els['list'].innerHTML.length > 1000 && !/undefined|NaN|\[object/.test(els['list'].innerHTML), 'no broken values on the Board', broken(els['list'].innerHTML));
 check(/roles$/.test(els['count'].textContent), 'Board count is drawn', els['count'].textContent);
 check(/^[\d,]+ roles$/.test(els['count'].textContent), 'Board count is a plain number of roles', els['count'].textContent);
-check(!/id="stats"|id="saved"|id="sort"|id="pay"|id="bar"|id="visa"|id="deg"/.test(html), 'the number tiles, saved searches and extra filters are gone');
+check(!/id="stats"|id="saved"|id="sort"|id="bar"|id="visa"|id="deg"/.test(html), 'the number tiles, saved searches and extra filters are gone');
 check((els['list'].innerHTML.match(/<a class="ti" href="https?:/g) || []).length >= 50, 'every listing drawn carries its link');
 // the basic filters
 const total = t.D.length, order = t.filtered();
@@ -57,7 +63,26 @@ check(order.slice(0, 300).every((r, i) => i === 0 || (order[i - 1][7] || order[i
 t.st.country = ['UK']; const uk = t.filtered().length; check(uk > 0 && uk < total, 'country filter', String(uk)); t.st.country = [];
 t.st.type = ['Internship']; const it = t.filtered().length; check(it > 0 && it < total, 'role type filter', String(it)); t.st.type = [];
 t.st.cat = ['Software']; const sw = t.filtered().length; check(sw > 0 && sw < total, 'field filter', String(sw)); t.st.cat = [];
-t.st.age = 7; const wk = t.filtered().length; check(wk < total, 'posted filter', String(wk)); t.st.age = 0;
+// Posted slider: last day, 2 to 6 days, a week, 2 to 4 weeks, then any time. "Last hour" is offered only when the data carries times.
+const ANY = t.AGES.length - 1, days = t.AGES.map(a => a[0]);
+check(t.st.age === ANY && t.AGES[ANY][0] === 0 && String(els['age'].max) === String(ANY), 'the posted slider starts at any time');
+check(JSON.stringify(days.filter(d => d >= 1)) === '[1,2,3,4,5,6,7,14,21,28]' && (days[0] < 1) === t.HAS_HOUR && els['age-h'].hidden === t.HAS_HOUR, 'the posted slider has the stops asked for', JSON.stringify(days));
+let prev = -1, grows = true;
+for (let i = 0; i <= ANY; i++) { t.st.age = i; const n = t.filtered().length; if (n < prev) grows = false; prev = n; }
+check(grows && prev === total, 'each posted stop shows at least as many roles as the one before');
+t.st.age = days.indexOf(7); const wk = t.filtered().length; check(wk < total, 'posted filter', String(wk)); t.st.age = ANY;
+// Pay sliders: one per country, each changing only that country's roles.
+const inC = (rows, c) => rows.filter(r => r[3].includes(c)).length, only = (rows, c) => rows.filter(r => r[3].length === 1 && r[3][0] === c).length;
+for (const [c, v] of [['US', 120], ['UK', 50], ['CA', 90]]) {
+  t.st.pay[c] = v; const f = t.filtered(), others = ['US', 'UK', 'CA', '??'].filter(x => x !== c);
+  check(only(f, c) > 0 && only(f, c) < only(order, c), 'the ' + c + ' pay slider narrows that country', only(f, c) + ' of ' + only(order, c));
+  check(others.every(x => only(f, x) === only(order, x)), 'the ' + c + ' pay slider leaves the other countries alone');
+  check(f.filter(r => r[3].length === 1 && r[3][0] === c).every(r => r[9] / t.FX[c] >= v * 1000), 'every ' + c + ' role left pays at least the amount set');
+  t.st.nopay = true; const g = t.filtered(); t.st.nopay = false;
+  check(g.length > f.length && g.filter(r => r[3].length === 1 && r[3][0] === c).every(r => !r[9] || r[9] / t.FX[c] >= v * 1000), 'roles with no pay figure can be kept');
+  t.st.pay[c] = 0;
+}
+check(t.filtered().length === total && ['pay-US', 'pay-UK', 'pay-CA', 'nopay'].every(id => html.includes('id="' + id + '"')), 'the three pay sliders are in the page');
 t.st.q = 'london'; const ldn = t.filtered().length; check(ldn > 0 && ldn < total, 'search finds a place', String(ldn)); t.st.q = '';
 // my status on each listing
 if (process.env.NO_APPS) {
@@ -70,11 +95,20 @@ if (process.env.NO_APPS) {
   check(others.length >= 3 && others.every(r => { const m = t.myStatus(r); return !m.own && m.s === 'Applied'; }), 'other roles at a company applied to say so');
   check(free && t.myStatus(free).s === '' && !t.myStatus(free).own, 'a role at an untouched company is not applied');
   check(els['st-note'].hidden, 'the sign-in note is hidden once applications are loaded');
-  t.st.mine = 'done'; const done = t.filtered(); t.st.mine = 'todo'; const todo = t.filtered(); t.st.mine = 'all';
-  check(done.length + todo.length === total && done.includes(rId) && done.includes(rLink) && others.every(r => done.includes(r)) && todo.includes(free), 'the status filter splits applied from not applied', done.length + ' + ' + todo.length);
-  t.st.q = rCo[0].toLowerCase(); t.render(); t.st.q = '';
-  check(/Applied to another role here/.test(els['list'].innerHTML), 'the company-level status is drawn');
+  // the four statuses: not applied, applied (waiting), rejected, accepted
+  const by = b => { t.st.mine = [b]; const f = t.filtered(); t.st.mine = []; return f; };
+  const none = by('none'), wait = by('wait'), no = by('no'), yes = by('yes');
+  check(none.length + wait.length + no.length + yes.length === total && wait.includes(rId) && no.includes(rLink) && others.every(r => none.includes(r)) && none.includes(free) && !yes.length,
+    'the status filter splits the board into the four statuses', [none.length, wait.length, no.length, yes.length].join(' + '));
+  t.st.mine = ['wait', 'no']; check(t.filtered().length === wait.length + no.length, 'two statuses can be picked together'); t.st.mine = [];
+  check(t.bucketOf('Offer') === 'yes' && t.bucketOf('Interview') === 'wait' && t.bucketOf('Saved') === 'none' && t.bucketOf('') === 'none', 'sheet stages fold into the four statuses');
+  const blocks = q => { t.st.q = q.toLowerCase(); t.render(); t.st.q = ''; return els['list'].innerHTML; };
+  check(/class="job st-wait"[\s\S]{0,200}Applied · online test/.test(blocks(rId[0] + ' ' + rId[1])), 'a role applied to is an orange block');
+  check(/class="job st-no"[\s\S]{0,200}Rejected/.test(blocks(rLink[0] + ' ' + rLink[1])), 'a rejected role is a red block');
+  check(/class="job st-none co-wait"[\s\S]{0,200}Other role: Applied/.test(blocks(rCo[0])), 'the company-level status is drawn on a grey block');
+  check(/class="job st-none"[\s\S]{0,200}Not applied/.test(blocks(free[0])), 'a role not applied to is a grey block');
   t.render();
+  check(!els['legend'].hidden, 'the colour key shows once applications are loaded');
   t.paintTracker();
   check(els['apps'].innerHTML.includes('A role that has since closed') && /Rejected \(1\)/.test(els['apps'].innerHTML) && els['ntrack'].textContent == 3, 'the Tracker lists every application, with or without a board id', String(els['ntrack'].textContent));
 }
@@ -87,6 +121,12 @@ for (const h of ['#for-you', '#tests', '#insights', '#board', '']) { ctx.locatio
 ctx.location.hash = '#tracker'; t.route(); check(els['v-board'].hidden && !els['v-tracker'].hidden, 'the Tracker link opens the Tracker');
 t.paintTracker();
 check(!/undefined|NaN|\[object/.test(els['apps'].innerHTML), 'no broken values in the Tracker', broken(els['apps'].innerHTML));
+// the pipeline is drawn as a flow (Sankey), not bars
+const sk = t.sankey({wait: 301, test: 3, talk: 0, no: 53, yes: 1});
+check(/^<svg /.test(sk) && (sk.match(/<path class="rb /g) || []).length === 5 && (sk.match(/<rect /g) || []).length === 6 && !/undefined|NaN|Infinity|Interview/.test(sk)
+  && /358 applications/.test(sk) && /Rejected<\/tspan> 53 · 15%/.test(sk) && /Accepted<\/tspan> 1 · under 1%/.test(sk) && /Online test<\/tspan> 3/.test(sk), 'the pipeline flow draws every stage that has applications', sk.slice(0, 200));
+check(!/<svg/.test(t.sankey({wait: 0, test: 0, talk: 0, no: 0, yes: 0})) && !/NaN/.test(t.sankey({wait: 0, test: 0, talk: 0, no: 2, yes: 0})), 'the pipeline flow copes with no applications or one stage');
+check(!/funnel/.test(html) && (process.env.NO_APPS || process.env.TRACKED || /<svg /.test(els['flow'].innerHTML)), 'the Tracker draws the flow');
 /* elig.js is no longer drawn by the page, but the apply runs still read it, so the refresh still refuses to publish a broken one.
    window.ELIG[id] = [state, how well read, reason, sentence, checked, kind, closing date, rolling, could not open, taken down, system, login]. */
 const E = Object.entries(ctx.ELIG || {}), states = {M: 0, C: 0, U: 0, X: 0};
