@@ -45,6 +45,8 @@ JSON_LISTS = [
     ("yc", "vpt-dev/claude-jobs/startups-data/yc.json"),
     # Roles first seen on the career sites whose job alerts are switched off (watch.py, every 30 minutes).
     ("ats-watch", "vpt-dev/claude-jobs/watch-data/new.json"),
+    # Job posts in Veer's Discord server, read by his own bot every 15 minutes (discord_feed.py).
+    ("discord", "vpt-dev/claude-jobs/discord-data/discord.json"),
 ]
 MD_LISTS = [
     ("speedy-swe-us", "speedyapply/2027-SWE-College-Jobs/main/README.md"),
@@ -114,7 +116,7 @@ def listings(raw_dir=None, errors=None):
             try:
                 posted = datetime.datetime.fromtimestamp(int(x.get("date_posted")), datetime.timezone.utc).date().isoformat()
             except Exception:
-                pass
+                posted = str(x.get("posted") or "")[:10]  # discord.json and yc.json carry an ISO date instead
             out.append(dict(key=f"{src}:{x.get('id') or x.get('url')}", src=src, company=x.get("company_name", "").strip(),
                             title=x.get("title", "").strip(), locs=x.get("locations") or [], url=clean_url(x.get("url", "")),
                             posted=posted, terms=[t for t in (x.get("terms") or []) if t and t != "N/A"],
