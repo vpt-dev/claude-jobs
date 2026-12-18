@@ -42,8 +42,12 @@ jobs:
           if git fetch -q --depth=1 origin discord-data 2>/dev/null; then
             git show FETCH_HEAD:discord.json > "$RUNNER_TEMP/discord.json" 2>/dev/null || rm -f "$RUNNER_TEMP/discord.json"
           fi
+          # Reddit job posts (reddit.yml) live on the reddit-data branch.
+          if git fetch -q --depth=1 origin reddit-data 2>/dev/null; then
+            git show FETCH_HEAD:reddit.json > "$RUNNER_TEMP/reddit.json" 2>/dev/null || rm -f "$RUNNER_TEMP/reddit.json"
+          fi
       - name: Build the feed
-        run: python3 -m fallback.feed --state "$RUNNER_TEMP/out" --out "$RUNNER_TEMP/out" --watch "$RUNNER_TEMP/watch_new.json" --yc "$RUNNER_TEMP/yc.json" --discord "$RUNNER_TEMP/discord.json"
+        run: python3 -m fallback.feed --state "$RUNNER_TEMP/out" --out "$RUNNER_TEMP/out" --watch "$RUNNER_TEMP/watch_new.json" --yc "$RUNNER_TEMP/yc.json" --discord "$RUNNER_TEMP/discord.json" --reddit "$RUNNER_TEMP/reddit.json"
       - name: Publish on the job-feed branch
         run: |
           cd "$RUNNER_TEMP/out"
