@@ -278,15 +278,19 @@ const TODAY = (d => d > SNAPD ? d : SNAPD)(new Date(new Date().toISOString().sli
 const TODAY_ISO = TODAY.toISOString().slice(0,10);
 const C = {co:0,ti:1,locs:2,ctry:3,type:4,cat:5,url:6,date:7,pay:8,annual:9,tier:10,spons:11,srcs:12,above:13,est:14,bar:15,deg:16,terms:17,id:18,seen:19,due:20,req:21,alts:22,cur:23,at:25};
 const NAMES = {US:'United States',UK:'United Kingdom',CA:'Canada','??':'Location not stated'};
-/* Hardware roles are left off the page (Veer, 18 Dec 2026: only coding, maths, data, analysis, research and quant work). The data
-   files still carry them, so nothing is lost. A role filed under Hardware whose title is plainly software, data or research work
-   is kept and shown under the field it belongs to. */
+/* Only brain-based roles are listed (Veer, 18 Dec 2026: coding, maths, data, analysis, research and quant work). Hardware, product
+   management and the non-technical "Other" roles (HR, marketing, sales, operations and the like) are left off the page. The data
+   files still carry them, so nothing is lost. A role filed under one of those whose title is plainly software, data, analysis or
+   research work is kept and shown under the field it belongs to. */
 const HW_KEEP = /\b(software|developer|programmer|swe|full[- ]?stack|back[- ]?end|devops|machine learning|deep learning|data scien\w*|data engineer\w*|research scien\w*|quant\w*)\b/i;
 const HW_MAYBE = /\b(ai|ml|data|algorithms?|computer vision|autonom\w*|simulation|cloud|security|compilers?|perception)\b/i;
 const HW_SURE = /\b(hardware|electrical|mechanical|rf|asic|fpga|analog|circuits?|silicon|verification|pcb|semiconductor|physical design|layout|manufactur\w*|process|test|validation|optical|photonics?|mechatronics?|power|thermal|materials?|rtl|vlsi|dft|signal integrity|device|packaging|technician|electronics?|chip|soc|cad|eda|hw|embedded|firmware|civil|structural|aerospace|industrial|chemical|quality|reliability|failure analysis|yield|equipment|facilities|field)\b/i;
+const OTHER_KEEP = /\b(research\w*|quant\w*|data|software|developer|programm\w*|machine learning|deep learning|ai|ml|llm|math\w*|statistic\w*|algorithm\w*|comput\w*|analyst|analytics|modell?ing|simulations?|cryptograph\w*|bioinformatic\w*|optimi[sz]ation)\b/i;
 function listed(r){
-  if (r[C.cat] !== 'Hardware') return true;
   const t = r[C.ti];
+  if (r[C.cat] === 'Product') { if (!/\b(analyst|analytics)\b/i.test(t)) return false; r[C.cat] = 'Analyst'; return true; } // a product analyst is analysis work
+  if (r[C.cat] === 'Other') return OTHER_KEEP.test(t);
+  if (r[C.cat] !== 'Hardware') return true;
   if (!HW_KEEP.test(t) && (!HW_MAYBE.test(t) || HW_SURE.test(t))) return false;
   r[C.cat] = /\b(software|developer|programmer|swe|full[- ]?stack|back[- ]?end|devops)\b/i.test(t) ? 'Software' : /\b(ai|ml|data|machine learning|deep learning|computer vision|perception)\b/i.test(t) ? 'Data, AI & Stats' : 'Other';
   return true;
@@ -337,7 +341,7 @@ $('f-mine').innerHTML = Object.keys(BNAME).map(b => `<button type="button" class
 chipClicks('f-mine', 'mine');
 chips('f-country','country',C.ctry,[['US','US'],['UK','UK'],['CA','Canada'],['??','Not stated']]);
 chips('f-type','type',C.type,[['Internship','Internship'],['New Grad','New grad']]);
-chips('f-cat','cat',C.cat,[['Software','Software'],['Data, AI & Stats','Data, AI & stats'],['Quant','Quant'],['Product','Product'],['Analyst','Analyst & research'],['Other','Other']]);
+chips('f-cat','cat',C.cat,[['Software','Software'],['Data, AI & Stats','Data, AI & stats'],['Quant','Quant'],['Analyst','Analyst'],['Other','Research & other']]);
 (function(){ const t=new Map(); for(const r of D) for(const x of r[C.terms]) t.set(x,(t.get(x)||0)+1);
   $('term').innerHTML='<option value="any">Any</option>'+[...t].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([x])=>`<option value="${esc(x)}">${esc(x)}</option>`).join(''); })();
 $('age').max = String(ANY_AGE); $('age-h').hidden = HAS_HOUR;

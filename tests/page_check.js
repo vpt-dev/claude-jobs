@@ -27,7 +27,7 @@ vm.createContext(ctx);
 for (const f of ['data.js', 'elig.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, {filename: f});
 /* Applications to test "my status" with, made from the data itself: one on a listed role (by id), one whose role has left
    the board but whose company still has roles, and one the sheet holds without a board id (matched by its link). */
-const J = (ctx.JOBS || []).filter(r => r[5] !== 'Hardware'), perCo = new Map(); // hardware roles are not listed, so they cannot carry a test status
+const J = (ctx.JOBS || []).filter(r => !['Hardware', 'Product', 'Other'].includes(r[5])), perCo = new Map(); // roles in these fields may not be listed, so they cannot carry a test status
 J.forEach(r => perCo.set(r[0], (perCo.get(r[0]) || 0) + 1));
 const key = n => String(n).toLowerCase().replace(/[^a-z0-9]/g, '');
 const pick = (ok) => J.find(r => perCo.get(r[0]) >= 3 && key(r[0]).length > 3 && /^https?:/.test(r[6]) && ok(r));
@@ -43,11 +43,16 @@ const t = ctx.__t, fails = [];
 const check = (ok, label, detail) => { if (!ok) fails.push(label + (detail ? ' -> ' + detail : '')); };
 const broken = h => (h.match(/[\s\S]{0,120}(undefined|NaN|\[object)[\s\S]{0,60}/) || [''])[0];
 check(t.D.length > 5000, 'dataset loaded');
-// hardware roles are left off the page; the data still carries them, and a software or data role misfiled there is kept
-const hwAll = t.ALL.filter(r => !t.D.includes(r));
-check(t.D.every(r => r[5] !== 'Hardware') && !/data-v="Hardware"/.test(els['f-cat'].innerHTML), 'no hardware role or hardware filter on the Board');
-check(hwAll.every(r => r[5] === 'Hardware') && hwAll.length < t.ALL.length * 0.25, 'only hardware roles are left off', String(hwAll.length));
-check(!hwAll.some(r => /\bsoftware engineer/i.test(r[1])), 'a software engineer role filed under hardware stays listed', (hwAll.find(r => /\bsoftware engineer/i.test(r[1])) || [])[1]);
+// Only brain-based roles are listed: hardware, product management and non-technical roles are left off the page. The data still
+// carries them, and a software, data, analysis or research role misfiled under one of those is kept.
+const hwAll = t.ALL.filter(r => !t.D.includes(r)), offCats = {};
+hwAll.forEach(r => { offCats[r[5]] = (offCats[r[5]] || 0) + 1; });
+console.log(`left off the page: ${hwAll.length} of ${t.ALL.length} | ${JSON.stringify(offCats)}`);
+check(t.D.every(r => r[5] !== 'Hardware' && r[5] !== 'Product') && !/data-v="(Hardware|Product)"/.test(els['f-cat'].innerHTML), 'no hardware or product role, and no filter for them, on the Board');
+check(hwAll.every(r => ['Hardware', 'Product', 'Other'].includes(r[5])) && hwAll.length < t.ALL.length * 0.3, 'only hardware, product and non-technical roles are left off', JSON.stringify(offCats));
+check(!hwAll.some(r => /\bsoftware engineer/i.test(r[1])), 'a software engineer role filed under another field stays listed', (hwAll.find(r => /\bsoftware engineer/i.test(r[1])) || [])[1]);
+check(!hwAll.some(r => /\b(data scientist|research scientist|quantitative)\b/i.test(r[1])), 'data, research and quant roles filed under another field stay listed', (hwAll.find(r => /\b(data scientist|research scientist|quantitative)\b/i.test(r[1])) || [])[1]);
+check(t.D.filter(r => r[5] === 'Other').length < t.D.length * 0.03, 'few roles are left under Other', String(t.D.filter(r => r[5] === 'Other').length));
 check(hwAll.every(r => t.BYID.has(r[18])), 'a tracked role that is not listed is still known to the Tracker');
 check(t.D.every(r => r.length >= 24), 'every row has the new columns');
 t.render();
