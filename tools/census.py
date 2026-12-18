@@ -19,6 +19,7 @@ Usage: python3 tools/census.py --state DIR [--minutes 45] [--workers 16]
 import collections
 import concurrent.futures
 import datetime
+import itertools
 import json
 import os
 import re
@@ -33,6 +34,8 @@ import crawl  # noqa: E402
 import places  # noqa: E402
 
 RECHECK_DAYS = 7
+PER_SERVICE = 4   # boards read at once per job system (Greenhouse answered 429 to 16 at once)
+MAX_429 = 12
 RETRY_FAILED_DAYS = 2
 WANTED = ("UK", "US", "CA")
 SKIP_ATS = {"workday", "amazon", "apple", "google", "tiktok", "meta", "tesla", "avature", "taleo", "jobvite", "dayforce",
@@ -134,6 +137,11 @@ def main(argv):
         elif c.get("checked", "") <= fresh:
             todo.append((c["checked"], b))
     todo.sort(key=lambda t: t[0])
+    # Take the job systems in turn, so the workers are spread across services instead of queueing at one of them.
+    lanes = collections.defaultdict(list)
+    for t in todo:
+        lanes[t[1]["ats"]].append(t)
+    todo = [t for group in itertools.zip_longest(*lanes.values()) for t in group if t]
     print(f"{len(todo)} boards due of {len(census)} in the census", flush=True)
     busy = collections.Counter()
     lock, save_lock = threading.Lock(), threading.Lock()
@@ -147,21 +155,33 @@ def main(argv):
             f.close()
             os.replace(path + ".tmp", path)
 
+    gates = collections.defaultdict(lambda: threading.Semaphore(PER_SERVICE))
+    pause_until = collections.defaultdict(float)
+
     def one(b):
-        if time.time() > stop or busy[b["ats"]] >= 5:
+        ats = b["ats"]
+        if time.time() > stop or busy[ats] >= MAX_429:
             return
-        seed = {"company": b["company"], "ats": b["ats"], "board": b["board"]}
+        seed = {"company": b["company"], "ats": ats, "board": b["board"]}
         err = ""
-        try:
-            rows = READ[b["ats"]](seed)
-        except urllib.error.HTTPError as e:
-            rows = None
-            if e.code == 429:
-                busy[b["ats"]] += 1
-                return  # not recorded: try again next run
-            err = f"gone {e.code}" if e.code in (404, 410) else f"http {e.code}"
-        except Exception as e:  # one broken board must not stop the census
-            rows, err = None, f"{type(e).__name__}: {str(e)[:80]}"
+        with gates[ats]:
+            wait = pause_until[ats] - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            try:
+                rows = READ[ats](seed)
+            except urllib.error.HTTPError as e:
+                rows = None
+                if e.code == 429:
+                    with lock:
+                        busy[ats] += 1
+                        # Back off the whole service for a while, longer each time it asks; give up on it for this run
+                        # after MAX_429 asks.
+                        pause_until[ats] = time.time() + 30 * busy[ats]
+                    return  # not recorded: try again next run
+                err = f"gone {e.code}" if e.code in (404, 410) else f"http {e.code}"
+            except Exception as e:  # one broken board must not stop the census
+                rows, err = None, f"{type(e).__name__}: {str(e)[:80]}"
         old = census.get(b["key"], {})
         rec = {"company": seed.get("_name") or old.get("company") or b["company"], "ats": b["ats"], "board": b["board"],
                "checked": today.isoformat(), "error": err}
