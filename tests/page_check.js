@@ -66,6 +66,11 @@ t.render();
 check(els['list'].innerHTML.length > 1000 && !/undefined|NaN|\[object/.test(els['list'].innerHTML), 'no broken values on the Board', broken(els['list'].innerHTML));
 check(/roles$/.test(els['count'].textContent), 'Board count is drawn', els['count'].textContent);
 check(/^[\d,]+ roles$/.test(els['count'].textContent), 'Board count is a plain number of roles', els['count'].textContent);
+// "Show more" once showed "Show -479 more" under a one-role list: its class set display, which undid the hidden attribute.
+check(/\[hidden\]\{display:none !important\}/.test(html), 'hidden parts of the page stay hidden whatever their class');
+t.st.q = t.D[0][0].toLowerCase() + ' ' + t.D[0][1].toLowerCase(); t.render(); const few = t.filtered().length;
+check(few >= 1 && few < 60 && els['more'].hidden && !/-\d/.test(els['more'].textContent) && (few !== 1 || els['count'].textContent === '1 role'), 'a short list hides "Show more" and never shows a negative number', els['more'].textContent + ' | ' + els['count'].textContent);
+t.st.q = ''; t.render();
 check(!/id="stats"|id="saved"|id="sort"|id="bar"|id="visa"|id="deg"/.test(html), 'the number tiles, saved searches and extra filters are gone');
 check((els['list'].innerHTML.match(/<a class="ti" href="https?:/g) || []).length >= 50, 'every listing drawn carries its link');
 // the basic filters
@@ -103,7 +108,7 @@ check(t.filtered().length === total && ['pay-US', 'pay-UK', 'pay-CA', 'nopay'].e
 t.st.q = 'london'; const ldn = t.filtered().length; check(ldn > 0 && ldn < total, 'search finds a place', String(ldn)); t.st.q = '';
 // my status on each listing
 if (process.env.NO_APPS) {
-  check(t.myStatus(t.D[0]) === null && !/class="mine/.test(els['list'].innerHTML) && !els['st-note'].hidden, 'with no applications loaded, no status is shown and the note says why');
+  check(t.myStatus(t.D[0]) === null && !/class="mine/.test(els['list'].innerHTML) && !els['st-note'].hidden && els['f-mine'].hidden, 'with no applications loaded, no status is shown and the note says why');
 } else if (!process.env.TRACKED && rId && rCo && rLink) {
   t.mineIndex();
   const sId = t.myStatus(rId), sLink = t.myStatus(rLink), others = t.D.filter(r => key(r[0]) === key(rCo[0])), free = t.D.find(r => ![rId, rCo, rLink].some(x => key(x[0]) === key(r[0])));
@@ -125,7 +130,14 @@ if (process.env.NO_APPS) {
   check(/class="job st-none co-wait"[\s\S]{0,200}Other role: Applied/.test(blocks(rCo[0])), 'the company-level status is drawn on a grey block');
   check(/class="job st-none"[\s\S]{0,200}Not applied/.test(blocks(free[0])), 'a role not applied to is a grey block');
   t.render();
-  check(!els['legend'].hidden, 'the colour key shows once applications are loaded');
+  check(!els['f-mine'].hidden && !/id="mine"|id="legend"/.test(html) && /<div class="bar">[\s\S]{0,120}id="f-mine"/.test(html) && !/<aside[\s\S]*id="f-mine"[\s\S]*<\/aside>/.test(html), 'My status sits beside the role count, not in the sidebar');
+  // the colour key counts the roles listed on each status, and the four counts add up to the total shown
+  const keyN = () => ['none', 'wait', 'no', 'yes'].map(b => +String(els['n-' + b].textContent).replace(/,/g, '')), shownN = () => +els['count'].textContent.replace(/[^\d]/g, '');
+  check(JSON.stringify(keyN()) === JSON.stringify([none.length, wait.length, no.length, yes.length]) && keyN().reduce((a, b) => a + b, 0) === shownN(), 'the colour key counts each status', keyN().join(' + ') + ' of ' + shownN());
+  t.st.country = ['UK']; t.render(); const ukN = keyN();
+  check(ukN.reduce((a, b) => a + b, 0) === shownN() && shownN() === uk && ukN[0] < none.length, 'the counts follow the filters', ukN.join(' + ') + ' of ' + shownN());
+  t.st.mine = ['wait']; t.render(); check(JSON.stringify(keyN()) === JSON.stringify(ukN) && shownN() === ukN[1], 'picking a status keeps the other counts, and the total becomes that status', keyN().join(' + ') + ' of ' + shownN()); t.st.mine = [];
+  t.st.country = []; t.render();
   t.paintTracker();
   check(els['apps'].innerHTML.includes('A role that has since closed') && /Rejected \(1\)/.test(els['apps'].innerHTML) && els['ntrack'].textContent == 3, 'the Tracker lists every application, with or without a board id', String(els['ntrack'].textContent));
 }
