@@ -1,9 +1,9 @@
 {
   "name": "Claude Jobs",
   "short_name": "Jobs",
-  "description": "Internships for you, your applications and their updates.",
+  "description": "Early-career tech roles, your applications and their updates.",
   "id": "/",
-  "start_url": "/?source=app#for-you",
+  "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
@@ -15,8 +15,7 @@
     {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "For you", "url": "/#for-you"},
-    {"name": "Tracker", "url": "/#tracker"},
-    {"name": "OA / technical tests", "url": "/#tests"}
+    {"name": "Board", "url": "/#board"},
+    {"name": "Tracker", "url": "/#tracker"}
   ]
 }
