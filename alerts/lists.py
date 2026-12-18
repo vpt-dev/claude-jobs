@@ -54,6 +54,23 @@ MD_LISTS = [
     ("speedy-ai-us", "speedyapply/2027-AI-College-Jobs/main/README.md"),
     ("speedy-ai-intl", "speedyapply/2027-AI-College-Jobs/main/INTERN_INTL.md"),
 ]
+# Other auto-updated lists (added 18 Dec 2026). Their tables differ, so columns are found from each table's header row.
+TABLE_LISTS = [
+    ("zapply", "zapplyjobs/Internships-2027/main/README.md"),
+    ("aprameyak", "aprameyak/2027-tech-jobs/main/README.md"),
+    # Links go to jobseveryhour.com, not the employer, so its finds come out as "lookup" rows when indirect.
+    ("simba", "Simba0315/tech-internships-2027/main/README.md"),
+]
+# "Internship Engine": US internships read from ~5,700 employer boards every 30 minutes (JSON published in its repo).
+ENGINE = ("intern-engine", "zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships/main/docs/api/jobs.json")
+# A list the poller has never read before only counts listings posted in the last week, not its whole backlog.
+NEW_SOURCE_DAYS = 7
+# Remote-anywhere job boards with RSS feeds (fetched from the site itself, not GitHub). Their roles are open worldwide,
+# which includes the UK, so they count as remote UK roles. Only intern/graduate titles are kept (judge does the rest).
+RSS_LISTS = [
+    ("rwfa", "https://www.realworkfromanywhere.com/rss.xml"),
+]
+RSS_KEEP = re.compile(r"intern|graduate|placement|co-?op\b|student", re.I)
 FIRST_RUN_DAYS = 2
 YC_MAX_AGE = 183
 WORKABLE = re.compile(r"^https?://([a-z0-9-]+\.)?workable\.com/", re.I)
@@ -79,7 +96,7 @@ def fetch(path, raw_dir=None):
         local = os.path.join(raw_dir, path.replace("/", "_"))
         if os.path.exists(local):
             return open(local, encoding="utf-8").read()
-    req = urllib.request.Request(G + path, headers={"User-Agent": "claude-jobs-lists"})
+    req = urllib.request.Request(path if path.startswith("https://") else G + path, headers={"User-Agent": "claude-jobs-lists"})
     with urllib.request.urlopen(req, timeout=90) as r:
         return r.read().decode("utf-8")
 
@@ -141,6 +158,117 @@ def listings(raw_dir=None, errors=None):
             locs = [p.strip() for p in re.split(r";|<br\s*/?>", c[2].replace("</br>", ";")) if strip_md(p)]
             out.append(dict(key=f"speedy:{clean_url(url)}", src=src, company=strip_md(c[0]), title=strip_md(c[1]),
                             locs=[strip_md(p) for p in locs], url=clean_url(url), posted=posted, terms=[], sponsor=""))
+    return out + more_listings(raw_dir, errors)
+
+
+def more_listings(raw_dir=None, errors=None):
+    """The lists added 18 Dec 2026 (TABLE_LISTS, RSS_LISTS and the Internship Engine), also read by fallback/feed.py."""
+    out = []
+    for src, path in TABLE_LISTS:
+        try:
+            text = fetch(path, raw_dir)
+        except Exception as e:
+            (errors if errors is not None else []).append(f"{src}: {e}")
+            continue
+        out += table_rows(src, text)
+    for src, url in RSS_LISTS:
+        try:
+            out += rss_rows(src, fetch(url, raw_dir))
+        except Exception as e:
+            (errors if errors is not None else []).append(f"{src}: {e}")
+    try:
+        data = json.loads(fetch(ENGINE[1], raw_dir))
+        for x in data.get("jobs", []) if isinstance(data, dict) else []:
+            if (x.get("program") or "Internship") != "Internship" or not x.get("url"):
+                continue
+            season = x.get("season") or ""
+            out.append(dict(key=f"{ENGINE[0]}:{x.get('id') or x['url']}", src=ENGINE[0], company=(x.get("company") or "").strip(),
+                            title=(x.get("title") or "").strip(), locs=[x.get("location") or ""], url=clean_url(x["url"]),
+                            posted=str(x.get("posted_at") or x.get("first_seen_at") or "")[:10],
+                            terms=[season] if season else [], sponsor=""))
+    except Exception as e:
+        (errors if errors is not None else []).append(f"{ENGINE[0]}: {e}")
+    return out
+
+
+def rss_rows(src, text):
+    """Items of an RSS feed whose title reads "Role at Company" (company also in <author>)."""
+    import email.utils
+    import html
+    import xml.etree.ElementTree as ET
+    out = []
+    for it in ET.fromstring(text).iter("item"):
+        t = html.unescape((it.findtext("title") or "").strip())
+        company = html.unescape((it.findtext("author") or "").strip())
+        title = t[: -len(" at " + company)] if company and t.endswith(" at " + company) else t.rsplit(" at ", 1)[0]
+        url = (it.findtext("link") or "").strip()
+        if not url or not RSS_KEEP.search(title):
+            continue
+        posted = ""
+        try:
+            posted = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").date().isoformat()
+        except Exception:
+            pass
+        out.append(dict(key=f"{src}:{clean_url(url)}", src=src, company=company or t.rsplit(" at ", 1)[-1], title=title.strip(),
+                        locs=["Remote, United Kingdom"], url=clean_url(url), posted=posted, terms=[], sponsor=""))
+    return out
+
+
+HEADS = {"company": "company", "role": "title", "position": "title", "title": "title", "location": "loc", "locations": "loc",
+         "posted": "posted", "date added": "posted", "date posted": "posted", "age": "posted", "apply": "url",
+         "application/link": "url", "link": "url", "season / term": "term", "term": "term"}
+MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+
+
+def md_date(s):
+    """ISO date from '2026-12-18', 'Dec 18', '5d', '12h' or '12m'; '' when unknown."""
+    s = strip_md(s).strip().lower()
+    t = datetime.date.today()
+    if re.match(r"\d{4}-\d\d-\d\d", s):
+        return s[:10]
+    m = re.match(r"(\d+)\s*(mo|m|h|d|w)\b", s)
+    if m:
+        n, u = int(m.group(1)), m.group(2)
+        days = {"m": 0, "h": 0, "d": n, "w": 7 * n, "mo": 30 * n}[u]
+        return (t - datetime.timedelta(days=days)).isoformat()
+    m = re.match(r"([a-z]{3})[a-z]*\.?\s+(\d{1,2})", s)
+    if m and m.group(1) in MONTHS:
+        d = datetime.date(t.year, MONTHS[m.group(1)], int(m.group(2)))
+        if d > t + datetime.timedelta(days=1):
+            d = d.replace(year=t.year - 1)
+        return d.isoformat()
+    return ""
+
+
+def table_rows(src, text):
+    """Rows of every markdown table whose header names Company and Role, with columns matched by header name.
+    Tables under a "New Grad" heading are skipped (internships only)."""
+    out, cols, section = [], None, ""
+    for line in text.splitlines():
+        if line.startswith("#"):
+            section, cols = line.lower(), None
+            continue
+        if not line.startswith("|"):
+            cols = None
+            continue
+        c = [p.strip() for p in line.strip().strip("|").split("|")]
+        if re.match(r"^:?-{3,}", c[0]):
+            continue
+        names = [strip_md(x).lower() for x in c]
+        if "company" in names:
+            cols = {HEADS[n]: i for i, n in enumerate(names) if n in HEADS}
+            continue
+        if not cols or "new grad" in section or "company" not in cols or "title" not in cols:
+            continue
+        get = lambda k: c[cols[k]] if k in cols and cols[k] < len(c) else ""  # noqa: E731
+        url = first_url(get("url")) or first_url(get("title"))
+        company = strip_md(get("company"))
+        if not url or not company or company in ("↳", "⤷"):
+            continue
+        locs = [strip_md(p) for p in re.split(r";|<br\s*/?>|</br>", get("loc")) if strip_md(p)]
+        term = strip_md(get("term"))
+        out.append(dict(key=f"{src}:{clean_url(url)}", src=src, company=company, title=strip_md(get("title")), locs=locs,
+                        url=clean_url(url), posted=md_date(get("posted")), terms=[term] if term else [], sponsor=""))
     return out
 
 
@@ -196,6 +324,10 @@ def load_seen(state):
     return {r[0] for r in feed.read_tsv(os.path.join(state, "lists_seen.tsv")) if r and r[0] != "key"}
 
 
+def seen_sources(state):
+    return {r[2] for r in feed.read_tsv(os.path.join(state, "lists_seen.tsv")) if len(r) > 2 and r[0] != "key"}
+
+
 def poll(state, extra=None, raw_dir=None, site=None):
     errors = []
     all_rows = listings(raw_dir, errors)
@@ -213,7 +345,11 @@ def poll(state, extra=None, raw_dir=None, site=None):
         if u not in by_url:
             by_url.add(u)
             unique.append(x)
-    consider = [x for x in unique if not first_run or (x["posted"] and x["posted"] >= cutoff)]
+    # A list read for the first time (a new source) only adds its last week, not its whole backlog.
+    known = seen_sources(state)
+    new_cut = (datetime.date.today() - datetime.timedelta(days=NEW_SOURCE_DAYS)).isoformat()
+    consider = [x for x in unique if (x["posted"] and x["posted"] >= cutoff) or
+                (not first_run and (x["src"] in known or (x["posted"] and x["posted"] >= new_cut)))]
     site_swe = site_swe_companies(site or os.path.join(ROOT, "site"))
     # Any company already in the apply log counts, not only applied ones: skipped or left-for-Veer rows were
     # looked at already, and queueing them again only makes the apply thread skip them again.

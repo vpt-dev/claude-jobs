@@ -1,3 +1,4 @@
+import datetime as _datetime
 # Job-alert email feed. Run through tests/run.py, which supplies check() and ROOT.
 import json as _json
 import os as _os
@@ -97,7 +98,7 @@ try:
     for _src, _path in _lists.JSON_LISTS:
         with open(_os.path.join(_raw, _path.replace("/", "_")), "w") as _f:
             _json.dump(_rows if _src == "simplify" else [], _f)
-    for _src, _path in _lists.MD_LISTS:
+    for _src, _path in _lists.MD_LISTS + _lists.TABLE_LISTS + _lists.RSS_LISTS + [_lists.ENGINE]:
         open(_os.path.join(_raw, _path.replace("/", "_")), "w").close()
     _s1 = _lists.poll(_tmp, raw_dir=_raw, site=_tmp)
     check(_s1["first_run"] and len(_s1["queued"]) == 1 and _s1["queued"][0].startswith("Monzo\tSoftware Engineer Intern"),
@@ -108,6 +109,34 @@ try:
         _json.dump(_rows, _f)
     _s2 = _lists.poll(_tmp, raw_dir=_raw, site=_tmp)
     check(_s2["new"] == 1 and [q.split("\t")[0] for q in _s2["queued"]] == ["Wise"], "lists: later runs queue only unseen listings", str(_s2))
+    # A list read for the first time adds only its last week; header-matched tables and the Internship Engine JSON.
+    _d = _datetime.date.today()
+    _md = ("## Summer 2027 Internships\n| Company | Role | Location | Education | Application/Link | Date Added |\n|---|---|---|---|---|---|\n"
+           "| Shopify | Software Engineering Intern | Toronto, ON | Undergrad | <a href=\"https://jobs.lever.co/shopify/1?utm_source=x\">Apply</a> | "
+           + _d.strftime("%b %d") + " |\n| Old Co 2 | Software Engineer Intern | Toronto, ON | Undergrad | <a href=\"https://jobs.lever.co/old2/1\">Apply</a> | 3mo |\n"
+           "## New Grad 2027\n| Company | Role | Location | Grad Date | Education | Application/Link | Date Added |\n|---|---|---|---|---|---|---|\n"
+           "| Stripe | Software Engineer, New Grad | Toronto, ON | 2027 | BS | <a href=\"https://stripe.com/jobs/1\">Apply</a> | 1d |\n")
+    with open(_os.path.join(_raw, _lists.TABLE_LISTS[1][1].replace("/", "_")), "w") as _f:
+        _f.write(_md)
+    with open(_os.path.join(_raw, _lists.ENGINE[1].replace("/", "_")), "w") as _f:
+        _json.dump({"jobs": [{"id": "gh:1", "company": "Cohere", "title": "Software Engineer Intern", "season": "Summer 2027",
+                              "location": "Toronto, ON, Canada", "url": "https://jobs.ashbyhq.com/cohere/1", "posted_at": _d.isoformat(),
+                              "program": "Internship"},
+                             {"id": "gh:2", "company": "Fallco", "title": "Software Engineer Intern", "season": "Fall 2026",
+                              "location": "Toronto, ON, Canada", "url": "https://jobs.ashbyhq.com/fallco/1", "posted_at": _d.isoformat(),
+                              "program": "Internship"}]}, _f)
+    _s3 = _lists.poll(_tmp, raw_dir=_raw, site=_tmp)
+    check(sorted(q.split("\t")[0] for q in _s3["queued"]) == ["Cohere", "Shopify"],
+          "lists: new sources add recent internships only (no backlog, new grad or other terms)", str(_s3))
+    _rss = ('<rss><channel><item><title>Software Engineering Intern at Acme</title><author>Acme</author>'
+            '<link>https://www.realworkfromanywhere.com/jobs/1</link><pubDate>Fri, 18 Dec 2026 10:00:00 GMT</pubDate></item>'
+            '<item><title>Senior Engineer at Acme</title><author>Acme</author><link>https://www.realworkfromanywhere.com/jobs/2</link>'
+            '</item></channel></rss>')
+    _r = _lists.rss_rows("rwfa", _rss)
+    check(len(_r) == 1 and _r[0]["company"] == "Acme" and _r[0]["title"] == "Software Engineering Intern" and _r[0]["posted"] == "2026-12-18",
+          "lists: RSS feed keeps intern titles, splits Role at Company", str(_r))
+    check(_lists.md_date("12h") == _d.isoformat() and _lists.md_date("2026-01-02") == "2026-01-02" and _lists.md_date("n/a") == "",
+          "lists: markdown dates")
 finally:
     _shutil.rmtree(_tmp)
 
