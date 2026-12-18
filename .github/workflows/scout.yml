@@ -1,0 +1,50 @@
+name: Source scout
+# Once a day: look for new places people find internships and jobs (GitHub list repos with rising stars, Reddit and
+# Hacker News talk about job boards), and write scout.json to the scout-data branch (not main: every commit to main
+# starts a Cloudflare Pages build). A daily Claude run reads it, checks the new leads and reports to Veer. See scout.py.
+on:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [source-scout]
+    paths: [scout.py, .github/workflows/scout.yml]
+permissions:
+  contents: write
+concurrency:
+  group: scout
+  cancel-in-progress: false
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the saved history
+        run: |
+          if git fetch -q --depth=1 origin scout-data; then
+            git worktree add -q state FETCH_HEAD
+          else
+            git worktree add -q --detach state && git -C state switch -q --orphan scout-data   # first run: empty branch
+          fi
+      - name: Scout for sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -u scout.py --state state ${{ github.ref != 'refs/heads/main' && '--quick' || '' }}
+      - name: Save the report
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd state
+          git config --global user.name "claude-jobs watcher"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -q -m "Source scout $(date -u +%Y-%m-%d) [CF-Pages-Skip]"
+          for i in 1 2 3; do
+            git push -q origin HEAD:refs/heads/scout-data && exit 0
+            git pull -q --rebase -X theirs origin scout-data; sleep 5
+          done
+          exit 1
