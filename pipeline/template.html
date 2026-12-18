@@ -252,7 +252,7 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     <h2>Which roles count as one</h2>
     <p>A vacancy is identified by its requisition on the employer's system, so the same title in London and New York stays two roles, each with its own link. Lists that link through their own site are attached to an employer posting only when employer, title, type and town all agree.</p>
     <h2>Dates</h2>
-    <p>The listings are rebuilt about every 30 minutes. “First listed” is the day a role first appeared here, which is what “new” means on this site, and “Last hour” goes by the time it appeared here. Posting dates come from the source and many roles have none. Closing dates are read from the posting when it states one.</p>
+    <p>The listings are rebuilt about every 30 minutes. “Added” is the date and time a role first appeared here, and “Last hour” goes by it. Roles that appeared before 18 December 2026 show the day only. Posting dates come from the source and many roles have none. Closing dates are read from the posting when it states one.</p>
     <h2>Where the listings come from</h2>
     <p>Employer job boards read directly (Greenhouse, Lever, Ashby, SmartRecruiters, Workable and Workday), the Reed listings service for the UK, and public lists on GitHub: SimplifyJobs, vanshb03, speedyapply, zshah101, sndsh404, negarprh, northwesternfintech, LorenzoLaCorte, Emjumaev, frogg, the Toronto AI/ML radar, Francklin9999, quant-scraper, aprameyak, michelleokolie, mazentalsam, dreamworkhq and grind-fyi. LinkedIn, Indeed, Glassdoor, Gradcracker, Bright Network and Bloomberg do not allow automated reading, so they reach you as email job alerts instead.</p>
   </footer>
@@ -373,10 +373,13 @@ function daysOld(d){ return d ? Math.round((TODAY - new Date(d+'T00:00:00Z'))/86
 function ago(d){ const n=daysOld(d); return n<=0?'today':n===1?'1 day ago':n<60?n+' days ago':Math.round(n/30)+' months ago'; }
 /* The posting date when the source gives one, otherwise the day the role first appeared here. */
 const isDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(new Date(d + 'T00:00:00Z'));
-function ageLabel(r){ return (isDay(r[C.date]) ? 'posted ' + ago(r[C.date]) : isDay(r[C.seen]) ? 'first listed ' + ago(r[C.seen]) : 'date unknown') + addedAgo(r); }
-/* A role that reached this site in the last day also says how long ago, to the minute the refresh saw it. */
-function addedAgo(r){ const d = stampOf(r), m = d ? Math.floor((Date.now() - d) / 6e4) : -1;
-  return m < 0 || m >= 1440 ? '' : ' · added here ' + (m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ago'); }
+function ageLabel(r){ const a = addedOn(r); return isDay(r[C.date]) ? 'posted ' + ago(r[C.date]) + (a ? ' · ' + a : '') : a || 'date unknown'; }
+/* When the role reached this site: the date and time the refresh first saw it, in your own time zone. Roles first seen before
+   the time was recorded (18 Dec 2026) have the day only. */
+const THIS_YEAR = new Date().getFullYear();
+function addedOn(r){ const d = stampOf(r);
+  if (d) return 'added ' + d.toLocaleString('en-GB', Object.assign({day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}, d.getFullYear() === THIS_YEAR ? {} : {year:'numeric'}));
+  return isDay(r[C.seen]) ? 'added ' + fmtDay(r[C.seen], +r[C.seen].slice(0, 4) !== THIS_YEAR) : ''; }
 const when = r => r[C.date] || r[C.seen] || '';
 let prevVisit = '';
 /* New means first listed here after your previous visit, whatever date the posting carries. */
@@ -411,13 +414,23 @@ function myStatus(r){
   if (!mine.n) return null;
   let a = store.apps[r[C.id]];
   if (!a) for (const u of [r[C.url]].concat(r[C.alts] || [])) { a = mine.byLink.get(appLink(u)); if (a) break; }
-  if (a) return {s: a.s, own: true};
+  if (a) return {s: a.s, own: true, a};
   const k = coKey(r[C.co]); a = k.length > 1 ? mine.byCo.get(k) : null;
   return {s: a ? a.s : '', own: false};
 }
+/* A date from the sheet as YYYY-MM-DD. The sheet holds them as 2026-12-16, 16 Dec 2026 or a bare day number, by who wrote the row. */
+const MON = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function asDay(v){ v = String(v == null ? '' : v).trim(); let m, d = '';
+  if (/^\d{4}-\d{2}-\d{2}/.test(v)) d = v.slice(0, 10);
+  else if ((m = /^(\d{1,2})[ -]([A-Za-z]{3})[a-z]*\.?,?[ -](\d{4})$/.exec(v)) && MON[m[2].toLowerCase()]) d = m[3] + '-' + String(MON[m[2].toLowerCase()]).padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  else if (/^\d{5}$/.test(v)) d = new Date(Date.UTC(1899, 11, 30) + v * 864e5).toISOString().slice(0, 10);
+  return isDay(d) ? d : ''; }
+/* The date beside a status: the day applied for an application still waiting, otherwise the day the status was last changed. */
+function statusDay(a){ if (!a) return ''; const d = a.s === 'Applied' ? asDay(a.ad) || asDay(a.up) : asDay(a.up) || asDay(a.ad);
+  return d ? fmtDay(d, +d.slice(0, 4) !== THIS_YEAR) : ''; }
 function statusTag(m){
-  if (!m) return ''; const b = bucketOf(m.s);
-  return `<span class="mine b-${b}"><i></i>${m.own || b === 'none' ? statusText(m.s) : 'Other role: ' + statusText(m.s)}</span>`;
+  if (!m) return ''; const b = bucketOf(m.s), day = m.own && b !== 'none' ? statusDay(m.a) : '';
+  return `<span class="mine b-${b}"><i></i>${m.own || b === 'none' ? statusText(m.s) + (day ? ' ' + day : '') : 'Other role: ' + statusText(m.s)}</span>`;
 }
 
 /* A role's own status decides its colour and its place in the status filter: another role at the company does not count. */
@@ -448,7 +461,7 @@ function row(r){
     <div class="head"><div class="co">${esc(r[C.co])}</div>${statusTag(m)}</div>
     <a class="ti" href="${esc(r[C.url])}" target="_blank" rel="noopener">${esc(r[C.ti])}</a>
     <div class="meta"><span>${esc(placeText(r))}</span>
-      ${isNew(r)?'<span class="tag new">New</span>':''}${dueTag(due)}
+      ${dueTag(due)}
       <span class="tag">${r[C.type]==='New Grad'?'New grad':'Internship'}</span><span class="tag">${esc(r[C.cat])}</span>
       ${r[C.terms].slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
       ${r[C.annual] && r[C.pay] ? `<span class="tag">${esc(r[C.pay])}${r[C.est] ? ' est.' : ''}</span>` : ''}
