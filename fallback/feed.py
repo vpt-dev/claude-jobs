@@ -6,7 +6,8 @@ and writes feed.json and feed.csv. GitHub Actions runs it every hour (.github/wo
 the files on the `job-feed` branch; fallback/JobFeed.gs copies them into a "Job Feed" tab.
 
   1. site/data.js + site/elig.js  the claude-jobs board, rebuilt daily by crawl.yml (lists, employer boards, eligibility)
-  2. SimplifyJobs and vanshb03     the two big GitHub intern lists, read live so new roles appear within the hour
+  2. SimplifyJobs and vanshb03     the two big GitHub intern lists, read live so new roles appear within the hour,
+                                   plus zapplyjobs, aprameyak, Simba0315 and the Internship Engine (alerts/lists.py)
   3. watch-data branch new.json    career sites read every 30 minutes by watch.py
   4. startups-data branch yc.json  YC startups' job pages (Work at a Startup), read hourly by startups.py
   5. discord-data branch discord.json  job posts in Veer's Discord server, read every 15 minutes by his bot
@@ -155,6 +156,12 @@ def from_live(errors):
                             pay="", tier="", sponsor="Citizens only" if "Citizenship" in sp else "", srcs=[src],
                             terms=[t for t in (x.get("terms") or []) if t and t != "N/A"], id="", seen="", deadline="",
                             fit="U", fit_note="Not read yet: new on " + src + "."))
+    # Smaller auto-updated lists (zapplyjobs, aprameyak, Simba0315, the Internship Engine), read by the list poller's code.
+    from alerts import lists as L
+    for x in L.more_listings(errors=errors):
+        out.append(dict(company=x["company"], title=x["title"], locs=x["locs"], countries=places.countries(x["locs"]), type="",
+                        cat="", url=x["url"], posted=x["posted"], pay="", tier="", sponsor="", srcs=[x["src"]], terms=x["terms"],
+                        id="", seen="", deadline="", fit="U", fit_note="Not read yet: new on " + x["src"] + "."))
     return out
 
 
@@ -312,6 +319,7 @@ def main(argv=None):
     ap.add_argument("--yc", action="append", default=[], help="YC startup roles (startups.py yc.json); repeatable")
     ap.add_argument("--discord", action="append", default=[], help="Discord posts (discord_feed.py discord.json); repeatable")
     ap.add_argument("--reddit", action="append", default=[], help="Reddit posts (reddit_feed.py reddit.json); repeatable")
+    ap.add_argument("--jobspy", action="append", default=[], help="Indeed/LinkedIn finds (jobspy_feed.py jobspy.json)")
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args(argv)
     rules = json.load(open(a.rules))
@@ -321,7 +329,8 @@ def main(argv=None):
     seen = json.load(open(sp)) if os.path.exists(sp) else {}
     errors = []
     extra = [(p, "career site") for p in a.watch if os.path.exists(p)] + [(p, "YC") for p in a.yc if os.path.exists(p)] + \
-        [(p, "Discord") for p in a.discord if os.path.exists(p)] + [(p, "Reddit") for p in a.reddit if os.path.exists(p)]
+        [(p, "Discord") for p in a.discord if os.path.exists(p)] + [(p, "Indeed/LinkedIn") for p in a.jobspy if os.path.exists(p)] + \
+        [(p, "Reddit") for p in a.reddit if os.path.exists(p)]
     rows = build(a.site, rules, seen, live=not a.offline, extra=extra, errors=errors)
     if len(rows) < 20:
         print(f"Only {len(rows)} roles: refusing to publish a feed this thin.", errors)

@@ -59,7 +59,7 @@ def better(a, b):
 
 
 # In the US only software internships are wanted (Veer, Dec 2026: "in the USA apply only to SWE roles"), so only those
-# are read and judged there. Keep this in step with US_FIELDS in pipeline/template.html.
+# are read and judged there.
 US_FIELDS = {"Software"}
 
 

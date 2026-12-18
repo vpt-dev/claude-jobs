@@ -1,5 +1,25 @@
 [
  {
+  "company": "TikTok",
+  "ats": "tiktok",
+  "board": "tiktok"
+ },
+ {
+  "company": "Google",
+  "ats": "google",
+  "board": "google"
+ },
+ {
+  "company": "Apple",
+  "ats": "apple",
+  "board": "apple"
+ },
+ {
+  "company": "Amazon",
+  "ats": "amazon",
+  "board": "amazon"
+ },
+ {
   "company": "NVIDIA",
   "ats": "workday",
   "board": "nvidia.wd5/NVIDIAExternalCareerSite"
@@ -9208,5 +9228,48 @@
   "company": "Altice USA",
   "ats": "successfactors",
   "board": "www.optimumcareers.com"
+ },
+ {
+  "company": "RBC",
+  "ats": "workday",
+  "board": "rbc.wd3/RBCEARLYTALENT1",
+  "terms": [
+   ""
+  ],
+  "pages": 8
+ },
+ {
+  "company": "CIBC",
+  "ats": "workday",
+  "board": "cibc.wd3/campus",
+  "terms": [
+   ""
+  ],
+  "pages": 8
+ },
+ {
+  "company": "Seequent (Bentley Systems)",
+  "ats": "workday",
+  "board": "bentleysystems.wd5/seequent"
+ },
+ {
+  "company": "Jonas Software",
+  "ats": "workday",
+  "board": "talentmanagementsolution.wd3/JonasSoftwareCanada"
+ },
+ {
+  "company": "ASML",
+  "ats": "workday",
+  "board": "asml.wd3/ASMLEXT1"
+ },
+ {
+  "company": "Superhuman",
+  "ats": "ashby",
+  "board": "Superhuman%20Platform%20Inc"
+ },
+ {
+  "company": "Huawei Technologies Canada",
+  "ats": "recruitee",
+  "board": "huaweicanada"
  }
 ]

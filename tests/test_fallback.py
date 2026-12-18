@@ -96,3 +96,137 @@ check(not any("medium.com" in x["url"] for x in _rl), "reddit: non-job links in 
 check([x["locations"] for x in _rl if x["company_name"] == "Shopify"] == [["Canada"]], "reddit: subreddit region when the post names no place")
 check([x["locations"] for x in _rl if x["company_name"] == "Ramp"] == [["New York, NY"]], "reddit: place from the role's own line")
 check(_rf.find_places("tell us about it") == [], "reddit: the word 'us' is not the US")
+
+# Frogg (Canadian internships JSON) and Hacker News "Who is hiring" intern posts (alerts/lists.py).
+from alerts import lists as _L  # noqa: E402
+
+_fr = _L.frogg_rows([{"company": "A Co", "role": "Software Developer Intern", "location": "Toronto, ON, Canada", "term": "Summer 2027",
+                      "link": "https://x.com/j/1?utm_source=frogg", "date_posted": "2026-12-17", "status": "open"},
+                     {"company": "B Co", "role": "Data Intern", "location": "Ottawa", "term": "-", "link": "https://y.com/2",
+                      "date_posted": "2026-12-01", "status": "closed"}])
+check(len(_fr) == 1 and _fr[0]["title"] == "Software Developer Intern" and _fr[0]["terms"] == ["Summer 2027"], "frogg: open rows only", _fr)
+check(_L.hn_post('Acme | Software Engineering Intern | Toronto, ON | ONSITE<p>Apply <a href="https://acme.com/jobs/1">here</a>')
+      == ("Acme", "Software Engineering Intern", "Toronto, ON", "https://acme.com/jobs/1"), "hn: intern post parsed")
+check(_L.hn_post("Big Co | Senior Engineer | Remote") is None, "hn: non-intern post skipped")
+
+# watch.py: wide boards (tools/wide_boards.py) are read WIDE_PER_PASS at a time, then not again for WIDE_EVERY minutes.
+import tempfile as _wt, json as _wj, os as _wo, io as _wio, contextlib as _wc
+import watch as _watch
+_wd = _wt.mkdtemp()
+with open(_wo.path.join(_wd, "boards.json"), "w") as _f:
+    _wj.dump([{"company": "A", "ats": "greenhouse", "board": "a"}], _f)
+with open(_wo.path.join(_wd, "wide_boards.json"), "w") as _f:
+    _wj.dump([{"company": f"W{i}", "ats": "lever", "board": f"w{i}"} for i in range(5)] + [{"company": "A", "ats": "greenhouse", "board": "A"}], _f)
+_read = []
+_orig = (_watch.DIR, _watch.read_board, _watch.WIDE_PER_PASS)
+_watch.DIR, _watch.WIDE_PER_PASS = _wd, 3
+_watch.read_board = lambda s, u: (_read.append(s["board"]) or (s, [], ""))
+try:
+    with _wc.redirect_stdout(_wio.StringIO()):
+        _watch.main(["--state", _wd])
+    check(sorted(_read) == ["a", "w0", "w1", "w2"], "watch: wide boards read 3 a pass, duplicates of boards.json skipped", str(_read))
+    _read.clear()
+    with _wc.redirect_stdout(_wio.StringIO()):
+        _watch.main(["--state", _wd])
+    check(sorted(_read) == ["a", "w3", "w4"], "watch: wide boards read recently wait their turn", str(_read))
+finally:
+    _watch.DIR, _watch.read_board, _watch.WIDE_PER_PASS = _orig
+
+# watch.py: boards found in posting links (tools/companies.py -> discovered.json in the state folder) are read too:
+# recent companies every pass, the rest like wide boards; Workday ones go through the Workday loop; known boards are not doubled.
+_wd2 = _wt.mkdtemp()
+with open(_wo.path.join(_wd2, "boards.json"), "w") as _f:
+    _wj.dump([{"company": "A", "ats": "greenhouse", "board": "a"}], _f)
+with open(_wo.path.join(_wd2, "discovered.json"), "w") as _f:
+    _wj.dump([{"company": "A", "ats": "greenhouse", "board": "A", "recent": True},
+              {"company": "B", "ats": "lever", "board": "b", "recent": True},
+              {"company": "C", "ats": "ashby", "board": "c", "recent": False},
+              {"company": "R", "ats": "workday", "board": "rbc.wd3/RBCEARLYTALENT1", "recent": True},
+              {"company": "X", "ats": "nosuchsystem", "board": "x", "recent": True}], _f)
+_read = []
+_orig = (_watch.DIR, _watch.read_board)
+_watch.DIR = _wd2
+_watch.read_board = lambda s, u: (_read.append(s["board"]) or (s, [], ""))
+try:
+    with _wc.redirect_stdout(_wio.StringIO()):
+        _watch.main(["--state", _wd2])
+    check(sorted(_read) == ["a", "b", "c", "rbc.wd3/RBCEARLYTALENT1"], "watch: discovered boards read, duplicates and unknown systems skipped", str(_read))
+    _read.clear()
+    with _wc.redirect_stdout(_wio.StringIO()):
+        _watch.main(["--state", _wd2])
+    check("c" not in _read and "b" in _read, "watch: discovered boards of quiet companies wait like wide boards", str(_read))
+finally:
+    _watch.DIR, _watch.read_board = _orig
+
+# watch.py: a Workday board read before gets the quick newest-first check (no search words), paging only while the
+# page ends in postings from today; a board due its daily keyword search gets the full search.
+import crawl as _crawl
+_calls = []
+
+
+def _fake_get(url, body=None, tries=3):
+    _calls.append(body)
+    if body["searchText"]:
+        return {"jobPostings": []}
+    page = body["offset"] // 20
+    when = "Posted Today" if page == 0 else "Posted 30+ Days Ago"
+    return {"jobPostings": [{"title": f"Software Intern {page}-{i}", "externalPath": f"/job/x/{page}-{i}", "locationsText": "Toronto", "postedOn": when}
+                            for i in range(20)]}
+
+
+_og = (_crawl.get, _watch.WD_PAUSE)
+_crawl.get, _watch.WD_PAUSE = _fake_get, 0
+try:
+    _seed = {"company": "R", "ats": "workday", "board": "rbc.wd3/RBCEARLYTALENT1"}
+    _rows = _watch.workday(_seed, seen_urls={})
+    check(len(_calls) == 2 and all(c["searchText"] == "" for c in _calls) and len(_rows) == 40,
+          "watch: Workday quick check reads newest-first pages until one ends before today", str(len(_calls)))
+    _calls.clear()
+    _watch.DEEP_DUE[_seed["board"]] = True
+    _watch.workday(_seed, seen_urls={})
+    check(_calls and all(c["searchText"] for c in _calls), "watch: Workday keyword search when due", str(_calls[:2]))
+finally:
+    _crawl.get, _watch.WD_PAUSE = _og
+    _watch.DEEP_DUE.clear()
+
+# tools/companies.py: posting links -> the career board watch.py reads.
+_sys.path.insert(0, _wo.path.join(ROOT, "tools"))
+import companies as _co
+for _u, _b in [("https://rbc.wd3.myworkdayjobs.com/en-US/RBCEARLYTALENT1/job/TORONTO/XMLNAME-2027_R1", ("workday", "rbc.wd3/RBCEARLYTALENT1")),
+               ("https://cibc.wd3.myworkdayjobs.com/search/job/Chicago-IL/x_261", ("workday", "cibc.wd3/search")),
+               ("https://intel.wd1.myworkdayjobs.com/en-US", None),
+               ("https://boeing.wd1.myworkdayjobs.com/external_recall/job/x", None),
+               ("https://job-boards.greenhouse.io/roblox/jobs/123", ("greenhouse", "roblox")),
+               ("https://boards.greenhouse.io/embed/job_app?for=Stripe&token=1", ("greenhouse", "stripe")),
+               ("https://jobs.lever.co/tri/abc", ("lever", "tri")),
+               ("https://jobs.ashbyhq.com/openai/123", ("ashby", "openai")),
+               ("https://csjobs.ca/jobs/1/x-at-rbc", None)]:
+    check(_co.board_of(_u) == _b, "companies: board of " + _u, str(_co.board_of(_u)))
+check(_co.key("Royal Bank of Canada") == _co.key("RBC") and _co.key("Meta Platforms, Inc.") == _co.key("Meta"), "companies: name aliases")
+check(_co.careers_site("https://csjobs.ca/jobs/1") == "" and _co.careers_site("https://jobs.apple.com/x") == "https://jobs.apple.com", "companies: careers site")
+
+# crawl.py: big-company readers parse the shapes their search pages return (checked in a browser 18 Dec 2026).
+import json as _bj
+_ob = (_crawl.get, _crawl._text, _crawl.PAUSE)
+_crawl.PAUSE = 0
+try:
+    _crawl.get = lambda url, body=None, tries=3: {"jobs": [{"id": "1", "title": "Software Dev Engineer Intern", "posted_date": "December 18, 2026",
+                                                            "normalized_location": "London, GBR", "job_path": "/en-gb/jobs/1/sde-intern", "country_code": "GBR"}]}
+    _a = _crawl.amazon({"company": "Amazon", "ats": "amazon", "board": "amazon"})
+    check(len(_a) == 1 and _a[0]["url"] == "https://www.amazon.jobs/en/jobs/1/sde-intern" and _a[0]["posted"] == "2026-12-18", "crawl: amazon reader", str(_a[:1]))
+    _g = [["111", "Software Engineering Intern, 2027", "u", None, None, None, None, None, None, [["London, UK", [], "London", "", "", "GB"]]]]
+    _crawl._text = lambda url, body=None, headers=None: "x AF_initDataCallback({key: 'ds:1', hash: '2', data:" + _bj.dumps([_g, None, 1, 20]) + ", sideChannel: {}});"
+    _r = _crawl.google({"company": "Google", "ats": "google", "board": "google"})
+    check(len(_r) == 1 and _r[0]["title"] == "Software Engineering Intern, 2027" and _r[0]["hints"] == ["GB"], "crawl: google reader", str(_r[:1]))
+    _ap = {"loaderData": {"search": {"searchResults": [{"positionId": "200", "postingTitle": "SWE Intern", "transformedPostingTitle": "swe-intern",
+                                                        "postDateInGMT": "2026-12-16T11:08:42Z", "locations": [{"city": "London", "countryName": "United Kingdom"}]}]}}}
+    _crawl._text = lambda url, body=None, headers=None: 'window.__staticRouterHydrationData = JSON.parse(' + _bj.dumps(_bj.dumps(_ap)) + ');'
+    _r = _crawl.apple({"company": "Apple", "ats": "apple", "board": "apple"})
+    check(len(_r) == 1 and _r[0]["url"].endswith("/details/200/swe-intern") and _r[0]["locations"] == ["London, United Kingdom"], "crawl: apple reader", str(_r[:1]))
+    _tk = {"data": {"job_post_list": [{"id": "9", "title": "Software Engineer Intern - 2027 Start", "city_info": {"en_name": "Toronto", "parent": {"en_name": "Canada", "parent": None}}},
+                                      {"id": "8", "title": "SWE Intern", "city_info": {"en_name": "Singapore", "parent": None}}]}}
+    _crawl._text = lambda url, body=None, headers=None: _bj.dumps(_tk)
+    _r = _crawl.tiktok({"company": "TikTok", "ats": "tiktok", "board": "tiktok"})
+    check([x["url"] for x in _r] == ["https://lifeattiktok.com/search/9"], "crawl: tiktok reader keeps UK/US/CA", str(_r))
+finally:
+    _crawl.get, _crawl._text, _crawl.PAUSE = _ob
