@@ -24,6 +24,7 @@ State files (default /mnt/project-files/auto-apply):
 """
 import datetime
 import hashlib
+import html
 import json
 import os
 import re
@@ -74,6 +75,30 @@ HN_ITEM = "https://hn.algolia.com/api/v1/items/"
 HN_KEEP = re.compile(r"\bintern(s|ship|ships)?\b|new[ -]?grad|graduate program|co-?op\b", re.I)
 # A list the poller has never read before only counts listings posted in the last week, not its whole backlog.
 NEW_SOURCE_DAYS = 7
+# More lists picked 18 Dec 2026 from the most-starred job-search/internship repos still updated in December.
+# Markdown or HTML tables, read by table_listings(). The third field is the country assumed for a bare town name
+# ("Greenwich", "London") on a one-country list. (zapply, aprameyak, simba and zshah101 are read above.)
+WIDE_TABLES = [
+    ("zapply-ml", "zapplyjobs/awesome-ml-internships-2027/main/README.md", ""),
+    ("dereC4", "DereC4/internships-and-newgrad/main/README.md", ""),
+    ("dreamwork", "dreamworkhq/Tech-Internships-2027/main/README.md", "United States"),
+    ("theoxiong", "TheoXiong7/Summer-2027-SWE-Internships/main/README.md", "United States"),
+    ("kevin2023", "kevin-2023-code/Summer-2027-Tech-Internships/main/README.md", ""),
+    ("resumax", "resumax/tech-internships/main/README.md", ""),
+    ("applyguy", "ApplyGuy/2027-Internships/main/README.md", "United States"),
+    ("eu-lorenzo", "LorenzoLaCorte/european-tech-internships-2026/main/README.md", ""),
+    ("eu-simonesiega", "simonesiega/european-tech-opportunities-2027/main/README.md", ""),
+    ("workopia-uk", "workopia/UK-Graduate-Jobs/main/README.md", "United Kingdom"),
+    ("workopia-us", "workopia/US-New-Grad-Internship-Jobs/main/README.md", "United States"),
+]
+# The lists' own pages, image links and side links: never the employer's posting when another link is in the row.
+OWN_HOSTS = re.compile(r"(^|\.)(github\.com|githubusercontent\.com|imgur\.com|shields\.io|trueinterview\.io|resumax\.ai|applyguy\.ai|"
+                       r"swejoblists\.com|jobseveryhour\.com|workopia\.io|dreamworkhq\.com|zapply\.[a-z]+)$", re.I)
+COMPANY_COL = re.compile(r"^(company|employer|name)$", re.I)
+TITLE_COL = re.compile(r"^(role|title|position|job|job title)$", re.I)
+LOC_COL = re.compile(r"^location", re.I)
+LINK_COL = re.compile(r"apply|link|application|listing|url", re.I)
+AGE_COL = re.compile(r"^(posted|age|added|date|date added|date posted)$", re.I)
 # Remote-anywhere job boards with RSS feeds (fetched from the site itself, not GitHub). Their roles are open worldwide,
 # which includes the UK, so they count as remote UK roles. Only intern/graduate titles are kept (judge does the rest).
 RSS_LISTS = [
@@ -180,6 +205,11 @@ def more_listings(raw_dir=None, errors=None):
             (errors if errors is not None else []).append(f"{src}: {e}")
             continue
         out += table_rows(src, text)
+    for src, path, hint in WIDE_TABLES:
+        try:
+            out += table_listings(src, fetch(path, raw_dir), hint)
+        except Exception as e:
+            (errors if errors is not None else []).append(f"{src}: {e}")
     for src, url in RSS_LISTS:
         try:
             out += rss_rows(src, fetch(url, raw_dir))
@@ -340,6 +370,100 @@ def table_rows(src, text):
         out.append(dict(key=f"{src}:{clean_url(url)}", src=src, company=company, title=strip_md(get("title")), locs=locs,
                         url=clean_url(url), posted=md_date(get("posted")), terms=[term] if term else [], sponsor=""))
     return out
+
+
+def _cells(line):
+    """The cells of one table row, Markdown (| a | b |) or HTML (<tr><td>a</td>...), as raw strings; [] if not a row."""
+    if "<td" in line or "<th" in line:
+        return re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", line, re.S)
+    t = line.strip()
+    if not t.startswith("|"):
+        return []
+    # A "|" inside a link's text or a cell's HTML is rare; split on bars that are not escaped.
+    return [c.strip() for c in re.split(r"(?<!\\)\|", t.strip("|"))]
+
+
+def _urls(cell):
+    cell = cell.replace("&amp;", "&")
+    return re.findall(r'href="(https?://[^"]+)"', cell) + re.findall(r"\]\(<?(https?://[^)\s>]+)>?\)", cell)
+
+
+def _age(s):
+    s = strip_md(s).lower()
+    d = datetime.date.today()
+    m = re.match(r"(\d+)\s*(mo|d|w|h|m)", s)
+    if m:
+        n, u = int(m.group(1)), m.group(2)
+        return (d - datetime.timedelta(days={"mo": 30 * n, "d": n, "w": 7 * n}.get(u, 0))).isoformat()
+    if s.startswith("today") or s.startswith("just"):
+        return d.isoformat()
+    if s.startswith("yesterday"):
+        return (d - datetime.timedelta(days=1)).isoformat()
+    if re.match(r"\d{4}-\d\d-\d\d", s):
+        return s[:10]
+    for fmt in ("%b %d, %Y", "%b %d %Y", "%B %d, %Y", "%b %d", "%d %b"):
+        try:
+            x = datetime.datetime.strptime(s.title(), fmt).date()
+        except ValueError:
+            continue
+        if x.year == 1900:  # "Dec 18": this year, or last year if that date is still to come
+            x = x.replace(year=d.year)
+            if x > d:
+                x = x.replace(year=d.year - 1)
+        return x.isoformat()
+    return ""
+
+
+def table_listings(src, text, hint=""):
+    """Rows of every table in a list README whose header names a company and a role.
+
+    The link is the employer's posting where the row has one; otherwise the list's own page for the role, which
+    identity.is_indirect() marks so the apply step finds the employer's posting first.
+    """
+    out, cols, last_co, seen = [], None, "", set()
+    rows = re.findall(r"<tr[^>]*>.*?</tr>", text, re.S) if "<table" in text else []
+    lines = text.splitlines() + rows
+    for line in lines:
+        c = _cells(line)
+        if not c:
+            continue
+        names = [strip_md(x).strip(" :") for x in c]
+        if any(COMPANY_COL.match(n) for n in names) and any(TITLE_COL.match(n) for n in names):
+            find = lambda rx: next((i for i, n in enumerate(names) if rx.match(n)), None)  # noqa: E731
+            cols = dict(co=find(COMPANY_COL), ti=find(TITLE_COL), loc=find(LOC_COL), age=find(AGE_COL),
+                        link=next((i for i, n in enumerate(names) if LINK_COL.search(n)), None))
+            continue
+        if cols is None or re.match(r"^:?-{2,}", names[0] or "-") or len(c) <= max(cols["co"], cols["ti"]):
+            continue
+        co = html.unescape(strip_md(c[cols["co"]])).replace("🆕", "").strip()
+        if co in ("↳", "", "-"):
+            co = last_co
+        last_co = co
+        title = re.sub(r"\s*[🆕🔥🎓🛂🇺🇸🔒]+", "", html.unescape(strip_md(c[cols["ti"]])).replace("\\", "")).strip()
+        if not co or not title or co.lower() in ("company", "name"):
+            continue
+        get = lambda k: c[cols[k]] if cols[k] is not None and cols[k] < len(c) else None  # noqa: E731
+        order = ([cols["link"]] if get("link") is not None else []) + [cols["ti"], cols["co"]] + list(range(len(c)))
+        urls = [u for i in order for u in _urls(c[i])]
+        direct = [u for u in urls if not OWN_HOSTS.search(host_of(u))]
+        url = clean_url((direct or urls or [""])[0])
+        if not url or url in seen:
+            continue
+        locs = []
+        if get("loc") is not None:
+            raw = get("loc").replace("</br>", ";")
+            locs = [strip_md(p) for p in re.split(r";|<br\s*/?>|\s{2,}", raw) if strip_md(p)]
+            if hint:
+                locs = [p if "," in p or "remote" in p.lower() else f"{re.sub(r' \\+\\d+$', '', p)}, {hint}" for p in locs]
+        posted = _age(get("age")) if get("age") is not None else ""
+        seen.add(url)
+        out.append(dict(key=f"{src}:{url}", src=src, company=co, title=title, locs=locs, url=url, posted=posted,
+                        terms=[], sponsor=""))
+    return out
+
+
+def host_of(u):
+    return urllib.parse.urlsplit(u or "").netloc.lower()
 
 
 def countries(locs):
