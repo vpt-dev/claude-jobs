@@ -184,7 +184,11 @@ def main(argv):
     save()
     ok = [v for v in census.values() if not v.get("error")]
     hit = [v for v in ok if v.get("tech_cc")]
-    print(json.dumps({"read_this_run": done[0], "in_census": len(census), "readable": len(ok),
+    left = len(todo) - done[0]
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"left={left}\nread={done[0]}\n")
+    print(json.dumps({"read_this_run": done[0], "still_due": left, "in_census": len(census), "readable": len(ok),
                       "with_tech_roles_in_uk_us_ca": len(hit), "busy": dict(busy),
                       "by_ats": collections.Counter(v["ats"] for v in hit)}), flush=True)
     return 0

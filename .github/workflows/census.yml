@@ -1,13 +1,16 @@
 name: Company census
-# Hourly: read each known careers board (about once a week each) and record whether the company has at least one tech
+# Read each known careers board (about once a week each) and record whether the company has at least one tech
 # or analyst role in the UK, US or Canada. Saved as census.json on watch-data; tools/companies.py (every 6 h) adds those
 # companies to the company list and hands their boards to the watcher. See tools/census.py.
+# GitHub starts scheduled runs only a few times a day, so while boards are still due a run starts the next one itself
+# (workflow_dispatch), and when none are left it rebuilds the company list. The schedule only restarts the chain.
 on:
   schedule:
     - cron: "33 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write   # to start the next run, and the company list when the census is through
 concurrency:
   group: watch-data-census
   cancel-in-progress: false
@@ -25,6 +28,7 @@ jobs:
           git fetch -q --depth=1 origin watch-data
           git worktree add -q state FETCH_HEAD
       - name: Read boards
+        id: census
         run: python3 -u tools/census.py --state state --minutes 45
       - name: Save it
         if: always() && github.ref == 'refs/heads/main'
@@ -40,3 +44,15 @@ jobs:
             git pull -q --rebase -X theirs origin watch-data; sleep 10
           done
           exit 1
+      - name: Carry on, or rebuild the company list when done
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Go on only while a run still reads boards (not when every due board is at a service that answers 429).
+          LEFT="${{ steps.census.outputs.left }}"; READ="${{ steps.census.outputs.read }}"
+          if [ "${LEFT:-0}" -gt 0 ] && [ "${READ:-0}" -gt 100 ] && [ "${{ vars.CENSUS_LOOP }}" != "off" ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/census.yml/dispatches" -f ref=main
+          else
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/companies.yml/dispatches" -f ref=main
+          fi
