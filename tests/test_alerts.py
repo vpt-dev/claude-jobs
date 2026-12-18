@@ -8,6 +8,7 @@ import tempfile as _tempfile
 
 _sys.path.insert(0, ROOT)
 from alerts import feed as _feed  # noqa: E402
+import identity as _identity  # noqa: E402
 from alerts.parse import parse as _parse  # noqa: E402
 
 _body = open(_os.path.join(ROOT, "tests", "fixtures", "linkedin_alert.txt"), encoding="utf-8").read()
@@ -98,7 +99,7 @@ try:
     for _src, _path in _lists.JSON_LISTS:
         with open(_os.path.join(_raw, _path.replace("/", "_")), "w") as _f:
             _json.dump(_rows if _src == "simplify" else [], _f)
-    for _src, _path in _lists.MD_LISTS + _lists.TABLE_LISTS + _lists.RSS_LISTS + [_lists.ENGINE]:
+    for _src, _path in _lists.MD_LISTS + _lists.TABLE_LISTS + _lists.RSS_LISTS + [_lists.ENGINE] + [w[:2] for w in _lists.WIDE_TABLES]:
         open(_os.path.join(_raw, _path.replace("/", "_")), "w").close()
     _s1 = _lists.poll(_tmp, raw_dir=_raw, site=_tmp)
     check(_s1["first_run"] and len(_s1["queued"]) == 1 and _s1["queued"][0].startswith("Monzo\tSoftware Engineer Intern"),
@@ -139,6 +140,24 @@ try:
           "lists: markdown dates")
 finally:
     _shutil.rmtree(_tmp)
+
+# Table lists: Markdown and HTML tables, header-mapped columns, the employer's link before the list's own page.
+_md = ("| Company | Role | Location | Posted | Visa | **Apply** |\n|---|---|---|---|---|---|\n"
+       "| **Monzo** | Software Engineer Intern 🆕 | London | 0d |  | [<img src=\"images/apply.png\">](https://job-boards.greenhouse.io/monzo/jobs/1?utm_source=zapply) |\n"
+       "| ↳ | Data Intern | Greenwich | 3d |  | [Apply](https://jobs.lever.co/monzo/2) |\n"
+       "| **Agg** | [Backend Intern](https://swejoblists.com/jobs/x-1) | NYC, NY | Dec 1 |\n")
+_t = _lists.table_listings("t", _md, "United Kingdom")
+check([(_x["company"], _x["title"]) for _x in _t] == [("Monzo", "Software Engineer Intern"), ("Monzo", "Data Intern"), ("Agg", "Backend Intern")],
+      "lists: table rows read, ↳ keeps the company", str(_t))
+check(_t[0]["url"] == "https://job-boards.greenhouse.io/monzo/jobs/1" and _t[0]["locs"] == ["London, United Kingdom"],
+      "lists: table link cleaned, bare town gets the list's country", str(_t[0]))
+check(_t[1]["posted"] == (__import__("datetime").date.today() - __import__("datetime").timedelta(days=3)).isoformat(), "lists: '3d' age read")
+check(_identity.is_indirect(_t[2]["url"]), "lists: aggregator page marked indirect")
+_ht = ('<table><thead><tr><th>Company</th><th>Role</th><th>Location</th><th>Application</th><th>Age</th></tr></thead><tbody>\n'
+       '<tr><td><strong>Wise</strong></td><td>Software Engineer Intern</td><td>Toronto, ON</td>'
+       '<td><a href="https://jobs.ashbyhq.com/wise/1"><img src="a.svg"></a> <a href="https://trueinterview.io/x">Prep</a></td><td>1d</td></tr></tbody></table>')
+_h = _lists.table_listings("h", _ht)
+check(len(_h) == 1 and _h[0]["url"] == "https://jobs.ashbyhq.com/wise/1" and _h[0]["locs"] == ["Toronto, ON"], "lists: HTML table read", str(_h))
 
 # The poller treats any company in the apply log as done, not only applied ones.
 _d = _tempfile.mkdtemp()
