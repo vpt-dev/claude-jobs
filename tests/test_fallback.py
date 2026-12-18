@@ -94,3 +94,26 @@ check(len(_fr) == 1 and _fr[0]["title"] == "Software Developer Intern" and _fr[0
 check(_L.hn_post('Acme | Software Engineering Intern | Toronto, ON | ONSITE<p>Apply <a href="https://acme.com/jobs/1">here</a>')
       == ("Acme", "Software Engineering Intern", "Toronto, ON", "https://acme.com/jobs/1"), "hn: intern post parsed")
 check(_L.hn_post("Big Co | Senior Engineer | Remote") is None, "hn: non-intern post skipped")
+
+# watch.py: wide boards (tools/wide_boards.py) are read WIDE_PER_PASS at a time, then not again for WIDE_EVERY minutes.
+import tempfile as _wt, json as _wj, os as _wo, io as _wio, contextlib as _wc
+import watch as _watch
+_wd = _wt.mkdtemp()
+with open(_wo.path.join(_wd, "boards.json"), "w") as _f:
+    _wj.dump([{"company": "A", "ats": "greenhouse", "board": "a"}], _f)
+with open(_wo.path.join(_wd, "wide_boards.json"), "w") as _f:
+    _wj.dump([{"company": f"W{i}", "ats": "lever", "board": f"w{i}"} for i in range(5)] + [{"company": "A", "ats": "greenhouse", "board": "A"}], _f)
+_read = []
+_orig = (_watch.DIR, _watch.read_board, _watch.WIDE_PER_PASS)
+_watch.DIR, _watch.WIDE_PER_PASS = _wd, 3
+_watch.read_board = lambda s, u: (_read.append(s["board"]) or (s, [], ""))
+try:
+    with _wc.redirect_stdout(_wio.StringIO()):
+        _watch.main(["--state", _wd])
+    check(sorted(_read) == ["a", "w0", "w1", "w2"], "watch: wide boards read 3 a pass, duplicates of boards.json skipped", str(_read))
+    _read.clear()
+    with _wc.redirect_stdout(_wio.StringIO()):
+        _watch.main(["--state", _wd])
+    check(sorted(_read) == ["a", "w3", "w4"], "watch: wide boards read recently wait their turn", str(_read))
+finally:
+    _watch.DIR, _watch.read_board, _watch.WIDE_PER_PASS = _orig
