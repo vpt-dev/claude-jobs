@@ -42,11 +42,11 @@ check(L.X.every(r => r.j.why && r.j.why.length > 10), 'every ruled-out role stat
 check(L.M.every(r => r.j.quote || r.j.badge === 'Confirmed by you' || /title|list/.test(r.j.why)), 'every match shows the sentence it rests on');
 const groups = els['fy-groups'].innerHTML;
 check(/Published match/.test(groups) && /Ruled out, with the reason/.test(groups), 'four groups are drawn');
-check(!/undefined|NaN|\[object/.test(groups), 'no broken values in For you', (groups.match(/.{40}(undefined|NaN|\[object).{40}/) || [''])[0]);
+check(!/undefined|NaN|\[object/.test(groups), 'no broken values in For you', (groups.match(/[\s\S]{0,120}(undefined|NaN|\[object)[\s\S]{0,60}/) || [''])[0]);
 check(/Not shown above/.test(els['fy-audit'].innerHTML), 'audit table is drawn');
 check(els['fy-facts'].innerHTML.includes('Right to work'), 'profile facts are shown');
 t.render();
-check(!/undefined|NaN|\[object/.test(els['list'].innerHTML), 'no broken values on the Board', (els['list'].innerHTML.match(/.{40}(undefined|NaN|\[object).{40}/) || [''])[0]);
+check(!/undefined|NaN|\[object/.test(els['list'].innerHTML), 'no broken values on the Board', (els["list"].innerHTML.match(/[\s\S]{0,120}(undefined|NaN|\[object)[\s\S]{0,60}/) || [''])[0]);
 check(/roles$/.test(els['count'].textContent), 'Board count is drawn', els['count'].textContent);
 t.paintCharts();
 check(els['health'].innerHTML.length > 50 && !/undefined|NaN/.test(els['health'].innerHTML), 'data check is drawn', els['health'].innerHTML.slice(0, 200));
@@ -64,7 +64,7 @@ if (someU) { t.setCheck(someU[t.C.id], 'Employer said no'); const L2 = t.fyLists
 t.paintOA(); const oaHtml = els['oa-list'].innerHTML;
 console.log(`OA tab: ${t.oaAll.length} roles, ${t.oaList().length} firms shown`);
 check(t.oaAll.length > 50 && t.oaList().length > 10, 'OA tab lists roles');
-check(!/undefined|NaN|\[object/.test(oaHtml), 'no broken values on the OA tab', (oaHtml.match(/.{40}(undefined|NaN|\[object).{40}/) || [''])[0]);
+check(!/undefined|NaN|\[object/.test(oaHtml), 'no broken values on the OA tab', (oaHtml.match(/[\s\S]{0,120}(undefined|NaN|\[object)[\s\S]{0,60}/) || [''])[0]);
 t.oa.one = false; check(t.oaList().length > t.oa.kind.length, 'OA tab shows every role when asked'); t.oa.one = true;
 // US software internships are in scope, and only software ones
 const usOnly = t.fyAll.filter(r => r[t.C.ctry].length === 1 && r[t.C.ctry][0] === 'US');

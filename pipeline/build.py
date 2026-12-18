@@ -38,6 +38,39 @@ jobs = []
 ALIAS = {"NYC": "New York, NY", "New York City, NY": "New York, NY", "SF": "San Francisco, CA", "United States (Remote)": "Remote in USA", "London, United Kingdom": "London, UK", "Toronto, Canada": "Toronto, ON, Canada", "LA": "Los Angeles, CA"}
 
 
+def iso_posted(v, today=None):
+    """A posting date as YYYY-MM-DD, or None. Some career sites give only "December 1" or "Dec 1, 2026"; a date
+    with no year is taken as the latest such day not in the future. Anything unreadable becomes None, so the page
+    never shows "posted NaN months ago"."""
+    if not v:
+        return None
+    v = str(v).strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", v[:10]):
+        try:
+            return datetime.date.fromisoformat(v[:10]).isoformat()
+        except ValueError:
+            return None
+    today = today or datetime.date.today()
+    for fmt in ("%B %d, %Y", "%b %d, %Y", "%d %B %Y", "%d %b %Y", "%m/%d/%Y"):
+        try:
+            return datetime.datetime.strptime(v, fmt).date().isoformat()
+        except ValueError:
+            pass
+    for fmt in ("%B %d", "%b %d", "%d %B", "%d %b"):
+        try:
+            d = datetime.datetime.strptime(v + " 2000", fmt + " %Y").date()
+        except ValueError:
+            continue
+        for y in (today.year, today.year - 1):
+            try:
+                c = d.replace(year=y)
+            except ValueError:
+                continue
+            if c <= today:
+                return c.isoformat()
+    return None
+
+
 def add(src, company, title, locs, url, typ, posted=None, cat=None, salary=None, tier="", default_country="US", sponsor="", degrees=(), terms=(), evidence=None, countries=None, deadline="", local=None):
     company = html.unescape(re.sub(r"\s+", " ", company)).strip(" *")
     title = html.unescape(re.sub(r"\s+", " ", title)).replace("🆕", "").replace("🔥", "").strip(" *")
@@ -72,6 +105,7 @@ def add(src, company, title, locs, url, typ, posted=None, cat=None, salary=None,
         m = re.search(r"\b(20(?:26|27|28))\b", tl)
         if m:
             ts.append(f"{m.group(1)} start")
+    posted = iso_posted(posted)
     jobs.append(dict(src=src, company=company, title=title, locs=locs, url=url.strip(), type=typ, posted=posted,
                      cat=cat or classify(title), salary=salary, tier=tier, dc=default_country, sponsor=sponsor, deg=deg, terms=ts, ev=evidence, fixed=countries, deadline=deadline or "",
                      local=default_country in ("UK", "CA") if local is None else local))
@@ -503,7 +537,7 @@ if os.path.exists(f"{RAW}/watch_new.json"):
         _watch = []
     for x in _watch if isinstance(_watch, list) else []:
         add("career-site watcher", x.get("company_name", ""), x.get("title", ""), x.get("locations") or [], x.get("url", ""),
-            x.get("type") or "Internship", (x.get("posted") or x.get("first_seen") or "")[:10] or None, cat=x.get("category"),
+            x.get("type") or "Internship", iso_posted(x.get("posted")) or iso_posted(x.get("first_seen")), cat=x.get("category"),
             default_country="??")
 
 # ---- collected by hand from employer career sites ----
