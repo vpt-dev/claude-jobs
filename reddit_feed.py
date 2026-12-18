@@ -20,6 +20,10 @@ How Reddit is reached, best first:
   3. Reddit's public RSS feeds (no comments).
 Reddit refuses some cloud addresses; the first way that answers is used, and status.via records which one.
 
+Needs an approved Reddit app: Reddit refused every unauthenticated read in tests on 18 Dec 2026 (GitHub runners and
+Veer's home Mac alike). Ask Reddit for Data API access, then add REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET as repository
+secrets; the workflow starts reading on its next quarter hour.
+
 Usage: python3 reddit_feed.py --out reddit.json [--sources reddit_sources.json]
        python3 reddit_feed.py --parse posts.json   (judge saved posts, for tests)
 """
@@ -276,6 +280,7 @@ class Reader:
         self.via = None
         self.calls = 0
         self.dead = set()   # ways Reddit refused outright (403) this run are not tried again
+        self.api_only = False
         cid, sec = os.environ.get("REDDIT_CLIENT_ID", "").strip(), os.environ.get("REDDIT_CLIENT_SECRET", "").strip()
         if cid and sec:
             try:
@@ -285,6 +290,7 @@ class Reader:
                                                       base64.b64encode(f"{cid}:{sec}".encode()).decode()})
                 with urllib.request.urlopen(req, timeout=30) as r:
                     self.token = json.load(r).get("access_token")
+                self.api_only = bool(self.token)  # with a token, never fall back to the public pages
             except Exception as e:
                 print("Reddit app token refused, using public pages:", e)
 
@@ -304,6 +310,8 @@ class Reader:
         w = []
         if self.token:
             w.append(("api", f"https://oauth.reddit.com{path}?{q}", True))
+            if self.api_only:
+                return w
         w += [("json", f"https://www.reddit.com{path}.json?{q}", False),
               ("json-old", f"https://old.reddit.com{path}.json?{q}", False),
               ("rss", f"https://www.reddit.com{path}/.rss?{rq}", False),
