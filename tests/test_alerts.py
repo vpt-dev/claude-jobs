@@ -180,3 +180,11 @@ _page = ('<script type="application/ld+json">{"@type":"Organization","name":"Int
 _l = _idk.listing(_u, _idk.job_posting(_page))
 check(_l["company_name"] == "Amgen" and _l["locations"] == ["Thousand Oaks, California, US"] and _l["date_posted"] > 0
       and _l["id"].startswith("interndock:"), "interndock: JobPosting becomes a listing", str(_l))
+
+# Apply Guy: the employer's link (second in the Actions cell) wins; "Summer" with no year is no term; "Today" is a date.
+_ag = ("## Software Engineering Internships\n| Company | Role | Location | Season | Posted | Actions |\n|---|---|---|---|---|---|\n"
+       "| Acme | Software Engineering Intern | Toronto, ON | Summer | Today | [![Apply](a.svg)](https://applyguy.ai/jobs?company=Acme&job=1) "
+       "[![View](v.svg)](https://jobs.lever.co/acme/1?utm_source=applyguy) |\n")
+_r = _lists.table_rows("applyguy", _ag)
+check(len(_r) == 1 and _r[0]["url"] == "https://jobs.lever.co/acme/1" and _r[0]["terms"] == [] and _r[0]["posted"] == _datetime.date.today().isoformat(),
+      "lists: Apply Guy table row", str(_r))

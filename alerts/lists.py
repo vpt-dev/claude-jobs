@@ -65,6 +65,8 @@ TABLE_LISTS = [
     ("aprameyak", "aprameyak/2027-tech-jobs/main/README.md"),
     # Links go to jobseveryhour.com, not the employer, so its finds come out as "lookup" rows when indirect.
     ("simba", "Simba0315/tech-internships-2027/main/README.md"),
+    # Apply Guy's list: the Actions cell links Apply Guy first and the employer's posting second.
+    ("applyguy", "ApplyGuy/2027-Internships/main/README.md"),
 ]
 # "Internship Engine": US internships read from ~5,700 employer boards every 30 minutes (JSON published in its repo).
 ENGINE = ("intern-engine", "zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships/main/docs/api/jobs.json")
@@ -318,7 +320,7 @@ def rss_rows(src, text):
 
 HEADS = {"company": "company", "role": "title", "position": "title", "title": "title", "location": "loc", "locations": "loc",
          "posted": "posted", "date added": "posted", "date posted": "posted", "age": "posted", "apply": "url",
-         "application/link": "url", "link": "url", "season / term": "term", "term": "term"}
+         "application/link": "url", "link": "url", "actions": "url", "season / term": "term", "term": "term", "season": "term"}
 MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
 
 
@@ -326,6 +328,10 @@ def md_date(s):
     """ISO date from '2026-12-18', 'Dec 18', '5d', '12h' or '12m'; '' when unknown."""
     s = strip_md(s).strip().lower()
     t = datetime.date.today()
+    if s in ("today", "new", "just now"):
+        return t.isoformat()
+    if s == "yesterday":
+        return (t - datetime.timedelta(days=1)).isoformat()
     if re.match(r"\d{4}-\d\d-\d\d", s):
         return s[:10]
     m = re.match(r"(\d+)\s*(mo|m|h|d|w)\b", s)
@@ -363,12 +369,16 @@ def table_rows(src, text):
         if not cols or "new grad" in section or "company" not in cols or "title" not in cols:
             continue
         get = lambda k: c[cols[k]] if k in cols and cols[k] < len(c) else ""  # noqa: E731
-        url = first_url(get("url")) or first_url(get("title"))
+        links = [u for u in re.findall(r'href="([^"]+)"|\]\((https?://[^)\s]+)\)', re.sub(r"!\[[^\]]*\]\([^)]*\)", "", get("url")))]
+        links = [a or b for a, b in links]
+        direct = [u for u in links if not (identity.is_indirect(u) or re.search(r"(^|\.)applyguy\.ai$", urllib.parse.urlsplit(u).netloc))]
+        url = (direct or links or [first_url(get("title"))])[0]
         company = strip_md(get("company"))
         if not url or not company or company in ("↳", "⤷"):
             continue
         locs = [strip_md(p) for p in re.split(r";|<br\s*/?>|</br>", get("loc")) if strip_md(p)]
         term = strip_md(get("term"))
+        term = term if re.search(r"20\d\d", term) else ""  # "Summer" with no year says nothing about the cycle
         out.append(dict(key=f"{src}:{clean_url(url)}", src=src, company=company, title=strip_md(get("title")), locs=locs,
                         url=clean_url(url), posted=md_date(get("posted")), terms=[term] if term else [], sponsor=""))
     return out
