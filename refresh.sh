@@ -92,7 +92,11 @@ fi
 step "Assembling the site"
 python3 pipeline/elig_build.py "$WORK/jobs.json" "$WORK" data site/elig.js || fail "could not judge the postings"
 python3 pipeline/assemble.py pipeline/template.html "$WORK/jobs.json" site || fail "the dataset looked wrong, so it was not published"
-if command -v node >/dev/null 2>&1; then node tests/page_check.js site >"$WORK/page.log" 2>&1 || { tail -5 "$WORK/page.log"; git checkout -q -- site 2>/dev/null; fail "the page did not pass its checks"; }; fi
+# The three site files must agree with each other, role by role, before anything is published.
+python3 tests/release_check.py site >"$WORK/release.log" 2>&1 || { tail -12 "$WORK/release.log"; git checkout -q -- site 2>/dev/null; fail "the site files do not agree with each other"; }
+if command -v node >/dev/null 2>&1; then node tests/page_check.js site >"$WORK/page.log" 2>&1 || { tail -5 "$WORK/page.log"; git checkout -q -- site 2>/dev/null; fail "the page did not pass its checks"; }
+elif git diff --quiet -- site/index.html; then echo "Node is not installed, so the page's own checks were skipped (the page itself has not changed since it was last checked)."
+else git checkout -q -- site 2>/dev/null; fail "the page changed and Node is not installed to check it (install Node, or let the scheduled run on GitHub publish it)"; fi
 
 step "Publishing"
 git add -A
@@ -101,3 +105,8 @@ git -c user.name="vpt-dev" -c user.email="vpt-dev@users.noreply.github.com" comm
 # Another copy may have published while this one ran: put this run's listings on top of it, this run winning any clash.
 git push -q 2>/dev/null || { git pull --rebase -q -X theirs && git push -q; } || fail "could not publish to GitHub. If it asked for a password, use a GitHub access token, not your account password."
 echo; echo "Published. The live site updates in about a minute."
+# Confirm what went live: the deployed files must be this build's files, and the feed must be JSON, not a page.
+if [ -z "$SKIP_LIVE_CHECK" ]; then
+  step "Checking the live site"
+  python3 tests/release_check.py site --live "${LIVE_URL:-https://claude-jobs.pages.dev}" || { echo "WARNING: the live site does not match what was just published. Look at the Cloudflare Pages deployment."; exit 3; }
+fi
