@@ -16,7 +16,8 @@ whoever reads Gmail. The state folder (default /mnt/project-files/auto-apply) ho
   log.tsv           the apply log; companies with an "applied" row are skipped (one application per company)
 
 Lead statuses: new, queued, lookup (the employer's own posting still has to be found), dup:<why>, filtered:<why>,
-dropped:<why>.
+dropped:<why>, and from the list poller wait:<what the company's earlier attempt is waiting on> and
+alt:<why another role at the company was queued instead>.
 """
 import datetime
 import hashlib
@@ -106,12 +107,19 @@ def save_leads(state, leads):
 
 
 def applied_companies(state, extra=None):
-    out = set()
+    """Companies that have an application, or a queued role the apply run has not got to yet.
+
+    The queue file only grows, so a queued role stops counting once the apply log has a row for it: what happened
+    to it then decides (log_blocks). A role queued and then skipped for its dates must not shut the company out."""
+    out, logged = set(), set()
     for r in read_tsv(os.path.join(state, "log.tsv")):
         if len(r) > 5 and r[5] == "applied":
             out.add(norm(r[3]))
+        if len(r) > 3 and r[0] != "when":
+            logged.add(r[2])
+            logged.add((norm(r[3]), ntitle(r[4]) if len(r) > 4 else ""))
     for r in read_tsv(os.path.join(state, "alert_queue.tsv")):
-        if len(r) > 2:
+        if len(r) > 3 and r[1] not in logged and (norm(r[2]), ntitle(r[3])) not in logged:
             out.add(norm(r[2]))
     if extra and os.path.exists(extra):
         for line in open(extra, encoding="utf-8"):
@@ -126,6 +134,37 @@ def logged_companies(state):
     out = {norm(r[3]) for r in read_tsv(os.path.join(state, "log.tsv")) if len(r) > 3 and r[0] != "when"}
     out.discard("")
     return out
+
+
+# What an apply-log status says about the company's other roles (one application per company):
+#   applied, skipped:duplicate   an application exists: no other role there is wanted
+#   skipped:veer                 Veer said to leave the company
+#   later:...                    an attempt is waiting on Veer (sign-in, a question, a CAPTCHA): a new role is held behind it
+#   skipped:citizenship/sponsorship   the employer wanted US work rights: its other US roles are not queued, UK and Canada ones are
+# Every other skip (wrong field, wrong dates, closed, an error) is about that one vacancy and says nothing about the next.
+COMPANY_WIDE = {"applied": "dup:already applied", "skipped:duplicate": "dup:already applied", "skipped:veer": "dup:Veer said to skip this company"}
+US_RIGHTS = {"skipped:citizenship", "skipped:sponsorship"}
+
+
+def log_blocks(state):
+    """What the apply log rules out: (company -> lead status, companies not to queue US roles for, {(company, title)} looked at)."""
+    company, later, us_only, tried = {}, {}, set(), set()
+    for r in read_tsv(os.path.join(state, "log.tsv")):
+        if len(r) < 6 or r[0] == "when":
+            continue
+        c, st = norm(r[3]), r[5].strip()
+        if not c:
+            continue
+        tried.add((c, ntitle(r[4])))
+        if st in COMPANY_WIDE:
+            company.setdefault(c, COMPANY_WIDE[st])
+        elif st.startswith("later:"):
+            later[c] = "wait:company is waiting on " + st[6:]
+        elif st in US_RIGHTS:
+            us_only.add(c)
+    for c, why in later.items():
+        company.setdefault(c, why)
+    return company, us_only, tried
 
 
 def log_status(state):
@@ -146,6 +185,7 @@ def harvest(emails_path, state, extra=None):
     leads = load_leads(state)
     keys = {l["key"] for l in leads}
     done = applied_companies(state, extra)
+    blocked, _, tried = log_blocks(state)
     summary = {"read": [], "skipped_seen": 0, "new": 0, "repeat": 0, "filtered": 0, "dup": 0, "unparsed": []}
     seen_rows = []
     with open(emails_path, encoding="utf-8") as f:
@@ -162,7 +202,9 @@ def harvest(emails_path, state, extra=None):
                 continue
             keys.add(key)
             why = title_check(x["title"], x["company"])
-            status = f"filtered:{why}" if why else ("dup:already applied" if norm(x["company"]) in done else "new")
+            c = norm(x["company"])
+            status = f"filtered:{why}" if why else "dup:already applied" if c in done else blocked.get(c) or (
+                "dup:this role was already looked at" if (c, ntitle(x["title"])) in tried else "new")
             summary["new" if status == "new" else "filtered" if why else "dup"] += 1
             leads.append({"key": key, "first_seen": today(), "email_id": e["id"], "source": src, "company": x["company"],
                           "title": x["title"], "location": x["location"], "board_id": x["board_id"], "status": status,
@@ -222,13 +264,14 @@ def resolve(state, site):
             by_company.setdefault(norm(r[0]), []).append(r)
     leads = load_leads(state)
     done = applied_companies(state)
+    blocked, us_only, tried = log_blocks(state)
     prior = log_status(state)
     queued, lookups = [], []
-    for company in {norm(l["company"]) for l in leads if l["status"] == "new"}:
+    for company in sorted({norm(l["company"]) for l in leads if l["status"] == "new"}):
         group = [l for l in leads if norm(l["company"]) == company and l["status"] == "new"]
-        if company in done:
+        if company in done or company in blocked:
             for l in group:
-                l.update(status="dup:already applied", updated=today())
+                l.update(status="dup:already applied" if company in done else blocked[company], updated=today())
             continue
         rows = by_company.get(company, [])
         good, linkless = [], []
@@ -237,6 +280,8 @@ def resolve(state, site):
             why = title_check(r[1], r[0])
             if why or not terms_ok(r[17]) or (e and e[0] == "X"):
                 continue
+            if (company, ntitle(r[1])) in tried or (company in us_only and not set(r[3]) & {"UK", "CA"}):
+                continue  # this vacancy was looked at before, or the employer wanted US work rights
             (linkless if identity.is_indirect(r[6]) or identity.no_read(r[6]) else good).append(r)
         if good:
             best = max(good, key=lambda r: (pref(r[1], r[3]), "Summer 2027" in r[17], {"M": 3, "C": 2, "U": 1}.get((elig.get(r[18]) or ["U"])[0], 1)))
@@ -251,6 +296,12 @@ def resolve(state, site):
             for l in group:
                 l.update(status="queued", note=f"{best[1]} {best[6]}", updated=today())
         else:
+            for l in group:
+                if (company, ntitle(l["title"])) in tried:
+                    l.update(status="dup:this role was already looked at", updated=today())
+            group = [l for l in group if l["status"] == "new"]
+            if not group:
+                continue
             hint = f"site has it only via a list link: {linkless[0][1]}" if linkless else "not on the site"
             for l in group:
                 l.update(status="lookup", note=hint, updated=today())
@@ -272,8 +323,11 @@ def manual(state, key, url, title=None):
     l = match[0]
     if identity.no_read(url) or identity.is_indirect(url):
         raise SystemExit("that link is a job board, not the employer's own posting")
-    if norm(l["company"]) in applied_companies(state):
+    c, blocked = norm(l["company"]), log_blocks(state)[0]
+    if c in applied_companies(state):
         l.update(status="dup:already applied", updated=today())
+    elif c in blocked:
+        l.update(status=blocked[c], updated=today())
     else:
         rid = hashlib.sha1(url.encode()).hexdigest()[:12]
         append_queue(state, ["A", rid, l["company"], title or l["title"], l["location"], url, f"from {l['source']} alert, found by hand"])

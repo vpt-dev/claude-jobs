@@ -598,22 +598,32 @@ def poll(state, extra=None, raw_dir=None, site=None):
     consider = [x for x in unique if (x["posted"] and x["posted"] >= cutoff) or
                 (not first_run and (x["src"] in known or (x["posted"] and x["posted"] >= new_cut)))]
     site_swe = site_swe_companies(site or os.path.join(ROOT, "site"))
-    # Any company already in the apply log counts, not only applied ones: skipped or left-for-Veer rows were
-    # looked at already, and queueing them again only makes the apply thread skip them again.
-    done = feed.applied_companies(state, extra) | feed.logged_companies(state)
+    # One application per company: a company with an application, or queued for one, takes no other role. A skip is
+    # about one vacancy (wrong field, wrong dates, closed), so it only rules out that role, not the company's next
+    # one; an attempt waiting on Veer holds the company's new roles behind it under their own status.
+    done = feed.applied_companies(state, extra)
+    blocked, us_only, tried = feed.log_blocks(state)
     leads = feed.load_leads(state)
     lead_keys = {l["key"] for l in leads}
     summary = {"first_run": first_run, "listings": len(all_rows), "new": len(fresh), "considered": len(consider),
                "queued": [], "lookup": [], "filtered": 0, "dup": 0, "errors": errors}
-    keep = {}
+    keep, alts = {}, []
     for x in consider:
         why, where = judge(x, site_swe)
         key = feed.norm(x["company"]) + "|" + feed.ntitle(x["title"])
         status = f"filtered:{why}" if why else ""
-        if not why and feed.norm(x["company"]) in done:
-            status = "dup:already applied"
+        c = feed.norm(x["company"])
+        if not why:
+            if c in done:
+                status = "dup:already applied"
+            elif c in blocked:
+                status = blocked[c]
+            elif (c, feed.ntitle(x["title"])) in tried:
+                status = "dup:this role was already looked at"
+            elif c in us_only and not (where & {"UK", "CA"}):
+                status = "filtered:the company asked for US work rights before"
         if status:
-            summary["filtered" if why else "dup"] += 1
+            summary["filtered" if status.startswith("filtered") else "dup"] += 1
             if key not in lead_keys and not why.startswith("not UK"):
                 lead_keys.add(key)
                 leads.append(dict(key=key, first_seen=today(), email_id="", source="list:" + x["src"], company=x["company"],
@@ -621,8 +631,11 @@ def poll(state, extra=None, raw_dir=None, site=None):
                                   note=x["url"], updated=today()))
             continue
         x["where"] = where
-        c = feed.norm(x["company"])
-        if c not in keep or rank(x) > rank(keep[c]):
+        if c in keep and rank(x) <= rank(keep[c]):
+            alts.append(x)
+        else:
+            if c in keep:
+                alts.append(keep[c])
             keep[c] = x
     for c, x in keep.items():
         key = feed.norm(x["company"]) + "|" + feed.ntitle(x["title"])
@@ -640,6 +653,14 @@ def poll(state, extra=None, raw_dir=None, site=None):
             leads.append(dict(key=key, first_seen=today(), email_id="", source="list:" + x["src"], company=x["company"],
                               title=x["title"], location="/".join(x["locs"]), board_id="",
                               status="lookup" if indirect else "queued", note=x["url"], updated=today()))
+    # The company's other good roles are kept as leads, so one can be queued if the first falls through.
+    for x in alts:
+        key = feed.norm(x["company"]) + "|" + feed.ntitle(x["title"])
+        if key not in lead_keys:
+            lead_keys.add(key)
+            leads.append(dict(key=key, first_seen=today(), email_id="", source="list:" + x["src"], company=x["company"],
+                              title=x["title"], location="/".join(x["locs"]), board_id="",
+                              status="alt:another role at this company was queued", note=x["url"], updated=today()))
     # Leads and the queue are written before the listings are recorded as seen, so a run that stops loses nothing.
     feed.save_leads(state, leads)
     with open(seen_path, "a", encoding="utf-8") as f:
