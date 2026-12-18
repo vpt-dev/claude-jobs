@@ -21,12 +21,12 @@ def check(ok, label, detail=""):
 prof = E.DEFAULT_PROFILE
 cases = json.load(open(os.path.join(ROOT, "tests", "eligibility_cases.json")))
 for c in cases:
-    r = E.evaluate(c.get("title", "Software Engineer Intern"), c.get("terms", []), c["req"], prof, quality=c.get("quality", "full"))
+    r = E.evaluate(c.get("title", "Software Engineer Intern"), c.get("terms", []), c["req"], prof, quality=c.get("quality", "full"), countries=c.get("countries"))
     good = r["state"] == c["state"] and (not c.get("kind") or r["kind"] == c["kind"])
     check(good, "eligibility: " + c["name"], f"-> {r['state']}/{r['kind']}: {r['reason']}")
 print(f"eligibility cases: {len(cases)}")
 
-for extra in ("test_text.py", "test_identity.py", "test_places.py", "test_crawl.py", "test_ats_more.py", "test_build.py", "test_alerts.py", "test_fallback.py", "test_apply.py", "test_scout.py", "test_seen.py"):
+for extra in ("test_text.py", "test_identity.py", "test_places.py", "test_crawl.py", "test_ats_more.py", "test_build.py", "test_alerts.py", "test_fallback.py", "test_apply.py", "test_scout.py", "test_seen.py", "test_release.py"):
     path = os.path.join(ROOT, "tests", extra)
     if os.path.exists(path):
         ns = {"check": check, "ROOT": ROOT}

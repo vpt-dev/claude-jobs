@@ -23,3 +23,13 @@ check(E.requirements(fr)[1]["lang"] == "fr", "text: French posting detected")
 check(E.grad_window("Graduate Programme 2027: Applied AI Engineer") is None, "text: programme name is not a graduation window")
 w = E.grad_window("Students graduating in 2028 who are available from June 2027 to August 2027")
 check(w and w[0] == 2028 * 12 and w[1] == 2028 * 12 + 11, "text: graduation window stops before availability dates", str(w))
+
+# Review, Dec 2026: grades in the profile settle a stated minimum; without them the role stays conditional.
+import copy as _copy
+_p = _copy.deepcopy(E.DEFAULT_PROFILE)
+_req = ["Open to penultimate or final-year students on track for a 2:1 or above."]
+check(E.evaluate("Software Engineer Intern", [], _req, _p, "full")["state"] == "C", "eligibility: a minimum grade is unchecked without grades in the profile")
+_p["grades"] = {"uk_class": "2:1", "gpa": 3.3}
+check(E.evaluate("Software Engineer Intern", [], _req, _p, "full")["state"] == "M", "eligibility: a 2:1 in the profile meets a 2:1 minimum")
+check(E.evaluate("Software Engineer Intern", [], ["Open to final-year students with a minimum GPA of 3.5."], _p, "full")["state"] == "C", "eligibility: a 3.3 GPA does not meet 3.5")
+check(E.evaluate("Software Engineer Intern", [], ["Open to final-year students with a minimum GPA of 3.0."], _p, "full")["state"] == "M", "eligibility: a 3.3 GPA meets 3.0")

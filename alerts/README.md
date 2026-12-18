@@ -58,6 +58,13 @@ lists once a day; `alerts/lists.py` reads them every hour so a new role reaches 
 
 The first run records every current listing as seen and only considers listings posted in the last two days.
 
+What the apply log rules out (`feed.log_blocks`, used by the poll and by the email steps): an application, a role still
+waiting in the queue, a `skipped:duplicate` or Veer's own `skipped:veer` block the whole company (`dup:`); an attempt
+waiting on Veer (`later:sign-in`, `later:question`, ...) holds the company's new roles as `wait:<what>`; a
+`skipped:citizenship` or `skipped:sponsorship` filters only the company's US roles. Any other skip (field, dates,
+closed, error) rules out that company + title alone, so the company's next role is queued. A company's runner-up
+role in one poll is kept as an `alt:` lead.
+
 ### YC startups (Work at a Startup)
 
 `startups.py` runs hourly in GitHub Actions (`.github/workflows/startups.yml`, at :04) because the Claude cloud

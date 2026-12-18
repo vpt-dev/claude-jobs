@@ -1044,5 +1044,155 @@
   ],
   "state": "C",
   "kind": "enrol"
+ },
+ {
+  "name": "review Dec 2026: award finalist is not a year of study (Wurl)",
+  "req": [
+   "We have been named a Great Place to Work by Fortune; an Ad Tech Company of the Year finalist by the UK Business Tech Awards in 2023; and a BIG Innovation Awards winner in 2024."
+  ],
+  "state": "U"
+ },
+ {
+  "name": "review Dec 2026: competition finalists are not final-year students (Two Sigma)",
+  "req": [
+   "With a group that includes a Unix Lifetime Achievement winner, Putnam medalists, ACM Programming competition finalists, and International Mathematics Olympiad medalists, you'll be in the company of ambitious high achievers."
+  ],
+  "state": "U"
+ },
+ {
+  "name": "review Dec 2026: finalists as students still count",
+  "req": [
+   "Open to penultimate-year students and finalists."
+  ],
+  "state": "M",
+  "kind": "year"
+ },
+ {
+  "name": "review Dec 2026: a fitting graduation year with an unchecked grade and internship (Deloitte)",
+  "req": [
+   "Strong academic performance (minimum 75% overall average) and at least one completed internship, graduating 2027 or later"
+  ],
+  "state": "C",
+  "kind": "grade"
+ },
+ {
+  "name": "review Dec 2026: minimum GPA beside a year rule",
+  "req": [
+   "Open to final-year students with a minimum GPA of 3.5."
+  ],
+  "state": "C",
+  "kind": "grade"
+ },
+ {
+  "name": "review Dec 2026: preferred GPA is not a condition",
+  "req": [
+   "Open to final-year students; a GPA of 3.5 or above is preferred."
+  ],
+  "state": "M",
+  "kind": "year"
+ },
+ {
+  "name": "review Dec 2026: a grade alone does not turn unknown into conditional",
+  "req": [
+   "Minimum GPA of 3.0 on a 4.0 scale."
+  ],
+  "state": "U"
+ },
+ {
+  "name": "review Dec 2026: US role, citizens only",
+  "countries": [
+   "US"
+  ],
+  "req": [
+   "Due to the nature of the work, U.S. citizenship is required."
+  ],
+  "state": "X",
+  "kind": "rights"
+ },
+ {
+  "name": "review Dec 2026: US role, security clearance",
+  "countries": [
+   "US"
+  ],
+  "req": [
+   "Must be able to obtain and maintain a DoD Secret security clearance."
+  ],
+  "state": "X",
+  "kind": "rights"
+ },
+ {
+  "name": "review Dec 2026: US role, no sponsorship",
+  "countries": [
+   "US"
+  ],
+  "req": [
+   "Applicants must be authorized to work in the U.S. We are unable to sponsor employment visas at this time."
+  ],
+  "state": "C",
+  "kind": "rights"
+ },
+ {
+  "name": "review Dec 2026: US role, citizen or another status",
+  "countries": [
+   "US"
+  ],
+  "req": [
+   "Must be a US Citizen, permanent resident or be an MS student with work authorization."
+  ],
+  "state": "C",
+  "kind": "rights"
+ },
+ {
+  "name": "review Dec 2026: US role that may sponsor",
+  "countries": [
+   "US"
+  ],
+  "req": [
+   "Visa Sponsorship: we may but are not obligated to sponsor foreign national employees."
+  ],
+  "state": "U"
+ },
+ {
+  "name": "review Dec 2026: no clearance needed",
+  "countries": [
+   "US"
+  ],
+  "req": [
+   "No security clearance is required for this internship."
+  ],
+  "state": "U"
+ },
+ {
+  "name": "review Dec 2026: sponsorship wording on a UK role is not judged",
+  "countries": [
+   "UK"
+  ],
+  "req": [
+   "We are unable to sponsor visas for this role."
+  ],
+  "state": "U"
+ },
+ {
+  "name": "review Dec 2026: sponsorship wording on a US and Canada role is not judged",
+  "countries": [
+   "US",
+   "CA"
+  ],
+  "req": [
+   "We are unable to sponsor visas for this role."
+  ],
+  "state": "U"
+ },
+ {
+  "name": "review Dec 2026: work rights outrank a fitting year",
+  "countries": [
+   "US"
+  ],
+  "req": [
+   "Open to final-year students.",
+   "This position is not eligible for visa sponsorship."
+  ],
+  "state": "C",
+  "kind": "rights"
  }
 ]

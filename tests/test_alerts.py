@@ -54,6 +54,23 @@ try:
 finally:
     _shutil.rmtree(_tmp)
 
+# Email leads follow the same rule as the list poller: a skipped vacancy rules out itself, a pending attempt holds the company.
+_tmp = _tempfile.mkdtemp()
+try:
+    with open(_os.path.join(_tmp, "log.tsv"), "w") as _f:
+        _f.write("when\tgroup\tid\tcompany\ttitle\tstatus\tnote\turl\n"
+                 "2026-12-01T00:00:00Z\tU\tx\tUK National Audit Office\tData Science Internship\tskipped:dates\t\tu\n"
+                 "2026-12-01T00:00:00Z\tU\ty\tHonda Motor Europe\tY\tlater:question\t\tu\n")
+    _em = _os.path.join(_tmp, "e.jsonl")
+    with open(_em, "w") as _f:
+        _f.write(_json.dumps({"id": "m1", "date": "2026-12-02", "sender": "jobalerts-noreply@linkedin.com", "subject": "alert", "body": _body}) + "\n")
+    _feed.harvest(_em, _tmp)
+    _st = {l["company"]: l["status"] for l in _feed.load_leads(_tmp)}
+    check(_st["UK National Audit Office"] == "dup:this role was already looked at" and _st["Honda Motor Europe Ltd"] == "wait:company is waiting on question",
+          "alerts: skipped vacancy and pending company in email leads", str(_st))
+finally:
+    _shutil.rmtree(_tmp)
+
 # Fast list poller (alerts/lists.py): what it keeps, and that a listing is only ever looked at once.
 from alerts import lists as _lists  # noqa: E402
 
@@ -159,7 +176,78 @@ _ht = ('<table><thead><tr><th>Company</th><th>Role</th><th>Location</th><th>Appl
 _h = _lists.table_listings("h", _ht)
 check(len(_h) == 1 and _h[0]["url"] == "https://jobs.ashbyhq.com/wise/1" and _h[0]["locs"] == ["Toronto, ON"], "lists: HTML table read", str(_h))
 
-# The poller treats any company in the apply log as done, not only applied ones.
+# A skip is about one vacancy, not the company: the poller blocks a company only for an application, a role still
+# queued, Veer's own skip, or an attempt waiting on him (review, Dec 2026: skipped companies hid their later roles).
+_d = _tempfile.mkdtemp()
+try:
+    _raw = _os.path.join(_d, "raw")
+    _os.mkdir(_raw)
+    _now = int(__import__("time").time())
+    _mk = lambda i, co, title, loc="London, UK": {"id": i, "company_name": co, "title": title, "locations": [loc], "active": True,
+                                                  "url": f"https://jobs.lever.co/{co.lower()}/{i}", "date_posted": _now, "terms": ["Summer 2027"]}
+    _rows = [_mk("1", "Acme", "Software Engineer Intern"), _mk("2", "Beta", "Software Engineer Intern"), _mk("3", "Gamma", "Software Engineer Intern"),
+             _mk("4", "Delta", "Software Engineer Intern"), _mk("5", "Eps", "Software Engineer Intern", "Austin, TX"),
+             _mk("6", "Eps", "Software Developer Intern", "Toronto, Canada"), _mk("7", "Zeta", "Software Engineer Intern"),
+             _mk("8", "Zeta", "Data Science Intern"), _mk("9", "Eta", "Software Engineer Intern"), _mk("10", "Theta", "Software Engineer Intern"),
+             _mk("11", "Iota", "Software Engineer Intern")]
+    for _src, _path in _lists.JSON_LISTS:
+        with open(_os.path.join(_raw, _path.replace("/", "_")), "w") as _f:
+            _json.dump(_rows if _src == "simplify" else [], _f)
+    for _src, _path in _lists.MD_LISTS + _lists.TABLE_LISTS + _lists.RSS_LISTS + [_lists.ENGINE] + [w[:2] for w in _lists.WIDE_TABLES]:
+        open(_os.path.join(_raw, _path.replace("/", "_")), "w").close()
+    with open(_os.path.join(_d, "log.tsv"), "w", encoding="utf-8") as _f:
+        _f.write("when\tgroup\tid\tcompany\ttitle\tstatus\tnote\turl\n"
+                 "2026-12-01T00:00:00Z\tU\ta1\tAcme\tIndustrial Placement (12 months)\tskipped:dates\t\t\n"
+                 "2026-12-01T00:00:00Z\tU\tb1\tBeta\tData Intern\tlater:sign-in\t\t\n"
+                 "2026-12-01T00:00:00Z\tU\tg1\tGamma\tData Intern\tapplied\t\t\n"
+                 "2026-12-01T00:00:00Z\tU\td1\tDelta\tSoftware Engineer Intern\tskipped:field\t\t\n"
+                 "2026-12-01T00:00:00Z\tU\te1\tEps\tEmbedded Intern\tskipped:citizenship\t\t\n"
+                 "2026-12-01T00:00:00Z\tA\th1\tEta\tWinter Co-op\tskipped:closed\t\t\n"
+                 "2026-12-01T00:00:00Z\tU\ti1\tIota\tData Intern\tskipped:veer\t\t\n")
+    with open(_os.path.join(_d, "alert_queue.tsv"), "w", encoding="utf-8") as _f:
+        _f.write("A\th1\tEta\tWinter Co-op\tLondon\thttps://x/1\tnote\nA\tt1\tTheta\tData Intern\tLondon\thttps://x/2\tnote\n")
+    check(_feed.applied_companies(_d) == {"gamma", "theta"}, "feed: a queued role stops counting once the log has it", str(_feed.applied_companies(_d)))
+    _s = _lists.poll(_d, raw_dir=_raw, site=_d)
+    _q = sorted(q.split("\t")[0] + "|" + q.split("\t")[1] for q in _s["queued"])
+    check(_q == ["Acme|Software Engineer Intern", "Eps|Software Developer Intern", "Eta|Software Engineer Intern", "Zeta|Software Engineer Intern"],
+          "lists: a skipped vacancy does not block the company's next role", str(_q))
+    _st = {l["company"] + "|" + l["title"]: l["status"] for l in _feed.load_leads(_d)}
+    check(_st["Beta|Software Engineer Intern"] == "wait:company is waiting on sign-in", "lists: a role behind a pending sign-in says so", str(_st))
+    check(_st["Gamma|Software Engineer Intern"] == "dup:already applied" and _st["Theta|Software Engineer Intern"] == "dup:already applied",
+          "lists: applied and still-queued companies stay blocked", str(_st))
+    check(_st["Delta|Software Engineer Intern"] == "dup:this role was already looked at", "lists: the same vacancy is not queued twice", str(_st))
+    check(_st["Eps|Software Engineer Intern"].startswith("filtered:the company asked for US work rights"), "lists: US role at a US-rights employer filtered", str(_st))
+    check(_st["Iota|Software Engineer Intern"].startswith("dup:Veer said"), "lists: Veer's own skip covers the company", str(_st))
+    check(_st["Zeta|Data Science Intern"].startswith("alt:"), "lists: the runner-up role is kept as a lead", str(_st))
+    # Replay: leads set aside as "already applied" under the old rule are judged again.
+    _old = _feed.load_leads(_d)
+    for _co, _ti, _loc, _url, _src in [("Acme", "Backend Developer Intern", "London, UK", "https://jobs.lever.co/acme/77", "list:simplify"),
+                                       ("Beta", "Backend Developer Intern", "London, UK", "https://jobs.lever.co/beta/77", "list:simplify"),
+                                       ("Gamma", "Backend Developer Intern", "London, UK", "https://jobs.lever.co/gamma/77", "list:simplify"),
+                                       ("Kappa", "Software Engineer Intern", "London, UK", "https://jobs.lever.co/kappa/1", "list:simplify"),
+                                       ("Kappa", "Data Intern", "London, UK", "https://jobs.lever.co/kappa/2", "list:simplify"),
+                                       ("Lambda", "Software Engineer Intern", "London, UK", "", "linkedin")]:
+        _old.append(dict(key=_feed.norm(_co) + "|" + _feed.ntitle(_ti), first_seen="2026-12-05", email_id="", source=_src, company=_co, title=_ti,
+                         location=_loc, board_id="", status="dup:already applied", note=_url, updated="2026-12-05"))
+    _feed.save_leads(_d, _old)
+    with open(_os.path.join(_d, "log.tsv"), "a", encoding="utf-8") as _f:
+        _f.write("2026-12-02T00:00:00Z\tU\tk1\tKappa\tWinter Co-op\tskipped:dates\t\t\n2026-12-02T00:00:00Z\tU\tl1\tLambda\tWinter Co-op\tskipped:closed\t\t\n")
+    _dry = _lists.replay(_d, site=_d, dry=True)
+    check([q.split("\t")[0] for q in _dry["queued"]] == ["Kappa"] and {l["status"] for l in _feed.load_leads(_d) if l["company"] == "Kappa"} == {"dup:already applied"},
+          "lists: a dry replay reports and changes nothing", str(_dry))
+    _rp = _lists.replay(_d, site=_d)
+    _st = {l["company"] + "|" + l["title"]: l["status"] for l in _feed.load_leads(_d)}
+    check([q.split("\t")[:2] for q in _rp["queued"]] == [["Kappa", "Software Engineer Intern"]] and _st["Kappa|Software Engineer Intern"] == "queued"
+          and _st["Kappa|Data Intern"].startswith("alt:"), "lists: replay queues the best set-aside role of a never-applied company", str(_rp))
+    check(_st["Acme|Backend Developer Intern"] == "dup:already applied" and _st["Gamma|Backend Developer Intern"] == "dup:already applied"
+          and _st["Beta|Backend Developer Intern"] == "wait:company is waiting on sign-in" and _st["Lambda|Software Engineer Intern"] == "new",
+          "lists: replay leaves applied and queued companies, relabels waiting ones, hands email leads back", str(_st))
+    check(sum(1 for r in _feed.read_tsv(_os.path.join(_d, "alert_queue.tsv")) if r[2] == "Kappa") == 1 and _lists.replay(_d, site=_d)["queued"] == [],
+          "lists: replay queues a role once")
+finally:
+    _shutil.rmtree(_d)
+
+# logged_companies still lists every company in the log (other tools use it).
 _d = _tempfile.mkdtemp()
 with open(_os.path.join(_d, "log.tsv"), "w", encoding="utf-8") as _f:
     _f.write("when\tgroup\tid\tcompany\ttitle\tstatus\tnote\turl\n"

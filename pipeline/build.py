@@ -24,6 +24,10 @@ def stored(name, default):
 
 # Short links (go.vansh.nyc, grind.fyi) that an earlier run followed to the employer's posting.
 LINKS = stored("links.json", {})
+if LINKS.get("_v") != 2:
+    # Older records were keyed by the lower-cased short link, so two links differing only in case shared one
+    # destination and a role could point at another employer's posting. Those are not trusted (targets.py re-traces them).
+    LINKS = {k: v for k, v in LINKS.items() if not ID.stale_short_key(k)}
 PARSED = collections.Counter()  # listings read from each source, before any merging
 
 
@@ -77,7 +81,7 @@ def add(src, company, title, locs, url, typ, posted=None, cat=None, salary=None,
     if not company or not title or not url.startswith("http"):
         return
     PARSED[src] += 1
-    url = LINKS.get(ID.nurl(url), url)
+    url = LINKS.get(ID.nurl(url), url) if ID.is_short(url) else url
     locs = [re.sub(r"\s+", " ", html.unescape(x)).strip() for x in locs if x and x.strip()]
     locs = [ALIAS.get(x, x) for x in locs]
     locs = list(dict.fromkeys(locs))

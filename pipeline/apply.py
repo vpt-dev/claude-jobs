@@ -5,6 +5,7 @@
                      or "unknown"; per-site exceptions live in data/login.json
   picks(rows, elig)  the one role per company to apply to (Veer's rule: one application per company, the Software
                      Engineer role or the closest to it, internships only, no quant roles)
+  holds(rows)        roles whose link is listed under another employer or ends on an error page: never picked
 
 Used by pipeline/elig_build.py, which writes window.PICKS into site/elig.js and the apply feed site/apply_feed.json.
 """
@@ -107,6 +108,43 @@ def company_key(name):
     return re.sub(r"\b(inc|llc|ltd|limited|plc|corp|corporation|co|company|group|technologies|technology|the|holdings)\b", "", s).replace(" ", "")
 
 
+# ---------------------------------------------------------------- links that must not be applied through
+
+# Where a posting that has gone sends its visitors: "?not_found=true", "?error=true", ".../careers/Error", ".../500", ".../oops".
+DEAD_END = re.compile(r"[?&](not_found|error)=true\b|/(error|oops)/?(\?|$)|^/(404|500)/?(\?|$)", re.I)
+
+
+def holds(rows):
+    """{job id: reason} for roles whose link cannot be trusted to lead to that employer's own form.
+
+    A link listed under two different employers leads to one of them at most (a traced short link once sent four
+    companies' roles to a single form), and a link that ends on an error page leads nowhere. Held roles are never
+    picked and the apply feed marks them, so no application is started through them. Names that are one company
+    ("Huawei", "Huawei Canada") are not a clash, and the employer the link itself names keeps its role."""
+    by_url, out = {}, {}
+    for r in rows:
+        if (r[6] or "").startswith("http"):
+            by_url.setdefault(r[6], []).append(r)
+    for url, rs in by_url.items():
+        u = urllib.parse.urlparse(url)
+        if DEAD_END.search(u.path + ("?" + u.query if u.query else "")):
+            for r in rs:
+                out[r[18]] = "the link ends on an error page"
+            continue
+        keys = {company_key(r[0]) for r in rs} - {""}
+        if len(keys) < 2:
+            continue
+        short = min(keys, key=len)
+        if all(k.startswith(short) for k in keys):
+            continue  # one company under longer and shorter names
+        where = re.sub(r"[^a-z0-9]", "", (u.netloc + u.path).lower())
+        for r in rs:
+            k = company_key(r[0])
+            if not (len(k) >= 4 and k in where):
+                out[r[18]] = "the same link is listed under another employer"
+    return out
+
+
 SWE = re.compile(r"\b(software|swe|sde|developer|full.?stack|back.?end|backend|platform engineer|infrastructure engineer|"
                  r"site reliability|devops|cloud engineer|systems engineer|engineering intern)\b", re.I)
 EXACT = re.compile(r"\b(software (engineer(ing)?|developer|development)( engineer)?|swe|sde)\b", re.I)
@@ -136,15 +174,15 @@ def place_rank(countries):
     return 0 if c & {"UK", "CA"} else 1 if "??" in c else 2
 
 
-def picks(rows, elig, today):
-    """{job id: reason} for each company's pick among the roles that are still open and not ruled out.
+def picks(rows, elig, today, held=()):
+    """The job ids of each company's pick among the roles that are still open, not ruled out and not held.
 
-    rows are the dataset's rows (pipeline/build.py), elig maps job id -> the window.ELIG record."""
+    rows are the dataset's rows (pipeline/build.py), elig maps job id -> the window.ELIG record, held is holds()."""
     best = {}
     for r in rows:
         e = elig.get(r[18])
-        if not e or e[0] not in STATE_RANK or (len(e) > 9 and e[9]):
-            continue  # ruled out, closed or not judged
+        if not e or e[0] not in STATE_RANK or (len(e) > 9 and e[9]) or r[18] in held:
+            continue  # ruled out, closed, not judged, or its link cannot be trusted
         due = e[6] or r[20] or ""
         if due and due < today:
             continue
@@ -154,7 +192,9 @@ def picks(rows, elig, today):
         login = login_of(r[6])
         # Lower is better; among equals the soonest closing date, then the role first listed most recently.
         newest = tuple(-ord(ch) for ch in (r[19] or ""))
-        key = (fr, place_rank(r[3]), STATE_RANK[e[0]], LOGIN_RANK[login], due or "9999", newest, r[18])
+        # A role that asks for US work rights the profile lacks comes after the company's other roles, even unread ones.
+        state = 3 if len(e) > 5 and e[5] == "rights" else STATE_RANK[e[0]]
+        key = (fr, place_rank(r[3]), state, LOGIN_RANK[login], due or "9999", newest, r[18])
         ck = company_key(r[0])
         if ck and (ck not in best or key < best[ck][0]):
             best[ck] = (key, r[18])
