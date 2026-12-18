@@ -300,8 +300,8 @@ class Reader:
             w.append(("api", f"https://oauth.reddit.com{path}?{q}", True))
         w += [("json", f"https://www.reddit.com{path}.json?{q}", False),
               ("json-old", f"https://old.reddit.com{path}.json?{q}", False),
-              ("rss", f"https://www.reddit.com{path}.rss?{rq}", False),
-              ("rss-old", f"https://old.reddit.com{path}.rss?{rq}", False)]
+              ("rss", f"https://www.reddit.com{path}/.rss?{rq}", False),
+              ("rss-old", f"https://old.reddit.com{path}/.rss?{rq}", False)]
         w = [x for x in w if x[0] not in self.dead]
         if self.via:  # the way that answered last goes first
             w.sort(key=lambda x: x[0] != self.via)
@@ -318,8 +318,11 @@ class Reader:
                 return posts
             except Exception as e:
                 last = f"{name}: {getattr(e, 'code', '')} {e}".strip()
-                if getattr(e, "code", 0) == 403:
+                code = getattr(e, "code", 0)
+                if code == 403 or isinstance(e, ET.ParseError):  # blocked, or a "blocked" HTML page instead of a feed
                     self.dead.add(name)
+                if code == 429:
+                    time.sleep(min(60, float(e.headers.get("Retry-After") or 20)))
                 print("  refused", last[:200])
         errors.append(f"{path} {query.get('q', '')}: {last}")
         return []
