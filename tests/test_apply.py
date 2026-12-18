@@ -40,6 +40,27 @@ elig = {"id1": E_("M"), "id2": E_("U"), "id3": E_("M"), "id4": E_("M"), "id5": E
 got = AP.picks(rows, elig, "2026-12-16")
 check(got == {"id2", "id6"}, "apply: one pick per company (SWE over data, UK over US, match over conditional, never closed/quant/US data)", str(sorted(got)))
 
+# A link listed under two employers, or one that ends on an error page, is held and never picked (review, Dec 2026).
+SOL = "https://solace.bamboohr.com/careers/840"
+hrows = [row(20, "Solace", "Software Developer in Test Co-op", "Software", ["CA"], SOL),
+         row(21, "KBR Wyle Services", "Image Processing Software Engineer Intern", "Software", ["US"], SOL),
+         row(22, "NetApp", "Data Analyst Intern", "Data, AI & Stats", ["US"], SOL),
+         row(23, "Huawei", "Intern Engineer - GPU", "Software", ["CA"], "https://huaweicanada.recruitee.com/o/gpu"),
+         row(24, "Huawei Canada", "Intern Engineer", "Software", ["CA"], "https://huaweicanada.recruitee.com/o/gpu"),
+         row(25, "Monzo", "Software Engineer Intern", "Software", ["UK"], "https://job-boards.greenhouse.io/monzo?error=true"),
+         row(26, "ENFOS", "Software Engineer Intern", "Software", ["US"], "https://apply.workable.com/enfos-inc/?not_found=true"),
+         row(27, "DRW", "Software Developer Intern", "Software", ["US"], "https://www.drw.com/500"),
+         row(28, "Synopsys", "Engineer Intern", "Software", ["US"], "https://synopsys.avature.net/careers/Error"),
+         row(29, "Acme", "Software Engineer Intern", "Software", ["UK"], "https://boards.greenhouse.io/acme/jobs/500"),
+         row(30, "Acme", "Software Engineer Intern", "Software", ["CA"], "https://boards.greenhouse.io/acme/jobs/500"),
+         row(31, "KBR Wyle Services", "Software Engineer Intern, Data", "Software", ["US"], "https://boards.greenhouse.io/kbr/jobs/7")]
+held = AP.holds(hrows)
+check(set(held) == {"id21", "id22", "id25", "id26", "id27", "id28"}, "apply: shared and dead-end links are held; the link's own employer, aliases and job ids like /500 are not", str(sorted(held)))
+check("another employer" in held["id21"] and "error page" in held["id25"], "apply: a hold says why")
+hel = {r[18]: E_("U") for r in hrows}
+hp = AP.picks(hrows, hel, "2026-12-16", held)
+check("id21" not in hp and "id31" in hp and "id20" in hp and "id25" not in hp, "apply: a held role is never the pick; the company's next role is", str(sorted(hp)))
+
 us_data, us_sw = row(9, "Z", "Data Intern", "Data, AI & Stats", ["US"]), row(10, "Z", "SWE Intern", "Software", ["US"])
 check(TG.in_scope(us_sw) and not TG.in_scope(us_data) and TG.in_scope(row(11, "Z", "Data Intern", "Data, AI & Stats", ["UK"])), "targets: US software only")
 

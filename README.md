@@ -29,7 +29,8 @@ https://claude-jobs.pages.dev (Cloudflare Pages serves the `site/` folder on eve
 one record per open role in For you scope, with its eligibility state and reason, closing date, the application system
 behind the link (`ats`), whether it needs a login (`login`: none, google, account, unknown) and `pick`, the one role to
 apply to at that company (Software Engineer first, then the closest; no quant; in the US software engineering only). The
-queue is a filter: `pick` true, `login` none or google, sorted by closing date. Logic in `pipeline/apply.py`; sign-in seen
+queue is a filter: `pick` true, `login` none or google, sorted by closing date. `hold` says why a role's link must not be
+applied through: the same link is listed under another employer, or it ends on an error page. A held role is never a pick. Logic in `pipeline/apply.py`; sign-in seen
 on particular sites (mostly Workday tenants with Google sign-in or guest apply) goes in `data/login.json`.
 
 Postings that the employer's system reports as gone (not found on Greenhouse, Lever, Ashby, SmartRecruiters or Workday, or a

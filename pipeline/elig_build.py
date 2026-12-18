@@ -17,6 +17,8 @@ four states, kept apart from how well the posting was read:
 
 It also picks one role per company (pipeline/apply.py) into window.PICKS, and writes the apply feed next to
 elig.js: apply_feed.json, one record per role in scope with its application system and whether it needs a login.
+A role whose link is listed under another employer, or ends on an error page, is held: never picked, and marked
+"hold" in the feed.
 
 A role is never ruled out without a sentence from its posting or title, and a posting that was not
 read is "unknown", never a match and never a mismatch.
@@ -79,10 +81,12 @@ def shown(text, ev):
     return text[:340]
 
 
-def write_feed(path, rows, elig, pick, today):
+def write_feed(path, rows, elig, pick, today, held=None):
     """apply_feed.json: what the auto-apply runs read instead of the page. One record per role in scope, open ones only.
 
-    Queue = state in M/C/U, pick true, login none or google, sorted by closing date (then first listed)."""
+    Queue = state in M/C/U, pick true, login none or google, sorted by closing date (then first listed).
+    hold = why a role's link must not be applied through (pipeline/apply.py holds); a held role is never a pick."""
+    held = held or {}
     roles = []
     for r in rows:
         e = elig[r[18]]
@@ -93,11 +97,12 @@ def write_feed(path, rows, elig, pick, today):
         roles.append({"id": r[18], "company": r[0], "title": r[1], "url": r[6], "other_urls": r[22], "places": r[2], "countries": r[3],
                       "field": r[5], "state": e[0], "reason": e[2], "read": e[1], "checked": e[4], "could_not_open": e[8],
                       "closing": due, "rolling": bool(e[7]), "posted": r[7], "first_listed": r[19],
-                      "ats": ats, "login": AP.login_of(r[6], ats), "pick": r[18] in pick})
+                      "ats": ats, "login": AP.login_of(r[6], ats), "pick": r[18] in pick, "hold": held.get(r[18], "")})
     roles.sort(key=lambda x: (not x["pick"], x["closing"] or "9999", "".join(chr(0x10FFFF - ord(c)) for c in x["first_listed"] or "")))
     feed = {"built": today, "about": "Internships in For you scope (UK, Canada, country not stated, US software only), closed and ruled-out roles left out. "
             "state M/C/U = match, conditional, unknown. login: none, google, account or unknown. pick: this company's one "
-            "role to apply to (Software Engineer first, no quant). See pipeline/elig_build.py.", "roles": roles}
+            "role to apply to (Software Engineer first, no quant). hold: why this link must not be applied through (listed under "
+            "another employer, or it ends on an error page); such a role is never a pick. See pipeline/elig_build.py.", "roles": roles}
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
@@ -137,20 +142,21 @@ def main():
         quals[quality] += 1
     today = datetime.date.today().isoformat()
     scoped = [r for r in rows if r[18] in out]
-    pick = AP.picks(scoped, out, today)
+    held = AP.holds(rows)  # every row counts: the other employer on a shared link may be out of scope
+    pick = AP.picks(scoped, out, today, held)
     info = {"date": today, "reader": E.EXTRACT_VERSION, "profile": describe(prof),
-            "states": dict(states), "quality": dict(quals)}
+            "states": dict(states), "quality": dict(quals), "held": sum(1 for j in out if j in held)}
     tmp = out_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write("window.ELIG=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
         f.write("window.ELIG_INFO=" + json.dumps(info, ensure_ascii=False) + ";\n")
         f.write("window.PICKS=" + json.dumps(sorted(pick), separators=(",", ":")) + ";\n")
     os.replace(tmp, out_path)
-    write_feed(os.path.join(os.path.dirname(out_path) or ".", "apply_feed.json"), scoped, out, pick, today)
+    write_feed(os.path.join(os.path.dirname(out_path) or ".", "apply_feed.json"), scoped, out, pick, today, held)
     names = {"M": "published match", "C": "conditional", "U": "unknown", "X": "explicit mismatch"}
     print("internships judged:", len(out), "|", ", ".join(f"{names[k]} {states.get(k, 0)}" for k in "MCUX"),
           "| read in full", quals.get("full", 0), "partly", quals.get("partial", 0), "not read", quals.get("none", 0),
-          "| closed", sum(1 for v in out.values() if v[9]), "| company picks", len(pick))
+          "| closed", sum(1 for v in out.values() if v[9]), "| company picks", len(pick), "| links held", info["held"])
 
 
 if __name__ == "__main__":

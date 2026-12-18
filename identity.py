@@ -39,14 +39,27 @@ def is_short(u):
 
 
 def nurl(u):
-    """A link without tracking tags. Query values that identify the job are kept."""
-    u, _, frag = (u or "").strip().lower().partition("#")
+    """A link without tracking tags. Query values that identify the job are kept.
+
+    Lower-cased, except the code of a short link: go.vansh.nyc/1zx and go.vansh.nyc/1zX are different postings."""
+    u = (u or "").strip()
+    if is_short(u):
+        m = re.match(r"([a-z]+://[^/?#]*)(.*)$", u, re.I | re.S)
+        u = m.group(1).lower() + m.group(2) if m else u
+    else:
+        u = u.lower()
+    u, _, frag = u.partition("#")
     base, _, query = u.partition("?")
     keep = sorted(p for p in query.split("&") if p and not _TRACK.match(p.split("=")[0]))
     base = re.sub(r"/(apply|application)$", "", base.rstrip("/"))
     # Some career sites put the job in the part after "#" ("/jobs#en/sites/jobsearch/job/312345"); a plain anchor is dropped.
     frag = frag if re.search(r"/|=|\d{4,}", frag) else ""
     return base + ("?" + "&".join(keep) if keep else "") + ("#" + frag if frag else "")
+
+
+def stale_short_key(k):
+    """True for a stored short link whose code has letters: before the case fix it may stand for several links."""
+    return isinstance(k, str) and is_short(k) and bool(re.search(r"[A-Za-z]", urllib.parse.urlparse(k).path))
 
 
 def vkey(u):

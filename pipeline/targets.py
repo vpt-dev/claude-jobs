@@ -106,6 +106,10 @@ def main():
         new = load(new_path, {"read": {}, "links": {}})
         store = load(os.path.join(data, "evidence.json"), {"read": {}, "tried": {}})
         links = load(os.path.join(data, "links.json"), {})
+        if links.get("_v") != 2:
+            # Records made before short links kept their case: one key could stand for several links. Trace them again.
+            links = {k: v for k, v in links.items() if not ID.stale_short_key(k)}
+            links["_v"] = 2
         targets = load(targets_path, [])
         for t in targets:
             jid, url = t[0], t[1]
@@ -136,7 +140,7 @@ def main():
         json.dump(store, open(os.path.join(data, "evidence.json"), "w"), ensure_ascii=False, indent=0, sort_keys=True)
         json.dump(links, open(os.path.join(data, "links.json"), "w"), indent=0, sort_keys=True)
         full = sum(1 for v in store["read"].values() if v.get("quality") == "full" and v.get("v", 1) >= E.EXTRACT_VERSION)
-        print(f"postings on record: {len(store['read'])} ({full} read in full by the current reader) | links traced to employers: {len(links)}")
+        print(f"postings on record: {len(store['read'])} ({full} read in full by the current reader) | links traced to employers: {len(links) - 1}")
     else:
         sys.exit(__doc__)
 
