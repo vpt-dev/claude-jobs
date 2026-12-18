@@ -40,7 +40,8 @@ def board_of(url):
     if "ats=successfactors" in q or (re.match(r"/job/[^/]+/\d{6,}/?$", path) and not h.endswith(("icims.com", "oraclecloud.com"))):
         return "successfactors", h
     m = re.match(r"/([A-Z0-9]+)/JobBoard/([0-9a-f-]{36})/", path)
-    if False and m and (h.endswith("ultipro.com")  # UKG reader answers 404/403 from GitHub (17 Dec); off until fixed or h.endswith("ultipro.ca") or h.endswith("ukg.net")):
+    # UKG reader answers 404/403 from GitHub (17 Dec): off until fixed.
+    if False and m and (h.endswith("ultipro.com") or h.endswith("ultipro.ca") or h.endswith("ukg.net")):
         return "ukg", f"{h}/{m.group(1)}/{m.group(2)}"
     if h.endswith(".bamboohr.com") and h.split(".")[0] not in ("www", "api"):
         return "bamboohr", h.split(".")[0]

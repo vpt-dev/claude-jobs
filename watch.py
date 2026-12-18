@@ -23,10 +23,13 @@ every-30-minutes commits do not rebuild the website each time:
 --dry-run       read and report, change no files.
 --workday-every MIN   read the Workday boards only when the last Workday pass was at least MIN minutes ago, so the
                 other boards can be read every 15 minutes while Workday (which answers 429 to fast readers) stays slow.
+--workday-minutes N   stop starting Workday boards after N minutes (default 25), so one run never overlaps the next;
+                the boards left over are read first next time.
 --only-workday / --skip-workday   read only / all but the Workday boards. Any service that answers 429 has the rest
                 of its boards left for the next pass.
 Exit status 3 means every Workday board refused this connection (429), so a fresh connection is worth trying.
 """
+import collections
 import concurrent.futures as cf
 import datetime
 import hashlib
@@ -34,6 +37,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -53,11 +57,15 @@ WD_PAGES = 3
 WD_PAUSE = 2.0
 WD_GIVE_UP = 4      # 429s in a row from sites that usually answer: Workday is turning this connection away
 WD_MAX_BUSY = 8     # 429s in one pass, all told: never keep knocking on a connection that is refused
+WD_HOSTS = 3        # Workday hosts read at the same time (one board at a time on each)
 
 
 # Hiring systems added Dec 2026 that are searched by keyword (crawl.SEARCH_TERMS): each board costs several requests.
-SEARCHED = {"oracle", "jibe", "eightfold", "ukg", "successfactors", "icims"}
+SEARCHED = {"oracle", "jibe", "eightfold", "ukg", "successfactors", "icims", "amazon", "apple", "google", "tiktok"}
 SEARCH_EVERY = 55  # minutes: about hourly, given the 15-minute passes
+# iCIMS and Jibe started refusing GitHub's runners (504s / timeouts from 17 Dec) after hourly keyword searches of
+# ~200 sites: read them every 3 hours instead.
+ATS_EVERY = {"icims": 180, "jibe": 180}
 # data/watch/wide_boards.json: ~11,000 smaller Greenhouse/Ashby/Lever/SmartRecruiters boards from open-jobs
 # (tools/wide_boards.py). Each is read about every WIDE_EVERY minutes, at most WIDE_PER_PASS per pass, longest-unread first.
 WIDE_EVERY = 180
@@ -71,11 +79,68 @@ class Busy(Exception):
 SEEN_BOARDS = set()  # boards read before: only their new pages are needed
 
 
+WD_QUICK_PAGES = 5   # newest-first pages read at most per quick check
+WD_DEEP_EVERY = 24 * 60  # minutes: each Workday board also gets the full early-career keyword search about daily
+DEEP_DUE = {}  # board -> True when its keyword search is due this pass (set by main)
+
+
+_SITEMAP_LOC = re.compile(r"<loc>\s*(https://[^<]+?/job/([^/<]+)/([^/<]+?)_([A-Za-z0-9-]+))\s*</loc>")
+
+
+def workday_sitemap(seed):
+    """The site's siteMap.xml (published for search engines, allowed by its robots.txt): the 100 newest postings.
+    Titles and places come from the link (".../job/Toronto-Ontario-Canada/2027-Summer-Software-Intern_R123")."""
+    host, site = seed["board"].split("/", 1)
+    time.sleep(WD_PAUSE)
+    try:
+        xml = crawl._text(f"https://{host}.myworkdayjobs.com/{site}/siteMap.xml", headers={"Accept": "application/xml,text/xml"})
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            raise Busy() from e
+        raise
+    out = []
+    for url, place, slug, _req in _SITEMAP_LOC.findall(xml):
+        title = re.sub(r"^XMLNAME-", "", slug)
+        title = re.sub(r"-{2,}", " - ", title).replace("-", " ")
+        r = crawl.job(seed, title, [place.replace("-", " ")], url)
+        tenant = host.split(".")[0]
+        r["_detail"] = ("workday", f"https://{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}{url.split('/' + site, 1)[-1]}")
+        out.append(r)
+    return out
+
+
 def workday(seed, seen_urls=None):
     host, site = seed["board"].split("/", 1)
     tenant = host.split(".")[0]
     base = f"https://{host}.myworkdayjobs.com"
     out, seen = [], set()
+    # Quick check (Dec 2026): with no search words, Workday lists a site's postings newest first, so one request shows
+    # everything posted since the last pass on all but the busiest sites. A board read before gets the quick check, and
+    # the keyword search below only about once a day; a board read for the first time gets the keyword search.
+    if seen_urls is not None and not DEEP_DUE.get(seed["board"]):
+        for page in range(WD_QUICK_PAGES):
+            time.sleep(WD_PAUSE)
+            try:
+                d = crawl.get(f"{base}/wday/cxs/{tenant}/{site}/jobs", {"appliedFacets": {}, "limit": 20, "offset": 20 * page, "searchText": ""}, tries=1)
+            except urllib.error.HTTPError as e:
+                if e.code != 429:
+                    raise
+                if page:
+                    break
+                return workday_sitemap(seed)  # the job search refused us: the sitemap lists the 100 newest postings
+
+            posts = d.get("jobPostings", [])
+            for j in posts:
+                path = j.get("externalPath", "")
+                if path and path not in seen:
+                    seen.add(path)
+                    r = crawl.job(seed, j.get("title", ""), [j.get("locationsText", "")], f"{base}/{site}{path}", crawl._days_ago(j.get("postedOn")))
+                    r["_detail"] = ("workday", f"{base}/wday/cxs/{tenant}/{site}{path}")
+                    out.append(r)
+            # Keep paging only while the page ends in postings from today or yesterday (a very busy site).
+            if len(posts) < 20 or not re.search(r"today|yesterday", (posts[-1].get("postedOn") or ""), re.I):
+                break
+        return out
     # A board may set "terms"/"pages": early-talent-only sites (RBC, CIBC campus) are read in full with [""],
     # since their student titles ("Summer Data Analyst (4 months)") often carry none of WD_TERMS.
     for term in seed.get("terms") or WD_TERMS:
@@ -85,9 +150,14 @@ def workday(seed, seen_urls=None):
                 d = crawl.get(f"{base}/wday/cxs/{tenant}/{site}/jobs",
                               {"appliedFacets": {}, "limit": 20, "offset": 20 * page, "searchText": term}, tries=1)
             except urllib.error.HTTPError as e:
-                if e.code == 429:
-                    raise Busy() from e
-                raise
+                if e.code != 429:
+                    raise
+                if out:
+                    return out  # part of the search is better than none; the rest waits for the next search
+                rows = workday_sitemap(seed)  # refused from the start: the sitemap's 100 newest postings instead
+                for r in rows:
+                    r["_partial"] = True  # tells main() the keyword search is still owed
+                return rows
             posts = d.get("jobPostings", [])
             fresh = False
             for j in posts:
@@ -119,6 +189,13 @@ FETCH = dict(crawl.FETCH, greenhouse=greenhouse_light)
 def load(name, default):
     try:
         return json.load(open(os.path.join(DIR, name), encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def load_json(path, default):
+    try:
+        return json.load(open(path, encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return default
 
@@ -200,6 +277,16 @@ def main(argv):
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     stamp = now.isoformat().replace("+00:00", "")
     boards = load("boards.json", [])
+    # Boards found automatically in posting links (tools/companies.py, run daily into the state folder). Companies with an
+    # early-career posting in the last 120 days are read like boards.json; the rest like the wide boards (every few hours).
+    have = {(b["ats"], b["board"].lower()) for b in boards}
+    found_boards = load_state("discovered.json", None)
+    if found_boards is None:
+        found_boards = load_json(os.path.join(DIR, "..", "companies", "discovered.json"), [])
+    for b in found_boards:
+        if b["ats"] in FETCH and (b["ats"], b["board"].lower()) not in have:
+            have.add((b["ats"], b["board"].lower()))
+            boards.append(dict(b, discovered=True, slow=not b.get("recent", True)))
     seen = load_state("seen.json", {"boards": {}, "urls": {}})
     status = load_state("status.json", {})
     new = load_state("new.json", [])
@@ -210,16 +297,18 @@ def main(argv):
         boards = [b for b in boards if b["ats"] == "workday"]
     if "--skip-workday" in argv:
         boards = [b for b in boards if b["ats"] != "workday"]
-    other = [b for b in boards if b["ats"] != "workday"]
+    other = [b for b in boards if b["ats"] != "workday" and not b.get("slow")]
+    slow_other = [dict(b, wide=True) for b in boards if b["ats"] != "workday" and b.get("slow")]
     # Systems read by keyword search (several requests a board) are read at most every SEARCH_EVERY minutes each,
     # so the 15-minute passes stay short and polite; the one-request boards (Greenhouse, Lever...) are read every pass.
     last = seen.setdefault("last_read", {})
     due = (now - datetime.timedelta(minutes=SEARCH_EVERY)).isoformat().replace("+00:00", "")
-    other = [b for b in other if b["ats"] not in SEARCHED or last.get(b["board"], "") <= due]
+    slow_due = {a: (now - datetime.timedelta(minutes=m)).isoformat().replace("+00:00", "") for a, m in ATS_EVERY.items()}
+    other = [b for b in other if b["ats"] not in SEARCHED or last.get(b["board"], "") <= slow_due.get(b["ats"], due)]
     if "--only-workday" not in argv:
-        have = {(b["ats"], b["board"].lower()) for b in boards}
+        have = {(b["ats"], b["board"].lower()) for b in boards if not b.get("slow")}
         wide_due = (now - datetime.timedelta(minutes=WIDE_EVERY)).isoformat().replace("+00:00", "")
-        wide = [dict(b, wide=True) for b in load("wide_boards.json", []) if (b["ats"], b["board"].lower()) not in have
+        wide = [dict(b, wide=True) for b in slow_other + load("wide_boards.json", []) if (b["ats"], b["board"].lower()) not in have
                 and last.get(b["board"], "") <= wide_due]
         other += sorted(wide, key=lambda b: last.get(b["board"], ""))[:WIDE_PER_PASS]
     with cf.ThreadPoolExecutor(6) as pool:  # 6 at a time: ~1,300 boards over a few minutes, spread over 5 services
@@ -232,30 +321,64 @@ def main(argv):
     if "busy" not in seen:  # first run of this version: sites whose last read was a 429 count as turning runners away
         seen["busy"] = {b: 2 for b, v in status.items() if v.startswith("error busy")}
     tried, streak = seen.setdefault("last_try", {}), seen["busy"]
-    wd = sorted((b for b in boards if b["ats"] == "workday"), key=lambda b: tried.get(b["board"]) or seen.get("last_read", {}).get(b["board"], ""))
+    slow_due = (now - datetime.timedelta(minutes=WIDE_EVERY)).isoformat().replace("+00:00", "")
+    deep = seen.setdefault("last_deep", {})
+    deep_due = (now - datetime.timedelta(minutes=WD_DEEP_EVERY)).isoformat().replace("+00:00", "")
+    wd = sorted((b for b in boards if b["ats"] == "workday" and (not b.get("slow") or last.get(b["board"], "") <= slow_due)),
+                key=lambda b: tried.get(b["board"]) or seen.get("last_read", {}).get(b["board"], ""))
     last_wd = seen.get("workday_pass", "")
     if wd_every and last_wd and last_wd > (now - datetime.timedelta(minutes=wd_every)).isoformat().replace("+00:00", ""):
         print(f"Workday boards: last pass {last_wd}, next one due after {wd_every} minutes")
         wd = []
-    busy = all_busy = wd_ok = 0
-    for seed in wd:
-        if busy >= WD_GIVE_UP or all_busy >= WD_MAX_BUSY:
-            print(f"{seed['board']}\tskipped: Workday is busy, next run")
-            continue
-        known_busy = streak.get(seed["board"], 0) >= 2  # this site turns runners away on its own; it says nothing about the rest
-        seed, rows, err = read_board(seed, seen_urls)
-        tried[seed["board"]] = stamp
-        if err.startswith("busy"):
-            streak[seed["board"]] = streak.get(seed["board"], 0) + 1
-            busy = busy if known_busy else busy + 1
-            all_busy += 1
-        else:
-            streak.pop(seed["board"], None)
-            busy = 0
-            wd_ok += 1
-        if not err:
-            seen.setdefault("last_read", {})[seed["board"]] = stamp
-        results.append((seed["board"], rows, err))
+    for b in wd:
+        DEEP_DUE[b["board"]] = deep.get(b["board"], "") <= deep_due
+    # Workday sites live on a few dozen shared hosts (wd1, wd3, wd5...). Each host is read one board at a time with a pause,
+    # and at most WD_HOSTS hosts at once, so no host sees more than one request every WD_PAUSE seconds from here.
+    groups = collections.defaultdict(list)
+    for b in wd:
+        groups[b["board"].split("/")[0].split(".")[-1]].append(b)
+    wd_deadline = time.time() + 60 * (int(argv[argv.index("--workday-minutes") + 1]) if "--workday-minutes" in argv else 25)
+    lock = threading.Lock()
+    tally = {"all_busy": 0, "ok": 0}
+
+    def run_host(queue):
+        busy = 0
+        res = []
+        for seed in queue:
+            with lock:
+                stop = tally["all_busy"] >= WD_MAX_BUSY
+            if time.time() > wd_deadline:
+                continue  # out of time for this run: these boards are first in line next time (oldest try first)
+            if busy >= WD_GIVE_UP or stop:
+                print(f"{seed['board']}\tskipped: Workday is busy, next run")
+                continue
+            known_busy = streak.get(seed["board"], 0) >= 2  # this site turns readers away on its own; it says nothing about the rest
+            was_deep = DEEP_DUE.get(seed["board"]) or seed["board"] not in SEEN_BOARDS
+            seed, rows, err = read_board(seed, seen_urls)
+            was_deep = was_deep and not any(r.get("_partial") for r in rows)
+            with lock:
+                tried[seed["board"]] = stamp
+                if err.startswith("busy"):
+                    streak[seed["board"]] = streak.get(seed["board"], 0) + 1
+                    tally["all_busy"] += 1
+                else:
+                    streak.pop(seed["board"], None)
+                    tally["ok"] += 1
+                if not err:
+                    seen.setdefault("last_read", {})[seed["board"]] = stamp
+                    if was_deep:
+                        deep[seed["board"]] = stamp
+            if err.startswith("busy"):
+                busy = busy if known_busy else busy + 1
+            else:
+                busy = 0
+            res.append((seed["board"], rows, err))
+        return res
+
+    with cf.ThreadPoolExecutor(WD_HOSTS) as pool:
+        for res in pool.map(run_host, sorted(groups.values(), key=len, reverse=True)):
+            results.extend(res)
+    wd_ok = tally["ok"]
     if wd_ok:
         seen["workday_pass"] = stamp  # a pass refused outright (429s) does not count, so another reader may try
     found = []
