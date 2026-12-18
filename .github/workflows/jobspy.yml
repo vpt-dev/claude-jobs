@@ -1,5 +1,5 @@
-name: LinkedIn, Indeed and Glassdoor internships (JobSpy)
-# Every hour, before the :27 list poll: search LinkedIn, Indeed and Glassdoor for UK/Canada/US tech internships
+name: Indeed and LinkedIn internships (JobSpy)
+# Every hour, before the :27 list poll: search Indeed and LinkedIn for UK/Canada/US tech internships
 # (read-only, via JobSpy) and write jobspy.json on the jobspy-data branch (not main: every commit to main starts a Cloudflare
 # Pages build, and the free plan allows 500 a month). The hourly list poller (alerts/lists.py, source "jobspy") and the job feed read it. See jobspy_feed.py.
 on:
@@ -30,7 +30,7 @@ jobs:
           else
             git worktree add -q --detach state && git -C state switch -q --orphan jobspy-data   # first run: empty branch
           fi
-      - name: Search LinkedIn, Indeed and Glassdoor
+      - name: Search Indeed and LinkedIn
         run: |
           pip install -q python-jobspy==1.5.0
           python3 -u jobspy_feed.py --out state/jobspy.json ${{ github.ref != 'refs/heads/main' && '--quick' || '' }}

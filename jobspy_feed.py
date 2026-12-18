@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only internship searches on LinkedIn, Indeed and Glassdoor through JobSpy (github.com/speedyapply/JobSpy, MIT).
+"""Read-only internship searches on Indeed and LinkedIn through JobSpy (github.com/speedyapply/JobSpy, MIT).
 
 Runs hourly in GitHub Actions (.github/workflows/jobspy.yml) and writes jobspy.json on the `jobspy-data` branch in the
 SimplifyJobs listings shape. The hourly list poller (alerts/lists.py, source "jobspy") and the job feed read it.
@@ -30,7 +30,10 @@ SEARCHES = [
     ("software engineer intern summer 2027", "United States", "usa"),
     ("software engineering intern", "United States", "usa"),
 ]
-SITES = ["linkedin", "indeed", "glassdoor"]
+# Tested 18 Dec 2026 from a GitHub runner: Indeed answers; LinkedIn often answers 429 and Glassdoor 403 (they block
+# data-centre addresses). LinkedIn stays in, since one search in a few gets through; Glassdoor is left out. No proxies or
+# disguises: a site that refuses is skipped. (Not run from Veer's Mac, so his home address never gets blocked.)
+SITES = ["indeed", "linkedin"]
 
 
 def iso(v):
