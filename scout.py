@@ -170,17 +170,43 @@ def github(known, history, today, quick=False):
 
 
 # ---------------------------------------------------------------- Reddit
+def reddit_token():
+    """App-only OAuth token when REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET exist (Reddit refuses most cloud addresses
+    without one: GitHub runners get 403/429 on the public JSON and RSS)."""
+    cid, sec = os.environ.get("REDDIT_CLIENT_ID"), os.environ.get("REDDIT_CLIENT_SECRET")
+    if not (cid and sec):
+        return None
+    import base64
+    req = urllib.request.Request("https://www.reddit.com/api/v1/access_token", data=b"grant_type=client_credentials",
+                                 headers={"User-Agent": UA, "Authorization": "Basic " + base64.b64encode(f"{cid}:{sec}".encode()).decode()})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read()).get("access_token")
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def reddit_json(path, token):
+    if token:
+        req = urllib.request.Request("https://oauth.reddit.com" + path, headers={"User-Agent": UA, "Authorization": "bearer " + token})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            return json.loads(r.read().decode("utf-8", "replace"))
+    return json.loads(fetch("https://www.reddit.com" + path.replace("?", ".json?", 1) if "?" in path else path + ".json", tries=1))
+
+
 def reddit_posts(quick=False):
     """Recent matching posts: public JSON first, RSS if Reddit refuses JSON from this address."""
     posts, status = {}, {"via": None, "ok": 0, "failed": 0}
     subs = "+".join(SUBREDDITS)
+    token = reddit_token()
+    status["oauth"] = bool(token)
     for q in REDDIT_QUERIES[:3] if quick else REDDIT_QUERIES:
         qs = urllib.parse.urlencode({"q": q, "restrict_sr": "1", "sort": "new", "t": "month", "limit": "50"})
         got = False
         for via in (["json", "rss"] if status["via"] != "rss" else ["rss"]):
             try:
                 if via == "json":
-                    data = json.loads(fetch(f"https://www.reddit.com/r/{subs}/search.json?{qs}", tries=1))
+                    data = reddit_json(f"/r/{subs}/search?{qs}", token)
                     for c in data.get("data", {}).get("children", []):
                         d = c["data"]
                         posts.setdefault(d["id"], {
@@ -213,7 +239,7 @@ def reddit_posts(quick=False):
     if status["via"] == "json" and not quick:
         for p in sorted(posts.values(), key=lambda p: -(p["comments"] or 0))[:12]:
             try:
-                data = json.loads(fetch(p["url"].rstrip("/") + ".json?limit=200&depth=3", tries=1))
+                data = reddit_json(urllib.parse.urlparse(p["url"]).path.rstrip("/") + "?limit=200&depth=3", token)
                 bodies = []
                 def walk(node):
                     if isinstance(node, dict):
