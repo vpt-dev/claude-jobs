@@ -1,0 +1,13 @@
+[
+ {"id": "1", "channel_id": "9", "timestamp": "2026-12-18T02:24:00+00:00", "content": "", "author": {"username": "Nordique"},
+  "embeds": [{"type": "rich", "title": "AI Software Developer", "url": "https://job.northern.dev/cgi-ai-software-developer-a467843d",
+              "author": {"name": "CGI"}, "fields": [{"name": "Level", "value": "Internship"}, {"name": "Location", "value": "Edmonton, AB"},
+              {"name": "Start", "value": "Summer 2027"}, {"name": "Links", "value": "[find intros](https://happenstance.ai/invite/x)"}]}]},
+ {"id": "2", "channel_id": "9", "timestamp": "2026-12-18T11:21:00+00:00", "content": "", "author": {"username": "internships"},
+  "embeds": [{"type": "rich", "title": "Data Engineer Intern @ Global Partners", "url": "https://example.com/apply/55",
+              "description": "Locations: Newton, MA"}]},
+ {"id": "3", "channel_id": "9", "timestamp": "2025-01-03T00:08:00+00:00", "author": {"username": "Soulkks"}, "embeds": [],
+  "content": "Casca: https://jobs.ashbyhq.com/casca/56552e0a\nEngineering Intern\nWhat you'll do"},
+ {"id": "4", "channel_id": "9", "timestamp": "2026-12-18T00:00:00+00:00", "author": {"username": "mod"}, "embeds": [],
+  "content": "Welcome! Read the rules in https://discord.com/channels/1/2"}
+]

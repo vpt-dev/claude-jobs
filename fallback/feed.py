@@ -9,6 +9,7 @@ the files on the `job-feed` branch; fallback/JobFeed.gs copies them into a "Job 
   2. SimplifyJobs and vanshb03     the two big GitHub intern lists, read live so new roles appear within the hour
   3. watch-data branch new.json    career sites read every 30 minutes by watch.py
   4. startups-data branch yc.json  YC startups' job pages (Work at a Startup), read hourly by startups.py
+  5. discord-data branch discord.json  job posts in Veer's Discord server, read every 15 minutes by his bot
   (swelist republishes the SimplifyJobs list; Wellfound blocks automated reading, so its alert emails are read
   by JobFeed.gs instead.)
 
@@ -308,6 +309,7 @@ def main(argv=None):
     ap.add_argument("--out", default=os.path.join(ROOT, "..", "work", "feed"))
     ap.add_argument("--watch", action="append", default=[], help="career-site finds (watch.py new.json); repeatable")
     ap.add_argument("--yc", action="append", default=[], help="YC startup roles (startups.py yc.json); repeatable")
+    ap.add_argument("--discord", action="append", default=[], help="Discord posts (discord_feed.py discord.json); repeatable")
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args(argv)
     rules = json.load(open(a.rules))
@@ -316,7 +318,8 @@ def main(argv=None):
     sp = os.path.join(a.state, "seen.json")
     seen = json.load(open(sp)) if os.path.exists(sp) else {}
     errors = []
-    extra = [(p, "career site") for p in a.watch if os.path.exists(p)] + [(p, "YC") for p in a.yc if os.path.exists(p)]
+    extra = [(p, "career site") for p in a.watch if os.path.exists(p)] + [(p, "YC") for p in a.yc if os.path.exists(p)] + \
+        [(p, "Discord") for p in a.discord if os.path.exists(p)]
     rows = build(a.site, rules, seen, live=not a.offline, extra=extra, errors=errors)
     if len(rows) < 20:
         print(f"Only {len(rows)} roles: refusing to publish a feed this thin.", errors)

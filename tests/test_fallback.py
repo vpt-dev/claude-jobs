@@ -67,3 +67,18 @@ _out = _fb.build("unused", _show, {}, live=False)
 check({r["company"] for r in _out} == {"Qco", "Gco", "Sco"}, "fallback show: technical roles listed, non-tech not", [r["company"] for r in _out])
 check({r["company"] for r in _out if r["pick"]} == {"Sco"}, "fallback show: only apply-rule roles picked", [(r["company"], r["pick"]) for r in _out])
 check(all(r["fit_note"].startswith("Not an apply pick") for r in _out if r["company"] != "Sco"), "fallback show: note says why no pick")
+
+# Discord posts read by Veer's bot (discord_feed.py) -> listings the feed and the list poller read.
+import discord_feed as _dc  # noqa: E402
+import json  # noqa: E402
+import os  # noqa: E402
+
+_dm = json.load(open(os.path.join(ROOT, "tests", "fixtures", "discord_messages.json")))
+_dl = _dc.parse(_dm, "discord")
+check([(x["company_name"], x["title"]) for x in _dl] == [("CGI", "AI Software Developer"), ("Global Partners", "Data Engineer Intern"),
+      ("Casca", "Engineering Intern")], "discord: company and role from bot cards and a person's post", _dl)
+check(_dl[0]["locations"] == ["Edmonton, AB"] and _dl[0]["terms"] == ["Summer 2027"], "discord: location and term from card fields")
+check(_dl[1]["locations"] == ["Newton, MA"], "discord: location from card description")
+check(all("happenstance" not in x["url"] and "discord.com" not in x["url"] for x in _dl), "discord: no ad or Discord links")
+_dw = _fb.from_watch(os.path.join(ROOT, "tests", "fixtures", "discord_messages.json"))
+check(_dw == [], "discord: raw API messages are not mistaken for listings")
