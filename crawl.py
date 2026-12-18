@@ -42,9 +42,11 @@ CRAWL_VERSION = 4
 INTERN = re.compile(r"\bintern(ship)?s?\b|co-?op\b|placement|summer (analyst|associate|engineer|developer|technolog\w*|student|program(me)?|scheme)|"
                     r"year in industry|off[- ]?cycle|spring (week|insight)|insight (week|program(me)?|day)|thesis|stagiaire|\bstage (en|de|d')|^stage\s*[-–:]|"
                     r"working student|werkstudent|vacation (scheme|placement|student)|"
+                    # added 18 Dec 2026 for bank student roles (RBC "2027 CFO, Summer Markets Data Analyst (4 months)"):
+                    r"summer (\w+ ){0,2}(analyst|developer|engineer|scientist)|"
                     r"\bstudents?\b(?! (success|services?|affairs|recruit\w*|loans?|advis\w*|support|experience|life|engagement|accounts?|financ\w*|housing|union|outcomes|records))", re.I)
 EARLY = re.compile(INTERN.pattern + r"|new grad|graduate|early career|entry[- ]level|university|campus|junior|\bjr\b|apprentice|trainee|"
-                   r"associate (software|engineer|product manager)|\bapm\b|\b20(26|27|28) (start|grad)|"
+                   r"\(\d{1,2}(\s*[-–]\s*\d{1,2})? months?\)|" + r"associate (software|engineer|product manager)|\bapm\b|\b20(26|27|28) (start|grad)|"
                    # widened Dec 2026 (Veer: "absolutely anything technical", incl. AI PhD / ML roles):
                    r"\bph\.?d\b|doctoral|post-?doc|\bresiden(cy|t)\b|\bfellow(ship)?s?\b|rotation(al)? program|"
                    r"analyst (program(me)?|development|class)|\b20(27|28) (analyst|associate)|"
@@ -592,9 +594,21 @@ def tiktok(s):
     return out
 
 
+def recruitee(s):
+    """Recruitee careers sites (e.g. huaweicanada.recruitee.com): one public JSON list with descriptions."""
+    d = get(f"https://{s['board']}.recruitee.com/api/offers/")
+    out = []
+    for j in d.get("offers", []):
+        locs = [", ".join(x for x in [l.get("city"), l.get("state")] if x) for l in j.get("locations") or []] or [j.get("location", "")]
+        out.append(job(s, j.get("title", ""), locs, j.get("careers_url", ""), j.get("published_at") or j.get("created_at"),
+                       (j.get("description") or "") + "\n" + (j.get("requirements") or ""),
+                       hints=["iso:" + j["country_code"]] if j.get("country_code") else ()))
+    return out
+
+
 FETCH = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "smartrecruiters": smartrecruiters, "workable": workable, "workday": workday,
          "oracle": oracle, "jibe": jibe, "eightfold": eightfold, "bamboohr": bamboohr, "ukg": ukg, "rippling": rippling,
-         "successfactors": successfactors, "icims": icims, "amazon": amazon, "apple": apple, "google": google, "tiktok": tiktok}
+         "successfactors": successfactors, "icims": icims, "amazon": amazon, "apple": apple, "google": google, "tiktok": tiktok, "recruitee": recruitee}
 
 
 def countries(locs, hints=()):

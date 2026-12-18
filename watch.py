@@ -141,8 +141,10 @@ def workday(seed, seen_urls=None):
             if len(posts) < 20 or not re.search(r"today|yesterday", (posts[-1].get("postedOn") or ""), re.I):
                 break
         return out
-    for term in WD_TERMS:
-        for page in range(WD_PAGES):
+    # A board may set "terms"/"pages": early-talent-only sites (RBC, CIBC campus) are read in full with [""],
+    # since their student titles ("Summer Data Analyst (4 months)") often carry none of WD_TERMS.
+    for term in seed.get("terms") or WD_TERMS:
+        for page in range(seed.get("pages") or WD_PAGES):
             time.sleep(WD_PAUSE)
             try:
                 d = crawl.get(f"{base}/wday/cxs/{tenant}/{site}/jobs",

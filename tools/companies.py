@@ -54,7 +54,7 @@ ALERTS = {"workday": "account", "greenhouse": "none", "lever": "none", "ashby": 
           "amazon": "account", "apple": "account", "tiktok": "account", "google": "account", "meta": "account", "tesla": "none",
           "avature": "account", "taleo": "account", "jobvite": "email", "phenom": "email", "dayforce": "account"}
 READABLE = {"workday", "greenhouse", "lever", "ashby", "smartrecruiters", "workable", "oracle", "jibe", "icims", "eightfold",
-            "successfactors", "bamboohr", "rippling", "amazon", "apple", "google", "tiktok"}
+            "successfactors", "bamboohr", "rippling", "amazon", "apple", "google", "tiktok", "recruitee"}
 SUFFIX = re.compile(r"\b(inc|incorporated|ltd|limited|llc|llp|plc|corp|corporation|co|company|group|holdings|the|"
                     r"technologies|technology|labs?|canada|usa|us|uk|na|north america)\b")
 

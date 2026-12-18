@@ -92,6 +92,16 @@ WIDE_TABLES = [
     ("eu-simonesiega", "simonesiega/european-tech-opportunities-2027/main/README.md", ""),
     ("workopia-uk", "workopia/UK-Graduate-Jobs/main/README.md", "United Kingdom"),
     ("workopia-us", "workopia/US-New-Grad-Internship-Jobs/main/README.md", "United States"),
+    # Found by the daily source scout (scout.py), 18 Dec 2026. internatlas: ~13,700 rows incl. ~1,200 Canada and ~470 UK.
+    ("internatlas", "sonak11/internatlas/main/README.md", ""),
+    ("toronto-radar", "krishi-shah/Toronto-AI-ML-internship-radar/main/README.md", ""),
+    ("notify-intl", "notify-careers/new-grad-2027-jobs-international/main/README.md", ""),
+    ("notify-ds-us", "notify-careers/summer-2027-data-science-internships-us/main/README.md", "United States"),
+    ("jobbie", "jobbie-bot/Summer-2027-Tech-Internships/main/README.md", ""),
+]
+# Lists written as "#### Company" headings with "- [Title](link)<br><sup>Location&emsp;age</sup>" bullets.
+HEADING_LISTS = [
+    ("phd-cookllm", "cookllm/AI-PhD-Internships-2027/main/README.md"),
 ]
 # The lists' own pages, image links and side links: never the employer's posting when another link is in the row.
 OWN_HOSTS = re.compile(r"(^|\.)(github\.com|githubusercontent\.com|imgur\.com|shields\.io|trueinterview\.io|resumax\.ai|applyguy\.ai|"
@@ -212,6 +222,13 @@ def more_listings(raw_dir=None, errors=None):
             out += table_listings(src, fetch(path, raw_dir), hint)
         except Exception as e:
             (errors if errors is not None else []).append(f"{src}: {e}")
+    for src, path in HEADING_LISTS:
+        if raw_dir and not os.path.exists(os.path.join(raw_dir, path.replace("/", "_"))):
+            continue  # tests: fixtures only
+        try:
+            out += heading_rows(src, fetch(path, raw_dir))
+        except Exception as e:
+            (errors if errors is not None else []).append(f"{src}: {e}")
     for src, url in RSS_LISTS:
         try:
             out += rss_rows(src, fetch(url, raw_dir))
@@ -238,6 +255,30 @@ def more_listings(raw_dir=None, errors=None):
         out += hn_rows(raw_dir)
     except Exception as e:
         (errors if errors is not None else []).append(f"hn-hiring: {e}")
+    return out
+
+
+def heading_rows(src, text):
+    """Rows of a list written as company headings followed by bulleted role links (HEADING_LISTS)."""
+    out, co, seen = [], "", set()
+    for line in text.splitlines():
+        h = re.match(r"^#{2,5}\s+(.+?)\s*(<sub>.*)?$", line)
+        if h:
+            co = html.unescape(strip_md(h.group(1))).strip()
+            continue
+        m = re.match(r"^\s*[-*]\s+\[([^\]]+)\]\((https?://[^)\s]+)\)(.*)$", line)
+        if not (m and co):
+            continue
+        url = clean_url(m.group(2))
+        if url in seen or OWN_HOSTS.search(host_of(url)):
+            continue
+        seen.add(url)
+        sup = re.search(r"<sup>(.*?)</sup>", m.group(3) or "")
+        parts = [html.unescape(p).strip() for p in re.split(r"&emsp;|\u2003", sup.group(1))] if sup else []
+        locs = [x.strip() for x in parts[0].split(";") if x.strip()] if parts else []
+        age = next((p for p in parts[1:] if re.fullmatch(r"\d+[dhwm]", p)), "")
+        out.append(dict(key=f"{src}:{url}", src=src, company=co, title=html.unescape(m.group(1)).strip(), locs=locs,
+                        url=url, posted=_age(age) if age else "", terms=[], sponsor=""))
     return out
 
 
@@ -445,6 +486,8 @@ def table_listings(src, text, hint=""):
             continue
         if cols is None or re.match(r"^:?-{2,}", names[0] or "-") or len(c) <= max(cols["co"], cols["ti"]):
             continue
+        if any(re.match(r"^\s*(🔴|❌|🔒)?\s*closed\s*$", strip_md(x), re.I) for x in c):
+            continue  # lists that keep closed roles with a status column (internatlas)
         co = html.unescape(strip_md(c[cols["co"]])).replace("🆕", "").strip()
         if co in ("↳", "", "-"):
             co = last_co
