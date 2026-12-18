@@ -307,7 +307,7 @@ class Reader:
             w.sort(key=lambda x: x[0] != self.via)
         return w
 
-    def posts(self, path, query, errors):
+    def posts(self, path, query, errors, codes=None):
         last = None
         for name, url, auth in self.ways(path, query):
             try:
@@ -319,6 +319,8 @@ class Reader:
             except Exception as e:
                 last = f"{name}: {getattr(e, 'code', '')} {e}".strip()
                 code = getattr(e, "code", 0)
+                if codes is not None:
+                    codes.append(code)
                 if code == 403 or isinstance(e, ET.ParseError):  # blocked, or a "blocked" HTML page instead of a feed
                     self.dead.add(name)
                 if code == 429:
@@ -395,15 +397,29 @@ def main(argv=None):
         return 0
     cfg = json.load(open(a.sources))
     region = {s["name"].lower(): s.get("region", "") for s in cfg["subs"]}
-    old, threads = {}, {}
+    old, threads, prev = {}, {}, {}
     if os.path.exists(a.out):  # keep what earlier runs found, so a post stays listed after it leaves the newest 100
         prev = json.load(open(a.out))
         old = {x["url"]: x for x in prev.get("listings", [])}
         threads = prev.get("threads", {})
     rd, errors, posts = Reader(), [], {}
-    subs = [s["name"] for s in cfg["subs"]]
+    missing = prev.get("missing", {})
+    week_ago = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
+    # A subreddit Reddit says is gone (404), private or banned is skipped for a week, then tried again.
+    subs = [s["name"] for s in cfg["subs"] if missing.get(s["name"], "") < week_ago]
     for i in range(0, len(subs), GROUP):
-        for p in rd.posts("/r/" + "+".join(subs[i:i + GROUP]) + "/new", {}, errors):
+        group, codes = subs[i:i + GROUP], []
+        got = rd.posts("/r/" + "+".join(group) + "/new", {}, errors, codes)
+        if not got and any(c in (403, 404) for c in codes) and rd.via:
+            errors.pop()  # one bad name spoils a combined feed: read the group one by one to find it
+            for name in group:
+                one = []
+                got_one = rd.posts(f"/r/{name}/new", {}, errors, one)
+                if not got_one and any(c in (403, 404) for c in one):
+                    errors.pop()
+                    missing[name] = datetime.date.today().isoformat()
+                got += got_one
+        for p in got:
             posts[p["id"]] = p
     for q in cfg.get("searches", []):
         for p in rd.posts("/search", {"q": q, "sort": "new", "t": "week", "type": "link"}, errors):
@@ -434,7 +450,7 @@ def main(argv=None):
     cut = (datetime.date.today() - datetime.timedelta(days=KEEP_DAYS)).isoformat()
     keep = sorted((x for x in old.values() if x.get("posted", "") >= cut), key=lambda x: x.get("posted", ""), reverse=True)[:3000]
     status = {"generated": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "via": rd.via, "posts_read": len(posts),
-              "job_posts": kept, "dropped": dropped, "errors": errors}
+              "job_posts": kept, "dropped": dropped, "errors": errors, "missing": missing}
     json.dump(dict(status, threads={k: v for k, v in threads.items() if now - v.get("first", now) < 45 * 86400},
                    listings=keep), open(a.out, "w"), ensure_ascii=False, indent=0)
     print(json.dumps(status))
