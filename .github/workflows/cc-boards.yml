@@ -1,0 +1,42 @@
+name: Find careers boards on the open web
+# Weekly: ask the Common Crawl URL index for every board it has seen on the job systems we can read
+# (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, BambooHR, Rippling, Workday, iCIMS).
+# Saved as cc_boards.json on watch-data; the census then checks each one. See tools/cc_boards.py.
+on:
+  schedule:
+    - cron: "7 3 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: watch-data-cc-boards
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the saved state
+        run: |
+          git fetch -q --depth=1 origin watch-data
+          git worktree add -q state FETCH_HEAD
+      - name: Ask the index
+        run: python3 -u tools/cc_boards.py --state state --minutes 320 --crawls 2
+      - name: Save it
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          cd state
+          git config --global user.name "claude-jobs watcher"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cc_boards.json
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -q -m "Boards from Common Crawl $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:refs/heads/watch-data && exit 0
+            git pull -q --rebase -X theirs origin watch-data; sleep 10
+          done
+          exit 1

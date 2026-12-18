@@ -1,0 +1,42 @@
+name: Company census
+# Hourly: read each known careers board (about once a week each) and record whether the company has at least one tech
+# or analyst role in the UK, US or Canada. Saved as census.json on watch-data; tools/companies.py (every 6 h) adds those
+# companies to the company list and hands their boards to the watcher. See tools/census.py.
+on:
+  schedule:
+    - cron: "33 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: watch-data-census
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the saved state
+        run: |
+          git fetch -q --depth=1 origin watch-data
+          git worktree add -q state FETCH_HEAD
+      - name: Read boards
+        run: python3 -u tools/census.py --state state --minutes 45
+      - name: Save it
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          cd state
+          git config --global user.name "claude-jobs watcher"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add census.json
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -q -m "Census $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:refs/heads/watch-data && exit 0
+            git pull -q --rebase -X theirs origin watch-data; sleep 10
+          done
+          exit 1
