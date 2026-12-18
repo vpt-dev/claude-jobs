@@ -464,9 +464,137 @@ def icims(s):
     return out
 
 
+# ---- big employers with their own careers sites (added 18 Dec 2026; endpoints their own search pages call) ----
+BIG_COUNTRIES = {"amazon": ("USA", "GBR", "CAN"), "apple": ("united-states-USA", "united-kingdom-GBR", "canada-CANC"),
+                 "google": ("United States", "United Kingdom", "Canada")}
+
+
+def _text(url, body=None, headers=None):
+    """GET (or POST JSON) and return the body as text."""
+    h = {"User-Agent": UA, "Accept": "text/html,application/json"}
+    h.update(headers or {})
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode()
+        h["Content-Type"] = "application/json"
+    with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=TIMEOUT) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def amazon(s):
+    """amazon.jobs search.json: newest first, one page of 100 per early-career word and country."""
+    out, seen = [], set()
+    for country in BIG_COUNTRIES["amazon"]:
+        for term in ("intern", "graduate", "2027", "university", "apprentice", "phd"):
+            q = urllib.parse.urlencode({"base_query": term, "sort": "recent", "result_limit": 100, "offset": 0, "country[]": country})
+            d = get(f"https://www.amazon.jobs/en/search.json?{q}")
+            for j in d.get("jobs", []):
+                if j.get("id") in seen:
+                    continue
+                seen.add(j.get("id"))
+                posted = ""
+                try:
+                    posted = datetime.datetime.strptime(j.get("posted_date", ""), "%B %d, %Y").date().isoformat()
+                except ValueError:
+                    pass
+                out.append(job(s, j.get("title", ""), [j.get("normalized_location") or j.get("location") or ""],
+                               "https://www.amazon.jobs" + re.sub(r"^/[a-z]{2}(-[a-z]{2})?/", "/en/", j.get("job_path", "")), posted,
+                               hints=[j.get("country_code", "")]))
+            time.sleep(PAUSE)
+    return out
+
+
+def _apple_search(path):
+    page = _text("https://jobs.apple.com" + path)
+    m = re.search(r'window\.__staticRouterHydrationData\s*=\s*JSON\.parse\("(.*?)"\);', page, re.S)
+    if not m:
+        raise ValueError("Apple search page changed: no hydration data")
+    d = json.loads(json.loads('"' + m.group(1) + '"'))
+    return d["loaderData"]["search"]
+
+
+def apple(s):
+    """jobs.apple.com: every internship (team Students: Internships, newest first) plus graduate searches per country."""
+    out, seen = [], set()
+    queries = [f"/en-us/search?team=internships-STDNT-INTRN&sort=newest&page={p}" for p in range(1, 9)]
+    queries += [f"/en-us/search?search={w}&sort=newest&location={c}" for c in BIG_COUNTRIES["apple"] for w in ("graduate", "new%20grad", "university")]
+    team_done = False
+    for path in queries:
+        if team_done and "team=" in path:
+            continue
+        d = _apple_search(path)
+        rows = d.get("searchResults") or []
+        for j in rows:
+            pid = j.get("positionId") or j.get("id")
+            if pid in seen:
+                continue
+            seen.add(pid)
+            locs = [", ".join(x for x in (l.get("city"), l.get("stateProvince"), l.get("countryName")) if x) for l in j.get("locations") or []]
+            out.append(job(s, j.get("postingTitle", ""), locs,
+                           f"https://jobs.apple.com/en-us/details/{pid}/{j.get('transformedPostingTitle', '')}", j.get("postDateInGMT", "")))
+        if "team=" in path and len(rows) < 20:
+            team_done = True  # last page of internships reached
+        time.sleep(PAUSE)
+    return out
+
+
+def google(s):
+    """Google Careers results pages (intern/apprentice and early-career levels, newest first), per country."""
+    out, seen = [], set()
+    for level in ("INTERN_AND_APPRENTICE", "EARLY"):
+        for country in BIG_COUNTRIES["google"]:
+            for page in range(1, 6):
+                q = urllib.parse.urlencode({"target_level": level, "location": country, "sort_by": "date", "page": page})
+                html_ = _text(f"https://www.google.com/about/careers/applications/jobs/results?{q}")
+                i = html_.find("AF_initDataCallback({key: 'ds:1'")
+                if i < 0:
+                    raise ValueError("Google careers page changed: no ds:1 data")
+                j0 = html_.index("data:", i) + 5
+                d = json.loads(html_[j0:html_.index(", sideChannel:", j0)])
+                rows = d[0] or []
+                for e in rows:
+                    if e[0] in seen:
+                        continue
+                    seen.add(e[0])
+                    locs = [l[0] for l in (e[9] or []) if l]
+                    out.append(job(s, e[1], locs, f"https://www.google.com/about/careers/applications/jobs/results/{e[0]}",
+                                   hints=[l[5] for l in (e[9] or []) if l and len(l) > 5]))
+                if len(rows) < 20:
+                    break
+                time.sleep(PAUSE)
+    return out
+
+
+def tiktok(s):
+    """TikTok (lifeattiktok.com) job search API: every intern and graduate posting, filtered to the UK, US and Canada."""
+    out, seen = [], set()
+    for term in ("intern", "graduate", "new grad", "2027"):
+        for off in range(0, 3000, 100):
+            body = {"recruitment_id_list": [], "job_category_id_list": [], "subject_id_list": [], "location_code_list": [],
+                    "keyword": term, "limit": 100, "offset": off}
+            d = json.loads(_text("https://api.lifeattiktok.com/api/v1/public/supplier/search/job/posts", body,
+                                 {"website-path": "tiktok", "Accept": "application/json"})).get("data") or {}
+            rows = d.get("job_post_list") or []
+            for j in rows:
+                if j.get("id") in seen:
+                    continue
+                seen.add(j.get("id"))
+                names, c = [], j.get("city_info") or {}
+                while c:
+                    names.append(c.get("en_name") or "")
+                    c = c.get("parent")
+                if not set(names) & {"United States of America", "United Kingdom", "Canada"}:
+                    continue
+                out.append(job(s, j.get("title", ""), [", ".join(n for n in names if n)], f"https://lifeattiktok.com/search/{j.get('id')}"))
+            if len(rows) < 100:
+                break
+            time.sleep(PAUSE)
+    return out
+
+
 FETCH = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "smartrecruiters": smartrecruiters, "workable": workable, "workday": workday,
          "oracle": oracle, "jibe": jibe, "eightfold": eightfold, "bamboohr": bamboohr, "ukg": ukg, "rippling": rippling,
-         "successfactors": successfactors, "icims": icims}
+         "successfactors": successfactors, "icims": icims, "amazon": amazon, "apple": apple, "google": google, "tiktok": tiktok}
 
 
 def countries(locs, hints=()):
