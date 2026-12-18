@@ -54,7 +54,8 @@ function out(o) {
 function plain(v, max) {
   return String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').replace(/^[=+@\-\s]+/, '').slice(0, max || 300);
 }
-function note(v) { return String(v == null ? '' : v).replace(/[\r\t]+/g, ' ').slice(0, 2000); }
+// Notes may carry a rejection email under the note itself ("[Rejection email] date | From: ... | Subject: ..." then the text), so the limit is generous.
+function note(v) { return String(v == null ? '' : v).replace(/[\r\t]+/g, ' ').slice(0, 12000); }
 function day(v) { v = String(v || ''); return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ''; }
 function num(v) { v = Number(v); return isFinite(v) && v > 0 ? Math.floor(v) : 0; }
 

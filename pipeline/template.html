@@ -163,6 +163,23 @@ input[type=range]{width:100%;margin:0;height:30px;accent-color:var(--accent);bac
 .track{grid-column:1/-1;display:flex;gap:8px;align-items:center}
 .track select{width:auto;padding:6px 8px;font-size:13px}
 .track select.on{border-color:var(--accent);font-weight:600}
+.job .foot{display:flex;justify-content:flex-end}
+.more-i{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--no-ln);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 11px}
+.more-i:hover{border-color:var(--ink)}
+/* one role on a page of its own */
+.role{max-width:820px}
+.role h2{font-size:24px;line-height:1.2;margin:4px 0 10px;overflow-wrap:anywhere}
+.role h3{font-size:16px;margin:0 0 10px}
+.role .rhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.role dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:7px 14px;margin:0;font-size:14.5px}
+.role dl>div{display:contents}
+.role dt{color:var(--muted)} .role dd{margin:0;overflow-wrap:anywhere}
+.role .quote{border-left:3px solid var(--line);padding-left:10px;color:var(--muted);margin:6px 0 0}
+.mail{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;background:var(--bg)}
+.mail .mh{font-size:13px;color:var(--muted);margin-bottom:4px}
+.mail .ms{font-weight:600;margin-bottom:8px;overflow-wrap:anywhere}
+.mail .mb,.role .pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.55;margin:0}
+@media (max-width:560px){.role dl{grid-template-columns:minmax(0,1fr);gap:1px} .role dd{margin-bottom:8px}}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:24px;text-align:center;color:var(--muted)}
 .more{margin:14px auto 0;display:block}
 .sync{font-size:13px;color:var(--muted);margin:0 0 12px}
@@ -249,6 +266,8 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
       </main>
     </div>
   </section>
+
+  <section class="view" id="v-role" hidden><div class="role" id="role"></div></section>
 
   <section class="view" id="v-tracker" hidden>
     <p class="sync" id="sync"></p>
@@ -501,7 +520,7 @@ function dueTag(d){ if (!d) return ''; const n = -daysOld(d);
 const XK = 'ecj-extra-v1';
 let extra = []; try { extra = JSON.parse(localStorage.getItem(XK) || '[]') || []; if (!Array.isArray(extra)) extra = []; } catch (e) { extra = []; }
 const allApps = () => Object.keys(store.apps).map(id => [id, store.apps[id]]).concat(extra.map((a, i) => ['~' + i, a]));
-const appLink = u => linkKey(u).replace(/\/(apply|application)$/, '');
+const appLink = u => linkKey(u).replace(/\/(apply|application)$/i, '');
 const MINE_RANK = {'Offer':6, 'Interview':5, 'Online test':4, 'Applied':3, 'Rejected':2, 'Not interested':1};
 /* The four statuses shown, and the colour of each block: not applied (grey), applied and waiting (orange), rejected (red),
    accepted (green). The sheet's finer stages fold into them; an online test or interview is still named on the pill. */
@@ -532,8 +551,24 @@ function asDay(v){ v = String(v == null ? '' : v).trim(); let m, d = '';
   else if ((m = /^(\d{1,2})[ -]([A-Za-z]{3})[a-z]*\.?,?[ -](\d{4})$/.exec(v)) && MON[m[2].toLowerCase()]) d = m[3] + '-' + String(MON[m[2].toLowerCase()]).padStart(2, '0') + '-' + m[1].padStart(2, '0');
   else if (/^\d{5}$/.test(v)) d = new Date(Date.UTC(1899, 11, 30) + v * 864e5).toISOString().slice(0, 10);
   return isDay(d) ? d : ''; }
-/* The date beside a status: the day applied for an application still waiting, otherwise the day the status was last changed. */
-function statusDay(a){ if (!a) return ''; const d = a.s === 'Applied' ? asDay(a.ad) || asDay(a.up) : asDay(a.up) || asDay(a.ad);
+/* A rejection email is kept in the sheet's Notes, under the note itself, as
+     [Rejection email] 2026-12-07 | From: Sender | Subject: The subject line
+     the email, word for word
+   The sheet is only read through your sign-in, so the text never sits in the public listings. Returns the note without the emails, and the emails. */
+function splitNote(n){
+  const parts = String(n || '').split(/\s*\[Rejection email\][ \t]*/), note = parts.shift().trim();
+  return {note, mails: parts.map(p => { const i = p.indexOf('\n'), head = (i < 0 ? p : p.slice(0, i)).trim(), body = i < 0 ? '' : p.slice(i + 1).trim(),
+    m = /^(\S+)\s*\|\s*From:\s*(.*?)\s*\|\s*Subject:\s*(.*)$/i.exec(head);
+    return m ? {day: asDay(m[1]), from: m[2], sub: m[3], body} : {day: asDay(head.split(/\s/)[0]), from: '', sub: head.replace(/^\d{4}-\d{2}-\d{2}\W*/, ''), body}; })};
+}
+/* The day a rejection arrived: the date of the saved email, else the date a note gives for it ("Gmail: 2026-12-07 rejection email"),
+   else the day the status was set in the sheet. */
+function rejDay(a){ const m = splitNote(a.n).mails.find(x => x.day), g = /Gmail:\s*(\d{4}-\d{2}-\d{2})\s+rejection/i.exec(a.n || '');
+  return (m && m.day) || (g && asDay(g[1])) || asDay(a.up) || asDay(a.ad); }
+const changeDay = a => a.s === 'Rejected' ? rejDay(a) : asDay(a.up) || asDay(a.ad);
+/* The date beside a status: the day applied for an application still waiting, the day of the rejection email for a rejection,
+   otherwise the day the status was last changed. */
+function statusDay(a){ if (!a) return ''; const d = a.s === 'Applied' ? asDay(a.ad) || asDay(a.up) : changeDay(a);
   return d ? fmtDay(d, +d.slice(0, 4) !== THIS_YEAR) : ''; }
 function statusTag(m){
   if (!m) return ''; const b = bucketOf(m.s), day = m.own && b !== 'none' ? statusDay(m.a) : '';
@@ -576,18 +611,20 @@ function row(r){
       ${sp?`<span class="tag${sp==='Sponsors'?'':' no'}">${esc(sp)}</span>`:''}
       <span>${ageLabel(r)}</span></div>
     ${READ_ONLY ? '' : `<div class="track">${statusSelect(r[C.id], a&&a.s)}</div>`}
+    ${m && m.own && m.s === 'Rejected' ? `<div class="foot">${moreLink(r[C.id])}</div>` : ''}
   </li>`;
 }
 /* ---------- calendar: what happened to your applications on each day ----------
    Applied is counted on the day applied (the sheet's "Date applied"; for an application still waiting with none, the day it was last
-   updated). Rejected and accepted are counted on the day the status was set. The sheet keeps no history, so an application that was
+   updated). A rejection is counted on the day its email arrived where the sheet says, otherwise on the day the status was set, as an
+   offer is. The sheet keeps no history, so an application that was
    rejected and has no applied date cannot be put on the day it was sent. */
 const CAL_KIND = [['wait','Applied'],['no','Rejected'],['yes','Accepted']];
 let calMonth = '';
 function calDays(){ const d = {}, add = (day, k) => { (d[day] = d[day] || {wait:0, no:0, yes:0})[k]++; }; let undated = 0, n = 0;
   for (const [, a] of allApps()) { const b = bucketOf(a.s); if (b === 'none') continue; n++;
     const ap = asDay(a.ad) || (a.s === 'Applied' ? asDay(a.up) : ''); ap ? add(ap, 'wait') : undated++;
-    if (b !== 'wait') { const ch = asDay(a.up); if (ch) add(ch, b); } }
+    if (b !== 'wait') { const ch = a.s === 'Rejected' ? rejDay(a) : asDay(a.up); if (ch) add(ch, b); } }
   return {d, undated, n}; }
 const localDay = t => { const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
 const calLine = n => CAL_KIND.map(([k, w]) => num(n[k]) + ' ' + w.toLowerCase()).join(', ');
@@ -625,7 +662,53 @@ function calTip(b){ const tip = document.getElementById('cal-tip'); if (!tip) re
   const step = n => { const [y, m] = calMonth.split('-').map(Number), x = new Date(Date.UTC(y, m - 1 + n, 1)); calMonth = x.toISOString().slice(0, 7); paintCal(); };
   $('cal-prev').addEventListener('click', () => step(-1)); $('cal-next').addEventListener('click', () => step(1));
 })();
+const moreLink = key => `<a class="more-i" href="#role/${esc(key)}" target="_blank" rel="noopener">More info</a>`;
+/* ---------- one role on a page of its own: every detail of the listing, your application, and the emails about it ----------
+   The address is #role/ followed by the listing's id, or by an application's key for one whose listing has gone. */
+let roleKey = '';
+const ATS = {workday:'Workday', greenhouse:'Greenhouse', lever:'Lever', ashby:'Ashby', oracle:'Oracle', smartrecruiters:'SmartRecruiters', icims:'iCIMS', taleo:'Taleo', successfactors:'SuccessFactors', workable:'Workable', bamboohr:'BambooHR'};
+const FIT = {M:'Looks like a match', C:'Fits with a condition', X:'Ruled out'};
+function paintRole(key){
+  roleKey = key; mineIndex();
+  const A = new Map(allApps()), back = '<p class="sync"><a href="#board">All listings</a></p>';
+  let r = BYID.get(key) || null, a = null;
+  if (r) { const m = myStatus(r); a = m && m.own ? m.a : null; }
+  else if (A.has(key)) { a = A.get(key); r = ALL.find(x => { const m = myStatus(x); return m && m.own && m.a === a; }) || null; }
+  if (!r && !a) { $('role').innerHTML = back + `<p class="empty">${mine.n || !/^~/.test(key) ? 'This role is no longer in the listings.' : 'Sign in on the Tracker tab to see this application.'}</p>`; return; }
+  const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '', day = d => isDay(d) ? esc(fmtDay(d, true)) : '', links = [], sn = splitNote(a && a.n);
+  const co = r ? r[C.co] : a.c, title = r ? r[C.ti] : a.t, url = r ? r[C.url] : a.u, e = r ? EL[r[C.id]] || [] : [];
+  let h = back + `<div class="co">${esc(co)}</div><h2>${esc(title)}</h2><div class="rhead">${a ? statusTag({s: a.s, own: true, a}) : mine.n ? '<span class="mine b-none"><i></i>Not applied</span>' : ''}
+    ${/^https?:\/\//i.test(url || '') ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open the posting ↗</a>` : ''}</div>`;
+  if (r) { const due = e[6] || r[C.due], at = stampOf(r);
+    h += `<div class="card"><h3>The listing</h3><dl>
+      ${fact('Location', esc(r[C.locs].join(' · ')))}${fact('Country', esc(r[C.ctry].map(c => NAMES[c] || c).join(', ')))}
+      ${fact('Type', r[C.type] === 'New Grad' ? 'New grad' : 'Internship')}${fact('Field', esc(r[C.cat]))}${fact('Season or start', esc(r[C.terms].join(', ')))}
+      ${fact('Pay', r[C.pay] ? esc(r[C.pay]) + (r[C.est] ? ' (an estimate from the firm’s other listings)' : '') : 'Not stated')}
+      ${fact('Closes', due ? dueTag(due) : '')}${fact('Sponsorship', esc(r[C.spons]))}
+      ${fact('Posted', day(r[C.date]) || 'The source gives no date')}
+      ${fact('Added here', at ? esc(at.toLocaleString('en-GB', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'})) : day(r[C.seen]))}
+      ${fact('Found on', esc((r[C.srcs] || []).join(', ')))}${fact('Job reference', esc(r[C.req]))}
+      ${fact('Application system', ATS[e[10]] ? ATS[e[10]] + (e[11] === 'account' ? ' (needs an account)' : '') : '')}
+      ${fact('Other links', (r[C.alts] || []).filter(u => /^https:\/\//i.test(u)).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">Link ${i + 1}</a>`).join(' · '))}
+      ${fact('Fit with your profile', FIT[e[0]] && e[2] ? `${FIT[e[0]]}. ${esc(e[2])}${e[3] ? `<p class="quote">${esc(e[3])}</p>` : ''}` : '')}
+    </dl>${D.includes(r) ? '' : '<p class="hint" style="margin-top:10px">This role is not on the Board, because its field is one the Board leaves out.</p>'}</div>`; }
+  else h += `<div class="card"><h3>The listing</h3><p class="sync" style="margin:0 0 8px">This role is no longer in the listings, so only what the sheet holds is shown.</p><dl>${fact('Location', esc(a.l))}${fact('Type', esc(a.ty))}</dl></div>`;
+  if (a) { const ad = asDay(a.ad), upd = asDay(a.up), rd = a.s === 'Rejected' ? rejDay(a) : '';
+    h += `<div class="card"><h3>Your application</h3><dl>${fact('Status', esc(a.s))}
+      ${fact('Applied', ad ? day(ad) : 'The sheet has no applied date')}${fact('Rejected', rd ? day(rd) : '')}${fact('Last updated in the sheet', day(upd))}
+      ${fact('Notes', sn.note ? `<p class="pre">${esc(sn.note)}</p>` : '')}</dl></div>`;
+    // the emails: the ones saved word for word with the application, then what the inbox reader has from this company
+    const k = coKey(co), seen = (up.rows || []).filter(u => k.length > 1 && coKey(u.c) === k).sort((x, y) => String(y.d).localeCompare(String(x.d)));
+    const mail = (hd, sub, body, link) => `<div class="mail"><div class="mh">${hd}</div>${sub ? `<div class="ms">${esc(sub)}</div>` : ''}${body ? `<p class="mb">${esc(body)}</p>` : ''}${link}</div>`;
+    const saved = sn.mails.map(x => mail(['Rejection email', x.day ? esc(fmtDay(x.day, true)) : '', x.from ? 'from ' + esc(x.from) : ''].filter(Boolean).join(' · '), x.sub, x.body, '')).join('');
+    const inbox = seen.map(u => mail([esc(u.s), esc(u.d)].filter(Boolean).join(' · '), u.sub, u.g, /^https:\/\/mail\.google\.com\//.test(u.u) ? `<p class="sync" style="margin:8px 0 0"><a href="${esc(u.u)}" target="_blank" rel="noopener">Open this email in Gmail</a></p>` : '')).join('');
+    if (a.s === 'Rejected') h += `<div class="card"><h3>Why it was rejected</h3>${saved || '<p class="sync" style="margin:0">The rejection email has not been copied here yet.' + (sn.note ? ' The note above is what is recorded so far.' : '') + '</p>'}</div>`;
+    if (inbox) h += `<div class="card"><h3>${a.s === 'Rejected' ? 'Other emails' : 'Emails'} from ${esc(co)}</h3><p class="hint">Picked up by the inbox reader, with the line it found most telling.</p>${inbox}</div>`;
+  } else if (!mine.n) h += '<p class="sync">Your applications are not loaded on this device. <a href="#tracker">Sign in on the Tracker tab</a> to see your application and its emails here.</p>';
+  $('role').innerHTML = h;
+}
 function render(){
+  if (roleKey && !$('v-role').hidden) paintRole(roleKey);
   paintCal();
   const all=unstatused(), f=byStatus(all);
   $('count').textContent = `${num(f.length)} role${f.length === 1 ? '' : 's'}`;
@@ -709,7 +792,7 @@ async function gsSync(){
       if (a !== old) { try { localStorage.setItem(ALK, a); } catch (e) {} if (j.alerts.length) syncNote = 'New roles arrived from your job alerts. <button class="link" type="button" onclick="location.reload()">Reload to see them</button>'; } }
     if (Array.isArray(j.updates)) { // a Code.gs without updates leaves this out, and the card stays hidden
       sentDone.forEach(id => delete up.pending[id]);
-      up.rows = j.updates; up.saveLocal(); paintUpdates(); }
+      up.rows = j.updates; up.saveLocal(); paintUpdates(); if (roleKey && !$('v-role').hidden) paintRole(roleKey); }
     if (Array.isArray(j.extra)) { const x = JSON.stringify(j.extra); // rows in the sheet with no board id; a Code.gs without them leaves this out
       if (x !== JSON.stringify(extra)) { extra = j.extra; extraNew = true; try { localStorage.setItem(XK, x); } catch (e) {} } }
   } catch (e) {
@@ -847,7 +930,10 @@ document.addEventListener('change', e => {
 document.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { setApp(b.dataset.rm, {s:''}); render(); } });
 /* A role's id can change: a list link is later traced to the employer's own posting, or the way roles are told apart improves.
    Tracked roles whose id has gone are matched to the same role by link, then by employer, title and type, and moved across. */
-const linkKey = u => String(u || '').toLowerCase().split('#')[0].replace(/[?&](utm_[^=&]*|ref|source|src|gh_src)=[^&]*/g, '').replace(/[?&]$/, '').replace(/\/$/, '');
+/* A link for comparing: lower case, with tracking tags and a trailing slash dropped. A short link keeps the capitals of its code,
+   because a link shortener tells /1kk and /1KK apart (they were two different firms' roles). */
+const linkKey = u => { const s = String(u || '').trim().split('#')[0], short = /^https?:\/\/[^\/?]+\/[A-Za-z0-9_-]{1,12}\/?$/i.test(s);
+  return (short ? s.replace(/^(https?:\/\/[^\/?]+)/i, m => m.toLowerCase()) : s.toLowerCase()).replace(/[?&](utm_[^=&]*|ref|source|src|gh_src)=[^&]*/gi, '').replace(/[?&]$/, '').replace(/\/$/, ''); };
 let BYLINK = null, BYNAME = null;
 function rehome(){
   const lost = Object.keys(store.apps).filter(id => !BYID.has(id)); if (!lost.length) return 0;
@@ -908,7 +994,7 @@ function paintTracker(){
   const pill = s => `<span class="mine b-${bucketOf(s)}"><i></i>${esc(s !== 'Saved' && STATUS.includes(s) ? statusText(s) : s)}</span>`;
   $('apps').innerHTML = ids.length ? groups.filter(s=>by[s].length).map(s => `<h3>${esc(HEAD[s] || s)} (${by[s].length})</h3>` + by[s].sort((a,b)=>(A.get(b).up||'').localeCompare(A.get(a).up||'')).map(id => { const a = A.get(id), sheetOnly = id[0] === '~';
     return `<div class="app"><div><div class="co">${esc(a.c)}${sheetOnly || BYID.has(id)?'':' · no longer listed'}</div>${/^https?:\/\//i.test(a.u || '') ? `<a class="ti" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.t)}</a>` : `<b>${esc(a.t)}</b>`}<div class="meta"><span>${esc(a.l)}</span></div></div>
-      ${READ_ONLY || sheetOnly ? `${pill(a.s)}${a.ad ? `<span class="sync">Applied ${esc(a.ad)}</span>` : ''}${a.n ? `<p class="sync">${esc(a.n)}</p>` : ''}</div>` :
+      ${READ_ONLY || sheetOnly ? `${pill(a.s)}${a.ad ? `<span class="sync">Applied ${esc(a.ad)}</span>` : ''}${splitNote(a.n).note ? `<p class="sync">${esc(splitNote(a.n).note)}</p>` : ''}${a.s === 'Rejected' ? `<span>${moreLink(id)}</span>` : ''}</div>` :
       `${statusSelect(id, a.s)}<input type="date" data-date="${id}" value="${esc(a.ad||'')}" aria-label="Date applied">
       <textarea data-note="${id}" placeholder="Notes: recruiter, referral, test link, next step" aria-label="Notes">${esc(a.n||'')}</textarea>
       <button class="link rm" type="button" data-rm="${id}">Stop tracking</button></div>`}`; }).join('')).join('')
@@ -960,8 +1046,9 @@ $('copy').addEventListener('click', async () => {
 });
 
 /* ---------- views ---------- */
-function route(){ const VS = ['board','tracker'], v = VS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'board';
-  for (const k of VS) $('v-'+k).hidden = k !== v;
+function route(){ const VS = ['board','tracker'], h = location.hash.slice(1), role = /^role\/(~?[\w-]{1,40})$/.exec(h), v = role ? 'role' : VS.includes(h) ? h : 'board';
+  for (const k of VS.concat('role')) $('v-'+k).hidden = k !== v;
+  if (role) { paintRole(role[1]); if (window.scrollTo) scrollTo(0, 0); }
   document.querySelectorAll('nav.tabs a').forEach(a => a.dataset.v===v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
 addEventListener('hashchange', route);
 
