@@ -1,0 +1,48 @@
+name: InternDock internships
+# Every hour, before the :27 list poll: read InternDock's internship sitemap, read the new technical pages and write
+# them to interndock.json on the interndock-data branch (not main: every commit to main starts a Cloudflare Pages
+# build). The hourly list poller (alerts/lists.py, source "interndock") reads it. See interndock.py.
+on:
+  schedule:
+    - cron: "14 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [interndock-data-branch]
+    paths: [interndock.py, .github/workflows/interndock.yml]
+permissions:
+  contents: write
+concurrency:
+  group: interndock
+  cancel-in-progress: false
+jobs:
+  interndock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the saved listings
+        run: |
+          if git fetch -q --depth=1 origin interndock-data; then
+            git worktree add -q state FETCH_HEAD
+          else
+            git worktree add -q --detach state && git -C state switch -q --orphan interndock-data   # first run: empty branch
+          fi
+      - name: Read new InternDock internships
+        run: python3 -u interndock.py --state state/interndock.json ${{ github.ref != 'refs/heads/main' && '--max 20' || '' }}
+      - name: Save the listings
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd state
+          git config --global user.name "claude-jobs watcher"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -q -m "InternDock internships $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
+          for i in 1 2 3; do
+            git push -q origin HEAD:refs/heads/interndock-data && exit 0
+            git pull -q --rebase -X theirs origin interndock-data; sleep 5
+          done
+          exit 1
