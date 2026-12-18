@@ -317,6 +317,7 @@ def main(argv=None):
     ap.add_argument("--watch", action="append", default=[], help="career-site finds (watch.py new.json); repeatable")
     ap.add_argument("--yc", action="append", default=[], help="YC startup roles (startups.py yc.json); repeatable")
     ap.add_argument("--discord", action="append", default=[], help="Discord posts (discord_feed.py discord.json); repeatable")
+    ap.add_argument("--jobspy", action="append", default=[], help="LinkedIn/Indeed/Glassdoor finds (jobspy_feed.py jobspy.json)")
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args(argv)
     rules = json.load(open(a.rules))
@@ -326,7 +327,7 @@ def main(argv=None):
     seen = json.load(open(sp)) if os.path.exists(sp) else {}
     errors = []
     extra = [(p, "career site") for p in a.watch if os.path.exists(p)] + [(p, "YC") for p in a.yc if os.path.exists(p)] + \
-        [(p, "Discord") for p in a.discord if os.path.exists(p)]
+        [(p, "Discord") for p in a.discord if os.path.exists(p)] + [(p, "LinkedIn/Indeed/Glassdoor") for p in a.jobspy if os.path.exists(p)]
     rows = build(a.site, rules, seen, live=not a.offline, extra=extra, errors=errors)
     if len(rows) < 20:
         print(f"Only {len(rows)} roles: refusing to publish a feed this thin.", errors)

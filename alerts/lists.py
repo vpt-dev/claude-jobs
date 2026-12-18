@@ -50,6 +50,8 @@ JSON_LISTS = [
     ("discord", "vpt-dev/claude-jobs/discord-data/discord.json"),
     # New internships on InternDock (interndock.com), read hourly by interndock.py in GitHub Actions.
     ("interndock", "vpt-dev/claude-jobs/interndock-data/interndock.json"),
+    # Internship searches on LinkedIn, Indeed and Glassdoor (read-only), hourly by jobspy_feed.py in GitHub Actions.
+    ("jobspy", "vpt-dev/claude-jobs/jobspy-data/jobspy.json"),
 ]
 MD_LISTS = [
     ("speedy-swe-us", "speedyapply/2027-SWE-College-Jobs/main/README.md"),
