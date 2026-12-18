@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a dense board with two views (Board, Tracker). Filter rail on wide screens, collapsible on phones; one row per job, pay in mono on the right. */
+/* Layout idea: a plain board with two views (Board, Tracker). Filter rail on wide screens, collapsible on phones; one row per job, with your own status on the right. */
 :root{
   --bg:#f3f5f7; --surface:#ffffff; --ink:#111a2c; --muted:#5a6578; --line:#d9dee6;
   --accent:#1f4fd8; --accent-ink:#ffffff; --pay:#0b7a52; --pay-bg:#e3f4ec; --chip:#e9edf3;
@@ -54,10 +54,6 @@ nav.tabs a{padding:9px 14px;text-decoration:none;font-weight:600;color:var(--mut
 nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
 nav.tabs small{font-family:var(--mono);font-weight:400;margin-left:4px}
 .view[hidden]{display:none}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:104px}
-.stat b{display:block;font-family:var(--mono);font-size:18px;font-variant-numeric:tabular-nums}
-.stat span{color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
 aside{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;position:sticky;top:12px}
 .fbody{display:flex;flex-direction:column;gap:13px}
@@ -78,31 +74,30 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .btn{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
 .link{font:inherit;background:none;border:0;color:var(--accent);padding:0;cursor:pointer;text-align:left;text-decoration:underline}
-.saved{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
-.saved form{display:flex;gap:6px;flex:1 1 220px}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .bar p{margin:0;font-weight:600}
-.bar select{width:auto}
 .list{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
-.job{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 14px}
-.job.above{border-left:4px solid var(--pay)}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.job .head{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:24px}
+.job .head .co{min-width:0;overflow-wrap:anywhere}
 .co{font-size:13px;color:var(--muted);font-weight:600}
 .ti{font-weight:600;font-size:16px;text-decoration:none;overflow-wrap:anywhere}
 .ti:hover{text-decoration:underline;color:var(--accent)}
 .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
 .tag{background:var(--chip);border-radius:6px;padding:2px 7px;color:var(--ink)}
-.tag.tier{border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:600}
-.tag.bar3{background:var(--pay-bg);color:var(--pay);font-weight:600}
-.tag.bar2{border:1px solid var(--pay);background:transparent;color:var(--pay);font-weight:600}
-.tag.bar1{border:1px dashed var(--pay);background:transparent;color:var(--pay)}
 .tag.due{border:1px solid var(--line);background:transparent}
 .tag.due.soon{color:var(--warn);border-color:var(--warn);font-weight:600}
 .tag.due.gone{color:var(--muted);text-decoration:line-through}
-.reqno{font-family:var(--mono);font-size:11.5px}
 .tag.new{background:var(--accent);color:var(--accent-ink);font-weight:600}
 .tag.chk{color:var(--warn);border:1px dashed var(--warn);background:transparent}
 .tag.fit{background:var(--accent);color:var(--accent-ink)}
 .tag.no{color:var(--warn);border:1px solid var(--warn);background:transparent}
+.mine{flex:none;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1px solid var(--line);color:var(--muted)}
+.mine.on{background:var(--pay-bg);border-color:var(--pay-bg);color:var(--pay)}
+.mine.co{border-color:var(--pay);color:var(--pay);font-weight:500}
+.mine.act{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mine.bad{color:var(--muted);text-decoration:line-through}
+.ti::after{content:" \2197";font-weight:400;color:var(--muted)}
 .updates{list-style:none;padding:0;margin:8px 0 0}
 .updates li{border-top:1px solid var(--line);padding:9px 0;display:grid;gap:3px}
 .updates li.done{opacity:.55}
@@ -110,11 +105,6 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .updates .up-s{font-weight:600}
 .updates .up-s.act{color:var(--warn)}
 .updates .up-g{color:var(--muted);font-size:13.5px}
-.pay{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;align-self:start}
-.pay.has{color:var(--pay);background:var(--pay-bg);border-radius:6px;padding:2px 8px}
-.pay.est{color:var(--pay);border:1px dashed var(--pay);border-radius:6px;padding:2px 8px;white-space:normal;max-width:210px}
-.pay.none{color:var(--muted);font-weight:400;font-size:12px}
-.pay small{display:block;font-weight:400;font-size:11px}
 .track{grid-column:1/-1;display:flex;gap:8px;align-items:center}
 .track select{width:auto;padding:6px 8px;font-size:13px}
 .track select.on{border-color:var(--accent);font-weight:600}
@@ -137,8 +127,6 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
 @media (max-width:820px){
   .grid{grid-template-columns:1fr}
   aside{position:static}
-  .job{grid-template-columns:1fr}
-  .pay{text-align:left;justify-self:start}
   .app{grid-template-columns:1fr 1fr}
   .app>div:first-child{grid-column:1/-1}
 }
@@ -160,75 +148,35 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
   </nav>
 
   <section class="view" id="v-board">
-    <div class="stats" id="stats"></div>
+    <p class="sync" id="st-note" hidden></p>
     <div class="grid">
       <aside aria-label="Filters"><details id="fd"><summary>Filters</summary><div class="fbody">
         <fieldset><label class="l" for="q">Search</label>
-          <input type="search" id="q" placeholder="Company, title or keyword"></fieldset>
+          <input type="search" id="q" placeholder="Company, title or place"></fieldset>
+        <fieldset><label class="l" for="mine">My status</label>
+          <select id="mine">
+            <option value="all">All roles</option>
+            <option value="todo">Not applied yet</option>
+            <option value="done">Applied</option>
+          </select></fieldset>
         <fieldset><legend>Country</legend><div class="chips" id="f-country"></div></fieldset>
         <fieldset><legend>Role type</legend><div class="chips" id="f-type"></div></fieldset>
         <fieldset><legend>Field</legend><div class="chips" id="f-cat"></div></fieldset>
-        <fieldset><label class="l" for="loc">Location</label>
-          <input type="text" id="loc" placeholder="City or state, e.g. London, NY, Remote" list="loclist"><datalist id="loclist"></datalist></fieldset>
-        <fieldset><label class="l" for="deg">Degree</label>
-          <select id="deg">
-            <option value="any">Any</option>
-            <option value="ms">Master's students named</option>
-            <option value="nophd">Hide PhD-only roles</option>
-            <option value="phd">PhD roles</option>
-          </select></fieldset>
         <fieldset><label class="l" for="term">Season or start</label>
           <select id="term"><option value="any">Any</option></select></fieldset>
-        <fieldset><label class="l" for="visa">Visa (US listings only)</label>
-          <select id="visa">
-            <option value="any">Any</option>
-            <option value="ok">Hide roles that rule out sponsorship</option>
-            <option value="yes">Sponsorship stated</option>
-          </select></fieldset>
-        <fieldset><label class="l" for="bar">Pay band (£60k UK, $95k US, C$100k Canada)</label>
-          <select id="bar">
-            <option value="all">All roles</option>
-            <option value="bar">Clears the band or likely to</option>
-            <option value="sure">Stated in the posting, or reported for the firm</option>
-            <option value="stated">Stated in the posting</option>
-          </select></fieldset>
-        <fieldset><label class="l" for="pay">Salary</label>
-          <select id="pay">
-            <option value="any">Any, including unlisted</option>
-            <option value="stated">Stated by the employer</option>
-            <option value="listed">Stated or estimated</option>
-            <option value="median">Above the national median</option>
-            <option value="60">About $60k+ a year</option>
-            <option value="80">About $80k+ a year</option>
-            <option value="100">About $100k+ a year</option>
-            <option value="150">About $150k+ a year</option>
-            <option value="200">About $200k+ a year</option>
-            <option value="300">About $300k+ a year</option>
-          </select></fieldset>
         <fieldset><label class="l" for="age">Posted</label>
           <select id="age">
             <option value="0">Any time</option>
+            <option value="1">Today or yesterday</option>
             <option value="3">Last 3 days</option>
             <option value="7">Last 7 days</option>
             <option value="30">Last 30 days</option>
-            <option value="90">Last 90 days</option>
           </select></fieldset>
-        <fieldset><legend>Employer</legend><div class="chips" id="f-tier"></div></fieldset>
-        <label class="check"><input type="checkbox" id="hidedone" checked> Hide roles I've applied to or dismissed</label>
-        <label class="check"><input type="checkbox" id="onlynew"> First listed since my last visit <span id="nnew"></span></label>
         <button class="link" id="reset" type="button">Clear all filters</button>
       </div></details></aside>
 
       <main>
-        <div class="saved" id="saved"></div>
-        <div class="bar">
-          <p id="count"></p>
-          <label>Sort <select id="sort">
-            <option value="new">Newest first</option>
-            <option value="pay">Highest pay first</option>
-            <option value="co">Company A to Z</option>
-          </select></label>
-        </div>
+        <div class="bar"><p id="count"></p></div>
         <ul class="list" id="list"></ul>
         <button class="btn more" id="more" type="button">Show 60 more</button>
       </main>
@@ -279,10 +227,6 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
   <footer>
     <h2>Which roles count as one</h2>
     <p>A vacancy is identified by its requisition on the employer's system, so the same title in London and New York stays two roles, each with its own link. Lists that link through their own site are attached to an employer posting only when employer, title, type and town all agree.</p>
-    <h2>The pay band</h2>
-    <p>Roles are tagged against a graduate pay band: £60,000 a year in the UK, about $95,000 in the US and C$100,000 in Canada. A solid tag means this posting states pay at or above the band in that country's currency. An outlined tag means published reports put the firm's graduate pay there, which is a statement about the firm and not this role. A dashed tag is an estimate from the kind of firm. Intern pay is pro rata.</p>
-    <h2>How pay is handled</h2>
-    <p>Stated pay is shown in the currency the employer gave. For sorting and the salary filter it is converted to US dollars at a rough fixed rate. Where a US role states none, a dashed figure shows an estimate: the median of the same employer's stated pay for the same role type. Hourly pay is converted to a yearly figure at 2,080 hours. The green edge marks pay above the national median for full-time workers: $64,064 in the US (BLS, Q3 2026), £40,911 in the UK (ONS, April 2026) and C$68,640 in Canada (Statistics Canada, 2025).</p>
     <h2>Dates</h2>
     <p>“First listed” is the day a role first appeared here, which is what “new” means on this site. Posting dates come from the source and many roles have none. Closing dates are read from the posting when it states one.</p>
     <h2>Where the listings come from</h2>
@@ -296,11 +240,12 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
 const D = window.JOBS || [];
 /* Roles from the user's own job-alert emails, kept on this device between visits and added to the board. */
 const ALK = 'ecj-alerts-v1';
-(function(){ try { const seen = new Set(D.map(r => (r[0]+'|'+r[1]).toLowerCase().replace(/[^a-z0-9|]/g,'')));
+(function(){ let added = false; try { const seen = new Set(D.map(r => (r[0]+'|'+r[1]).toLowerCase().replace(/[^a-z0-9|]/g,'')));
   (JSON.parse(localStorage.getItem(ALK) || '[]') || []).forEach(r => { const k = (r[0]+'|'+r[1]).toLowerCase().replace(/[^a-z0-9|]/g,'');
     if (Array.isArray(r) && r.length >= 19 && !seen.has(k)) { seen.add(k);
       if (r.length < 24) r = r.slice(0,19).concat([r[7] || '', '', '', [], '']); // rows from an older script: first listed, closing date, reference, other links, currency
-      D.push(r); } }); } catch (e) {} })();
+      D.push(r); added = true; } });
+  if (added) D.sort((a, b) => { const x = a[7] || a[19] || '', y = b[7] || b[19] || ''; return x < y ? 1 : x > y ? -1 : 0; }); } catch (e) {} })(); // newest first, as the build orders them
 const SNAP = window.SNAP || new Date().toISOString().slice(0,10);
 const SNAPD = new Date(SNAP+'T00:00:00Z');
 /* Ages, closing dates and "new" are counted from the real date, not from the day the listings were built. */
@@ -308,7 +253,6 @@ const TODAY = (d => d > SNAPD ? d : SNAPD)(new Date(new Date().toISOString().sli
 const TODAY_ISO = TODAY.toISOString().slice(0,10);
 const C = {co:0,ti:1,locs:2,ctry:3,type:4,cat:5,url:6,date:7,pay:8,annual:9,tier:10,spons:11,srcs:12,above:13,est:14,bar:15,deg:16,terms:17,id:18,seen:19,due:20,req:21,alts:22,cur:23};
 const NAMES = {US:'United States',UK:'United Kingdom',CA:'Canada','??':'Location not stated'};
-const FX = {USD:1, GBP:1.27, CAD:0.73}, SYM = {USD:'$', GBP:'£', CAD:'C$'};
 /* elig.js is what each posting says about who can apply (window.ELIG[id]; written by pipeline/elig_build.py and read by the
    apply runs). The page uses only item 6, the closing date read from the posting. */
 const EL = window.ELIG || {};
@@ -318,7 +262,7 @@ const READ_ONLY = true;
 const STATUS = ['Saved','Applied','Online test','Interview','Offer','Rejected','Not interested'];
 const DONE = new Set(['Applied','Online test','Interview','Offer','Rejected','Not interested']);
 const BYID = new Map();
-D.forEach(r => { r.s = (r[0]+' '+r[1]+' '+r[5]).toLowerCase(); r.l = r[2].join(' | ').toLowerCase(); BYID.set(r[C.id], r); });
+D.forEach(r => { r.s = (r[0]+' '+r[1]+' '+r[5]+' '+r[2].join(' ')).toLowerCase(); BYID.set(r[C.id], r); });
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num = n => n.toLocaleString('en-US');
@@ -329,28 +273,25 @@ $('snap').textContent = SNAPD.toLocaleDateString('en-GB',{day:'numeric',month:'l
   $('stale').textContent = `The listings were last refreshed ${n} days ago. The daily refresh may have stopped: on your Mac, open the claude-jobs folder and run refresh-quick. Closing dates and ages below are still counted from today.`; } })();
 
 /* ---------- filters ---------- */
-const DEF = {q:'',loc:'',country:[],type:[],cat:[],tier:[],bar:'all',pay:'any',age:0,deg:'any',term:'any',visa:'any',hidedone:true,onlynew:false,sort:'new'};
+const DEF = {q:'',country:[],type:[],cat:[],age:0,term:'any',mine:'all'};
 const st = JSON.parse(JSON.stringify(DEF)); let shown = 60;
-const SETS = ['country','type','cat','tier'];
 function count(idx, val){ let n=0; for(const r of D){ const v=r[idx]; if(Array.isArray(v)?v.includes(val):v===val) n++; } return n; }
 function chips(el, key, idx, opts){
-  $(el).innerHTML = opts.map(([v,label]) => `<button type="button" class="chip" aria-pressed="false" data-k="${key}" data-v="${esc(v)}">${esc(label)}<small>${num(count(idx,v))}</small></button>`).join('');
+  // a value no listing has yet (a field the next refresh will bring) gets no chip
+  $(el).innerHTML = opts.map(([v,label]) => [v, label, count(idx,v)]).filter(o => o[2]).map(([v,label,n]) => `<button type="button" class="chip" aria-pressed="false" data-k="${key}" data-v="${esc(v)}">${esc(label)}<small>${num(n)}</small></button>`).join('');
   $(el).addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return;
     const v=b.dataset.v, a=st[key], i=a.indexOf(v); i<0?a.push(v):a.splice(i,1); sync(); render(); });
 }
 chips('f-country','country',C.ctry,[['US','US'],['UK','UK'],['CA','Canada'],['??','Not stated']]);
 chips('f-type','type',C.type,[['Internship','Internship'],['New Grad','New grad']]);
 chips('f-cat','cat',C.cat,[['Software','Software'],['Data, AI & Stats','Data, AI & stats'],['Quant','Quant'],['Hardware','Hardware'],['Product','Product'],['Analyst','Analyst & research'],['Other','Other']]);
-chips('f-tier','tier',C.tier,[['FAANG+','Big tech'],['Quant firm','Quant firm']]);
-(function(){ const m=new Map(); for(const r of D) for(const l of r[2]) m.set(l,(m.get(l)||0)+1);
-  $('loclist').innerHTML=[...m].sort((a,b)=>b[1]-a[1]).slice(0,150).map(([l])=>`<option value="${esc(l)}">`).join('');
-  const t=new Map(); for(const r of D) for(const x of r[C.terms]) t.set(x,(t.get(x)||0)+1);
-  $('term').innerHTML='<option value="any">Any</option>'+[...t].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([x,n])=>`<option value="${esc(x)}">${esc(x)} (${num(n)})</option>`).join(''); })();
+(function(){ const t=new Map(); for(const r of D) for(const x of r[C.terms]) t.set(x,(t.get(x)||0)+1);
+  $('term').innerHTML='<option value="any">Any</option>'+[...t].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([x])=>`<option value="${esc(x)}">${esc(x)}</option>`).join(''); })();
 
 function sync(){ // push state into the controls
   document.querySelectorAll('.chip[data-k]').forEach(b=>b.setAttribute('aria-pressed', st[b.dataset.k].includes(b.dataset.v)));
-  for(const k of ['q','loc','bar','pay','deg','term','visa','sort']) $(k).value = st[k];
-  $('age').value = String(st.age); $('hidedone').checked = st.hidedone; $('onlynew').checked = st.onlynew; shown = 60;
+  for(const k of ['q','term','mine']) $(k).value = st[k];
+  $('age').value = String(st.age); shown = 60;
 }
 function daysOld(d){ return d ? Math.round((TODAY - new Date(d+'T00:00:00Z'))/864e5) : 9999; }
 function ago(d){ const n=daysOld(d); return n<=0?'today':n===1?'1 day ago':n<60?n+' days ago':Math.round(n/30)+' months ago'; }
@@ -364,84 +305,84 @@ const isNew = r => !!prevVisit && (r[C.seen] || r[C.date] || '') > prevVisit;
 function dueTag(d){ if (!d) return ''; const n = -daysOld(d);
   return n < 0 ? `<span class="tag due gone">Closed ${fmtDay(d)}</span>` : `<span class="tag due${n <= 10 ? ' soon' : ''}">Closes ${fmtDay(d)}${n === 0 ? ', today' : n <= 21 ? `, ${n} day${n === 1 ? '' : 's'} left` : ''}</span>`; }
 
+/* ---------- my status on each listing ---------- */
+/* Applications come from the Google Sheet: store.apps (rows with a board id) and extra (rows without one). A listing is
+   matched to an application by its id, then by its link. Failing that, an application to another role at the same company
+   is shown, because one role per company is applied to. Nothing here is saved or sent: it only decides what is drawn. */
+const XK = 'ecj-extra-v1';
+let extra = []; try { extra = JSON.parse(localStorage.getItem(XK) || '[]') || []; if (!Array.isArray(extra)) extra = []; } catch (e) { extra = []; }
+const allApps = () => Object.keys(store.apps).map(id => [id, store.apps[id]]).concat(extra.map((a, i) => ['~' + i, a]));
+const appLink = u => linkKey(u).replace(/\/(apply|application)$/, '');
+const MINE_RANK = {'Offer':6, 'Interview':5, 'Online test':4, 'Applied':3, 'Rejected':2, 'Not interested':1};
+let mine = {n: 0, byLink: new Map(), byCo: new Map()};
+function mineIndex(){
+  const byLink = new Map(), byCo = new Map(), all = allApps();
+  for (const [, a] of all) { if (!a || !DONE.has(a.s)) continue;
+    if (a.u) byLink.set(appLink(a.u), a);
+    const k = coKey(a.c); if (k.length > 1 && (!byCo.has(k) || MINE_RANK[a.s] > MINE_RANK[byCo.get(k).s])) byCo.set(k, a); }
+  mine = {n: all.length, byLink, byCo};
+}
+/* null: no applications are loaded on this device. own: this very role. Otherwise the company's furthest application, or none. */
+function myStatus(r){
+  if (!mine.n) return null;
+  let a = store.apps[r[C.id]];
+  if (!a) for (const u of [r[C.url]].concat(r[C.alts] || [])) { a = mine.byLink.get(appLink(u)); if (a) break; }
+  if (a) return {s: a.s, own: true};
+  const k = coKey(r[C.co]); a = k.length > 1 ? mine.byCo.get(k) : null;
+  return {s: a ? a.s : '', own: false};
+}
+function statusTag(r){
+  const m = myStatus(r); if (!m) return '';
+  const kind = m.s === 'Rejected' || m.s === 'Not interested' ? ' bad' : m.s === 'Online test' || m.s === 'Interview' || m.s === 'Offer' ? ' act' : ' on';
+  if (m.own) return `<span class="mine${m.s === 'Saved' ? '' : kind}">${esc(m.s)}</span>`;
+  if (m.s) return `<span class="mine co">${m.s === 'Applied' ? 'Applied to another role here' : 'Another role here: ' + esc(m.s)}</span>`;
+  return '<span class="mine">Not applied</span>';
+}
+
 function filtered(){
-  const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean), loc=st.loc.trim().toLowerCase();
-  const out=D.filter(r=>{
+  mineIndex();
+  const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return D.filter(r=>{
     if(st.country.length && !r[C.ctry].some(c=>st.country.includes(c))) return false;
     if(st.type.length && !st.type.includes(r[C.type])) return false;
     if(st.cat.length && !st.cat.includes(r[C.cat])) return false;
-    if(st.tier.length && !st.tier.includes(r[C.tier])) return false;
-    if(st.bar==='bar' && !r[C.bar]) return false;
-    if(st.bar==='sure' && r[C.bar]<2) return false;
-    if(st.bar==='stated' && r[C.bar]<3) return false;
-    if(loc && !r.l.includes(loc)) return false;
-    if(st.deg==='ms' && !(r[C.deg]&2)) return false;
-    if(st.deg==='nophd' && r[C.deg]===4) return false;
-    if(st.deg==='phd' && !(r[C.deg]&4)) return false;
     if(st.term!=='any' && !r[C.terms].includes(st.term)) return false;
-    if(st.visa==='ok' && (r[C.spons]==='No sponsorship'||r[C.spons]==='Citizens only')) return false;
-    if(st.visa==='yes' && r[C.spons]!=='Sponsors') return false;
-    if(st.pay==='listed' && !r[C.annual]) return false;
-    if(st.pay==='stated' && (!r[C.annual] || r[C.est])) return false;
-    if(st.pay==='median' && !r[C.above]) return false;
-    if(/^\d+$/.test(st.pay) && r[C.annual] < +st.pay*1000) return false;
     if(st.age && daysOld(when(r))>st.age) return false;
-    if(st.hidedone && DONE.has((store.apps[r[C.id]]||{}).s)) return false;
-    if(st.onlynew && !isNew(r)) return false;
+    if(st.mine!=='all'){ const m=myStatus(r), done=!!(m && DONE.has(m.s)); if((st.mine==='done')!==done) return false; }
     for(const w of q) if(!r.s.includes(w)) return false;
     return true;
   });
-  if(st.sort==='pay') out.sort((a,b)=>b[C.annual]-a[C.annual] || (when(a)<when(b)?1:-1));
-  else if(st.sort==='co') out.sort((a,b)=>a[0].localeCompare(b[0]));
-  return out;
 }
 const statusSelect = (id, cur) => READ_ONLY ? (cur ? `<span class="tag">${esc(cur)}</span>` : '') : `<select data-app="${id}" aria-label="Application status" class="${cur?'on':''}"><option value="">Track this role…</option>${STATUS.map(s=>`<option${s===cur?' selected':''}>${s}</option>`).join('')}</select>`;
-const DEGL = d => d===4?'PhD only':(d&2)?"Master's named":'';
-function payBox(r){
-  const cur = r[C.cur] || 'USD', sym = SYM[cur] || '$', native = Math.round(r[C.annual] / (FX[cur] || 1) / 1000);
-  const yr = /hr$|month$|day$/.test(r[C.pay]) ? `about ${sym}${native}k a year` : '';
-  return !r[C.annual] ? `<div class="pay none">Pay not listed</div>`
-    : r[C.est] ? `<div class="pay est">~${esc(r[C.pay])}<small>estimate from ${r[C.est]} other ${r[C.est]===1?'listing':'listings'} at this employer</small></div>`
-    : `<div class="pay has">${esc(r[C.pay])}${yr?`<small>${yr}</small>`:''}</div>`;
-}
 const placeText = r => r[C.locs].length ? r[C.locs].slice(0,3).join(' · ') + (r[C.locs].length>3?` +${r[C.locs].length-3} more`:'') : r[C.ctry].map(c=>NAMES[c]||c).join(', ');
-const otherLinks = r => (r[C.alts]||[]).length ? `<span>Also at ${r[C.alts].map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">link ${i+2}</a>`).join(', ')}</span>` : '';
-const reqNo = r => r[C.req] ? `<span class="reqno" title="The employer's reference for this vacancy">Ref ${esc(r[C.req])}</span>` : '';
-const BARTAG = ['', '<span class="tag bar1" title="An estimate from the kind of firm">Likely clears pay band</span>',
-  '<span class="tag bar2" title="Published reports of graduate pay at this firm, not a statement about this role">Firm clears pay band</span>',
-  '<span class="tag bar3" title="This posting states pay at or above the band">Pay stated above band</span>'];
 function row(r){
   const sp = r[C.spons], a = store.apps[r[C.id]], due = (EL[r[C.id]] || [])[6] || r[C.due];
-  return `<li class="job${r[C.above]?' above':''}">
-    <div><div class="co">${esc(r[C.co])}</div><a class="ti" href="${esc(r[C.url])}" target="_blank" rel="noopener">${esc(r[C.ti])}</a></div>
-    ${payBox(r)}
+  return `<li class="job">
+    <div class="head"><div class="co">${esc(r[C.co])}</div>${statusTag(r)}</div>
+    <a class="ti" href="${esc(r[C.url])}" target="_blank" rel="noopener">${esc(r[C.ti])}</a>
     <div class="meta"><span>${esc(placeText(r))}</span>
       ${isNew(r)?'<span class="tag new">New</span>':''}${dueTag(due)}
       <span class="tag">${r[C.type]==='New Grad'?'New grad':'Internship'}</span><span class="tag">${esc(r[C.cat])}</span>
       ${r[C.terms].slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
-      ${DEGL(r[C.deg])?`<span class="tag">${DEGL(r[C.deg])}</span>`:''}
-      ${r[C.tier]?`<span class="tag tier">${r[C.tier]==='FAANG+'?'Big tech':'Quant firm'}</span>`:''}
-      ${BARTAG[r[C.bar]] || ''}
+      ${r[C.annual] && !r[C.est] ? `<span class="tag">${esc(r[C.pay])}</span>` : ''}
       ${sp?`<span class="tag${sp==='Sponsors'?'':' no'}">${esc(sp)}</span>`:''}
-      <span>${ageLabel(r)}</span>${reqNo(r)}${otherLinks(r)}</div>
-    <div class="track">${statusSelect(r[C.id], a&&a.s)}</div>
+      <span>${ageLabel(r)}</span></div>
+    ${READ_ONLY ? '' : `<div class="track">${statusSelect(r[C.id], a&&a.s)}</div>`}
   </li>`;
 }
 function render(){
   const f=filtered();
-  $('count').textContent = `${num(f.length)} of ${num(D.length)} roles`;
+  $('count').textContent = `${num(f.length)} roles`;
   $('list').innerHTML = f.length ? f.slice(0,shown).map(r => row(r)).join('')
     : '<li class="empty">No roles match these filters. Remove one, or clear them all.</li>';
   const left=f.length-shown; $('more').hidden = left<=0; $('more').textContent = `Show ${Math.min(60,left)} more`;
-  $('nnew').textContent = prevVisit ? `(${num(D.filter(isNew).length)})` : '';
+  $('st-note').hidden = !!mine.n;
+  if (!mine.n) $('st-note').innerHTML = 'Your applications are not loaded on this device, so listings do not show where you have applied. <a href="#tracker">Sign in on the Tracker tab</a>.';
 }
 let t; const deb = fn => { clearTimeout(t); t=setTimeout(fn,120); };
-for(const k of ['q','loc']) $(k).addEventListener('input', e=>deb(()=>{st[k]=e.target.value; shown=60; render();}));
-for(const k of ['bar','deg','term','visa','sort']) $(k).addEventListener('change', e=>{st[k]=e.target.value; shown=60; render();});
-$('pay').addEventListener('change', e=>{st.pay=e.target.value; if(st.pay!=='any' && st.sort==='new') st.sort='pay'; sync(); render();});
+$('q').addEventListener('input', e=>deb(()=>{st.q=e.target.value; shown=60; render();}));
+for(const k of ['term','mine']) $(k).addEventListener('change', e=>{st[k]=e.target.value; shown=60; render();});
 $('age').addEventListener('change', e=>{st.age=+e.target.value; shown=60; render();});
-$('hidedone').addEventListener('change', e=>{st.hidedone=e.target.checked; shown=60; render();});
-$('onlynew').addEventListener('change', e=>{st.onlynew=e.target.checked; shown=60; render();});
 $('more').addEventListener('click', ()=>{shown+=60; render();});
 $('reset').addEventListener('click', ()=>{ Object.assign(st, JSON.parse(JSON.stringify(DEF))); sync(); render(); });
 
@@ -488,7 +429,7 @@ async function gsSync(){
   gsBusy = true;
   const q = store.q, sent = Object.keys(q.dirty), sentGone = Object.assign({}, q.gone), sentPt = q.pt, stamp = {}, apps = {};
   sent.forEach(id => { if (store.apps[id]) { apps[id] = store.apps[id]; stamp[id] = store.apps[id].ts; } });
-  const before = JSON.stringify(store.apps) + JSON.stringify(store.prefs.saved);
+  const before = JSON.stringify(store.apps); let extraNew = false;
   try {
     const sentDone = Object.keys(up.pending);
     const j = await gsPost({op:'sync', apps, gone: sentGone, prefs: sentPt ? store.prefs : null, pt: sentPt, done: sentDone});
@@ -506,12 +447,14 @@ async function gsSync(){
     if (Array.isArray(j.updates)) { // a Code.gs without updates leaves this out, and the card stays hidden
       sentDone.forEach(id => delete up.pending[id]);
       up.rows = j.updates; up.saveLocal(); paintUpdates(); }
+    if (Array.isArray(j.extra)) { const x = JSON.stringify(j.extra); // rows in the sheet with no board id; a Code.gs without them leaves this out
+      if (x !== JSON.stringify(extra)) { extra = j.extra; extraNew = true; try { localStorage.setItem(XK, x); } catch (e) {} } }
   } catch (e) {
     mode = 'sheet';
     syncNote = GS_ERR[e && e.code] || 'The sheet could not be reached just now. Changes are kept on this device and will be sent when it is back.';
   }
   gsBusy = false; paintSync();
-  if (before !== JSON.stringify(store.apps) + JSON.stringify(store.prefs.saved)) { paintTracker(); paintSaved(); render(); }
+  if (extraNew || before !== JSON.stringify(store.apps)) { paintTracker(); render(); }
   settleVisit();
   if (gsAgain) { gsAgain = false; queueSync(); }
 }
@@ -627,40 +570,14 @@ async function connect(){
     remote.prefs.onSnapshot(d => {
       if (d.exists) { const p = d.data(); store.prefs = {saved: (p.saved||[]).slice(), lastVisit: p.lastVisit||'', prevVisit: p.prevVisit||''}; saveLocal(); }
       else if (d.metadata.fromCache) return;
-      paintSaved(); settleVisit();
+      settleVisit();
     }, e => settleVisit());
   } catch (e) { clearTimeout(giveUp); mode='local'; paintSync(); settleVisit(); }
 }
 
-/* ---------- saved searches ---------- */
-const PRESETS = [
-  {name:'UK quant', f:{country:['UK'],cat:['Quant']}},
-  {name:'Canada new grad', f:{country:['CA'],type:['New Grad']}},
-  {name:"Master's, pay band", f:{deg:'ms',bar:'bar'}},
-  {name:'US $150k+', f:{country:['US'],pay:'150',sort:'pay'}},
-];
-function paintSaved(){
-  const mine = store.prefs.saved || [];
-  $('saved').innerHTML = PRESETS.map((p,i)=>`<button type="button" class="chip" data-p="${i}">${esc(p.name)}</button>`).join('')
-    + mine.map((p,i)=>`<button type="button" class="chip" data-m="${i}">${esc(p.name)}<span class="x" data-del="${i}" aria-label="Delete saved search">✕</span></button>`).join('')
-    + `<form id="savef"><input type="text" id="savename" placeholder="Name this search" aria-label="Name for this search" maxlength="40"><button class="btn ghost" type="submit">Save</button></form>`;
-}
-$('saved').addEventListener('click', e => {
-  const del = e.target.closest('[data-del]');
-  if (del) { const a = (store.prefs.saved||[]).slice(); a.splice(+del.dataset.del,1); setPrefs({saved:a}); paintSaved(); return; }
-  const b = e.target.closest('.chip'); if (!b) return;
-  const p = b.dataset.p != null ? PRESETS[+b.dataset.p] : (store.prefs.saved||[])[+b.dataset.m]; if (!p) return;
-  Object.assign(st, JSON.parse(JSON.stringify(DEF)), JSON.parse(JSON.stringify(p.f))); sync(); render();
-});
-$('saved').addEventListener('submit', e => { e.preventDefault();
-  const name = $('savename').value.trim(); if (!name) return;
-  const f = {}; for (const k in DEF) if (JSON.stringify(st[k]) !== JSON.stringify(DEF[k])) f[k] = JSON.parse(JSON.stringify(st[k]));
-  setPrefs({saved: (store.prefs.saved||[]).concat([{name, f}]).slice(-12)}); paintSaved();
-});
-
 /* ---------- tracker ---------- */
 document.addEventListener('change', e => {
-  const s = e.target.closest('select[data-app]'); if (s) { setApp(s.dataset.app, {s: s.value}); s.classList.toggle('on', !!s.value); if (st.hidedone) render(); return; }
+  const s = e.target.closest('select[data-app]'); if (s) { setApp(s.dataset.app, {s: s.value}); s.classList.toggle('on', !!s.value); render(); return; }
   const n = e.target.closest('[data-note]'); if (n) { setApp(n.dataset.note, {n: n.value.slice(0,2000)}); return; }
   const d = e.target.closest('[data-date]'); if (d) setApp(d.dataset.date, {ad: d.value});
 });
@@ -688,15 +605,16 @@ function rehome(){
 }
 function paintTracker(){
   rehome();
-  const ids = Object.keys(store.apps), by = {}; STATUS.forEach(s=>by[s]=[]);
-  ids.forEach(id => { const a = store.apps[id]; (by[a.s] || (by[a.s]=[])).push(id); });
+  const A = new Map(allApps()), ids = [...A.keys()], by = {}; STATUS.forEach(s=>by[s]=[]);
+  ids.forEach(id => { const a = A.get(id); (by[a.s] || (by[a.s]=[])).push(id); });
   $('ntrack').textContent = ids.length ? ids.length : '';
   const max = Math.max(1, ...STATUS.map(s=>by[s].length));
   $('funnel').innerHTML = STATUS.map(s=>`<span>${s}</span><i style="width:${by[s].length/max*100}%"></i><b>${by[s].length}</b>`).join('');
   if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#apps') && /TEXTAREA|INPUT/.test(document.activeElement.tagName)) return; // don't redraw under the cursor
-  $('apps').innerHTML = ids.length ? STATUS.filter(s=>by[s].length).map(s => `<h3>${s} (${by[s].length})</h3>` + by[s].sort((a,b)=>(store.apps[b].up||'').localeCompare(store.apps[a].up||'')).map(id => { const a = store.apps[id];
-    return `<div class="app"><div><div class="co">${esc(a.c)}${BYID.has(id)?'':' · no longer listed'}</div><a class="ti" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.t)}</a><div class="meta"><span>${esc(a.l)}</span></div></div>
-      ${READ_ONLY ? `<span class="tag">${esc(a.s)}</span>${a.ad ? `<span class="sync">Applied ${esc(a.ad)}</span>` : ''}${a.n ? `<p class="sync">${esc(a.n)}</p>` : ''}</div>` :
+  const groups = STATUS.concat(Object.keys(by).filter(s => !STATUS.includes(s))); // a status typed by hand in the sheet still shows
+  $('apps').innerHTML = ids.length ? groups.filter(s=>by[s].length).map(s => `<h3>${esc(s)} (${by[s].length})</h3>` + by[s].sort((a,b)=>(A.get(b).up||'').localeCompare(A.get(a).up||'')).map(id => { const a = A.get(id), sheetOnly = id[0] === '~';
+    return `<div class="app"><div><div class="co">${esc(a.c)}${sheetOnly || BYID.has(id)?'':' · no longer listed'}</div>${/^https?:\/\//i.test(a.u || '') ? `<a class="ti" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.t)}</a>` : `<b>${esc(a.t)}</b>`}<div class="meta"><span>${esc(a.l)}</span></div></div>
+      ${READ_ONLY || sheetOnly ? `<span class="tag">${esc(a.s)}</span>${a.ad ? `<span class="sync">Applied ${esc(a.ad)}</span>` : ''}${a.n ? `<p class="sync">${esc(a.n)}</p>` : ''}</div>` :
       `${statusSelect(id, a.s)}<input type="date" data-date="${id}" value="${esc(a.ad||'')}" aria-label="Date applied">
       <textarea data-note="${id}" placeholder="Notes: recruiter, referral, test link, next step" aria-label="Notes">${esc(a.n||'')}</textarea>
       <button class="link rm" type="button" data-rm="${id}">Stop tracking</button></div>`}`; }).join('')).join('')
@@ -754,12 +672,7 @@ function route(){ const VS = ['board','tracker'], v = VS.includes(location.hash.
 addEventListener('hashchange', route);
 
 if (window.matchMedia('(min-width:821px)').matches) $('fd').open = true;
-const week = D.filter(r=>daysOld(r[C.seen] || r[C.date])<=7).length;
-$('stats').innerHTML = [
-  [num(D.length),'open roles'],[num(count(C.type,'Internship')),'internships'],[num(count(C.type,'New Grad')),'new grad'],
-  [num(D.filter(r=>r[C.bar]).length),'clear the pay band or likely to'],[num(week),'first listed this week']
-].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
-paintSaved(); paintSync(); paintTracker(); paintUpdates(); route(); render(); connect();
+paintSync(); paintTracker(); paintUpdates(); route(); render(); connect();
 setTimeout(settleVisit, 6000);
 </script>
 </body>
