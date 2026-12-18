@@ -479,7 +479,14 @@ MORE_LISTS = [
     ("eurotech.md", "european-tech-2027", (0, 1, 2, 1, 4, 3), "XX", False),
     ("nihal.md", "nihalmohammed18", (0, 1, 3, 1, 6, 4), "XX", False),
     ("babbling.md", "babblinglabs", (0, 1, 2, 4, 6, 3), "US", False),
+    # Found by the daily source scout (scout.py), 18 Dec 2026.
+    ("internatlas.md", "internatlas", (0, 1, 2, 1, 4, None), "US", False),
+    ("notify_intl.md", "notify-intl", (0, 1, 2, 3, 4, None), "XX", False),
+    ("notify_ds_us.md", "notify-ds-us", (0, 1, 2, 3, 4, None), "US", True),
+    ("jobbie.md", "jobbie", (0, 1, 2, 4, 3, None), "US", True),
 ]
+CLOSED_CELL = re.compile(r"^\s*(🔴|❌|🔒)?\s*closed\s*$", re.I)
+EVERY_FIELD = {"nihalmohammed18", "notify-intl"}  # lists covering every field: only their technical roles are taken
 for fn, src, (ci, ti, li, ui, di, pi), dc, local in MORE_LISTS:
     typ, prev, local_dc = "Internship", "", "XX"
     for line in _rows(fn):
@@ -497,11 +504,13 @@ for fn, src, (ci, ti, li, ui, di, pi), dc, local in MORE_LISTS:
         comp = strip_md(c[ci])
         comp = prev if comp in ("↳", "") else comp
         prev = comp
+        if any(CLOSED_CELL.match(x) for x in c):
+            continue  # lists that keep closed roles with a status column (internatlas)
         url = first_url(c[ui])
         title = link_text(c[ti]) if ui == ti else strip_md(c[ti])
         if not url or not title:
             continue
-        if src == "nihalmohammed18" and classify(title) == "Other":
+        if src in EVERY_FIELD and classify(title) == "Other":
             continue  # this list covers every field; only its technical roles are taken
         where = (local_dc if dc == "XX" else dc) if dc == "XX" else dc
         add(src, comp, re.sub(r"\s*🆕\s*$", "", title), split_locs(c[li]), url, typ, any_date(c[di]),
