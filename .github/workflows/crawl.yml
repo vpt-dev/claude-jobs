@@ -28,6 +28,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Git identity for the publish step
+        # refresh.sh rebases onto main when another change landed during the run; a rebase writes commits and
+        # needs a name and email, which the runner does not have (this stopped the 18 Dec run from publishing).
+        run: |
+          git config user.name "vpt-dev"
+          git config user.email "vpt-dev@users.noreply.github.com"
       - name: Refresh and publish
         env:
           REED_API_KEY: ${{ secrets.REED_API_KEY }}
