@@ -48,6 +48,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important} /* a class that sets display (the Show more button, the chips) must not undo the hidden attribute */
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
 a{color:inherit}
@@ -61,7 +62,41 @@ nav.tabs a{padding:9px 14px;text-decoration:none;font-weight:600;color:var(--mut
 nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
 nav.tabs small{font-family:var(--mono);font-weight:400;margin-left:4px}
 .view[hidden]{display:none}
-.grid{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+.grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.grid>aside{grid-column:1;grid-row:1 / span 2} .grid>.cal{grid-column:2;grid-row:1} .grid>main{grid-column:2;grid-row:2;min-width:0}
+/* The calendar of applications: a column of its own on a wide screen, a fold-away block above the list on a narrower one. */
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cal[hidden]{display:none}
+.cal>details[open]>summary{margin-bottom:10px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.calhead b{font-size:15px}
+.calhead button{font:inherit;font-size:16px;line-height:1;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.calhead button:disabled{opacity:.35;cursor:default}
+.calgrid{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;max-width:330px}
+.calgrid .wd{font-size:11px;font-weight:600;color:var(--muted);text-align:center;padding-bottom:2px}
+.cd{font:inherit;font-size:12.5px;aspect-ratio:1;min-height:30px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:default}
+.cd.on{color:var(--ink);font-weight:600;cursor:pointer;background:color-mix(in srgb, var(--accent) 9%, transparent)}
+.cd.l2{background:color-mix(in srgb, var(--accent) 20%, transparent)} .cd.l3{background:color-mix(in srgb, var(--accent) 34%, transparent)}
+.cd.today{border-color:var(--accent)}
+.cd:hover,.cd:focus-visible{border-color:var(--ink);outline:0}
+.cd .dots{display:flex;gap:2px;height:6px}
+.cd .dots i{width:6px;height:6px;border-radius:50%;background:var(--none)}
+.cd .dots i.b-wait{background:var(--wait)} .cd .dots i.b-no{background:var(--no)} .cd .dots i.b-yes{background:var(--yes)}
+.caltip{position:absolute;z-index:5;min-width:132px;background:var(--ink);color:var(--surface);border-radius:9px;padding:8px 10px;font-size:12.5px;line-height:1.5;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);pointer-events:none}
+.caltip b.d{display:block;margin-bottom:2px}
+.caltip div{display:flex;align-items:center;gap:6px}
+.caltip i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--none)}
+.caltip span{margin-left:auto;padding-left:12px;font-family:var(--mono);font-weight:600}
+.calsum{font-size:12.5px;color:var(--muted);margin:9px 0 0}
+@media (min-width:1160px){
+  .wrap{max-width:1400px}
+  .grid{grid-template-columns:270px minmax(0,1fr) 262px}
+  .grid>aside{grid-row:1} .grid>main{grid-row:1} .grid>.cal{grid-column:3;grid-row:1;position:sticky;top:12px}
+  .cal>details>summary{display:none}
+}
+@media (min-width:821px){.grid>aside{max-height:calc(100vh - 24px);overflow-y:auto}} /* the filters scroll on their own when they are taller than the screen */
 aside{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;position:sticky;top:12px}
 .fbody{display:flex;flex-direction:column;gap:13px}
 summary{font-weight:600;cursor:pointer;font-size:16px}
@@ -101,7 +136,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .tag.fit{background:var(--accent);color:var(--accent-ink)}
 .tag.no{color:var(--warn);border:1px solid var(--warn);background:transparent}
 .mine{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:13px;padding:3px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:70%}
-.mine i,.legend i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--none)}
+.mine i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--none)}
 .b-wait i{background:var(--wait)} .b-no i{background:var(--no)} .b-yes i{background:var(--yes)}
 .mine.b-none{color:var(--muted);font-weight:500} .mine.b-wait{border-color:var(--wait-ln)} .mine.b-no{border-color:var(--no-ln)} .mine.b-yes{border-color:var(--yes-ln)}
 .job[class*="st-"]{border-left-width:5px;padding-left:10px}
@@ -111,8 +146,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,te
 .job.st-yes{background:var(--yes-bg);border-color:var(--yes-ln);border-left-color:var(--yes)}
 .job.co-wait{border-left-color:var(--wait)} .job.co-no{border-left-color:var(--no)} .job.co-yes{border-left-color:var(--yes)}
 .job .tag{background:rgba(125,138,160,.17)} .job .tag.new{background:var(--accent)} .job .tag.due,.job .tag.no{background:transparent}
-.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:5px}
+.bar .chip{padding:5px 10px}
 .rng{display:grid;gap:0}
 .rng .rl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
 .rng .rl b{font-weight:600;white-space:nowrap}
@@ -149,7 +183,8 @@ input[type=range]{width:100%;margin:0;height:30px;accent-color:var(--accent);bac
 footer{margin-top:32px;color:var(--muted);font-size:13px;max-width:75ch}
 footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
 @media (max-width:820px){
-  .grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid>aside,.grid>.cal,.grid>main{grid-column:1;grid-row:auto}
   aside{position:static}
   .app{grid-template-columns:1fr 1fr}
   .app>div:first-child{grid-column:1/-1}
@@ -176,8 +211,9 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
       <aside aria-label="Filters"><details id="fd"><summary>Filters</summary><div class="fbody">
         <fieldset><label class="l" for="q">Search</label>
           <input type="search" id="q" placeholder="Company, title or place"></fieldset>
-        <fieldset><legend>My status</legend><div class="chips" id="f-mine"></div></fieldset>
         <fieldset><legend>Country</legend><div class="chips" id="f-country"></div></fieldset>
+        <fieldset><legend>City</legend><div class="chips" id="f-city"></div>
+          <select id="city-more" aria-label="Add another city"><option value="">Another city…</option></select></fieldset>
         <fieldset><legend>Role type</legend><div class="chips" id="f-type"></div></fieldset>
         <fieldset><legend>Field</legend><div class="chips" id="f-cat"></div></fieldset>
         <fieldset><label class="l" for="term">Season or start</label>
@@ -198,9 +234,16 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
         <button class="link" id="reset" type="button">Clear all filters</button>
       </div></details></aside>
 
+      <section class="cal" id="cal" aria-label="Applications by day" hidden><details id="cald"><summary>Calendar</summary>
+        <div class="calhead"><button type="button" id="cal-prev" aria-label="Earlier month">‹</button><b id="cal-m"></b><button type="button" id="cal-next" aria-label="Later month">›</button></div>
+        <div class="calgrid" id="cal-grid"></div>
+        <p class="calsum" id="cal-sum"></p>
+        <p class="hint" id="cal-note" hidden></p>
+      </details></section>
+
       <main>
         <div class="bar"><p id="count"></p>
-          <div class="legend" id="legend" hidden><span><i></i>Not applied</span><span class="b-wait"><i></i>Applied</span><span class="b-no"><i></i>Rejected</span><span class="b-yes"><i></i>Accepted</span></div></div>
+          <div class="chips" id="f-mine" role="group" aria-label="My status" hidden></div></div>
         <ul class="list" id="list"></ul>
         <button class="btn more" id="more" type="button">Show 60 more</button>
       </main>
@@ -253,7 +296,7 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     <h2>Which roles count as one</h2>
     <p>A vacancy is identified by its requisition on the employer's system, so the same title in London and New York stays two roles, each with its own link. Lists that link through their own site are attached to an employer posting only when employer, title, type and town all agree.</p>
     <h2>Dates</h2>
-    <p>The listings are rebuilt about every 30 minutes. “First listed” is the day a role first appeared here, which is what “new” means on this site, and “Last hour” goes by the time it appeared here. Posting dates come from the source and many roles have none. Closing dates are read from the posting when it states one.</p>
+    <p>The listings are rebuilt about every 30 minutes. “Added” is the date and time a role first appeared here, and “Last hour” goes by it. Roles that appeared before 18 December 2026 show the day only. Posting dates come from the source and many roles have none. Closing dates are read from the posting when it states one.</p>
     <h2>Where the listings come from</h2>
     <p>Employer job boards read directly (Greenhouse, Lever, Ashby, SmartRecruiters, Workable and Workday), the Reed listings service for the UK, and public lists on GitHub: SimplifyJobs, vanshb03, speedyapply, zshah101, sndsh404, negarprh, northwesternfintech, LorenzoLaCorte, Emjumaev, frogg, the Toronto AI/ML radar, Francklin9999, quant-scraper, aprameyak, michelleokolie, mazentalsam, dreamworkhq and grind-fyi. LinkedIn, Indeed, Glassdoor, Gradcracker, Bright Network and Bloomberg do not allow automated reading, so they reach you as email job alerts instead.</p>
   </footer>
@@ -335,7 +378,67 @@ const AGES = (HAS_HOUR ? [[1/24,'Last hour']] : []).concat([[1,'Last day'],[2,'L
 const ANY_AGE = AGES.length - 1;
 /* Pay has one slider per country, in that country's money, in thousands a year. Column 9 is yearly pay in US dollars. */
 const FX = {US:1, UK:1.27, CA:0.73}, SYM = {US:'$', UK:'£', CA:'C$'};
-const DEF = {q:'',country:[],type:[],cat:[],mine:[],age:ANY_AGE,term:'any',pay:{US:0,UK:0,CA:0},nopay:false};
+const DEF = {q:'',country:[],city:[],type:[],cat:[],mine:[],age:ANY_AGE,term:'any',pay:{US:0,UK:0,CA:0},nopay:false};
+/* ---------- places: the city filter and "Remote" ----------
+   Sources write a place every way there is ("New York, NY", "NYC", "Hybrid - New York, NY", "US, CA, Santa Clara"), so each location is
+   boiled down to a town name, and the town is filed under its country so that Cambridge in England and Cambridge in Massachusetts stay apart. */
+const REMOTE_RE = /\bremote\b|home[- ]based|work from home|t[ée]l[ée]travail|\bvirtual\b/i;
+const NOT_CITY = new Set(('united kingdom,uk,gb,great britain,england,scotland,wales,northern ireland,canada,usa,us,united states,united states of america,america,' +
+  'ontario,quebec,québec,british columbia,alberta,manitoba,saskatchewan,nova scotia,new brunswick,newfoundland,' +
+  'alabama,alaska,arizona,arkansas,california,colorado,connecticut,delaware,florida,georgia,hawaii,idaho,illinois,indiana,iowa,kansas,kentucky,louisiana,maine,maryland,' +
+  'massachusetts,michigan,minnesota,mississippi,missouri,montana,nebraska,nevada,new hampshire,new jersey,new mexico,north carolina,north dakota,ohio,oklahoma,oregon,' +
+  'pennsylvania,rhode island,south carolina,south dakota,tennessee,texas,utah,vermont,virginia,washington,west virginia,wisconsin,wyoming,' +
+  'remote,hybrid,worldwide,multiple cities,multiple locations,various,flexible,europe,emea,north america,americas,nationwide,tbd,tbc,in-office,onsite,on-site,' +
+  'any location,anywhere,global,virtual,home based,headquarters,hq,office,field,locations,location,multiple').split(','));
+const CITY_ALIAS = {'nyc':'new york','new york city':'new york','manhattan':'new york','ldn':'london','canary wharf':'london','sf':'san francisco','south sf':'south san francisco',
+  'gta':'toronto','montréal':'montreal','la':'los angeles','st louis':'st. louis','saint louis':'st. louis','washington dc':'washington, dc'};
+const cityPart = part => { let n = part.trim().toLowerCase().replace(/^(?:greater|city of|central|downtown)\s+/, '').replace(/\s+(?:bay area|metro(?:politan)? area|area|office|campus|headquarters|hq)$/, '')
+    .replace(/[^a-zà-ÿ .'-]/g, '').trim(); n = CITY_ALIAS[n] || n;
+  return !n || n.length < 3 || NOT_CITY.has(n) || /^(remote|hybrid)\b|\d/.test(n) ? '' : n; };
+/* The parts of one location that may name a town, in order. */
+function cityParts(loc){
+  let s = String(loc || '').replace(/[\u{1F1E6}-\u{1F1FF}\u200b-\u200d\ufeff]/gu, '').replace(/^\s*\d+\s+locations?/i, '').replace(/\s*\+\s*\d+(\s*(more|others?))?\s*$/i, '');
+  s = s.replace(/washington,?\s*d\.?\s*c\.?(?=\W|$)/ig, 'Washington DC').replace(/\([^)]*\)/g, ' ').replace(/^\s*(?:fully\s+)?(?:remote|hybrid|home[- ]based|on-?site)\s*(?:\b(?:in|within|from|or)\b|[-–:,/])\s*/i, '');
+  return s.split(/[,/|;•·:]|\s+[-–]\s+|\s+(?:or|and|&)\s+/i).slice(0, 8).map(cityPart);
+}
+const UK_HINT = /\b(UK|GB|GBR)\b|united kingdom|england|scotland|\bwales\b|northern ireland/, CA_HINT = /canada|ontario|qu[ée]bec|british columbia|alberta|\b(ON|BC|QC|AB|MB|NS|NB)\b/,
+  US_HINT = /\bUSA?\b|united states|,\s*[A-Z]{2}\b/;
+/* The country of one location: [country, sure]. A role in one country settles it; otherwise the wording of the location is a hint. */
+function locCountry(l, r){ const cs = r[C.ctry].filter(c => c !== '??'); if (cs.length === 1) return [cs[0], true];
+  const low = l.toLowerCase(), hit = h => h.test(l) || h.test(low); return [hit(US_HINT) ? 'US' : hit(UK_HINT) ? 'UK' : hit(CA_HINT) ? 'CA' : '', false]; }
+const CITY = new Map(); // key "name|country" -> {name, c, n}
+(function(){
+  const lead = new Map(), where = new Map(); // town -> how many locations lead with it; town -> country -> count
+  const seenAt = (n, c) => { if (!where.has(n)) where.set(n, {}); const w = where.get(n); w[c] = (w[c] || 0) + 1; };
+  for (const r of D) { r.rem = r[C.locs].some(l => REMOTE_RE.test(l)); r.lp = r[C.locs].map(l => { const parts = cityParts(l), [c, sure] = locCountry(l, r), first = parts.find(Boolean) || '';
+      if (first) { lead.set(first, (lead.get(first) || 0) + 1); if (sure) seenAt(first, c); } return [parts, c, first, sure]; }); }
+  // where a town is, going by the roles that are in one country only: [its usual country, whether nearly all of them agree]
+  const home = n => { const w = where.get(n) || {}, ks = Object.keys(w).sort((a, b) => w[b] - w[a]), all = ks.reduce((t, k) => t + w[k], 0); return [ks[0] || '', all >= 5 && w[ks[0]] >= all * 0.85]; };
+  for (const r of D) { const keys = new Set();
+    for (const [parts, c, first, sure] of r.lp) { if (!first) continue;
+      // the first town named, and any later part that is a well-known town in its own right ("Toronto, ON / Vancouver, BC")
+      for (const n of parts) if (n && (n === first || (lead.get(n) || 0) >= 8)) { const [h, clear] = home(n); keys.add(n + '|' + (sure ? c : clear ? h : c || h || '??')); } }
+    r.cities = [...keys]; delete r.lp;
+    for (const k of keys) { const [name, c] = k.split('|'), o = CITY.get(k) || {k, name, c, n: 0}; o.n++; CITY.set(k, o); } }
+})();
+const SMALL = new Set(['of','on','upon','the','de','la','le','du','in','and']);
+const cityCase = n => n.replace(/[a-zà-ÿ']+/g, (w, i) => i && SMALL.has(w) ? w : w === 'dc' ? 'DC' : w[0].toUpperCase() + w.slice(1));
+const CNAME = {US:'US', UK:'UK', CA:'Canada', '??':''};
+/* A town gets its country after its name only where another country has a town of that name with a fair share of the roles:
+   "Cambridge, UK" and "Cambridge, US", "London" and "London, Canada". */
+const cityLabel = o => cityCase(o.name) + (['US','UK','CA'].some(c => c !== o.c && (CITY.get(o.name + '|' + c) || {n: 0}).n * 8 >= o.n) && CNAME[o.c] ? ', ' + CNAME[o.c] : '');
+const N_REMOTE = D.reduce((n, r) => n + (r.rem ? 1 : 0), 0);
+/* The chips are Remote and the eight biggest towns in the countries picked; every other town with two or more roles is in the list under them. */
+function paintCity(){
+  const inC = o => !st.country.length || st.country.includes(o.c), all = [...CITY.values()].filter(inC).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+  const top = all.slice(0, 8), picked = st.city.filter(k => k !== 'remote' && CITY.has(k) && !top.some(o => o.k === k)).map(k => CITY.get(k));
+  const chip = (v, label, n) => `<button type="button" class="chip" aria-pressed="${st.city.includes(v)}" data-k="city" data-v="${esc(v)}">${esc(label)}<small>${num(n)}</small></button>`;
+  $('f-city').innerHTML = (N_REMOTE ? chip('remote', 'Remote', N_REMOTE) : '') + top.concat(picked).map(o => chip(o.k, cityLabel(o), o.n)).join('');
+  const rest = all.filter(o => o.n >= 2 && !top.includes(o) && !picked.includes(o)).sort((a, b) => a.name.localeCompare(b.name)), groups = st.country.length === 1 ? [st.country[0]] : ['UK','CA','US','??'];
+  $('city-more').innerHTML = '<option value="">Another city…</option>' + groups.map(c => { const o = rest.filter(x => x.c === c);
+    return o.length ? `<optgroup label="${esc(NAMES[c] || c)}">${o.map(x => `<option value="${esc(x.k)}">${esc(cityLabel(x))} (${num(x.n)})</option>`).join('')}</optgroup>` : ''; }).join('');
+  $('city-more').value = '';
+}
 const st = JSON.parse(JSON.stringify(DEF)); let shown = 60;
 function count(idx, val){ let n=0; for(const r of D){ const v=r[idx]; if(Array.isArray(v)?v.includes(val):v===val) n++; } return n; }
 function chipClicks(el, key){ $(el).addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return;
@@ -346,9 +449,12 @@ function chips(el, key, idx, opts){
   chipClicks(el, key);
 }
 const BNAME = {none:'Not applied', wait:'Applied', no:'Rejected', yes:'Accepted'};
-$('f-mine').innerHTML = Object.keys(BNAME).map(b => `<button type="button" class="chip b-${b}" aria-pressed="false" data-k="mine" data-v="${b}"><i></i>${BNAME[b]}</button>`).join('');
+/* My status sits beside the role count: it is the colour key, a count of the listed roles on each status, and the filter. */
+$('f-mine').innerHTML = Object.keys(BNAME).map(b => `<button type="button" class="chip b-${b}" aria-pressed="false" data-k="mine" data-v="${b}"><i></i>${BNAME[b]}<small id="n-${b}"></small></button>`).join('');
 chipClicks('f-mine', 'mine');
 chips('f-country','country',C.ctry,[['US','US'],['UK','UK'],['CA','Canada'],['??','Not stated']]);
+chipClicks('f-city', 'city');
+$('city-more').addEventListener('change', e => { const k = e.target.value; if (k && CITY.has(k) && !st.city.includes(k)) st.city.push(k); sync(); render(); });
 chips('f-type','type',C.type,[['Internship','Internship'],['New Grad','New grad']]);
 chips('f-cat','cat',C.cat,[['Software','Software'],['Data, AI & Stats','Data, AI & stats'],['Quant','Quant'],['Analyst','Analyst'],['Other','Research & other']]);
 (function(){ const t=new Map(); for(const r of D) for(const x of r[C.terms]) t.set(x,(t.get(x)||0)+1);
@@ -357,6 +463,7 @@ $('age').max = String(ANY_AGE); $('age-h').hidden = HAS_HOUR;
 function paintRanges(){ $('age-l').textContent = AGES[st.age][1]; for (const c of CTRY3) $('pay-'+c+'-l').textContent = st.pay[c] ? `${SYM[c]}${st.pay[c]}k or more` : 'Any pay'; }
 
 function sync(){ // push state into the controls
+  paintCity();
   document.querySelectorAll('.chip[data-k]').forEach(b=>b.setAttribute('aria-pressed', st[b.dataset.k].includes(b.dataset.v)));
   for(const k of ['q','term']) $(k).value = st[k];
   $('age').value = String(st.age); for (const c of CTRY3) $('pay-'+c).value = String(st.pay[c]);
@@ -373,10 +480,13 @@ function daysOld(d){ return d ? Math.round((TODAY - new Date(d+'T00:00:00Z'))/86
 function ago(d){ const n=daysOld(d); return n<=0?'today':n===1?'1 day ago':n<60?n+' days ago':Math.round(n/30)+' months ago'; }
 /* The posting date when the source gives one, otherwise the day the role first appeared here. */
 const isDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(new Date(d + 'T00:00:00Z'));
-function ageLabel(r){ return (isDay(r[C.date]) ? 'posted ' + ago(r[C.date]) : isDay(r[C.seen]) ? 'first listed ' + ago(r[C.seen]) : 'date unknown') + addedAgo(r); }
-/* A role that reached this site in the last day also says how long ago, to the minute the refresh saw it. */
-function addedAgo(r){ const d = stampOf(r), m = d ? Math.floor((Date.now() - d) / 6e4) : -1;
-  return m < 0 || m >= 1440 ? '' : ' · added here ' + (m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.floor(m / 60) + ' h ago'); }
+function ageLabel(r){ const a = addedOn(r); return isDay(r[C.date]) ? 'posted ' + ago(r[C.date]) + (a ? ' · ' + a : '') : a || 'date unknown'; }
+/* When the role reached this site: the date and time the refresh first saw it, in your own time zone. Roles first seen before
+   the time was recorded (18 Dec 2026) have the day only. */
+const THIS_YEAR = new Date().getFullYear();
+function addedOn(r){ const d = stampOf(r);
+  if (d) return 'added ' + d.toLocaleString('en-GB', Object.assign({day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}, d.getFullYear() === THIS_YEAR ? {} : {year:'numeric'}));
+  return isDay(r[C.seen]) ? 'added ' + fmtDay(r[C.seen], +r[C.seen].slice(0, 4) !== THIS_YEAR) : ''; }
 const when = r => r[C.date] || r[C.seen] || '';
 let prevVisit = '';
 /* New means first listed here after your previous visit, whatever date the posting carries. */
@@ -411,27 +521,41 @@ function myStatus(r){
   if (!mine.n) return null;
   let a = store.apps[r[C.id]];
   if (!a) for (const u of [r[C.url]].concat(r[C.alts] || [])) { a = mine.byLink.get(appLink(u)); if (a) break; }
-  if (a) return {s: a.s, own: true};
+  if (a) return {s: a.s, own: true, a};
   const k = coKey(r[C.co]); a = k.length > 1 ? mine.byCo.get(k) : null;
   return {s: a ? a.s : '', own: false};
 }
+/* A date from the sheet as YYYY-MM-DD. The sheet holds them as 2026-12-16, 16 Dec 2026 or a bare day number, by who wrote the row. */
+const MON = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function asDay(v){ v = String(v == null ? '' : v).trim(); let m, d = '';
+  if (/^\d{4}-\d{2}-\d{2}/.test(v)) d = v.slice(0, 10);
+  else if ((m = /^(\d{1,2})[ -]([A-Za-z]{3})[a-z]*\.?,?[ -](\d{4})$/.exec(v)) && MON[m[2].toLowerCase()]) d = m[3] + '-' + String(MON[m[2].toLowerCase()]).padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  else if (/^\d{5}$/.test(v)) d = new Date(Date.UTC(1899, 11, 30) + v * 864e5).toISOString().slice(0, 10);
+  return isDay(d) ? d : ''; }
+/* The date beside a status: the day applied for an application still waiting, otherwise the day the status was last changed. */
+function statusDay(a){ if (!a) return ''; const d = a.s === 'Applied' ? asDay(a.ad) || asDay(a.up) : asDay(a.up) || asDay(a.ad);
+  return d ? fmtDay(d, +d.slice(0, 4) !== THIS_YEAR) : ''; }
 function statusTag(m){
-  if (!m) return ''; const b = bucketOf(m.s);
-  return `<span class="mine b-${b}"><i></i>${m.own || b === 'none' ? statusText(m.s) : 'Other role: ' + statusText(m.s)}</span>`;
+  if (!m) return ''; const b = bucketOf(m.s), day = m.own && b !== 'none' ? statusDay(m.a) : '';
+  return `<span class="mine b-${b}"><i></i>${m.own || b === 'none' ? statusText(m.s) + (day ? ' ' + day : '') : 'Other role: ' + statusText(m.s)}</span>`;
 }
 
-function filtered(){
+/* A role's own status decides its colour and its place in the status filter: another role at the company does not count. */
+const ownBucket = r => { const m = myStatus(r); return m && m.own ? bucketOf(m.s) : 'none'; };
+const byStatus = rows => st.mine.length && mine.n ? rows.filter(r => st.mine.includes(ownBucket(r))) : rows;
+function filtered(){ return byStatus(unstatused()); }
+function unstatused(){ // every filter but My status
   mineIndex();
   const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean), age=(AGES[st.age]||[0])[0], now=Date.now();
   return D.filter(r=>{
     if(st.country.length && !r[C.ctry].some(c=>st.country.includes(c))) return false;
+    if(st.city.length && !(r.rem && st.city.includes('remote')) && !r.cities.some(k=>st.city.includes(k))) return false;
     if(st.type.length && !st.type.includes(r[C.type])) return false;
     if(st.cat.length && !st.cat.includes(r[C.cat])) return false;
     if(st.term!=='any' && !r[C.terms].includes(st.term)) return false;
     if(age>=1 && daysOld(when(r))>age) return false;
     if(age && age<1){ const d=stampOf(r); if(!d || now-d>36e5) return false; }
     if(!payOk(r)) return false;
-    if(st.mine.length && mine.n){ const m=myStatus(r); if(!st.mine.includes(m.own ? bucketOf(m.s) : 'none')) return false; } // by this role's own status: another role at the company does not count
     for(const w of q) if(!r.s.includes(w)) return false;
     return true;
   });
@@ -445,7 +569,7 @@ function row(r){
     <div class="head"><div class="co">${esc(r[C.co])}</div>${statusTag(m)}</div>
     <a class="ti" href="${esc(r[C.url])}" target="_blank" rel="noopener">${esc(r[C.ti])}</a>
     <div class="meta"><span>${esc(placeText(r))}</span>
-      ${isNew(r)?'<span class="tag new">New</span>':''}${dueTag(due)}
+      ${dueTag(due)}
       <span class="tag">${r[C.type]==='New Grad'?'New grad':'Internship'}</span><span class="tag">${esc(r[C.cat])}</span>
       ${r[C.terms].slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
       ${r[C.annual] && r[C.pay] ? `<span class="tag">${esc(r[C.pay])}${r[C.est] ? ' est.' : ''}</span>` : ''}
@@ -454,13 +578,66 @@ function row(r){
     ${READ_ONLY ? '' : `<div class="track">${statusSelect(r[C.id], a&&a.s)}</div>`}
   </li>`;
 }
+/* ---------- calendar: what happened to your applications on each day ----------
+   Applied is counted on the day applied (the sheet's "Date applied"; for an application still waiting with none, the day it was last
+   updated). Rejected and accepted are counted on the day the status was set. The sheet keeps no history, so an application that was
+   rejected and has no applied date cannot be put on the day it was sent. */
+const CAL_KIND = [['wait','Applied'],['no','Rejected'],['yes','Accepted']];
+let calMonth = '';
+function calDays(){ const d = {}, add = (day, k) => { (d[day] = d[day] || {wait:0, no:0, yes:0})[k]++; }; let undated = 0, n = 0;
+  for (const [, a] of allApps()) { const b = bucketOf(a.s); if (b === 'none') continue; n++;
+    const ap = asDay(a.ad) || (a.s === 'Applied' ? asDay(a.up) : ''); ap ? add(ap, 'wait') : undated++;
+    if (b !== 'wait') { const ch = asDay(a.up); if (ch) add(ch, b); } }
+  return {d, undated, n}; }
+const localDay = t => { const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+const calLine = n => CAL_KIND.map(([k, w]) => num(n[k]) + ' ' + w.toLowerCase()).join(', ');
+function paintCal(){
+  const {d, undated, n} = calDays(), days = Object.keys(d).sort(), today = localDay(Date.now()), cur = today.slice(0, 7);
+  $('cal').hidden = !n; if (!n) return;
+  const first = days.length && days[0].slice(0, 7) < cur ? days[0].slice(0, 7) : cur, last = days.length && days[days.length - 1].slice(0, 7) > cur ? days[days.length - 1].slice(0, 7) : cur;
+  if (!calMonth || calMonth < first || calMonth > last) calMonth = cur;
+  const [y, m] = calMonth.split('-').map(Number), len = new Date(Date.UTC(y, m, 0)).getUTCDate(), lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7, sum = {wait:0, no:0, yes:0};
+  let h = ['M','T','W','T','F','S','S'].map(w => `<span class="wd" aria-hidden="true">${w}</span>`).join('') + '<span></span>'.repeat(lead);
+  for (let i = 1; i <= len; i++) { const day = calMonth + '-' + String(i).padStart(2, '0'), c = d[day], t = c ? c.wait + c.no + c.yes : 0;
+    if (c) for (const k in sum) sum[k] += c[k];
+    h += `<button type="button" class="cd${c ? ' on' + (t >= 15 ? ' l3' : t >= 5 ? ' l2' : '') : ''}${day === today ? ' today' : ''}" data-d="${day}" aria-label="${fmtDay(day)}: ${c ? calLine(c) : 'nothing'}"><span>${i}</span><span class="dots">${c ? CAL_KIND.map(([k]) => c[k] ? `<i class="b-${k}"></i>` : '').join('') : ''}</span></button>`; }
+  $('cal-grid').innerHTML = h + '<div class="caltip" id="cal-tip" role="status" hidden></div>';
+  $('cal-m').textContent = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-GB', {month:'long', year:'numeric', timeZone:'UTC'});
+  $('cal-prev').disabled = calMonth <= first; $('cal-next').disabled = calMonth >= last;
+  $('cal-sum').textContent = `This month: ${calLine(sum)}.`;
+  $('cal-note').hidden = !undated; $('cal-note').textContent = undated ? `${num(undated)} application${undated === 1 ? ' has' : 's have'} no applied date in the sheet, so ${undated === 1 ? 'it is' : 'they are'} missing from the applied counts.` : '';
+  paintCal.d = d;
+}
+/* The popup for one day: shown on hover, on keyboard focus and on a tap. */
+function calTip(b){ const tip = document.getElementById('cal-tip'); if (!tip) return;
+  if (!b || !b.dataset || !b.dataset.d) { tip.hidden = true; return; }
+  const day = b.dataset.d, c = (paintCal.d || {})[day] || {wait:0, no:0, yes:0};
+  tip.innerHTML = `<b class="d">${new Date(day + 'T00:00:00Z').toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'})}</b>` +
+    CAL_KIND.map(([k, w]) => `<div class="b-${k}"><i></i>${w}<span>${num(c[k])}</span></div>`).join('');
+  tip.hidden = false;
+  const g = $('cal-grid'), x = b.offsetLeft + b.offsetWidth / 2 - tip.offsetWidth / 2, up = b.offsetTop - tip.offsetHeight - 6;
+  tip.style.left = Math.max(0, Math.min(x, g.clientWidth - tip.offsetWidth)) + 'px';
+  tip.style.top = (up >= -40 ? up : b.offsetTop + b.offsetHeight + 6) + 'px';
+}
+(function(){ const g = $('cal-grid'), day = e => e.target && e.target.closest ? e.target.closest('.cd') : null;
+  for (const ev of ['pointerover','focusin','click']) g.addEventListener(ev, e => { const b = day(e); if (b) calTip(b); });
+  g.addEventListener('pointerleave', () => calTip(null)); g.addEventListener('focusout', () => calTip(null));
+  const step = n => { const [y, m] = calMonth.split('-').map(Number), x = new Date(Date.UTC(y, m - 1 + n, 1)); calMonth = x.toISOString().slice(0, 7); paintCal(); };
+  $('cal-prev').addEventListener('click', () => step(-1)); $('cal-next').addEventListener('click', () => step(1));
+})();
 function render(){
-  const f=filtered();
-  $('count').textContent = `${num(f.length)} roles`;
+  paintCal();
+  const all=unstatused(), f=byStatus(all);
+  $('count').textContent = `${num(f.length)} role${f.length === 1 ? '' : 's'}`;
   $('list').innerHTML = f.length ? f.slice(0,shown).map(r => row(r)).join('')
     : '<li class="empty">No roles match these filters. Remove one, or clear them all.</li>';
-  const left=f.length-shown; $('more').hidden = left<=0; $('more').textContent = `Show ${Math.min(60,left)} more`;
-  $('st-note').hidden = !!mine.n; $('legend').hidden = !mine.n;
+  const left=Math.max(0, f.length-shown); $('more').hidden = !left; $('more').textContent = `Show ${Math.min(60,left)} more`;
+  $('st-note').hidden = !!mine.n; $('f-mine').hidden = !mine.n;
+  if (mine.n) { // how many roles are on each status under the other filters; with no status picked, the four add up to the total
+    const n = {none:0, wait:0, no:0, yes:0};
+    for (const r of all) n[ownBucket(r)]++;
+    for (const b in n) $('n-' + b).textContent = num(n[b]);
+  }
   if (!mine.n) $('st-note').innerHTML = 'Your applications are not loaded on this device, so listings do not show where you have applied. <a href="#tracker">Sign in on the Tracker tab</a>.';
 }
 let t; const deb = fn => { clearTimeout(t); t=setTimeout(fn,120); };
@@ -789,6 +966,7 @@ function route(){ const VS = ['board','tracker'], v = VS.includes(location.hash.
 addEventListener('hashchange', route);
 
 if (window.matchMedia('(min-width:821px)').matches) $('fd').open = true;
+if (window.matchMedia('(min-width:1160px)').matches) $('cald').open = true;
 sync(); paintSync(); paintTracker(); paintUpdates(); route(); render(); connect();
 setTimeout(settleVisit, 6000);
 </script>
