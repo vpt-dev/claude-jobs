@@ -8,6 +8,8 @@ within the hour instead of the next morning.
 
 Usage (from the repository root):
   python3 -m alerts.lists poll [--state DIR] [--applied FILE] [--raw DIR] [--site DIR]
+  python3 -m alerts.lists replay [--dry-run] [--state DIR] [--applied FILE] [--site DIR]
+      look again at leads once set aside as "already applied" at companies that have no application
 
 The first run (no lists_seen.tsv yet) records every current listing as seen and only considers listings posted in the
 last two days, so the backlog the daily site already covers is not queued again.
@@ -675,6 +677,75 @@ def rank(x):
     return (feed.pref(x["title"], x.get("where") or ()), x["posted"] or "")
 
 
+def replay(state, extra=None, site=None, dry=False):
+    """Look again at leads once marked "dup:already applied" although the company has no application.
+
+    Until Dec 2026 any company in the apply log counted as applied, so a company whose earlier role was skipped had
+    its later roles set aside. Each such lead is judged again under today's rules: list leads that pass are queued
+    (the best one per company) or printed for lookup, email leads go back to "new" for the next resolve step, and
+    the rest take the status that is true of them now (wait:, filtered:, or still dup:)."""
+    leads = feed.load_leads(state)
+    done = feed.applied_companies(state, extra)
+    blocked, us_only, tried = feed.log_blocks(state)
+    site_swe = site_swe_companies(site or os.path.join(ROOT, "site"))
+    summary = {"looked_at": 0, "queued": [], "lookup": [], "new": 0, "still_dup": 0, "wait": 0, "filtered": 0, "alt": 0}
+    keep, alts = {}, []
+    for l in leads:
+        if l["status"] != "dup:already applied":
+            continue
+        summary["looked_at"] += 1
+        c = feed.norm(l["company"])
+        if c in done:
+            summary["still_dup"] += 1
+            continue
+        if c in blocked:
+            l.update(status=blocked[c], updated=today())
+            summary["wait" if blocked[c].startswith("wait") else "still_dup"] += 1
+            continue
+        if (c, feed.ntitle(l["title"])) in tried:
+            l.update(status="dup:this role was already looked at", updated=today())
+            summary["still_dup"] += 1
+            continue
+        if not l["source"].startswith("list:"):
+            l.update(status="new", updated=today())  # an email lead: the resolve step matches it to the site
+            summary["new"] += 1
+            continue
+        x = dict(src=l["source"][5:], company=l["company"], title=l["title"], locs=[p for p in l["location"].split("/") if p],
+                 url=l["note"], posted=l["first_seen"], terms=[], sponsor="", lead=l)
+        why, where = judge(x, site_swe)
+        if not why and c in us_only and not (where & {"UK", "CA"}):
+            why = "the company asked for US work rights before"
+        if why or not x["url"].startswith("http"):
+            l.update(status=f"filtered:{why or 'no link kept'}", updated=today())
+            summary["filtered"] += 1
+            continue
+        x["where"] = where
+        if c in keep and rank(x) <= rank(keep[c]):
+            alts.append(x)
+        else:
+            if c in keep:
+                alts.append(keep[c])
+            keep[c] = x
+    for x in alts:
+        x["lead"].update(status="alt:another role at this company was queued", updated=today())
+        summary["alt"] += 1
+    for c, x in keep.items():
+        row = f"{x['company']}\t{x['title']}\t{'/'.join(x['locs'])}\t{x['url']}"
+        if identity.no_read(x["url"]) or identity.is_indirect(x["url"]):
+            x["lead"].update(status="lookup", updated=today())
+            summary["lookup"].append(f"{x['lead']['key']}\t{row}")
+        else:
+            if not dry:
+                rid = hashlib.sha1(x["url"].encode()).hexdigest()[:12]
+                feed.append_queue(state, ["A", rid, x["company"], x["title"], "/".join(x["locs"]), x["url"],
+                                          f"replayed {today()}: from {x['src']} list, first seen {x['posted']}, set aside while an earlier role there was skipped"])
+            x["lead"].update(status="queued", updated=today())
+            summary["queued"].append(row)
+    if not dry:
+        feed.save_leads(state, leads)
+    return summary
+
+
 def main(argv):
     args = list(argv)
 
@@ -689,6 +760,14 @@ def main(argv):
     extra = opt("--applied")
     raw = opt("--raw")
     site = opt("--site")
+    if args and args[0] == "replay":
+        s = replay(state, extra, site, dry="--dry-run" in args)
+        print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in s.items()}))
+        for r in s["queued"]:
+            print("QUEUED\t" + r)
+        for r in s["lookup"]:
+            print("LOOKUP\t" + r)
+        return 0
     if not args or args[0] != "poll":
         print(__doc__)
         return 1

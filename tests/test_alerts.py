@@ -219,6 +219,31 @@ try:
     check(_st["Eps|Software Engineer Intern"].startswith("filtered:the company asked for US work rights"), "lists: US role at a US-rights employer filtered", str(_st))
     check(_st["Iota|Software Engineer Intern"].startswith("dup:Veer said"), "lists: Veer's own skip covers the company", str(_st))
     check(_st["Zeta|Data Science Intern"].startswith("alt:"), "lists: the runner-up role is kept as a lead", str(_st))
+    # Replay: leads set aside as "already applied" under the old rule are judged again.
+    _old = _feed.load_leads(_d)
+    for _co, _ti, _loc, _url, _src in [("Acme", "Backend Developer Intern", "London, UK", "https://jobs.lever.co/acme/77", "list:simplify"),
+                                       ("Beta", "Backend Developer Intern", "London, UK", "https://jobs.lever.co/beta/77", "list:simplify"),
+                                       ("Gamma", "Backend Developer Intern", "London, UK", "https://jobs.lever.co/gamma/77", "list:simplify"),
+                                       ("Kappa", "Software Engineer Intern", "London, UK", "https://jobs.lever.co/kappa/1", "list:simplify"),
+                                       ("Kappa", "Data Intern", "London, UK", "https://jobs.lever.co/kappa/2", "list:simplify"),
+                                       ("Lambda", "Software Engineer Intern", "London, UK", "", "linkedin")]:
+        _old.append(dict(key=_feed.norm(_co) + "|" + _feed.ntitle(_ti), first_seen="2026-12-05", email_id="", source=_src, company=_co, title=_ti,
+                         location=_loc, board_id="", status="dup:already applied", note=_url, updated="2026-12-05"))
+    _feed.save_leads(_d, _old)
+    with open(_os.path.join(_d, "log.tsv"), "a", encoding="utf-8") as _f:
+        _f.write("2026-12-02T00:00:00Z\tU\tk1\tKappa\tWinter Co-op\tskipped:dates\t\t\n2026-12-02T00:00:00Z\tU\tl1\tLambda\tWinter Co-op\tskipped:closed\t\t\n")
+    _dry = _lists.replay(_d, site=_d, dry=True)
+    check([q.split("\t")[0] for q in _dry["queued"]] == ["Kappa"] and {l["status"] for l in _feed.load_leads(_d) if l["company"] == "Kappa"} == {"dup:already applied"},
+          "lists: a dry replay reports and changes nothing", str(_dry))
+    _rp = _lists.replay(_d, site=_d)
+    _st = {l["company"] + "|" + l["title"]: l["status"] for l in _feed.load_leads(_d)}
+    check([q.split("\t")[:2] for q in _rp["queued"]] == [["Kappa", "Software Engineer Intern"]] and _st["Kappa|Software Engineer Intern"] == "queued"
+          and _st["Kappa|Data Intern"].startswith("alt:"), "lists: replay queues the best set-aside role of a never-applied company", str(_rp))
+    check(_st["Acme|Backend Developer Intern"] == "dup:already applied" and _st["Gamma|Backend Developer Intern"] == "dup:already applied"
+          and _st["Beta|Backend Developer Intern"] == "wait:company is waiting on sign-in" and _st["Lambda|Software Engineer Intern"] == "new",
+          "lists: replay leaves applied and queued companies, relabels waiting ones, hands email leads back", str(_st))
+    check(sum(1 for r in _feed.read_tsv(_os.path.join(_d, "alert_queue.tsv")) if r[2] == "Kappa") == 1 and _lists.replay(_d, site=_d)["queued"] == [],
+          "lists: replay queues a role once")
 finally:
     _shutil.rmtree(_d)
 
