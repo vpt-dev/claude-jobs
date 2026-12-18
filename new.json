@@ -1,6 +1,282 @@
 [
  {
   "active": true,
+  "category": "Software",
+  "company_name": "Virtu Financial",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-7ef439a4d2ae",
+  "is_visible": true,
+  "locations": [
+   "New York",
+   "United States"
+  ],
+  "posted": "2022-10-13",
+  "source": "greenhouse:virtu",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Internship – Site Reliability Engineer",
+  "type": "Internship",
+  "url": "https://job-boards.greenhouse.io/virtu/jobs/6440066002"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Eurofins",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-57d8b50c2734",
+  "is_visible": true,
+  "locations": [
+   "Lima, OH",
+   "United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "smartrecruiters:Eurofins",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Laboratory Analyst I, Eurofins Environment Testing - Lima, OH",
+  "type": "New Grad",
+  "url": "https://jobs.smartrecruiters.com/Eurofins/744000167956759"
+ },
+ {
+  "active": true,
+  "category": "Data, AI & Stats",
+  "company_name": "Eulerity",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-57c24358140a",
+  "is_visible": true,
+  "locations": [
+   "New York, New York",
+   "United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "greenhouse:eulerity",
+  "sponsorship": "",
+  "terms": [],
+  "title": "AI-First Product Manager Intern",
+  "type": "Internship",
+  "url": "https://job-boards.greenhouse.io/eulerity/jobs/4737530006"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Eulerity",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-12b897f63fe7",
+  "is_visible": true,
+  "locations": [
+   "New York, New York",
+   "United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "greenhouse:eulerity",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Forward Deployed Engineer Intern",
+  "type": "Internship",
+  "url": "https://job-boards.greenhouse.io/eulerity/jobs/4737533006"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Rubrik",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-e0dfa75b29c2",
+  "is_visible": true,
+  "locations": [
+   "Palo Alto, CA",
+   "United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "greenhouse:rubrik",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Software Engineering Intern, Summer 2027",
+  "type": "Internship",
+  "url": "https://www.rubrik.com/company/careers/departments/job.8187334?gh_jid=8187334"
+ },
+ {
+  "active": true,
+  "category": "Hardware",
+  "company_name": "Apex Technology",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-374263994344",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles",
+   "United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "ashby:apex-technology-inc",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Software Engineering (FPGA) Internship (Summer 2027)",
+  "type": "Internship",
+  "url": "https://jobs.ashbyhq.com/apex-technology-inc/67d59485-3586-43cf-9889-65e0b7615064"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Carlisle Companies",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-df1bc8c90466",
+  "is_visible": true,
+  "locations": [
+   "Carlisle, Pennsylvania",
+   "United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "smartrecruiters:Carlisle",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Material Analyst I",
+  "type": "New Grad",
+  "url": "https://jobs.smartrecruiters.com/Carlisle/3743990017544506"
+ },
+ {
+  "active": true,
+  "category": "Data, AI & Stats",
+  "company_name": "University Health Network",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-99cdb15694d1",
+  "is_visible": true,
+  "locations": [
+   "Toronto, ON",
+   "Canada"
+  ],
+  "posted": "2026-12-18",
+  "source": "smartrecruiters:UniversityHealthNetwork",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Researcher (Machine Learning for Multimodal Healthcare AI)",
+  "type": "New Grad",
+  "url": "https://jobs.smartrecruiters.com/UniversityHealthNetwork/744000167959685"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Emerson Electric",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-f5d0dc9ac7bf",
+  "is_visible": true,
+  "locations": [
+   "Escazú, San José, Costa Rica"
+  ],
+  "posted": "2026-12-18",
+  "source": "oracle:hdjq.fa.us2.oraclecloud.com/CX_1",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Operational Technology Cybersecurity Engineer I",
+  "type": "New Grad",
+  "url": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014992"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "WSP",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-c6db77d98afb",
+  "is_visible": true,
+  "locations": [
+   "South Jordan, UT, United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "oracle:emit.fa.ca3.oraclecloud.com/CX_2001",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Early Career Traffic Engineer",
+  "type": "New Grad",
+  "url": "https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/101609"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Goldman Sachs",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-16173f83bf70",
+  "is_visible": true,
+  "locations": [
+   "New York, NY, United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "oracle:hdpc.fa.us2.oraclecloud.com/CX_3002",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2027 | Americas | Returnship Program | New York City Area | Internal Audit, Technology Audit | Seasonal Intern",
+  "type": "Internship",
+  "url": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3002/job/191829"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Goldman Sachs",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-287a5df46b5a",
+  "is_visible": true,
+  "locations": [
+   "New York, NY, United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "oracle:hdpc.fa.us2.oraclecloud.com/LateralHiring",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2027 | Americas | Returnship Program | New York City Area | Internal Audit, Technology Audit | Seasonal Intern",
+  "type": "Internship",
+  "url": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/191829"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "tarte cosmetics",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-bb5a23464f94",
+  "is_visible": true,
+  "locations": [
+   "New York, New York",
+   "United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "workable:tarte-inc",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Junior Digital Designer",
+  "type": "New Grad",
+  "url": "https://apply.workable.com/j/1531825A9B"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "tarte cosmetics",
+  "date_posted": 1797626908,
+  "first_seen": "2026-12-18T20:48:28",
+  "id": "watch-d97ffa8d7789",
+  "is_visible": true,
+  "locations": [
+   "New York, New York",
+   "United States"
+  ],
+  "posted": "2026-12-18",
+  "source": "workable:tarte-inc",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Spring 2027 Digital Design Internship",
+  "type": "Internship",
+  "url": "https://apply.workable.com/j/2BEEC9E089"
+ },
+ {
+  "active": true,
   "category": "Other",
   "company_name": "Amazon",
   "date_posted": 1797623262,
