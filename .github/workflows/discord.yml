@@ -40,7 +40,7 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
-          git commit -q -m "Discord posts $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -q -m "Discord posts $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
           for i in 1 2 3; do
             git push -q origin HEAD:refs/heads/discord-data && exit 0
             git pull -q --rebase -X theirs origin discord-data; sleep 5
