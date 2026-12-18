@@ -63,6 +63,13 @@ TABLE_LISTS = [
 ]
 # "Internship Engine": US internships read from ~5,700 employer boards every 30 minutes (JSON published in its repo).
 ENGINE = ("intern-engine", "zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships/main/docs/api/jobs.json")
+# Frogg: Canadian tech internships and co-ops (SimplifyJobs plus Canadian employers' own Greenhouse/Lever/Workday
+# boards), refreshed every 30 minutes. Added 18 Dec 2026 from Veer's Discord research.
+FROGG = ("frogg", "seun-ipaye/frogg-canadian-internships/main/listings.json")
+# Hacker News "Ask HN: Who is hiring?" (monthly). Only top-level posts naming interns or new grads are kept.
+HN_SEARCH = "https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&query=%22who%20is%20hiring%22&hitsPerPage=3"
+HN_ITEM = "https://hn.algolia.com/api/v1/items/"
+HN_KEEP = re.compile(r"\bintern(s|ship|ships)?\b|new[ -]?grad|graduate program|co-?op\b", re.I)
 # A list the poller has never read before only counts listings posted in the last week, not its whole backlog.
 NEW_SOURCE_DAYS = 7
 # Remote-anywhere job boards with RSS feeds (fetched from the site itself, not GitHub). Their roles are open worldwide,
@@ -188,6 +195,67 @@ def more_listings(raw_dir=None, errors=None):
                             terms=[season] if season else [], sponsor=""))
     except Exception as e:
         (errors if errors is not None else []).append(f"{ENGINE[0]}: {e}")
+    try:
+        if not raw_dir or os.path.exists(os.path.join(raw_dir, FROGG[1].replace("/", "_"))):  # tests: fixtures only
+            out += frogg_rows(json.loads(fetch(FROGG[1], raw_dir)))
+    except Exception as e:
+        (errors if errors is not None else []).append(f"{FROGG[0]}: {e}")
+    try:
+        out += hn_rows(raw_dir)
+    except Exception as e:
+        (errors if errors is not None else []).append(f"hn-hiring: {e}")
+    return out
+
+
+def frogg_rows(data):
+    out = []
+    for x in data if isinstance(data, list) else []:
+        if x.get("status") != "open" or not x.get("link"):
+            continue
+        term = x.get("term") or ""
+        out.append(dict(key=f"{FROGG[0]}:{x['link']}", src=FROGG[0], company=(x.get("company") or "").strip(),
+                        title=(x.get("role") or "").strip(), locs=[x.get("location") or "Canada"], url=clean_url(x["link"]),
+                        posted=str(x.get("date_posted") or x.get("date_found") or "")[:10],
+                        terms=[term] if term and term not in ("-", "–") else [], sponsor=""))
+    return out
+
+
+def hn_post(text):
+    """One "Who is hiring" comment -> (company, title, location, url), or None when it names no intern/new-grad role."""
+    import html
+    t = html.unescape(re.sub(r"<p>", "\n", text or ""))
+    links = re.findall(r'href="([^"]+)"', t)
+    t = re.sub(r"<[^>]+>", "", t)
+    if not HN_KEEP.search(t):
+        return None
+    head = [p.strip() for p in t.split("\n")[0].split("|")]
+    company = re.sub(r"\s*\(.*?\)\s*$", "", head[0])[:80]
+    title = next((p for p in head[1:] if HN_KEEP.search(p)), "")
+    if not title:
+        m = re.search(r"[^.|\n]{0,60}\b(intern(ship)?s?|new[ -]?grads?)\b[^.|\n]{0,40}", t, re.I)
+        title = (m.group(0).strip() if m else "Internship")[:120]
+    loc = next((p for p in head[1:] if re.search(r"remote|onsite|hybrid|,|\b(NY|SF|NYC|London|Toronto|USA|UK|Canada)\b", p)), "")
+    return company, title, loc, (links[0] if links else "")
+
+
+def hn_rows(raw_dir=None):
+    """Intern / new-grad posts in the latest Hacker News "Who is hiring?" thread."""
+    if raw_dir:
+        return []  # tests read fixtures through hn_post
+    req = lambda u: json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "claude-jobs-lists"}), timeout=60).read())
+    hit = next((h for h in req(HN_SEARCH).get("hits", []) if (h.get("title") or "").lower().startswith("ask hn: who is hiring")), None)
+    if not hit:
+        return []
+    story = req(HN_ITEM + str(hit["objectID"]))
+    out = []
+    for c in story.get("children") or []:
+        r = hn_post(c.get("text"))
+        if not r or not r[0]:
+            continue
+        company, title, loc, url = r
+        out.append(dict(key=f"hn:{c['id']}", src="hn-hiring", company=company, title=title, locs=[loc] if loc else [],
+                        url=clean_url(url) if url else f"https://news.ycombinator.com/item?id={c['id']}",
+                        posted=str(c.get("created_at") or "")[:10], terms=[], sponsor=""))
     return out
 
 

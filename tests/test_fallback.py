@@ -82,3 +82,15 @@ check(_dl[1]["locations"] == ["Newton, MA"], "discord: location from card descri
 check(all("happenstance" not in x["url"] and "discord.com" not in x["url"] for x in _dl), "discord: no ad or Discord links")
 _dw = _fb.from_watch(os.path.join(ROOT, "tests", "fixtures", "discord_messages.json"))
 check(_dw == [], "discord: raw API messages are not mistaken for listings")
+
+# Frogg (Canadian internships JSON) and Hacker News "Who is hiring" intern posts (alerts/lists.py).
+from alerts import lists as _L  # noqa: E402
+
+_fr = _L.frogg_rows([{"company": "A Co", "role": "Software Developer Intern", "location": "Toronto, ON, Canada", "term": "Summer 2027",
+                      "link": "https://x.com/j/1?utm_source=frogg", "date_posted": "2026-12-17", "status": "open"},
+                     {"company": "B Co", "role": "Data Intern", "location": "Ottawa", "term": "-", "link": "https://y.com/2",
+                      "date_posted": "2026-12-01", "status": "closed"}])
+check(len(_fr) == 1 and _fr[0]["title"] == "Software Developer Intern" and _fr[0]["terms"] == ["Summer 2027"], "frogg: open rows only", _fr)
+check(_L.hn_post('Acme | Software Engineering Intern | Toronto, ON | ONSITE<p>Apply <a href="https://acme.com/jobs/1">here</a>')
+      == ("Acme", "Software Engineering Intern", "Toronto, ON", "https://acme.com/jobs/1"), "hn: intern post parsed")
+check(_L.hn_post("Big Co | Senior Engineer | Remote") is None, "hn: non-intern post skipped")
