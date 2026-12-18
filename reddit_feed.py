@@ -269,6 +269,7 @@ class Reader:
         self.token = None
         self.via = None
         self.calls = 0
+        self.dead = set()   # ways Reddit refused outright (403) this run are not tried again
         cid, sec = os.environ.get("REDDIT_CLIENT_ID", "").strip(), os.environ.get("REDDIT_CLIENT_SECRET", "").strip()
         if cid and sec:
             try:
@@ -301,6 +302,7 @@ class Reader:
               ("json-old", f"https://old.reddit.com{path}.json?{q}", False),
               ("rss", f"https://www.reddit.com{path}.rss?{rq}", False),
               ("rss-old", f"https://old.reddit.com{path}.rss?{rq}", False)]
+        w = [x for x in w if x[0] not in self.dead]
         if self.via:  # the way that answered last goes first
             w.sort(key=lambda x: x[0] != self.via)
         return w
@@ -312,13 +314,18 @@ class Reader:
                 body = self._get(url, auth)
                 posts = parse_rss(body) if name.startswith("rss") else parse_json(json.loads(body))
                 self.via = name
+                print(f"  {name}: {len(posts)} posts  {path} {query.get('q', '')}")
                 return posts
             except Exception as e:
                 last = f"{name}: {getattr(e, 'code', '')} {e}".strip()
+                if getattr(e, "code", 0) == 403:
+                    self.dead.add(name)
+                print("  refused", last[:200])
         errors.append(f"{path} {query.get('q', '')}: {last}")
         return []
 
     def comments(self, post_id, errors):
+        last = "no way left"
         for name, url, auth in self.ways(f"/comments/{post_id}", {"sort": "new", "depth": 1}):
             if name.startswith("rss"):
                 continue
