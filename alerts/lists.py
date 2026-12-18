@@ -65,8 +65,6 @@ TABLE_LISTS = [
     ("aprameyak", "aprameyak/2027-tech-jobs/main/README.md"),
     # Links go to jobseveryhour.com, not the employer, so its finds come out as "lookup" rows when indirect.
     ("simba", "Simba0315/tech-internships-2027/main/README.md"),
-    # Apply Guy's list: the Actions cell links Apply Guy first and the employer's posting second.
-    ("applyguy", "ApplyGuy/2027-Internships/main/README.md"),
 ]
 # "Internship Engine": US internships read from ~5,700 employer boards every 30 minutes (JSON published in its repo).
 ENGINE = ("intern-engine", "zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships/main/docs/api/jobs.json")
