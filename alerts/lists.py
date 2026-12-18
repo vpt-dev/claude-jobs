@@ -65,6 +65,12 @@ TABLE_LISTS = [
 ENGINE = ("intern-engine", "zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships/main/docs/api/jobs.json")
 # A list the poller has never read before only counts listings posted in the last week, not its whole backlog.
 NEW_SOURCE_DAYS = 7
+# Remote-anywhere job boards with RSS feeds (fetched from the site itself, not GitHub). Their roles are open worldwide,
+# which includes the UK, so they count as remote UK roles. Only intern/graduate titles are kept (judge does the rest).
+RSS_LISTS = [
+    ("rwfa", "https://www.realworkfromanywhere.com/rss.xml"),
+]
+RSS_KEEP = re.compile(r"intern|graduate|placement|co-?op\b|student", re.I)
 FIRST_RUN_DAYS = 2
 YC_MAX_AGE = 183
 WORKABLE = re.compile(r"^https?://([a-z0-9-]+\.)?workable\.com/", re.I)
@@ -90,7 +96,7 @@ def fetch(path, raw_dir=None):
         local = os.path.join(raw_dir, path.replace("/", "_"))
         if os.path.exists(local):
             return open(local, encoding="utf-8").read()
-    req = urllib.request.Request(G + path, headers={"User-Agent": "claude-jobs-lists"})
+    req = urllib.request.Request(path if path.startswith("https://") else G + path, headers={"User-Agent": "claude-jobs-lists"})
     with urllib.request.urlopen(req, timeout=90) as r:
         return r.read().decode("utf-8")
 
@@ -156,7 +162,7 @@ def listings(raw_dir=None, errors=None):
 
 
 def more_listings(raw_dir=None, errors=None):
-    """The lists added 18 Dec 2026 (TABLE_LISTS and the Internship Engine), also read by fallback/feed.py."""
+    """The lists added 18 Dec 2026 (TABLE_LISTS, RSS_LISTS and the Internship Engine), also read by fallback/feed.py."""
     out = []
     for src, path in TABLE_LISTS:
         try:
@@ -165,6 +171,11 @@ def more_listings(raw_dir=None, errors=None):
             (errors if errors is not None else []).append(f"{src}: {e}")
             continue
         out += table_rows(src, text)
+    for src, url in RSS_LISTS:
+        try:
+            out += rss_rows(src, fetch(url, raw_dir))
+        except Exception as e:
+            (errors if errors is not None else []).append(f"{src}: {e}")
     try:
         data = json.loads(fetch(ENGINE[1], raw_dir))
         for x in data.get("jobs", []) if isinstance(data, dict) else []:
@@ -177,6 +188,29 @@ def more_listings(raw_dir=None, errors=None):
                             terms=[season] if season else [], sponsor=""))
     except Exception as e:
         (errors if errors is not None else []).append(f"{ENGINE[0]}: {e}")
+    return out
+
+
+def rss_rows(src, text):
+    """Items of an RSS feed whose title reads "Role at Company" (company also in <author>)."""
+    import email.utils
+    import html
+    import xml.etree.ElementTree as ET
+    out = []
+    for it in ET.fromstring(text).iter("item"):
+        t = html.unescape((it.findtext("title") or "").strip())
+        company = html.unescape((it.findtext("author") or "").strip())
+        title = t[: -len(" at " + company)] if company and t.endswith(" at " + company) else t.rsplit(" at ", 1)[0]
+        url = (it.findtext("link") or "").strip()
+        if not url or not RSS_KEEP.search(title):
+            continue
+        posted = ""
+        try:
+            posted = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "").date().isoformat()
+        except Exception:
+            pass
+        out.append(dict(key=f"{src}:{clean_url(url)}", src=src, company=company or t.rsplit(" at ", 1)[-1], title=title.strip(),
+                        locs=["Remote, United Kingdom"], url=clean_url(url), posted=posted, terms=[], sponsor=""))
     return out
 
 

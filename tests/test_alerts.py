@@ -98,7 +98,7 @@ try:
     for _src, _path in _lists.JSON_LISTS:
         with open(_os.path.join(_raw, _path.replace("/", "_")), "w") as _f:
             _json.dump(_rows if _src == "simplify" else [], _f)
-    for _src, _path in _lists.MD_LISTS + _lists.TABLE_LISTS + [_lists.ENGINE]:
+    for _src, _path in _lists.MD_LISTS + _lists.TABLE_LISTS + _lists.RSS_LISTS + [_lists.ENGINE]:
         open(_os.path.join(_raw, _path.replace("/", "_")), "w").close()
     _s1 = _lists.poll(_tmp, raw_dir=_raw, site=_tmp)
     check(_s1["first_run"] and len(_s1["queued"]) == 1 and _s1["queued"][0].startswith("Monzo\tSoftware Engineer Intern"),
@@ -128,6 +128,13 @@ try:
     _s3 = _lists.poll(_tmp, raw_dir=_raw, site=_tmp)
     check(sorted(q.split("\t")[0] for q in _s3["queued"]) == ["Cohere", "Shopify"],
           "lists: new sources add recent internships only (no backlog, new grad or other terms)", str(_s3))
+    _rss = ('<rss><channel><item><title>Software Engineering Intern at Acme</title><author>Acme</author>'
+            '<link>https://www.realworkfromanywhere.com/jobs/1</link><pubDate>Fri, 18 Dec 2026 10:00:00 GMT</pubDate></item>'
+            '<item><title>Senior Engineer at Acme</title><author>Acme</author><link>https://www.realworkfromanywhere.com/jobs/2</link>'
+            '</item></channel></rss>')
+    _r = _lists.rss_rows("rwfa", _rss)
+    check(len(_r) == 1 and _r[0]["company"] == "Acme" and _r[0]["title"] == "Software Engineering Intern" and _r[0]["posted"] == "2026-12-18",
+          "lists: RSS feed keeps intern titles, splits Role at Company", str(_r))
     check(_lists.md_date("12h") == _d.isoformat() and _lists.md_date("2026-01-02") == "2026-01-02" and _lists.md_date("n/a") == "",
           "lists: markdown dates")
 finally:
