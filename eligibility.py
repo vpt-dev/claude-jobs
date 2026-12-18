@@ -273,8 +273,23 @@ def _soft(s, m):
 _CLASS_YEARS = re.compile(r"juniors? (and|or) seniors?|junior or senior|(current )?(juniors?|seniors?) (standing|status|year|level)", re.I)
 
 
+_AWARD = re.compile(r"award|prize|winner|competition|hackathon|contest|shortlist|\bnamed\b|recogni[sz]ed|ranked|pitch", re.I)
+
+
+def _fin_match(s):
+    """Where a sentence names final-year students. "Finalist" alone only counts when the sentence is about students or
+    who may apply: "an Ad Tech Company of the Year finalist" is an award, not a year of study."""
+    for m in _FIN.finditer(s):
+        if re.fullmatch(r"finalists?", m.group(0), re.I):
+            student, rule = _STUDENT_CUE.search(s), re.search(r"\b(open to|eligible|apply|applicants?|welcome|penultimate|must|require)", s, re.I)
+            if (_AWARD.search(s) and not student) or not (student or rule):
+                continue
+        return m
+    return None
+
+
 def _year(s, final_started=None):
-    pen, fin = _PEN.search(s), _FIN.search(s)
+    pen, fin = _PEN.search(s), _fin_match(s)
     final_started = final_started or datetime.date.today().year
     if _NOT_FIN.search(s):
         return [F("year", "fail", "says final-year students cannot apply, and you are in your final year", s)]
@@ -593,11 +608,83 @@ def _language(s, prof):
 _FORM = re.compile(r"-- ?No answer ?--|\bSelect\.\.\.|\bSelect an option\b|\* ?\*|\?\s*\*|\(required\)\s*$|^\W*(are|do|did|have|will|would|can|is|what|when|which|where|how|please (select|indicate|confirm))\b[^.]{0,200}\?\s*$", re.I)
 
 
-def sentence_findings(s, prof, coop_role=True):
+# Conditions a posting can attach besides year of study. They never rule a role out or in by themselves (the profile
+# holds no grades or work history), but a role is not called a match while one is unchecked.
+_GRADE = re.compile(r"(minimum|min\.?|at least|of at least)\W{0,3}(an? |of )?(overall |cumulative |undergraduate )?(gpa|grade point average)|"
+                    r"\b(gpa|grade point average)\b[^.;]{0,25}\b[1-4]\.\d|\b[1-4]\.\d{1,2}\+?\s*(/\s*4(\.0+)?\s*)?(or (higher|above|better) )?(cumulative |overall |minimum |undergraduate )?gpa|"
+                    r"(minimum|at least|of at least)\W{0,3}(an? |of )?(overall )?\d{2}\s?%|\b\d{2}\s?%\s*(overall |cumulative )?(average|or (above|higher))|"
+                    r"\b2[:.][12]\b|first[- ]class (honours|degree)|upper second", re.I)
+_EXPERIENCE = re.compile(r"(at least|minimum of|min\.?)\s+(one|1|two|2)\s+(completed |previous |prior |relevant )?(internships?|co-?ops?|work terms?|placements?)|"
+                         r"(previous|prior|completed)\s+(internship|co-?op|work term)s?( experience)?( is| are)? (required|needed|a must|essential|mandatory)|"
+                         r"must have (completed|had|done) (an?|one|at least one) (previous |prior )?(internship|co-?op|work term)", re.I)
+# Work rights. Only judged for a role in the US alone, where the profile has no right to work.
+_NO_SPONSOR = re.compile(r"(\b(not|unable to|cannot|can't|won't|will not|does not|do not|doesn't|don't|no)\b\W+(\w+\W+){0,5}(visa |employment |work |immigration )?sponsor)|"
+                         r"without (the need for |requiring |needing )?(current or future |any |visa |employer |employment |work )*sponsorship|"
+                         r"sponsorship (is|will) not (be )?(available|offered|provided)|"
+                         r"(must|required to) (be|have)[^.;]{0,25}(legally )?(authori[sz]ed|eligible|permitted|right) to work in the (u\.?s\.?a?\b|united states)", re.I)
+_CITIZEN = re.compile(r"(u\.?s\.?|united states)\W{0,2}(citizen(ship)?|persons?\b|national)[^.;]{0,40}(required|only|must|is a requirement)|"
+                      r"(must|required to|need to|have to)\b[^.;]{0,35}(u\.?s\.?|united states)\W{0,2}(citizen|person\b)|"
+                      r"citizenship (is )?(required|a requirement)|(only|must be) (a )?(u\.?s\.?|united states) citizens?|"
+                      r"(obtain|hold|maintain|possess|eligible for|eligibility for|have|require[sd]?|active)\b[^.;]{0,25}(security|secret|dod|government) clearance|"
+                      r"\b(itar|ear)\b[^.;]{0,60}(u\.?s\.?|united states)\W{0,2}(citizen|person)", re.I)
+_RIGHTS_NEG = re.compile(r"(no|not|without|n't|regardless of)\W+(\w+\W+){0,3}(security clearance|clearance|citizenship)\W+(\w+\W+){0,2}(is |are )?(required|needed|necessary)?|"
+                         r"regardless of[^.;]{0,40}citizenship|citizenship[^.;]{0,20}(not|isn't) (required|needed)", re.I)
+
+
+_MAY_SPONSOR = re.compile(r"\bmay\b[^.;]{0,40}sponsor|not obligated to sponsor|case[- ]by[- ]case|sponsorship (is|may be) available", re.I)
+
+
+def _grade_met(s, m, prof):
+    """Whether the profile's own grades (optional: {"uk_class": "2:1", "gpa": 3.3}) meet the minimum a posting states."""
+    g, t = prof.get("grades") or {}, s[max(0, m.start() - 12):m.end() + 25].lower()
+    uk = {"first": 3, "2:1": 2, "2:2": 1}.get(str(g.get("uk_class", "")).lower(), 0)
+    if re.search(r"2[:.]1|upper second", t):
+        return uk >= 2
+    if re.search(r"2[:.]2", t):
+        return uk >= 1
+    if "first" in t:
+        return uk >= 3
+    n = re.search(r"\b([1-4]\.\d{1,2})\b", t)
+    if n and "gpa" in g and re.search(r"gpa|grade point", t):
+        return float(g["gpa"]) >= float(n.group(1))
+    return False
+
+
+def _caveats(s, prof):
+    out = []
+    m = _GRADE.search(s)
+    if m and not _soft(s, m) and not _grade_met(s, m, prof):
+        out.append(F("grade", "caveat", "asks for a minimum grade", s))
+    m = _EXPERIENCE.search(s)
+    if m and not _soft(s, m):
+        out.append(F("experience", "caveat", "asks for a completed internship", s))
+    return out
+
+
+def _rights(s, prof, countries):
+    """A US-only role that needs US citizenship or will not sponsor, for someone whose right to work is elsewhere."""
+    where, have = set(countries or ()) - {"??"}, set(prof.get("work_rights", []))
+    if where != {"US"} or "US" in have:
+        return []
+    mine = " and ".join({"UK": "the UK", "CA": "Canada"}.get(c, c) for c in prof.get("work_rights", [])) or "none"
+    m = _CITIZEN.search(s)
+    if m and not _RIGHTS_NEG.search(s):
+        # "US citizen, permanent resident or an MS student with work authorisation": another way in is named.
+        if re.search(r"\bor\b(?![^.;]{0,25}(permanent resident|green card|national\b|lawful))", re.sub(r"(permanent resident|green card holder)s?", "", s[m.end():m.end() + 110]), re.I):
+            return [F("rights", "cond", f"asks for US citizenship or another US work status, and your right to work is {mine}", s)]
+        return [F("rights", "fail", f"asks for US citizenship or a security clearance, and your right to work is {mine}", s)]
+    m = _NO_SPONSOR.search(s)
+    if m and not _soft(s, m) and not _MAY_SPONSOR.search(s):
+        return [F("rights", "cond", f"needs the right to work in the US without sponsorship, and yours is {mine}", s)]
+    return []
+
+
+def sentence_findings(s, prof, coop_role=True, countries=None):
     if _FORM.search(s):
         return []  # a question or drop-down from the application form, not a statement of who can apply
     final_started = int(prof["degree"]["study_ends"][:4]) - 1
     out = _year(s, final_started) + _grad(s, prof) + _enrol(s, prof) + _coop(s, prof, coop_role) + _degree(s) + _dates(s, prof) + _language(s, prof)
+    out += _caveats(s, prof) + _rights(s, prof, countries)
     oks = [f for f in out if f["verdict"] in ("ok", "route")]
     if any(f["verdict"] == "route" for f in out):
         # "If you intend to return to university for an MSc you are also eligible" is permission, not a hurdle.
@@ -692,16 +779,18 @@ def find_deadline(sentences, today=None):
 
 # ---------------------------------------------------------------- verdict
 
-_ORDER = ["year", "grad", "return", "enrol", "coop", "degree", "programme", "dates", "language"]
+_ORDER = ["rights", "year", "grad", "return", "enrol", "coop", "degree", "programme", "dates", "language"]
 
 
-def evaluate(title, terms, req, prof=None, quality="none", lang=""):
-    """Compare a posting with the profile. `quality` is 'full', 'partial' or 'none' (not read)."""
+def evaluate(title, terms, req, prof=None, quality="none", lang="", countries=None):
+    """Compare a posting with the profile. `quality` is 'full', 'partial' or 'none' (not read).
+
+    `countries` are the role's countries (dataset codes); work rights are only judged when they are given."""
     prof = prof or DEFAULT_PROFILE
     found = title_findings(title, terms, prof)
     coop_role = bool(re.search(r"co-?op", title or "", re.I))
     for s in req or ():
-        found += sentence_findings(html.unescape(s), prof, coop_role)
+        found += sentence_findings(html.unescape(s), prof, coop_role, countries)
     if lang == "fr" and "fr" not in prof.get("languages", []) and not any(f["kind"] == "language" for f in found):
         found.append(F("language", "cond", "the posting is written in French and may need French", ""))
 
@@ -746,6 +835,15 @@ def evaluate(title, terms, req, prof=None, quality="none", lang=""):
         return {"state": "C", "kind": conds[0]["kind"], "reason": why, "evidence": conds[0]["text"], "quality": quality, "notes": notes, "from": conds[0]["src"]}
     if oks:
         f = oks[0]
+        caveats, seen = [], set()
+        for c in found:
+            if c["verdict"] == "caveat" and c["kind"] not in seen:
+                seen.add(c["kind"])
+                caveats.append(c)
+        if caveats:
+            # The year or graduation rule fits, but the posting attaches a condition nothing here can check.
+            why = _cap(f["why"]) + " It also " + " and ".join(c["why"] for c in caveats) + ": check that before applying."
+            return {"state": "C", "kind": caveats[0]["kind"], "reason": why, "evidence": caveats[0]["text"], "quality": quality, "notes": notes, "from": caveats[0]["src"]}
         return {"state": "M", "kind": f["kind"], "reason": _cap(f["why"]), "evidence": f["text"], "quality": quality, "notes": notes, "from": f["src"]}
     if quality == "full":
         why = "Read in full: nothing about year of study, graduation date or enrolment."

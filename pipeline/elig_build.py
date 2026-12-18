@@ -122,7 +122,7 @@ def main():
         jid = r[18]
         ev = better(crawl.get(jid), store["read"].get(jid))
         quality = (ev or {}).get("quality", "none")
-        res = E.evaluate(r[1], r[17], sentences(ev), prof, quality=quality, lang=(ev or {}).get("lang", ""))
+        res = E.evaluate(r[1], r[17], sentences(ev), prof, quality=quality, lang=(ev or {}).get("lang", ""), countries=r[3])
         if res["state"] == "X" and res["from"] == "posting" and ev and "req" not in ev:
             # The older reader kept short excerpts, which can cut a sentence in half. A role is not ruled out on
             # half a sentence: it is held as conditional until the posting has been read again in full.

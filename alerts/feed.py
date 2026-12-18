@@ -47,7 +47,7 @@ BLOCK = [
     ("not summer 2027", re.compile(r"(winter|fall|autumn|spring) 20\d\d|summer 2026|\b2026\b(?!.*2027)", re.I)),
     ("non-tech", re.compile(r"marketing|sales|\bhr\b|human resources|recruit|finance intern|accounting|legal|"
                             r"mechanical|civil|chemical|electrical engineer|manufacturing|supply chain|procurement|"
-                            r"communications|design intern|graphic|\bux\b|ui designer|business development|audit(?!.*data)", re.I)),
+                            r"communications|design intern|graphic|\bux\b|ui designer|(business|corporate|sales) develop(ment|er)|\bmba\b|audit(?!.*data)", re.I)),
 ]
 # Recruiters, job boards and training firms that appear as the "company" on alerts.
 AGENCIES = re.compile(r"targetjobs|ededge|jobgether|hays\b|mthree|gradcracker|prospects|bright network|ratemyplacement|"

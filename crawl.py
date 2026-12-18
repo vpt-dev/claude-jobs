@@ -74,6 +74,8 @@ def wanted(title):
 def field(title):
     """The field of a role, as the site shows it: Quant, "Data, AI & Stats", Hardware, Product, Software or Other."""
     t = " " + title.lower() + " "
+    # "Business Developer" and "Corporate Development" are sales and strategy roles, not software development.
+    t = re.sub(r"(business|corporate|sales|market) develop(er|ment)\w*", " ", t)
     if re.search(r"quant(?!um)|trader|trading|algo(rithm)? dev|strats?\b|actuar", t):
         return "Quant"
     if re.search(r"machine learning|\bml\b|\bai\b|data scien|data analy|data engineer|analytics|statistic|research scientist|deep learning|\bnlp\b|computer vision|applied scien|\bllm|biostat|\bdata\b|genai|artificial intel", t):

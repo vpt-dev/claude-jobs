@@ -192,7 +192,9 @@ def picks(rows, elig, today, held=()):
         login = login_of(r[6])
         # Lower is better; among equals the soonest closing date, then the role first listed most recently.
         newest = tuple(-ord(ch) for ch in (r[19] or ""))
-        key = (fr, place_rank(r[3]), STATE_RANK[e[0]], LOGIN_RANK[login], due or "9999", newest, r[18])
+        # A role that asks for US work rights the profile lacks comes after the company's other roles, even unread ones.
+        state = 3 if len(e) > 5 and e[5] == "rights" else STATE_RANK[e[0]]
+        key = (fr, place_rank(r[3]), state, LOGIN_RANK[login], due or "9999", newest, r[18])
         ck = company_key(r[0])
         if ck and (ck not in best or key < best[ck][0]):
             best[ck] = (key, r[18])

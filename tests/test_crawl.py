@@ -56,3 +56,9 @@ cf = crawl.carry_forward(prev, {"lever:down": "HTTP 503", "lever:old": "HTTP 503
 check([r["url"] for r in cf] == ["u1"] and cf[0]["stale"] == "2026-11-10", "crawl: failed board keeps recent rows, drops long-stale ones", str(cf))
 crawl.FETCH.update(real_fetch)
 crawl.get, crawl.PAUSE = real_get, real_pause
+
+# Review, Dec 2026: "Business Developer" is not software development.
+import crawl as _crawl_f
+check(_crawl_f.field("2027 MBA Business Developer Summer Intern, Corporate Business Development (CorpBD)") == "Other", "crawl: business developer is not Software",
+      _crawl_f.field("2027 MBA Business Developer Summer Intern, Corporate Business Development (CorpBD)"))
+check(_crawl_f.field("Software Developer Intern") == "Software" and _crawl_f.field("Business Intelligence Developer Intern") == "Software", "crawl: real developer roles stay Software")

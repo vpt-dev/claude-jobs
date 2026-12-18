@@ -61,6 +61,10 @@ hel = {r[18]: E_("U") for r in hrows}
 hp = AP.picks(hrows, hel, "2026-12-16", held)
 check("id21" not in hp and "id31" in hp and "id20" in hp and "id25" not in hp, "apply: a held role is never the pick; the company's next role is", str(sorted(hp)))
 
+rrows = [row(40, "Rho", "Software Engineer Intern", "Software", ["US"]), row(41, "Rho", "Software Developer Intern", "Software", ["US"])]
+rel = {"id40": ["C", "full", "", "", "", "rights", "", 0, "", ""], "id41": E_("U")}
+check(AP.picks(rrows, rel, "2026-12-16") == {"id41"}, "apply: a role needing US work rights is not preferred over the company's other roles")
+
 us_data, us_sw = row(9, "Z", "Data Intern", "Data, AI & Stats", ["US"]), row(10, "Z", "SWE Intern", "Software", ["US"])
 check(TG.in_scope(us_sw) and not TG.in_scope(us_data) and TG.in_scope(row(11, "Z", "Data Intern", "Data, AI & Stats", ["UK"])), "targets: US software only")
 
