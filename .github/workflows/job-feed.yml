@@ -38,8 +38,16 @@ jobs:
           if git fetch -q --depth=1 origin startups-data 2>/dev/null; then
             git show FETCH_HEAD:yc.json > "$RUNNER_TEMP/yc.json" 2>/dev/null || rm -f "$RUNNER_TEMP/yc.json"
           fi
+          # Discord job posts read by Veer's bot (discord.yml) live on the discord-data branch.
+          if git fetch -q --depth=1 origin discord-data 2>/dev/null; then
+            git show FETCH_HEAD:discord.json > "$RUNNER_TEMP/discord.json" 2>/dev/null || rm -f "$RUNNER_TEMP/discord.json"
+          fi
+          # LinkedIn/Indeed/Glassdoor searches (jobspy.yml) live on the jobspy-data branch.
+          if git fetch -q --depth=1 origin jobspy-data 2>/dev/null; then
+            git show FETCH_HEAD:jobspy.json > "$RUNNER_TEMP/jobspy.json" 2>/dev/null || rm -f "$RUNNER_TEMP/jobspy.json"
+          fi
       - name: Build the feed
-        run: python3 -m fallback.feed --state "$RUNNER_TEMP/out" --out "$RUNNER_TEMP/out" --watch "$RUNNER_TEMP/watch_new.json" --yc "$RUNNER_TEMP/yc.json"
+        run: python3 -m fallback.feed --state "$RUNNER_TEMP/out" --out "$RUNNER_TEMP/out" --watch "$RUNNER_TEMP/watch_new.json" --yc "$RUNNER_TEMP/yc.json" --discord "$RUNNER_TEMP/discord.json" --jobspy "$RUNNER_TEMP/jobspy.json"
       - name: Publish on the job-feed branch
         run: |
           cd "$RUNNER_TEMP/out"

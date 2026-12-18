@@ -67,3 +67,53 @@ _out = _fb.build("unused", _show, {}, live=False)
 check({r["company"] for r in _out} == {"Qco", "Gco", "Sco"}, "fallback show: technical roles listed, non-tech not", [r["company"] for r in _out])
 check({r["company"] for r in _out if r["pick"]} == {"Sco"}, "fallback show: only apply-rule roles picked", [(r["company"], r["pick"]) for r in _out])
 check(all(r["fit_note"].startswith("Not an apply pick") for r in _out if r["company"] != "Sco"), "fallback show: note says why no pick")
+
+# Discord posts read by Veer's bot (discord_feed.py) -> listings the feed and the list poller read.
+import discord_feed as _dc  # noqa: E402
+import json  # noqa: E402
+import os  # noqa: E402
+
+_dm = json.load(open(os.path.join(ROOT, "tests", "fixtures", "discord_messages.json")))
+_dl = _dc.parse(_dm, "discord")
+check([(x["company_name"], x["title"]) for x in _dl] == [("CGI", "AI Software Developer"), ("Global Partners", "Data Engineer Intern"),
+      ("Casca", "Engineering Intern")], "discord: company and role from bot cards and a person's post", _dl)
+check(_dl[0]["locations"] == ["Edmonton, AB"] and _dl[0]["terms"] == ["Summer 2027"], "discord: location and term from card fields")
+check(_dl[1]["locations"] == ["Newton, MA"], "discord: location from card description")
+check(all("happenstance" not in x["url"] and "discord.com" not in x["url"] for x in _dl), "discord: no ad or Discord links")
+_dw = _fb.from_watch(os.path.join(ROOT, "tests", "fixtures", "discord_messages.json"))
+check(_dw == [], "discord: raw API messages are not mistaken for listings")
+
+# Frogg (Canadian internships JSON) and Hacker News "Who is hiring" intern posts (alerts/lists.py).
+from alerts import lists as _L  # noqa: E402
+
+_fr = _L.frogg_rows([{"company": "A Co", "role": "Software Developer Intern", "location": "Toronto, ON, Canada", "term": "Summer 2027",
+                      "link": "https://x.com/j/1?utm_source=frogg", "date_posted": "2026-12-17", "status": "open"},
+                     {"company": "B Co", "role": "Data Intern", "location": "Ottawa", "term": "-", "link": "https://y.com/2",
+                      "date_posted": "2026-12-01", "status": "closed"}])
+check(len(_fr) == 1 and _fr[0]["title"] == "Software Developer Intern" and _fr[0]["terms"] == ["Summer 2027"], "frogg: open rows only", _fr)
+check(_L.hn_post('Acme | Software Engineering Intern | Toronto, ON | ONSITE<p>Apply <a href="https://acme.com/jobs/1">here</a>')
+      == ("Acme", "Software Engineering Intern", "Toronto, ON", "https://acme.com/jobs/1"), "hn: intern post parsed")
+check(_L.hn_post("Big Co | Senior Engineer | Remote") is None, "hn: non-intern post skipped")
+
+# watch.py: wide boards (tools/wide_boards.py) are read WIDE_PER_PASS at a time, then not again for WIDE_EVERY minutes.
+import tempfile as _wt, json as _wj, os as _wo, io as _wio, contextlib as _wc
+import watch as _watch
+_wd = _wt.mkdtemp()
+with open(_wo.path.join(_wd, "boards.json"), "w") as _f:
+    _wj.dump([{"company": "A", "ats": "greenhouse", "board": "a"}], _f)
+with open(_wo.path.join(_wd, "wide_boards.json"), "w") as _f:
+    _wj.dump([{"company": f"W{i}", "ats": "lever", "board": f"w{i}"} for i in range(5)] + [{"company": "A", "ats": "greenhouse", "board": "A"}], _f)
+_read = []
+_orig = (_watch.DIR, _watch.read_board, _watch.WIDE_PER_PASS)
+_watch.DIR, _watch.WIDE_PER_PASS = _wd, 3
+_watch.read_board = lambda s, u: (_read.append(s["board"]) or (s, [], ""))
+try:
+    with _wc.redirect_stdout(_wio.StringIO()):
+        _watch.main(["--state", _wd])
+    check(sorted(_read) == ["a", "w0", "w1", "w2"], "watch: wide boards read 3 a pass, duplicates of boards.json skipped", str(_read))
+    _read.clear()
+    with _wc.redirect_stdout(_wio.StringIO()):
+        _watch.main(["--state", _wd])
+    check(sorted(_read) == ["a", "w3", "w4"], "watch: wide boards read recently wait their turn", str(_read))
+finally:
+    _watch.DIR, _watch.read_board, _watch.WIDE_PER_PASS = _orig

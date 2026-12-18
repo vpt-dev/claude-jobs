@@ -69,6 +69,11 @@ try:
     check(len(rows) == 1 and rows[0]["title"] == "Associate, Software Engineer" and rows[0]["posted"] == "2026-12-01"
           and rows[0]["url"] == "https://jobs.l3harris.com/job/Salt-Lake-City-Associate-Software-Engineer-UT-84116/1458805500/", "successfactors: rows", str(rows))
 
+    REPLIES = {"/search/?q=": '<tr class="data-row"><td><a class="jobTitle-link" href="/job/Toronto-Student-Intern-ON/1460691233/">Student Intern, Engineering</a>'
+                              '<span class="jobLocation">Toronto, ON, CA</span></td></tr></table>'}
+    rows = crawl.successfactors({"company": "Celestica", "ats": "successfactors", "board": "careers.celestica.com"})
+    check(len(rows) == 1 and rows[0]["title"] == "Student Intern, Engineering", "successfactors: class before href", str(rows))
+
     IC = ('<div class="row"><a href="https://careers-gdms.icims.com/jobs/90612/software-engineer-intern/job?in_iframe=1" class="iCIMS_Anchor" title="90612 - Software Engineer Intern">'
           '<h3>Software Engineer Intern</h3></a><div class="col-xs-6 header left"><span>US-AZ-Scottsdale</span></div></div>')
     REPLIES = {"/jobs/search": IC}

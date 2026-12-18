@@ -58,6 +58,10 @@ WD_MAX_BUSY = 8     # 429s in one pass, all told: never keep knocking on a conne
 # Hiring systems added Dec 2026 that are searched by keyword (crawl.SEARCH_TERMS): each board costs several requests.
 SEARCHED = {"oracle", "jibe", "eightfold", "ukg", "successfactors", "icims"}
 SEARCH_EVERY = 55  # minutes: about hourly, given the 15-minute passes
+# data/watch/wide_boards.json: ~11,000 smaller Greenhouse/Ashby/Lever/SmartRecruiters boards from open-jobs
+# (tools/wide_boards.py). Each is read about every WIDE_EVERY minutes, at most WIDE_PER_PASS per pass, longest-unread first.
+WIDE_EVERY = 180
+WIDE_PER_PASS = 1200
 
 
 class Busy(Exception):
@@ -72,8 +76,10 @@ def workday(seed, seen_urls=None):
     tenant = host.split(".")[0]
     base = f"https://{host}.myworkdayjobs.com"
     out, seen = [], set()
-    for term in WD_TERMS:
-        for page in range(WD_PAGES):
+    # A board may set "terms"/"pages": early-talent-only sites (RBC, CIBC campus) are read in full with [""],
+    # since their student titles ("Summer Data Analyst (4 months)") often carry none of WD_TERMS.
+    for term in seed.get("terms") or WD_TERMS:
+        for page in range(seed.get("pages") or WD_PAGES):
             time.sleep(WD_PAUSE)
             try:
                 d = crawl.get(f"{base}/wday/cxs/{tenant}/{site}/jobs",
@@ -210,10 +216,16 @@ def main(argv):
     last = seen.setdefault("last_read", {})
     due = (now - datetime.timedelta(minutes=SEARCH_EVERY)).isoformat().replace("+00:00", "")
     other = [b for b in other if b["ats"] not in SEARCHED or last.get(b["board"], "") <= due]
+    if "--only-workday" not in argv:
+        have = {(b["ats"], b["board"].lower()) for b in boards}
+        wide_due = (now - datetime.timedelta(minutes=WIDE_EVERY)).isoformat().replace("+00:00", "")
+        wide = [dict(b, wide=True) for b in load("wide_boards.json", []) if (b["ats"], b["board"].lower()) not in have
+                and last.get(b["board"], "") <= wide_due]
+        other += sorted(wide, key=lambda b: last.get(b["board"], ""))[:WIDE_PER_PASS]
     with cf.ThreadPoolExecutor(6) as pool:  # 6 at a time: ~1,300 boards over a few minutes, spread over 5 services
         for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), other):
             results.append((seed["board"], rows, err))
-            if seed["ats"] in SEARCHED and not err.startswith("busy"):
+            if (seed["ats"] in SEARCHED or seed.get("wide")) and not err.startswith("busy"):  # a site that errors also waits
                 last[seed["board"]] = stamp
     # Workday boards one at a time, the ones tried longest ago first, so a board that keeps answering 429 goes to the back
     # of the queue instead of blocking the rest (sorting by the last good read kept those few at the front of every run).
@@ -247,6 +259,7 @@ def main(argv):
     if wd_ok:
         seen["workday_pass"] = stamp  # a pass refused outright (429s) does not count, so another reader may try
     found = []
+    wide_names = {b["board"] for b in other if b.get("wide")}
     for board, rows, err in results:
         status[board] = f"error {err}" if err else f"ok {len(rows)}"
         if err:
@@ -261,7 +274,8 @@ def main(argv):
             seen_urls[r["url"]] = stamp[:10]
             if not baseline:
                 found.append(listing(r, stamp))
-        print(f"{board}\t{status[board]}{' (first read: recorded as seen)' if baseline else ''}")
+        if board not in wide_names or rows:  # ~1,200 wide boards a pass: only the ones with roles are printed
+            print(f"{board}\t{status[board]}{' (first read: recorded as seen)' if baseline else ''}")
     cutoff = (now - datetime.timedelta(days=KEEP_DAYS)).isoformat()
     new = sorted(found + [x for x in new if x.get("first_seen", "") >= cutoff[:19]], key=lambda x: x["first_seen"], reverse=True)
     for x in found:
