@@ -40,8 +40,10 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UA = "linux:claude-jobs-reader:v1.0 (personal job feed; github.com/vpt-dev/claude-jobs)"
-GROUP = 8              # subreddits per request (r/a+b+c/new)
-PAUSE = 7              # seconds between requests: unauthenticated Reddit allows about 10 a minute
+GROUP = 25             # subreddits per request (r/a+b+c/new): ~10 requests read all of them
+PAUSE = 10             # seconds between requests: unauthenticated Reddit allows about 10 a minute; this stays at 6
+SEARCH_EVERY = 3300    # Reddit-wide searches cover a week, so once an hour is enough
+BACKOFF = 3600         # after any 429, no request at all for an hour (Veer's home connection must never get blocked)
 KEEP_DAYS = 60
 THREAD_EVERY = 3600    # re-read a "who's hiring" thread's comments at most hourly
 
@@ -264,6 +266,10 @@ def listings_of(post, region=""):
 
 # ---------------- reading Reddit ----------------
 
+class TooMany(Exception):
+    """Reddit said slow down: stop this run at once."""
+
+
 class Reader:
     def __init__(self):
         self.token = None
@@ -324,7 +330,9 @@ class Reader:
                 if code == 403 or isinstance(e, ET.ParseError):  # blocked, or a "blocked" HTML page instead of a feed
                     self.dead.add(name)
                 if code == 429:
-                    time.sleep(min(60, float(e.headers.get("Retry-After") or 20)))
+                    raise TooMany(last)
+                if code == 404 and self.via:
+                    break  # the address is wrong for every way: a subreddit that doesn't exist
                 print("  refused", last[:200])
         errors.append(f"{path} {query.get('q', '')}: {last}")
         return []
@@ -385,6 +393,43 @@ def comment_post(c, thread):
                 created=datetime.datetime.fromtimestamp(c.get("created_utc", 0), datetime.timezone.utc).isoformat())
 
 
+def read_all(rd, cfg, errors, posts, missing, threads, now, last_search):
+    """Newest posts of every subreddit, the searches (hourly) and new comments in "who's hiring" threads."""
+    week_ago = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
+    # A subreddit Reddit says is gone (404), private or banned is skipped for a week, then tried again.
+    subs = [s["name"] for s in cfg["subs"] if missing.get(s["name"], "") < week_ago]
+    for i in range(0, len(subs), GROUP):
+        group, codes = subs[i:i + GROUP], []
+        got = rd.posts("/r/" + "+".join(group) + "/new", {}, errors, codes)
+        if not got and (404 in codes or (403 in codes and rd.via)):
+            errors.pop()  # one bad name spoils a combined feed: read the group one by one to find it
+            for name in group:
+                one = []
+                got_one = rd.posts(f"/r/{name}/new", {}, errors, one)
+                if not got_one and any(c in (403, 404) for c in one):
+                    errors.pop()
+                    missing[name] = datetime.date.today().isoformat()
+                got += got_one
+        for p in got:
+            posts[p["id"]] = p
+    for q in (cfg.get("searches", []) if now - last_search > SEARCH_EVERY else []):
+        for p in rd.posts("/search", {"q": q, "sort": "new", "t": "week", "type": "link"}, errors):
+            posts.setdefault(p["id"], p)
+    if rd.via and not rd.via.startswith("rss"):  # comments need JSON
+        for p in posts.values():
+            if HIRING_THREAD.search(p["title"]) and now - threads.get(p["id"], {}).get("read", 0) > THREAD_EVERY:
+                threads[p["id"]] = {"title": p["title"], "sub": p["sub"], "read": now}
+        for tid, t in threads.items():
+            if t.get("read", 0) != now and now - t.get("read", 0) <= THREAD_EVERY:
+                continue
+            if now - t.get("first", t.setdefault("first", now)) > 40 * 86400:
+                continue  # a month-old thread stops getting new posts
+            t["read"] = now
+            for c in rd.comments(tid, errors):
+                cp = comment_post(c, t)
+                posts[cp["id"]] = cp
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--sources", default=os.path.join(ROOT, "reddit_sources.json"))
@@ -402,42 +447,18 @@ def main(argv=None):
         prev = json.load(open(a.out))
         old = {x["url"]: x for x in prev.get("listings", [])}
         threads = prev.get("threads", {})
+    missing, now, last_search, backoff_until = prev.get("missing", {}), time.time(), prev.get("last_search", 0), 0
+    if prev.get("backoff_until", 0) > now:
+        print("Backing off after a 429 until", time.strftime("%H:%MZ", time.gmtime(prev["backoff_until"])))
+        return 0
     rd, errors, posts = Reader(), [], {}
-    missing = prev.get("missing", {})
-    week_ago = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
-    # A subreddit Reddit says is gone (404), private or banned is skipped for a week, then tried again.
-    subs = [s["name"] for s in cfg["subs"] if missing.get(s["name"], "") < week_ago]
-    for i in range(0, len(subs), GROUP):
-        group, codes = subs[i:i + GROUP], []
-        got = rd.posts("/r/" + "+".join(group) + "/new", {}, errors, codes)
-        if not got and any(c in (403, 404) for c in codes) and rd.via:
-            errors.pop()  # one bad name spoils a combined feed: read the group one by one to find it
-            for name in group:
-                one = []
-                got_one = rd.posts(f"/r/{name}/new", {}, errors, one)
-                if not got_one and any(c in (403, 404) for c in one):
-                    errors.pop()
-                    missing[name] = datetime.date.today().isoformat()
-                got += got_one
-        for p in got:
-            posts[p["id"]] = p
-    for q in cfg.get("searches", []):
-        for p in rd.posts("/search", {"q": q, "sort": "new", "t": "week", "type": "link"}, errors):
-            posts.setdefault(p["id"], p)
-    now = time.time()
-    if rd.via and not rd.via.startswith("rss"):  # comments need JSON
-        for p in posts.values():
-            if HIRING_THREAD.search(p["title"]) and now - threads.get(p["id"], {}).get("read", 0) > THREAD_EVERY:
-                threads[p["id"]] = {"title": p["title"], "sub": p["sub"], "read": now}
-        for tid, t in threads.items():
-            if t.get("read", 0) != now and now - t.get("read", 0) <= THREAD_EVERY:
-                continue
-            if now - t.get("first", t.setdefault("first", now)) > 40 * 86400:
-                continue  # a month-old thread stops getting new posts
-            t["read"] = now
-            for c in rd.comments(tid, errors):
-                cp = comment_post(c, t)
-                posts[cp["id"]] = cp
+    try:
+        read_all(rd, cfg, errors, posts, missing, threads, now, last_search)
+        if now - last_search > SEARCH_EVERY:
+            last_search = now
+    except TooMany as e:
+        errors.append(f"429, stopped and backing off an hour: {e}")
+        backoff_until = now + BACKOFF
     kept, dropped = 0, {}
     for p in posts.values():
         why = judge(p)
@@ -450,12 +471,12 @@ def main(argv=None):
     cut = (datetime.date.today() - datetime.timedelta(days=KEEP_DAYS)).isoformat()
     keep = sorted((x for x in old.values() if x.get("posted", "") >= cut), key=lambda x: x.get("posted", ""), reverse=True)[:3000]
     status = {"generated": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "via": rd.via, "posts_read": len(posts),
-              "job_posts": kept, "dropped": dropped, "errors": errors, "missing": missing}
+              "job_posts": kept, "dropped": dropped, "errors": errors, "missing": missing,
+              "backoff_until": backoff_until, "last_search": last_search}
     json.dump(dict(status, threads={k: v for k, v in threads.items() if now - v.get("first", now) < 45 * 86400},
                    listings=keep), open(a.out, "w"), ensure_ascii=False, indent=0)
     print(json.dumps(status))
-    requests = (len(subs) + GROUP - 1) // GROUP + len(cfg.get("searches", []))
-    return 1 if len(errors) >= requests else 0  # every request failed: Reddit refused this runner
+    return 1 if not rd.via else 0  # nothing answered: Reddit refused this connection
 
 
 if __name__ == "__main__":
