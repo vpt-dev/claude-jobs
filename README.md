@@ -70,8 +70,8 @@ next to `Code.gs` and the web app redeployed as a new version (Deploy > Manage d
   A posting that was not read is "unknown", never a match and never a mismatch.
 - **Four states, with evidence.** `eligibility.py` extracts whole requirement sentences and returns match, conditional,
   unknown or mismatch, with the sentence it rests on. How well the posting was read (full, partial, none) is separate.
-- **Nothing hidden silently.** The For you tab's place and field chips only choose what to show; everything left out is
-  counted with its reason.
+- **The page shows listings only.** The site has two tabs, Board and Tracker. The For you, OA and Insights tabs were
+  removed on 18 Dec 2026; `site/elig.js` is still built and checked on every refresh because the apply runs read it.
 
 ## Files
 
