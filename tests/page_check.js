@@ -43,9 +43,10 @@ if (!process.env.TRACKED && !process.env.NO_APPS && rId && rCo && rLink) {
   store['ecj-tracker-v1'] = JSON.stringify({apps: {
     [rId[18]]: {s: 'Online test', c: rId[0], t: rId[1], ty: rId[4], l: '', u: rId[6], up: '2026-12-10'},
     'gone00000001': {s: 'Applied', c: rCo[0], t: 'A role that has since closed', ty: 'Internship', l: '', u: 'https://example.invalid/closed-role', up: '2026-12-01'}}});
-  store['ecj-extra-v1'] = JSON.stringify([{c: rLink[0], t: rLink[1], ty: rLink[4], l: '', s: 'Rejected', ad: '', up: '1 Dec 2026', n: '', u: rLink[6] + '/apply'}]);
+  store['ecj-extra-v1'] = JSON.stringify([{c: rLink[0], t: rLink[1], ty: rLink[4], l: '', s: 'Rejected', ad: '', up: '1 Dec 2026', u: rLink[6] + '/apply',
+    n: '2026-12-01 Gmail: 2026-11-30 rejection email\n\n[Rejection email] 2026-11-29 | From: Careers Team <jobs@example.invalid> | Subject: Your application | an update\nThank you <b>for</b> applying.\n\nUnfortunately we will not move forward.'}]);
 }
-vm.runInContext(inline + '\n;globalThis.__t = {D, ALL, stampOf, ageLabel, asDay, statusDay, CITY, cityParts, cityLabel, N_REMOTE, calDays, paintCal, calTip, BUILT, C, EL, store, filtered, st, render, paintTracker, rehome, BYID, up, paintUpdates, route, myStatus, mineIndex, AGES, HAS_HOUR, FX, sankey, bucketOf};', ctx, {filename: 'index.html'});
+vm.runInContext(inline + '\n;globalThis.__t = {D, ALL, stampOf, ageLabel, asDay, statusDay, CITY, cityParts, cityLabel, N_REMOTE, calDays, paintCal, calTip, splitNote, rejDay, paintRole, linkKey, BUILT, C, EL, store, filtered, st, render, paintTracker, rehome, BYID, up, paintUpdates, route, myStatus, mineIndex, AGES, HAS_HOUR, FX, sankey, bucketOf};', ctx, {filename: 'index.html'});
 const t = ctx.__t, fails = [];
 const check = (ok, label, detail) => { if (!ok) fails.push(label + (detail ? ' -> ' + detail : '')); };
 const broken = h => (h.match(/[\s\S]{0,120}(undefined|NaN|\[object)[\s\S]{0,60}/) || [''])[0];
@@ -94,6 +95,10 @@ check(hr.every(r => t.stampOf(r) && Date.now() - t.stampOf(r) <= 36e5) && (!t.D.
 const dayOnly = Object.assign(t.ALL[60].slice(), {25: '', 19: '2026-11-05'});
 check(/added \d{1,2} \w{3}( \d{4})?,? \d\d:\d\d$/.test(t.ageLabel(rNew)) && /added 5 Nov( 2026)?$/.test(t.ageLabel(dayOnly)) && !/\d\d:\d\d/.test(t.ageLabel(dayOnly)), 'a listing says the date and time it was added', t.ageLabel(rNew) + ' | ' + t.ageLabel(dayOnly));
 check(!/class="tag new"/.test(els['list'].innerHTML) && !/undefined|Invalid/.test(t.ageLabel(Object.assign(t.ALL[60].slice(), {25: '', 19: '', 7: ''}))), 'the "New" tag is gone and a role with no dates still reads cleanly');
+// links are compared without regard to capitals, except a short link's code, where /1kk and /1KK are different roles
+check(t.linkKey('https://go.vansh.nyc/1KK') !== t.linkKey('https://go.vansh.nyc/1kk') && t.linkKey('HTTPS://Go.Vansh.NYC/1KK/') === t.linkKey('https://go.vansh.nyc/1KK')
+  && t.linkKey('https://kla.wd1.myworkdayjobs.com/Search/job/Milpitas-CA/Intern_2641572-1?utm_source=x') === t.linkKey('https://kla.wd1.myworkdayjobs.com/search/job/Milpitas-CA/Intern_2641572-1/'),
+  'a short link keeps the capitals of its code; any other link is compared in lower case', t.linkKey('HTTPS://Go.Vansh.NYC/1KK/'));
 // the city filter: each location boils down to a town, filed under its country; Remote is one more choice beside the towns
 const town = l => t.cityParts(l).find(Boolean) || '';
 check(town('Hybrid - New York, NY') === 'new york' && town('US, CA, Santa Clara') === 'santa clara' && town('United States, Washington, Redmond') === 'redmond' && town('Greater London, United Kingdom') === 'london'
@@ -123,19 +128,21 @@ check(town('Hybrid - New York, NY') === 'new york' && town('US, CA, Santa Clara'
 if (process.env.NO_APPS) check(els['cal'].hidden === true, 'no calendar without applications');
 else if (!process.env.TRACKED) {
   const cd = t.calDays();
-  check(cd.n === 3 && cd.undated === 2 && JSON.stringify(cd.d) === '{"2026-12-01":{"wait":1,"no":1,"yes":0}}', 'the calendar counts each application on its day', JSON.stringify(cd));
+  check(cd.n === 3 && cd.undated === 2 && JSON.stringify(cd.d) === '{"2026-12-01":{"wait":1,"no":0,"yes":0},"2026-11-29":{"wait":0,"no":1,"yes":0}}', 'the calendar counts each application on its day', JSON.stringify(cd));
   t.paintCal();
   for (let i = 0; i < 60 && !/December 2026/.test(els['cal-m'].textContent); i++) (handlers['cal-prev:click'] || []).forEach(fn => fn({}));
   const g = els['cal-grid'].innerHTML;
   check(els['cal'].hidden === false && /December 2026/.test(els['cal-m'].textContent) && (g.match(/class="wd"/g) || []).length === 7 && (g.match(/class="cd[ "]/g) || []).length === 31 && (g.match(/<span><\/span>/g) || []).length === 1,
     'the calendar draws December 2026 from a Tuesday', els['cal-m'].textContent);
-  check(/data-d="2026-12-01" aria-label="1 Dec: 1 applied, 1 rejected, 0 accepted"><span>1<\/span><span class="dots"><i class="b-wait"><\/i><i class="b-no"><\/i><\/span>/.test(g) && /data-d="2026-12-02" aria-label="2 Dec: nothing"/.test(g) && !broken(g),
+  check(/data-d="2026-12-01" aria-label="1 Dec: 1 applied, 0 rejected, 0 accepted"><span>1<\/span><span class="dots"><i class="b-wait"><\/i><\/span>/.test(g) && /data-d="2026-12-02" aria-label="2 Dec: nothing"/.test(g) && !broken(g),
     'a day with activity is marked and named', (g.match(/.{0,40}2026-12-01.{0,160}/) || [''])[0] + broken(g));
-  check(els['cal-sum'].textContent === 'This month: 1 applied, 1 rejected, 0 accepted.' && /^2 applications have no applied date/.test(els['cal-note'].textContent) && els['cal-note'].hidden === false, 'the month is summed and applications with no applied date are owned up to', els['cal-sum'].textContent + ' ' + els['cal-note'].textContent);
+  check(els['cal-sum'].textContent === 'This month: 1 applied, 0 rejected, 0 accepted.' && /^2 applications have no applied date/.test(els['cal-note'].textContent) && els['cal-note'].hidden === false, 'the month is summed and applications with no applied date are owned up to', els['cal-sum'].textContent + ' ' + els['cal-note'].textContent);
   t.calTip({dataset: {d: '2026-12-01'}, offsetLeft: 0, offsetTop: 0, offsetWidth: 30, offsetHeight: 30});
   const tip = els['cal-tip'].innerHTML;
-  check(els['cal-tip'].hidden === false && /Tue,? 1 Dec/.test(tip) && /Applied<span>1<\/span>/.test(tip) && /Rejected<span>1<\/span>/.test(tip) && /Accepted<span>0<\/span>/.test(tip), 'the popup for a day gives the three counts', tip);
+  check(els['cal-tip'].hidden === false && /Tue,? 1 Dec/.test(tip) && /Applied<span>1<\/span>/.test(tip) && /Rejected<span>0<\/span>/.test(tip) && /Accepted<span>0<\/span>/.test(tip), 'the popup for a day gives the three counts', tip);
   t.calTip(null); check(els['cal-tip'].hidden === true, 'the popup goes away');
+  (handlers['cal-prev:click'] || []).forEach(fn => fn({}));
+  check(/November 2026/.test(els['cal-m'].textContent) && /data-d="2026-11-29" aria-label="29 Nov: 0 applied, 1 rejected, 0 accepted"><span>29<\/span><span class="dots"><i class="b-no"><\/i>/.test(els['cal-grid'].innerHTML), 'a rejection is counted on the day of its email', els['cal-m'].textContent);
 }
 check(t.asDay('2026-12-16') === '2026-12-16' && t.asDay('2026-12-16T09:00:00.000Z') === '2026-12-16' && t.asDay('1 Dec 2026') === '2026-12-01' && t.asDay('30 Nov 2026') === '2026-11-30' && t.asDay('46357') === '2026-12-01' && t.asDay('') === '' && t.asDay('soon') === '' && t.asDay('2026-13-40') === '', 'sheet dates in every form the sheet holds are read', [t.asDay('46357'), t.asDay('1 Dec 2026')].join(' '));
 check(/^30 Nov/.test(t.statusDay({s: 'Applied', ad: '', up: '30 Nov 2026'})) && /^2 Dec/.test(t.statusDay({s: 'Applied', ad: '2026-12-02', up: '2026-12-16'})) && /^16 Dec/.test(t.statusDay({s: 'Rejected', ad: '2026-12-02', up: '2026-12-16'})) && t.statusDay({s: 'Applied'}) === '', 'an application waiting shows the day applied, any other status the day it changed');
@@ -174,7 +181,28 @@ if (process.env.NO_APPS) {
   check(t.bucketOf('Offer') === 'yes' && t.bucketOf('Interview') === 'wait' && t.bucketOf('Saved') === 'none' && t.bucketOf('') === 'none', 'sheet stages fold into the four statuses');
   const blocks = q => { t.st.q = q.toLowerCase(); t.render(); t.st.q = ''; return els['list'].innerHTML; };
   check(/class="job st-wait"[\s\S]{0,200}Applied · online test 10 Dec/.test(blocks(rId[0] + ' ' + rId[1])), 'a role applied to is an orange block with its date');
-  check(/class="job st-no"[\s\S]{0,200}Rejected 1 Dec/.test(blocks(rLink[0] + ' ' + rLink[1])), 'a rejected role is a red block with its date');
+  const rejBlock = blocks(rLink[0] + ' ' + rLink[1]);
+  check(/class="job st-no"[\s\S]{0,200}Rejected 29 Nov/.test(rejBlock), 'a rejected role is a red block with the date of its rejection email', (rejBlock.match(/Rejected[^<]*/) || [''])[0]);
+  // a rejected role has a "More info" button that opens the role on a page of its own, in a new tab
+  check(rejBlock.includes(`<div class="foot"><a class="more-i" href="#role/${rLink[18]}" target="_blank" rel="noopener">More info</a></div>`) && !/more-i/.test(blocks(rId[0] + ' ' + rId[1])) && !/more-i/.test(blocks(free[0])),
+    'only a rejected role has the More info button');
+  const sn = t.splitNote(t.myStatus(rLink).a.n);
+  check(sn.note === '2026-12-01 Gmail: 2026-11-30 rejection email' && sn.mails.length === 1 && sn.mails[0].day === '2026-11-29' && sn.mails[0].from === 'Careers Team <jobs@example.invalid>' && sn.mails[0].sub === 'Your application | an update'
+    && sn.mails[0].body === 'Thank you <b>for</b> applying.\n\nUnfortunately we will not move forward.', 'the saved email is read out of the note, word for word', JSON.stringify(sn));
+  check(t.rejDay({s: 'Rejected', up: '2026-12-16', n: '2026-12-16 Gmail: 2026-12-07 rejection email, no interview'}) === '2026-12-07' && t.rejDay({s: 'Rejected', up: '16 Dec 2026', n: 'by phone'}) === '2026-12-16' && t.splitNote('').mails.length === 0 && t.splitNote(undefined).note === '',
+    'the rejection day comes from the email, then the note, then the sheet');
+  ctx.location.hash = '#role/' + rLink[18]; t.route(); const page = els['role'].innerHTML;
+  check(!els['v-role'].hidden && els['v-board'].hidden && els['v-tracker'].hidden, 'a role link opens the role on its own');
+  check(page.includes('<h2>' + rLink[1].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')) && /<h3>The listing<\/h3>/.test(page) && /<h3>Your application<\/h3>/.test(page) && /<dt>Rejected<\/dt><dd>29 Nov 2026<\/dd>/.test(page) && /Open the posting/.test(page) && !broken(page),
+    'the role page gives the listing and the application', broken(page) || page.slice(0, 300));
+  check(/<h3>Why it was rejected<\/h3><div class="mail"><div class="mh">Rejection email · 29 Nov 2026 · from Careers Team &lt;jobs@example.invalid&gt;<\/div><div class="ms">Your application \| an update<\/div><p class="mb">Thank you &lt;b&gt;for&lt;\/b&gt; applying.\n\nUnfortunately we will not move forward.<\/p>/.test(page) && !page.includes('<b>for</b>'),
+    'the role page shows the rejection email word for word, as plain text', (page.match(/Why it was rejected[\s\S]{0,400}/) || [''])[0]);
+  check(/<dt>Notes<\/dt><dd><p class="pre">2026-12-01 Gmail: 2026-11-30 rejection email<\/p>/.test(page), 'the note is shown without the email');
+  t.paintRole('~0'); check(els['role'].innerHTML === page, 'an application without a board id opens the same page by its own key');
+  t.paintRole('gone00000001'); check(/no longer in the listings/.test(els['role'].innerHTML) && /<h3>Your application<\/h3>/.test(els['role'].innerHTML) && els['role'].innerHTML.includes('A role that has since closed') && !/Why it was rejected/.test(els['role'].innerHTML) && !broken(els['role'].innerHTML), 'an application whose listing has gone still has a page');
+  t.paintRole(rId[18]); check(/<h3>The listing<\/h3>/.test(els['role'].innerHTML) && /<dt>Status<\/dt><dd>Online test<\/dd>/.test(els['role'].innerHTML) && !/Why it was rejected/.test(els['role'].innerHTML), 'a role that was not rejected has no rejection section');
+  t.paintRole('nope1234'); check(/class="empty">This role is no longer in the listings/.test(els['role'].innerHTML), 'an unknown role says so');
+  ctx.location.hash = '#board'; t.route();
   check(/class="job st-none co-wait"[\s\S]{0,200}Other role: Applied/.test(blocks(rCo[0])), 'the company-level status is drawn on a grey block');
   check(/class="job st-none"[\s\S]{0,200}Not applied/.test(blocks(free[0])), 'a role not applied to is a grey block');
   t.render();
@@ -188,7 +216,10 @@ if (process.env.NO_APPS) {
   t.st.country = []; t.render();
   t.paintTracker();
   check(els['apps'].innerHTML.includes('A role that has since closed') && /Rejected \(1\)/.test(els['apps'].innerHTML) && els['ntrack'].textContent == 3, 'the Tracker lists every application, with or without a board id', String(els['ntrack'].textContent));
+  check(els['apps'].innerHTML.includes('href="#role/~0"') && els['apps'].innerHTML.includes('2026-11-30 rejection email') && !els['apps'].innerHTML.includes('Unfortunately we will not move forward'), 'the Tracker links a rejected application to its page and keeps the email text out of the list');
 }
+if (process.env.NO_APPS) { t.paintRole(t.D[5][18]); check(/<h3>The listing<\/h3>/.test(els['role'].innerHTML) && /Sign in on the Tracker tab/.test(els['role'].innerHTML) && !/Your application<\/h3>/.test(els['role'].innerHTML) && !broken(els['role'].innerHTML), 'without applications a role page shows the listing and asks for sign-in', broken(els['role'].innerHTML));
+  t.render(); check(!/more-i/.test(els['list'].innerHTML), 'no More info button without applications'); }
 console.log(`my status: ${process.env.NO_APPS ? 'no applications loaded' : 'checked with three test applications'}`);
 t.st.country = ['??']; const unk = t.filtered().length; t.st.country = [];
 console.log(`roles ${t.D.length} | board rows with country not stated: ${unk}`);
