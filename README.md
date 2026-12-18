@@ -22,6 +22,10 @@ https://claude-jobs.pages.dev (Cloudflare Pages serves the `site/` folder on eve
    (see below).
 8. `pipeline/assemble.py` and `tests/page_check.js` — write `site/` and run the page's own script against it. A dataset
    that shrank sharply, or a page that fails its checks, is not published.
+9. `tests/release_check.py` — before publishing, `data.js`, `elig.js` and `apply_feed.json` must agree role by role
+   (every role in scope judged and nothing else, twelve fields each, one build date, the same picks, no held link
+   picked). After publishing, the deployed files must be this build's files and the feed must be JSON; if not, the
+   refresh ends with an error so the scheduled run on GitHub reports it.
 
 ## Apply feed
 
