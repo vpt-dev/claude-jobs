@@ -1,6 +1,11 @@
 {
  "runs": [
   {
+   "date": "2026-12-19",
+   "addresses_tried": 83,
+   "boards_found": []
+  },
+  {
    "date": "2026-12-18",
    "addresses_tried": 70,
    "boards_found": []
@@ -158,18 +163,6 @@
     {
      "company": "Esri",
      "board": "greenhouse:esri",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    }
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "addresses_tried": 7,
-   "boards_found": [
-    {
-     "company": "Leadershipconnect",
-     "board": "lever:leadershipconnect",
      "early_career_roles": 0,
      "uk_or_canada": 0
     }
