@@ -1,7 +1,7 @@
 {
- "built": "2026-12-19T06:53Z",
+ "built": "2026-12-19T12:33Z",
  "companies": 13508,
- "companies_hiring_last_30_days": 3047,
+ "companies_hiring_last_30_days": 3048,
  "of_those_watched_directly": 2118,
  "not_watched": [
   {
@@ -17,15 +17,15 @@
    "why": "system not readable yet (meta)"
   },
   {
-   "company": "Zipline",
-   "roles_seen": 54,
-   "careers_site": "https://www.zipline.com",
+   "company": "IBM",
+   "roles_seen": 55,
+   "careers_site": "https://careers.ibm.com",
    "why": "no board found"
   },
   {
-   "company": "IBM",
-   "roles_seen": 53,
-   "careers_site": "https://careers.ibm.com",
+   "company": "Zipline",
+   "roles_seen": 54,
+   "careers_site": "https://www.zipline.com",
    "why": "no board found"
   },
   {
@@ -1025,12 +1025,6 @@
    "why": "no board found"
   },
   {
-   "company": "Samsung Research America Internship",
-   "roles_seen": 3,
-   "careers_site": "https://jobseveryhour.com",
-   "why": "no board found"
-  },
-  {
    "company": "Activision",
    "roles_seen": 3,
    "careers_site": "https://careers.activision.com",
@@ -1202,6 +1196,12 @@
    "company": "Intact Insurance Specialty Solutions",
    "roles_seen": 3,
    "careers_site": "https://recruiting.ultipro.com",
+   "why": "no board found"
+  },
+  {
+   "company": "iTradeNetwork",
+   "roles_seen": 3,
+   "careers_site": "https://www.itradenetwork.com",
    "why": "no board found"
   }
  ]
