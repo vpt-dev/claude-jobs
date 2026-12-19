@@ -83,6 +83,20 @@ check(all("happenstance" not in x["url"] and "discord.com" not in x["url"] for x
 _dw = _fb.from_watch(os.path.join(ROOT, "tests", "fixtures", "discord_messages.json"))
 check(_dw == [], "discord: raw API messages are not mistaken for listings")
 
+# Reddit posts (reddit_feed.py): only posts that offer an early-career technical role, one listing per employer link.
+import reddit_feed as _rf  # noqa: E402
+_rp = json.load(open(os.path.join(ROOT, "tests", "fixtures", "reddit_posts.json")))
+_rl = [x for p in _rp for x in _rf.listings_of(p, p.get("region", ""))]
+_rt = {(x["company_name"], x["title"]) for x in _rl}
+check(("Swish Analytics", "Data Science Intern") in _rt and ("Ramp", "Software Engineer Intern") in _rt and
+      ("Wealthsimple", "Data Engineering Intern") in _rt and ("Acme Robotics", "Graduate Software Engineer") in _rt,
+      "reddit: company and role from [Hiring] posts and link lists", _rt)
+check(not any(x["reddit"]["id"] in ("a4", "a5", "a7", "a8") for x in _rl), "reddit: offers asked about, [For Hire], projects and senior non-tech dropped", _rl)
+check(not any("medium.com" in x["url"] for x in _rl), "reddit: non-job links in a list skipped")
+check([x["locations"] for x in _rl if x["company_name"] == "Shopify"] == [["Canada"]], "reddit: subreddit region when the post names no place")
+check([x["locations"] for x in _rl if x["company_name"] == "Ramp"] == [["New York, NY"]], "reddit: place from the role's own line")
+check(_rf.find_places("tell us about it") == [], "reddit: the word 'us' is not the US")
+
 # Frogg (Canadian internships JSON) and Hacker News "Who is hiring" intern posts (alerts/lists.py).
 from alerts import lists as _L  # noqa: E402
 

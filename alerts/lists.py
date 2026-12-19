@@ -50,6 +50,8 @@ JSON_LISTS = [
     ("ats-watch", "vpt-dev/claude-jobs/watch-data/new.json"),
     # Job posts in Veer's Discord server, read by his own bot every 15 minutes (discord_feed.py).
     ("discord", "vpt-dev/claude-jobs/discord-data/discord.json"),
+    # Job posts in job/career subreddits and Reddit searches, every 15 minutes (reddit_feed.py).
+    ("reddit", "vpt-dev/claude-jobs/reddit-data/reddit.json"),
     # New internships on InternDock (interndock.com), read hourly by interndock.py in GitHub Actions.
     ("interndock", "vpt-dev/claude-jobs/interndock-data/interndock.json"),
     # Internship searches on Indeed and LinkedIn (read-only), hourly by jobspy_feed.py in GitHub Actions.
@@ -181,7 +183,7 @@ def listings(raw_dir=None, errors=None):
             try:
                 posted = datetime.datetime.fromtimestamp(int(x.get("date_posted")), datetime.timezone.utc).date().isoformat()
             except Exception:
-                posted = str(x.get("posted") or "")[:10]  # discord.json and yc.json carry an ISO date instead
+                posted = str(x.get("posted") or "")[:10]  # discord.json, reddit.json and yc.json carry an ISO date instead
             out.append(dict(key=f"{src}:{x.get('id') or x.get('url')}", src=src, company=x.get("company_name", "").strip(),
                             title=x.get("title", "").strip(), locs=x.get("locations") or [], url=clean_url(x.get("url", "")),
                             posted=posted, terms=[t for t in (x.get("terms") or []) if t and t != "N/A"],
