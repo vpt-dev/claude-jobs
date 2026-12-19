@@ -11490,6 +11490,21 @@
 "sources": "census, crawler, feed:SimplifyJobs, simplify-intern, watch"
 },
 {
+"company": "Internships",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 1,
+"roles_2027_28": 1,
+"last_seen": "2026-12-18",
+"careers_site": "https://job-boards.greenhouse.io",
+"ats": "greenhouse",
+"boards": "greenhouse:eginterns",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, feed:dreamwork, feed:vanshb03"
+},
+{
 "company": "SAGE",
 "countries": "US",
 "roles_seen": 2,
@@ -11863,21 +11878,6 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:workopia-uk"
-},
-{
-"company": "Internships",
-"countries": "US",
-"roles_seen": 2,
-"tech_roles_now": 0,
-"roles_2027_28": 1,
-"last_seen": "2026-12-18",
-"careers_site": "https://job-boards.greenhouse.io",
-"ats": "greenhouse",
-"boards": "greenhouse:eginterns",
-"watch": "watched (added)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "feed:dreamwork, feed:vanshb03"
 },
 {
 "company": "Iridium",
@@ -19230,6 +19230,21 @@
 "sources": "census, crawler, simplify-intern, simplify-newgrad, watch"
 },
 {
+"company": "Veolia",
+"countries": "UK/US/CA",
+"roles_seen": 13,
+"tech_roles_now": 59,
+"roles_2027_28": 0,
+"last_seen": "2026-12-17",
+"careers_site": "https://jobs.smartrecruiters.com",
+"ats": "smartrecruiters",
+"boards": "smartrecruiters:VeoliaEnvironnementSA; smartrecruiters:Veolia",
+"watch": "watched (15-30 min)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census, crawler, feed:SimplifyJobs, feed:csjobs, feed:intern-engine, simplify-intern, simplify-newgrad, watch"
+},
+{
 "company": "Artefact",
 "countries": "UK/US/CA",
 "roles_seen": 13,
@@ -19903,21 +19918,6 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:SimplifyJobs, simplify-newgrad"
-},
-{
-"company": "Veolia",
-"countries": "UK/US/CA",
-"roles_seen": 13,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-17",
-"careers_site": "https://jobs.smartrecruiters.com",
-"ats": "smartrecruiters",
-"boards": "smartrecruiters:VeoliaEnvironnementSA; smartrecruiters:Veolia",
-"watch": "watched (15-30 min)",
-"site_alerts": "email",
-"veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:csjobs, feed:intern-engine, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "ZS",
@@ -66795,6 +66795,21 @@
 "sources": "census, crawler, simplify-newgrad, watch"
 },
 {
+"company": "German American Bank",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 18,
+"roles_2027_28": 0,
+"last_seen": "2026-12-18",
+"careers_site": "https://jobs.lever.co",
+"ats": "lever",
+"boards": "lever:germanamerican",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, feed:vanshb03"
+},
+{
 "company": "Hyperexponential",
 "countries": "UK/US",
 "roles_seen": 1,
@@ -87508,21 +87523,6 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:kevin2023"
-},
-{
-"company": "German American Bank",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-18",
-"careers_site": "https://jobs.lever.co",
-"ats": "lever",
-"boards": "lever:germanamerican",
-"watch": "watched (added)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "feed:vanshb03"
 },
 {
 "company": "GetHearth.com",
