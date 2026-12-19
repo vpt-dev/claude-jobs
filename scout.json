@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T08:17Z",
+ "generated": "2026-12-19T12:49Z",
  "status": {
   "github": {
    "ok": 27,
@@ -10,7 +10,7 @@
    "ok": 0,
    "failed": 12,
    "oauth": false,
-   "last_error": "rss: HTTP Error 429: Too Many Requests"
+   "last_error": "rss: HTTP Error 404: Not Found"
   },
   "hn": {
    "ok": 4,
@@ -19,650 +19,98 @@
  },
  "github_new": [
   {
-   "repo": "Nithur-M/work-from-anywhere",
-   "url": "https://github.com/Nithur-M/work-from-anywhere",
-   "stars": 954,
-   "created": "2022-07-06",
-   "pushed": "2026-12-19",
-   "description": "A daily curated list of jobs that allow working from anywhere.",
-   "topics": [
-    "developer",
-    "jobs",
-    "remote-work",
-    "software-engineering"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "gaur-avvv/Massive-Job-Internship-Sites",
-   "url": "https://github.com/gaur-avvv/Massive-Job-Internship-Sites",
-   "stars": 29,
-   "created": "2026-03-29",
-   "pushed": "2026-12-19",
-   "description": "HQ Scraped Links To Find Job Internship For Student- Updated(added remote, visa, passport free and more underrated sites)Job and Internship Providing All Companies Sites ",
-   "topics": [
-    "internships",
-    "intership",
-    "job-portal",
-    "job-scraper",
-    "job-search",
-    "job-tracker",
-    "jobapplication",
-    "jobfinder"
-   ],
-   "known": false,
-   "queries": [
-    "topic:internships"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "Delures/revit-mcp",
-   "url": "https://github.com/Delures/revit-mcp",
-   "stars": 21,
-   "created": "2026-11-20",
-   "pushed": "2026-12-18",
-   "description": "MCP server for Autodesk Revit (2019-2027): 30 tools, Code Mode, embedded C# engine, non-blocking IPC & background jobs",
-   "topics": [
-    "ai-agents",
-    "autodesk",
-    "bim",
-    "csharp",
-    "mcp",
-    "model-context-protocol",
-    "revit",
-    "revit-api"
-   ],
-   "known": false,
-   "queries": [
-    "2027 jobs"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "hemant2ai/India-Startups-Hiring",
-   "url": "https://github.com/hemant2ai/India-Startups-Hiring",
-   "stars": 15,
-   "created": "2026-11-29",
-   "pushed": "2026-12-19",
-   "description": "Auto-updated Indian startups radar across Peak XV Surge, Zerodha Rainmatter, Accel, YC India, Shark Tank India, WTFund (≤25), Bharat Ke Super Founders & Pitch To Get Rich.",
-   "topics": [
-    "careers",
-    "hiring",
-    "india",
-    "jobs",
-    "startups",
-    "venture-capital"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "hemant2ai/India-Internships-Hub",
-   "url": "https://github.com/hemant2ai/India-Internships-Hub",
-   "stars": 12,
-   "created": "2026-11-28",
-   "pushed": "2026-12-19",
-   "description": "Auto-updating directory and interactive web portal covering Government schemes, IIT/IISc/NIT/TIFR fellowships, IIM research assistantships, Global Student Programs (India-eligible), Private Tech live ",
-   "topics": [
-    "career",
-    "education",
-    "india",
-    "internships",
-    "jobs",
-    "students"
-   ],
-   "known": false,
-   "queries": [
-    "topic:internships",
-    "topic:jobs"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "ctsc/NewGradPositions-southeast2027",
-   "url": "https://github.com/ctsc/NewGradPositions-southeast2027",
-   "stars": 8,
-   "created": "2026-02-27",
-   "pushed": "2026-12-18",
-   "description": "see read me for list of full time job applications - personal repo for new grad and entry level role scraping - heavy focus on atlanta tech companies, not limited too",
-   "topics": [],
-   "known": false,
-   "queries": [
-    "new grad 2027",
-    "2027 jobs"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "dnexdev/openintern",
-   "url": "https://github.com/dnexdev/openintern",
-   "stars": 6,
-   "created": "2026-07-09",
-   "pushed": "2026-12-19",
-   "description": "Open-source tech internship corpus — free API, no-account board, community company registry.",
-   "topics": [
-    "internships",
-    "job-board",
-    "nextjs",
-    "open-data",
-    "typescript"
-   ],
-   "known": false,
-   "queries": [
-    "topic:internships",
-    "topic:job-board"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "hpc-social/jobs",
-   "url": "https://github.com/hpc-social/jobs",
+   "repo": "angelnikolov/remote-jobs",
+   "url": "https://github.com/angelnikolov/remote-jobs",
    "stars": 5,
-   "created": "2023-01-06",
+   "created": "2026-11-14",
    "pushed": "2026-12-19",
-   "description": "The HPC social jobs board!",
-   "topics": [
-    "hpc",
-    "hpc-social",
-    "jobs",
-    "jobs-board",
-    "opportunities"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "hemant2ai/Freshly-Funded-Startups-Hiring",
-   "url": "https://github.com/hemant2ai/Freshly-Funded-Startups-Hiring",
-   "stars": 4,
-   "created": "2026-11-29",
-   "pushed": "2026-12-19",
-   "description": "startups that just raised Seed / Series A or launched in recent YC batches (2025–2027) — before recruiter bottlenecks form.  This repository auto-updates every 6 hours using free public ATS APIs, yc-o",
-   "topics": [
-    "hiring",
-    "jobs",
-    "python",
-    "rss",
-    "startups",
-    "venture-capital",
-    "y-combinator"
-   ],
-   "known": false,
-   "queries": [
-    "2027 jobs"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "CVIQ-Labs/CVIQ-Intelligence",
-   "url": "https://github.com/CVIQ-Labs/CVIQ-Intelligence",
-   "stars": 3,
-   "created": "2026-05-27",
-   "pushed": "2026-12-18",
-   "description": "CV Review Engine is an AI-powered CV optimisation tool designed for university students. Using NLP and RAG, it evaluates CVs against job descriptions, identifies skill gaps, and generates structured, ",
-   "topics": [],
-   "known": false,
-   "queries": [
-    "ai internships"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "varshitha2620/studentsphere",
-   "url": "https://github.com/varshitha2620/studentsphere",
-   "stars": 3,
-   "created": "2026-12-11",
-   "pushed": "2026-12-18",
-   "description": "AI-powered full-stack academic, skill, and internship management portal built with Node.js, Express, MySQL, and Google Gemini AI.",
-   "topics": [],
-   "known": false,
-   "queries": [
-    "ai internships"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "Bigbear325/ng-resume",
-   "url": "https://github.com/Bigbear325/ng-resume",
-   "stars": 3,
-   "created": "2026-12-12",
-   "pushed": "2026-12-12",
-   "description": "AI prompt for optimizing New Grad / Intern Software Engineer resumes for US tech companies. Paste into ChatGPT, Claude or Gemini with your resume.",
-   "topics": [
-    "career",
-    "chatgpt",
-    "claude",
-    "internship",
-    "job-search",
-    "new-grad",
-    "prompt-engineering",
-    "resume"
-   ],
-   "known": false,
-   "queries": [
-    "topic:new-grad"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "poteto/hiring-without-whiteboards",
-   "url": "https://github.com/poteto/hiring-without-whiteboards",
-   "stars": 54402,
-   "created": "2017-03-15",
-   "pushed": "2026-12-19",
-   "description": "⭐️  Companies that don't have a broken hiring process",
-   "topics": [
-    "airtable",
-    "hiring",
-    "hiring-without-whiteboards",
-    "interview",
-    "jobs",
-    "tech",
-    "whiteboard"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "nestjs/bull",
-   "url": "https://github.com/nestjs/bull",
-   "stars": 713,
-   "created": "2018-02-25",
-   "pushed": "2026-12-19",
-   "description": "Bull module for Nest framework (node.js) :cow: ",
-   "topics": [
-    "bull",
-    "cron",
-    "job",
-    "jobs",
-    "nest",
-    "nestjs",
-    "node",
-    "nodejs"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "nestjs/schedule",
-   "url": "https://github.com/nestjs/schedule",
-   "stars": 430,
-   "created": "2019-12-13",
-   "pushed": "2026-12-19",
-   "description": "Schedule module for Nest framework (node.js) ⏰",
-   "topics": [
-    "cron",
-    "jobs",
-    "nest",
-    "nestjs",
-    "node",
-    "nodejs",
-    "schedule",
-    "typescript"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "justplainstuff/plainjob",
-   "url": "https://github.com/justplainstuff/plainjob",
-   "stars": 98,
-   "created": "2024-09-04",
-   "pushed": "2026-12-19",
-   "description": "SQLite-backed job queue processing 15k jobs/s ",
-   "topics": [
-    "better-sqlite3",
-    "bun",
-    "job-queue",
-    "jobs",
-    "queue",
-    "sqlite",
-    "task-queue",
-    "typescript"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "re-poem/MajdataViewX",
-   "url": "https://github.com/re-poem/MajdataViewX",
-   "stars": 79,
-   "created": "2025-08-16",
-   "pushed": "2026-12-19",
-   "description": "Next-Next-Next-generation Simai: Note designer for maimai. The unity viewer part of the Majdata.",
-   "topics": [
-    "burst",
-    "csharp",
-    "ffmpeg",
-    "ffmpeg-libraries",
-    "hardware-acceleration",
-    "jobs",
-    "performance",
-    "unity"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "applypack/applypack",
-   "url": "https://github.com/applypack/applypack",
-   "stars": 41,
-   "created": "2026-04-27",
-   "pushed": "2026-12-19",
-   "description": "Self-hosted AI console for the whole job search: finds the postings, checks they're real, scores your resume without flattering it, drafts the cover letter, tracks the application. 22 sources, 5 swapp",
-   "topics": [
-    "ai",
-    "anthropic",
-    "ats",
-    "automation",
-    "claude",
-    "cover-letter",
-    "docker",
-    "good-first-issue"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "strelov1/freehire-cli",
-   "url": "https://github.com/strelov1/freehire-cli",
-   "stars": 32,
-   "created": "2026-06-13",
-   "pushed": "2026-12-18",
-   "description": "CLI over the freehire job API for agents",
-   "topics": [
-    "agent-skills",
-    "ats",
-    "career",
-    "claude-code",
-    "claude-code-plugin",
-    "cli",
-    "cv",
-    "golang"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-board"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "Jasmine-Liu-min/job-radar",
-   "url": "https://github.com/Jasmine-Liu-min/job-radar",
-   "stars": 27,
-   "created": "2026-06-23",
-   "pushed": "2026-12-19",
-   "description": "27届招聘信息台：自动同步官网/国聘/央国企/高校/牛客线索，聚焦产品、AI产品、策略、数据与算法岗位，并通过 GitHub Actions 推送每日新增机会。",
-   "topics": [
-    "automation",
-    "github-actions",
-    "job-search",
-    "recruitment"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "strelov1/freehire-mcp",
-   "url": "https://github.com/strelov1/freehire-mcp",
-   "stars": 22,
-   "created": "2026-07-11",
-   "pushed": "2026-12-18",
-   "description": "MCP server over the freehire job API — search, filter, and apply to IT jobs from any MCP host.",
-   "topics": [
-    "ats",
-    "career",
-    "claude",
-    "hiring",
-    "job-aggregator",
-    "job-board",
-    "job-search",
-    "jobs"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-board"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "D4umak/linkedin-outreach-mcp",
-   "url": "https://github.com/D4umak/linkedin-outreach-mcp",
-   "stars": 17,
-   "created": "2026-09-18",
-   "pushed": "2026-12-19",
-   "description": "HeyLead: AI agent for LinkedIn outreach. Finds the right people, writes in your voice, follows up and handles replies, from Claude Code, Cursor, any MCP client or a web dashboard.",
-   "topics": [
-    "claude",
-    "claude-code",
-    "cursor",
-    "gemini-cli-extension",
-    "job-search",
-    "lead-generation",
-    "linkedin",
-    "linkedin-automation"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "dreamworkhq/mcp",
-   "url": "https://github.com/dreamworkhq/mcp",
-   "stars": 16,
-   "created": "2026-10-03",
-   "pushed": "2026-12-19",
-   "description": "Dreamwork MCP server: job search, tailored application materials, and application tracking for AI assistants.",
-   "topics": [
-    "ai-agents",
-    "job-search",
-    "mcp-server",
-    "model-context-protocol",
-    "typescript"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "kknee-dev/recruit-hub",
-   "url": "https://github.com/kknee-dev/recruit-hub",
-   "stars": 15,
-   "created": "2026-08-14",
-   "pushed": "2026-12-18",
-   "description": "校招宝开源版 · 零依赖校园招聘信息聚合站（Node 22 + node:sqlite，git clone 即跑）",
-   "topics": [
-    "ai-agent",
-    "ai-agents",
-    "campus-recruitment",
-    "china-jobs",
-    "claude",
-    "cursor",
-    "gemini-cli-extension",
-    "graduate-recruitment"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-board"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "zhyd1997/poros",
-   "url": "https://github.com/zhyd1997/poros",
-   "stars": 13,
-   "created": "2026-12-06",
-   "pushed": "2026-12-19",
-   "description": "An open-source MCP server and unified job search engine for AI agents, aggregating opportunities across multiple providers.",
-   "topics": [
-    "engineering",
-    "job-search",
-    "llm",
-    "mcp",
-    "mcp-server",
-    "model-context-protocol",
-    "open-source",
-    "self-hosted"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "roleband/roleband",
-   "url": "https://github.com/roleband/roleband",
-   "stars": 12,
-   "created": "2026-10-09",
-   "pushed": "2026-12-19",
-   "description": "Free, private job search app for Mac, Linux, and Windows. Fresh roles straight from company careers pages, salary estimates, ghost jobs flagged, and on-device AI that puts the roles that fit you first",
-   "topics": [
-    "careers",
-    "claude",
-    "codex",
-    "compensation",
-    "ghost-jobs",
-    "job-alerts",
-    "job-search",
-    "job-tracker"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "openings-dev/web",
-   "url": "https://github.com/openings-dev/web",
-   "stars": 10,
-   "created": "2026-04-22",
-   "pushed": "2026-12-18",
-   "description": "Open-source search for tech jobs shared through public GitHub communities.",
+   "description": "Remote developer jobs open worldwide, plus remote junior and internship roles. Updated daily.",
    "topics": [
     "developer-jobs",
-    "github",
-    "github-issues",
+    "jobs",
+    "junior-developer",
+    "remote-jobs",
+    "remote-work",
+    "work-from-anywhere"
+   ],
+   "known": false,
+   "queries": [
+    "topic:jobs"
+   ],
+   "list_like": true,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-19"
+  },
+  {
+   "repo": "durable-workflow/workflow",
+   "url": "https://github.com/durable-workflow/workflow",
+   "stars": 1311,
+   "created": "2022-02-25",
+   "pushed": "2026-12-19",
+   "description": "Core package for defining and running durable workflows and activities. Supports long-running persistent workflows, retries, queues, parallel execution, workflow monitoring, dedicated storage connecti",
+   "topics": [
+    "background-jobs",
+    "bpm",
+    "bpmn",
+    "durable-execution",
+    "durable-functions",
+    "durable-workflow",
+    "jobs",
+    "laravel"
+   ],
+   "known": false,
+   "queries": [
+    "topic:jobs"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-19"
+  },
+  {
+   "repo": "distantsoil/Kestrelapp",
+   "url": "https://github.com/distantsoil/Kestrelapp",
+   "stars": 14,
+   "created": "2026-10-17",
+   "pushed": "2026-12-19",
+   "description": "Kestrel is a free, local-first desktop app for any job seeker. It finds openings, explains why they fit, and helps you prepare your resume. You choose where to apply. It runs on Windows, macOS or Linu",
+   "topics": [
+    "career-tools",
+    "careers",
+    "cover-letter",
     "job-board",
     "job-search",
+    "job-tracker",
     "jobs",
-    "nextjs",
-    "open-source"
+    "resume-analyzer"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-board",
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-19"
+  },
+  {
+   "repo": "buddynext/buddynext",
+   "url": "https://github.com/buddynext/buddynext",
+   "stars": 11,
+   "created": "2026-03-21",
+   "pushed": "2026-12-19",
+   "description": "BuddyNext: the WordPress community plugin and hub of the Wbcom Collection. Activity feed, Spaces, profiles, messaging and moderation. A self-hosted alternative to BuddyBoss, Skool and Circle.",
+   "topics": [
+    "activity-feed",
+    "booking",
+    "buddyboss-alternative",
+    "buddypress-alternative",
+    "circle-alternative",
+    "community",
+    "community-platform",
+    "directory"
    ],
    "known": false,
    "queries": [
@@ -674,47 +122,21 @@
    "first_seen_by_scout": "2026-12-19"
   },
   {
-   "repo": "Batianxieshen1/OpenJob",
-   "url": "https://github.com/Batianxieshen1/OpenJob",
-   "stars": 8,
-   "created": "2026-08-31",
+   "repo": "ScarletVIS/CareerAssist",
+   "url": "https://github.com/ScarletVIS/CareerAssist",
+   "stars": 10,
+   "created": "2026-12-11",
    "pushed": "2026-12-19",
-   "description": "本地优先的 AI 求职工作台（Local-First AI Job Copilot）：BOSS/智联/51job 双通道采集、AI 五维可解释评分、字符级 Diff 零虚构定制简历、双栏确认闸门、求职周报与九项体检。AI 只建议，你拍板。",
+   "description": "Open-source job search assistant. Track applications, tailor resumes, automate job hunting and prepare for interviews. Local-first, optional AI. Windows, macOS & Linux.",
    "topics": [
-    "ai",
-    "ai-agent",
-    "automation",
-    "boss-zhipin",
-    "campus-recruitment",
-    "chinese",
-    "deepseek",
-    "job-hunting"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "YuanshuoDu/applymate-jobcopilot",
-   "url": "https://github.com/YuanshuoDu/applymate-jobcopilot",
-   "stars": 5,
-   "created": "2026-04-27",
-   "pushed": "2026-12-19",
-   "description": "AI job-search copilot for Europe, built around a provider-neutral agent harness for durable sessions, task planning, worker coordination, and human approvals.",
-   "topics": [
-    "agent-harness",
-    "ai",
-    "ai-agents",
-    "ats",
-    "bullmq",
-    "chrome-extension",
+    "career-development",
     "cover-letter",
-    "europe"
+    "desktop-app",
+    "interview-preparation",
+    "job-application-tracker",
+    "job-hunting",
+    "job-matching",
+    "job-search"
    ],
    "known": false,
    "queries": [
@@ -726,89 +148,25 @@
    "first_seen_by_scout": "2026-12-19"
   },
   {
-   "repo": "Anekenonso/Job-Getter",
-   "url": "https://github.com/Anekenonso/Job-Getter",
+   "repo": "ShaneLevs/GoodJob",
+   "url": "https://github.com/ShaneLevs/GoodJob",
    "stars": 3,
-   "created": "2026-09-01",
+   "created": "2026-10-25",
    "pushed": "2026-12-19",
-   "description": "Job-Getter is an AI-powered job discovery and matching platform that turns a candidate's CV into targeted remote job opportunities-automating job research, relevance matching, and ranking to save recr",
+   "description": "",
    "topics": [
-    "ai",
-    "ai-agents",
-    "job-search",
-    "python"
+    "agent",
+    "ai-agent",
+    "ai-sdk",
+    "career",
+    "desktop-app",
+    "electron",
+    "electron-app",
+    "interview-practice"
    ],
    "known": false,
    "queries": [
     "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "fahadameen104/eu-pathfinder",
-   "url": "https://github.com/fahadameen104/eu-pathfinder",
-   "stars": 3,
-   "created": "2026-10-26",
-   "pushed": "2026-12-19",
-   "description": "Official website of EuPathFinder.Agency. We help workers explore employment in Europe through destination guides, employer matching, and guidance on work visas, residence permits, and relocation. Home",
-   "topics": [
-    "europevisa",
-    "germany",
-    "italy-visa",
-    "jobs",
-    "jobsearch",
-    "spain-visa",
-    "visa-appointment",
-    "visa-sponsorship"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "stanfordaniya/USJobRepo",
-   "url": "https://github.com/stanfordaniya/USJobRepo",
-   "stars": 3,
-   "created": "2024-07-29",
-   "pushed": "2026-12-19",
-   "description": "USAJob: Tech Edition by Aniya Stanford - Updates Everynight at 12 - 1 am :)",
-   "topics": [
-    "govtech",
-    "jobs"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "ahmed-n-abdeltwab/dork",
-   "url": "https://github.com/ahmed-n-abdeltwab/dork",
-   "stars": 3,
-   "created": "2025-08-30",
-   "pushed": "2026-12-19",
-   "description": "Discover public careers and jobs pages using Google dorks and produce a Markdown report",
-   "topics": [
-    "bot",
-    "careers",
-    "jobs",
-    "jobsearch"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
    ],
    "list_like": false,
    "delta_1d": null,
@@ -818,38 +176,6 @@
  ],
  "github_rising_known": [],
  "sites_mentioned": [
-  {
-   "site": "xxcancel.com",
-   "posts": 1,
-   "known": false,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50957883"
-   ]
-  },
-  {
-   "site": "chinaevhome.com",
-   "posts": 1,
-   "known": false,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50953762"
-   ]
-  },
-  {
-   "site": "theguardian.com",
-   "posts": 1,
-   "known": false,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50953762"
-   ]
-  },
-  {
-   "site": "icscompetition.org",
-   "posts": 1,
-   "known": false,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50908939"
-   ]
-  },
   {
    "site": "github.com",
    "posts": 7,
@@ -880,7 +206,7 @@
    ]
   },
   {
-   "site": "recruiting2.ultipro.com",
+   "site": "transcore.com",
    "posts": 2,
    "known": true,
    "examples": [
@@ -889,7 +215,7 @@
    ]
   },
   {
-   "site": "transcore.com",
+   "site": "recruiting2.ultipro.com",
    "posts": 2,
    "known": true,
    "examples": [
@@ -939,11 +265,35 @@
    ]
   },
   {
+   "site": "xxcancel.com",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50957883"
+   ]
+  },
+  {
    "site": "job-boards.greenhouse.io",
    "posts": 1,
    "known": true,
    "examples": [
     "https://news.ycombinator.com/item?id=50957883"
+   ]
+  },
+  {
+   "site": "chinaevhome.com",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50953762"
+   ]
+  },
+  {
+   "site": "theguardian.com",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50953762"
    ]
   },
   {
@@ -1003,6 +353,14 @@
    ]
   },
   {
+   "site": "icscompetition.org",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50908939"
+   ]
+  },
+  {
    "site": "archive.today",
    "posts": 1,
    "known": true,
@@ -1028,33 +386,6 @@
   }
  ],
  "repos_mentioned": [
-  {
-   "repo": "oxidecomputer/cockroach",
-   "posts": 1,
-   "known": false,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50957883"
-   ],
-   "stars": null
-  },
-  {
-   "repo": "cockroachdb/cockroach",
-   "posts": 1,
-   "known": false,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50957883"
-   ],
-   "stars": null
-  },
-  {
-   "repo": "gunnarmorling/1brc",
-   "posts": 1,
-   "known": false,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50908939"
-   ],
-   "stars": null
-  },
   {
    "repo": "Jobs-Jobs-Jobs/H1B-Sponsor-Jobs",
    "posts": 2,
@@ -1093,6 +424,24 @@
    "stars": null
   },
   {
+   "repo": "oxidecomputer/cockroach",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50957883"
+   ],
+   "stars": null
+  },
+  {
+   "repo": "cockroachdb/cockroach",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50957883"
+   ],
+   "stars": null
+  },
+  {
    "repo": "mission-kit/mini-runner",
    "posts": 1,
    "known": true,
@@ -1127,10 +476,19 @@
     "https://news.ycombinator.com/item?id=50927116"
    ],
    "stars": null
+  },
+  {
+   "repo": "gunnarmorling/1brc",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50908939"
+   ],
+   "stars": null
   }
  ],
  "named_counts": {
-  "github": 21,
+  "github": 20,
   "linkedin": 12,
   "indeed": 4,
   "adzuna": 1,
