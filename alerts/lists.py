@@ -100,6 +100,14 @@ WIDE_TABLES = [
     ("notify-intl", "notify-careers/new-grad-2027-jobs-international/main/README.md", ""),
     ("notify-ds-us", "notify-careers/summer-2027-data-science-internships-us/main/README.md", "United States"),
     ("jobbie", "jobbie-bot/Summer-2027-Tech-Internships/main/README.md", ""),
+    # Source scout, 19 Dec 2026.
+    ("zapply-canada", "zapplyjobs/Canada-Internships-2027/main/README.md", "Canada"),
+    ("zapply-canada-jobs", "zapplyjobs/Canada-Jobs-2027/main/README.md", "Canada"),
+    ("searchtern", "KSaifStack/SearchTern-Listings/main/README.md", ""),
+    ("cyber-2027", "HackedRico/2027-cyber-jobs/main/README.md", ""),
+    ("dreamworkhq-open", "dreamworkhq/Open-Tech-Internships-2027/main/README.md", "United States"),
+    ("quantscraper-ai", "quant-scraper/AI-ML-Internships-New-Grad-2027/main/README.md", ""),
+    ("cavlero-europe", "cavlero/Tech-Internships-Europe/main/README.md", ""),
 ]
 # Lists written as "#### Company" headings with "- [Title](link)<br><sup>Location&emsp;age</sup>" bullets.
 HEADING_LISTS = [

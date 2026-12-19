@@ -54,6 +54,17 @@ get internatlas.md sonak11/internatlas/HEAD/README.md
 get notify_intl.md notify-careers/new-grad-2027-jobs-international/HEAD/README.md
 get notify_ds_us.md notify-careers/summer-2027-data-science-internships-us/HEAD/README.md
 get jobbie.md jobbie-bot/Summer-2027-Tech-Internships/HEAD/README.md
+# Source scout, 19 Dec 2026 (read by AUTO_LISTS in build.py).
+get zapply_ca_intern.md zapplyjobs/Canada-Internships-2027/HEAD/README.md
+get zapply_ca_jobs.md zapplyjobs/Canada-Jobs-2027/HEAD/README.md
+get applyguy_ng.md ApplyGuy/2027-New-Grad-Jobs/HEAD/README.md
+get searchtern.md KSaifStack/SearchTern-Listings/HEAD/README.md
+get cyber2027.md HackedRico/2027-cyber-jobs/HEAD/README.md
+get dw_open.md dreamworkhq/Open-Tech-Internships-2027/HEAD/README.md
+get qs_aiml.md quant-scraper/AI-ML-Internships-New-Grad-2027/HEAD/README.md
+get cavlero_eu.md cavlero/Tech-Internships-Europe/HEAD/README.md
+get ambicuity_ng.md ambicuity/New-Grad-Jobs/HEAD/README.md
+get lampzi_ng_us.md lampzi/New-Grad-Jobs-US/HEAD/README.md
 # Roles the career-site watcher (watch.py) found in the last 45 days, on its own branch.
 get watch_new.json vpt-dev/claude-jobs/watch-data/new.json
 # When each role was first seen, as the 30-minute refresh (refresh_fast.sh) last recorded it, on its own branch.
