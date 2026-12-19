@@ -1757,7 +1757,7 @@
 {
 "company": "General Dynamics Mission Systems",
 "countries": "US/CA",
-"roles_seen": 237,
+"roles_seen": 233,
 "tech_roles_now": 0,
 "roles_2027_28": 7,
 "last_seen": "2026-12-18",
@@ -14222,7 +14222,7 @@
 {
 "company": "Autodesk",
 "countries": "UK/US/CA",
-"roles_seen": 74,
+"roles_seen": 73,
 "tech_roles_now": 0,
 "roles_2027_28": 0,
 "last_seen": "2026-12-18",
@@ -17175,21 +17175,6 @@
 "sources": "feed:speedyapply, simplify-intern, simplify-newgrad"
 },
 {
-"company": "Halliburton",
-"countries": "UK/US/CA",
-"roles_seen": 18,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-11",
-"careers_site": "https://jobs.halliburton.com",
-"ats": "successfactors",
-"boards": "successfactors:jobs.halliburton.com",
-"watch": "watched (15-30 min)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch"
-},
-{
 "company": "Itron",
 "countries": "US",
 "roles_seen": 18,
@@ -17458,6 +17443,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:employer-site, feed:quantscraper, feed:speedyapply, simplify-intern, simplify-newgrad"
+},
+{
+"company": "Halliburton",
+"countries": "UK/US/CA",
+"roles_seen": 17,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-11",
+"careers_site": "https://jobs.halliburton.com",
+"ats": "successfactors",
+"boards": "successfactors:jobs.halliburton.com",
+"watch": "watched (15-30 min)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Hologic",
