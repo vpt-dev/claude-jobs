@@ -2,9 +2,9 @@
 {
 "company": "TikTok",
 "countries": "UK/US/CA",
-"roles_seen": 767,
+"roles_seen": 770,
 "tech_roles_now": 0,
-"roles_2027_28": 112,
+"roles_2027_28": 115,
 "last_seen": "2026-12-18",
 "careers_site": "https://lifeattiktok.com",
 "ats": "tiktok",
@@ -12,7 +12,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, feed:dereC4, feed:internatlas, feed:phd-cookllm, feed:speedyapply, feed:vanshb03, feed:workopia-uk, feed:workopia-us, simplify-intern, simplify-newgrad, watch"
+"sources": "feed:SimplifyJobs, feed:dereC4, feed:internatlas, feed:phd-cookllm, feed:speedyapply, feed:vanshb03, feed:workopia-uk, feed:workopia-us, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "RTX",
@@ -137,7 +137,7 @@
 {
 "company": "Amazon",
 "countries": "UK/US/CA",
-"roles_seen": 552,
+"roles_seen": 553,
 "tech_roles_now": 0,
 "roles_2027_28": 38,
 "last_seen": "2026-12-19",
@@ -2042,7 +2042,7 @@
 {
 "company": "Qualcomm",
 "countries": "UK/US/CA",
-"roles_seen": 257,
+"roles_seen": 258,
 "tech_roles_now": 0,
 "roles_2027_28": 6,
 "last_seen": "2026-12-18",
@@ -23670,6 +23670,21 @@
 "sources": "census, crawler, feed:grind.fyi, simplify-intern, watch"
 },
 {
+"company": "Forward Networks",
+"countries": "US",
+"roles_seen": 8,
+"tech_roles_now": 10,
+"roles_2027_28": 0,
+"last_seen": "2026-12-18",
+"careers_site": "https://job-boards.greenhouse.io",
+"ats": "greenhouse",
+"boards": "greenhouse:forwardnetworks",
+"watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, feed:SimplifyJobs, simplify-intern, watcher"
+},
+{
 "company": "FieldPulse",
 "countries": "US",
 "roles_seen": 8,
@@ -24973,21 +24988,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
-},
-{
-"company": "Forward Networks",
-"countries": "US",
-"roles_seen": 7,
-"tech_roles_now": 10,
-"roles_2027_28": 0,
-"last_seen": "2026-12-18",
-"careers_site": "https://job-boards.greenhouse.io",
-"ats": "greenhouse",
-"boards": "greenhouse:forwardnetworks",
-"watch": "watched (3 h)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, feed:SimplifyJobs, simplify-intern"
 },
 {
 "company": "Motorway",
@@ -26848,6 +26848,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, simplify-intern, simplify-newgrad, watch"
+},
+{
+"company": "Sophos",
+"countries": "UK/US/CA",
+"roles_seen": 6,
+"tech_roles_now": 22,
+"roles_2027_28": 0,
+"last_seen": "2026-12-17",
+"careers_site": "https://jobs.ashbyhq.com",
+"ats": "ashby",
+"boards": "ashby:sophos",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, feed:grind.fyi, simplify-newgrad, watcher"
 },
 {
 "company": "SeatGeek",
@@ -33180,6 +33195,21 @@
 "sources": "census, simplify-intern, simplify-newgrad"
 },
 {
+"company": "Side",
+"countries": "UK/US/CA",
+"roles_seen": 4,
+"tech_roles_now": 16,
+"roles_2027_28": 0,
+"last_seen": "2026-11-27",
+"careers_site": "https://apply.workable.com",
+"ats": "workable",
+"boards": "workable:sideinc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census, simplify-newgrad, watcher"
+},
+{
 "company": "Veeda AI",
 "countries": "US/CA",
 "roles_seen": 4,
@@ -39328,21 +39358,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:employer-site, feed:speedyapply, watch"
-},
-{
-"company": "Sophos",
-"countries": "UK/US/CA",
-"roles_seen": 3,
-"tech_roles_now": 22,
-"roles_2027_28": 0,
-"last_seen": "2026-09-28",
-"careers_site": "https://jobs.lever.co",
-"ats": "ashby",
-"boards": "ashby:sophos",
-"watch": "watched (added)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, feed:grind.fyi, simplify-newgrad"
 },
 {
 "company": "Riot Platforms",
@@ -66555,6 +66570,21 @@
 "sources": "census, simplify-newgrad"
 },
 {
+"company": "Orioninnovation",
+"countries": "UK/US",
+"roles_seen": 1,
+"tech_roles_now": 19,
+"roles_2027_28": 0,
+"last_seen": "2026-12-18",
+"careers_site": "https://www.orioninc.com",
+"ats": "greenhouse",
+"boards": "greenhouse:orioninnovation",
+"watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, watcher"
+},
+{
 "company": "Peloton",
 "countries": "US",
 "roles_seen": 1,
@@ -66928,21 +66958,6 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census, simplify-intern"
-},
-{
-"company": "Side",
-"countries": "UK/US/CA",
-"roles_seen": 1,
-"tech_roles_now": 16,
-"roles_2027_28": 0,
-"last_seen": "2026-09-03",
-"careers_site": "https://jobs.lever.co",
-"ats": "workable",
-"boards": "workable:sideinc",
-"watch": "watched (added)",
-"site_alerts": "email",
-"veer_signed_up": "no",
-"sources": "census, simplify-newgrad"
 },
 {
 "company": "Surge AI",
@@ -111954,21 +111969,6 @@
 "careers_site": "",
 "ats": "lever",
 "boards": "lever:mythic-ai.com",
-"watch": "watched (3 h)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census"
-},
-{
-"company": "Orioninnovation",
-"countries": "UK/US",
-"roles_seen": 0,
-"tech_roles_now": 19,
-"roles_2027_28": 0,
-"last_seen": "",
-"careers_site": "",
-"ats": "greenhouse",
-"boards": "greenhouse:orioninnovation",
 "watch": "watched (3 h)",
 "site_alerts": "none",
 "veer_signed_up": "no",
