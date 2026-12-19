@@ -36,6 +36,7 @@ SEASON = re.compile(r"(summer|fall|autumn|winter|spring)\s*20\d\d|20\d\d\s*(summ
 
 def clean(s):
     s = re.sub(r"<a?:\w+:\d+>", "", s or "")            # custom emoji
+    s = re.sub("[\U0001F1E6-\U0001F1FF]", "", s)        # flag emoji (FreeCareerPath titles start with one)
     s = re.sub(r"[*_`~|>#]+", "", s)                     # markdown
     s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)       # [text](link)
     return re.sub(r"\s+", " ", s).strip(" -–—:•")
