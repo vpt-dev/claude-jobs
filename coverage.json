@@ -1,12 +1,12 @@
 {
- "built": "2026-12-19T17:50Z",
- "companies": 13504,
- "companies_hiring_last_30_days": 3060,
+ "built": "2026-12-19T21:30Z",
+ "companies": 13509,
+ "companies_hiring_last_30_days": 3069,
  "of_those_watched_directly": 2145,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 395,
+   "roles_seen": 394,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
@@ -59,16 +59,16 @@
    "why": "no board found"
   },
   {
-   "company": "Textron",
-   "roles_seen": 39,
-   "careers_site": "https://textron.taleo.net",
-   "why": "system not readable yet (taleo)"
-  },
-  {
    "company": "Ernst & Young",
    "roles_seen": 39,
    "careers_site": "https://eyglobal.yello.co",
    "why": "no board found"
+  },
+  {
+   "company": "Textron",
+   "roles_seen": 38,
+   "careers_site": "https://textron.taleo.net",
+   "why": "system not readable yet (taleo)"
   },
   {
    "company": "Koch Industries",
@@ -119,16 +119,16 @@
    "why": "system not readable yet (avature)"
   },
   {
-   "company": "Milliman",
-   "roles_seen": 19,
-   "careers_site": "https://recruiting2.ultipro.com",
-   "why": "no board found"
-  },
-  {
    "company": "ASRC Federal",
    "roles_seen": 19,
    "careers_site": "https://jobs.dayforcehcm.com",
    "why": "system not readable yet (dayforce)"
+  },
+  {
+   "company": "Milliman",
+   "roles_seen": 18,
+   "careers_site": "https://recruiting2.ultipro.com",
+   "why": "no board found"
   },
   {
    "company": "Space Dynamics Laboratory",
@@ -149,15 +149,15 @@
    "why": "no board found"
   },
   {
-   "company": "Peripheral",
-   "roles_seen": 16,
-   "careers_site": "https://jobs.dover.com",
-   "why": "no board found"
-  },
-  {
    "company": "SambaNova",
    "roles_seen": 16,
    "careers_site": "https://sambanova.ai",
+   "why": "no board found"
+  },
+  {
+   "company": "Peripheral",
+   "roles_seen": 15,
+   "careers_site": "https://jobs.dover.com",
    "why": "no board found"
   },
   {
@@ -236,6 +236,12 @@
    "company": "CTDI",
    "roles_seen": 13,
    "careers_site": "https://recruiting.ultipro.com",
+   "why": "no board found"
+  },
+  {
+   "company": "DwyerOmega",
+   "roles_seen": 13,
+   "careers_site": "https://recruiting.paylocity.com",
    "why": "no board found"
   },
   {
@@ -683,6 +689,12 @@
    "why": "no board found"
   },
   {
+   "company": "Astranis Space Technologies",
+   "roles_seen": 4,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "BMW AG",
    "roles_seen": 4,
    "careers_site": "",
@@ -989,19 +1001,13 @@
    "why": "no board found"
   },
   {
-   "company": "Astranis Space Technologies",
-   "roles_seen": 3,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
    "company": "Expedition Technology",
    "roles_seen": 3,
    "careers_site": "https://jobs.gem.com",
    "why": "no board found"
   },
   {
-   "company": "Rb",
+   "company": "Hakkōda, an IBM Company",
    "roles_seen": 3,
    "careers_site": "",
    "why": "no board found"
@@ -1022,12 +1028,6 @@
    "company": "Burns Engineering",
    "roles_seen": 3,
    "careers_site": "https://www.burns-group.com",
-   "why": "no board found"
-  },
-  {
-   "company": "External Career CBOE",
-   "roles_seen": 3,
-   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -1199,10 +1199,10 @@
    "why": "no board found"
   },
   {
-   "company": "McKinstry",
+   "company": "LSA : London Success Academy",
    "roles_seen": 3,
-   "careers_site": "https://jobs.jobvite.com",
-   "why": "system not readable yet (jobvite)"
+   "careers_site": "",
+   "why": "no board found"
   }
  ]
 }
