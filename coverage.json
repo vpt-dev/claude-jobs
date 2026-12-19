@@ -1,8 +1,8 @@
 {
- "built": "2026-12-19T00:52Z",
- "companies": 11721,
- "companies_hiring_last_30_days": 3028,
- "of_those_watched_directly": 2102,
+ "built": "2026-12-19T03:43Z",
+ "companies": 13508,
+ "companies_hiring_last_30_days": 3044,
+ "of_those_watched_directly": 2115,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -23,6 +23,12 @@
    "why": "no board found"
   },
   {
+   "company": "IBM",
+   "roles_seen": 53,
+   "careers_site": "https://careers.ibm.com",
+   "why": "no board found"
+  },
+  {
    "company": "Citadel",
    "roles_seen": 52,
    "careers_site": "https://www.citadel.com",
@@ -32,12 +38,6 @@
    "company": "Citadel Securities",
    "roles_seen": 51,
    "careers_site": "https://www.citadelsecurities.com",
-   "why": "no board found"
-  },
-  {
-   "company": "IBM",
-   "roles_seen": 49,
-   "careers_site": "https://careers.ibm.com",
    "why": "no board found"
   },
   {
@@ -539,6 +539,12 @@
    "why": "no board found"
   },
   {
+   "company": "UBS",
+   "roles_seen": 6,
+   "careers_site": "https://jobs.ubs.com",
+   "why": "no board found"
+  },
+  {
    "company": "Visionist",
    "roles_seen": 6,
    "careers_site": "https://jobs.jobvite.com",
@@ -623,6 +629,12 @@
    "why": "system not readable yet (jobvite)"
   },
   {
+   "company": "Jack Henry",
+   "roles_seen": 5,
+   "careers_site": "https://jackhenry.avature.net",
+   "why": "system not readable yet (avature)"
+  },
+  {
    "company": "Liberty University",
    "roles_seen": 5,
    "careers_site": "https://liberty.wd5.myworkdayjobs.com",
@@ -668,12 +680,6 @@
    "company": "Sysco",
    "roles_seen": 5,
    "careers_site": "https://wd5.myworkdaysite.com",
-   "why": "no board found"
-  },
-  {
-   "company": "UBS",
-   "roles_seen": 5,
-   "careers_site": "https://jobs.ubs.com",
    "why": "no board found"
   },
   {
@@ -728,6 +734,12 @@
    "company": "CohnReznick",
    "roles_seen": 4,
    "careers_site": "",
+   "why": "no board found"
+  },
+  {
+   "company": "IGM Financial",
+   "roles_seen": 4,
+   "careers_site": "https://career17.sapsf.com",
    "why": "no board found"
   },
   {
@@ -821,12 +833,6 @@
    "why": "system not readable yet (dayforce)"
   },
   {
-   "company": "Jack Henry",
-   "roles_seen": 4,
-   "careers_site": "https://jackhenry.avature.net",
-   "why": "system not readable yet (avature)"
-  },
-  {
    "company": "Juniper Networks",
    "roles_seen": 4,
    "careers_site": "",
@@ -911,6 +917,12 @@
    "why": "no board found"
   },
   {
+   "company": "Port Authority of NY & NJ",
+   "roles_seen": 4,
+   "careers_site": "https://jobs.jobvite.com",
+   "why": "system not readable yet (jobvite)"
+  },
+  {
    "company": "Prosper Global",
    "roles_seen": 4,
    "careers_site": "https://jobs.jobvite.com",
@@ -920,12 +932,6 @@
    "company": "Raft Company Website",
    "roles_seen": 4,
    "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "Splunk",
-   "roles_seen": 4,
-   "careers_site": "https://workopia.io",
    "why": "no board found"
   },
   {
@@ -1025,15 +1031,15 @@
    "why": "no board found"
   },
   {
-   "company": "CACI International Inc",
+   "company": "Activision",
    "roles_seen": 3,
-   "careers_site": "https://workopia.io",
+   "careers_site": "https://careers.activision.com",
    "why": "no board found"
   },
   {
-   "company": "IGM Financial",
+   "company": "CACI International Inc",
    "roles_seen": 3,
-   "careers_site": "",
+   "careers_site": "https://workopia.io",
    "why": "no board found"
   },
   {
@@ -1196,12 +1202,6 @@
    "company": "Intact Insurance Specialty Solutions",
    "roles_seen": 3,
    "careers_site": "https://recruiting.ultipro.com",
-   "why": "no board found"
-  },
-  {
-   "company": "iTradeNetwork",
-   "roles_seen": 3,
-   "careers_site": "https://www.itradenetwork.com",
    "why": "no board found"
   }
  ]
