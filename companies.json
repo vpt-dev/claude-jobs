@@ -6300,6 +6300,21 @@
 "sources": "census, crawler, feed:babblinglabs, feed:csjobs, feed:speedyapply, feed:theoxiong, simplify-intern, simplify-newgrad, watch"
 },
 {
+"company": "Moloco",
+"countries": "US",
+"roles_seen": 7,
+"tech_roles_now": 24,
+"roles_2027_28": 2,
+"last_seen": "2026-12-20",
+"careers_site": "https://job-boards.greenhouse.io",
+"ats": "greenhouse",
+"boards": "greenhouse:moloco",
+"watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, feed:SimplifyJobs, feed:theoxiong, simplify-intern, watcher"
+},
+{
 "company": "Relay",
 "countries": "UK/US",
 "roles_seen": 7,
@@ -6388,21 +6403,6 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:notify-ds-us, simplify-intern"
-},
-{
-"company": "Moloco",
-"countries": "US",
-"roles_seen": 6,
-"tech_roles_now": 24,
-"roles_2027_28": 2,
-"last_seen": "2026-12-18",
-"careers_site": "https://job-boards.greenhouse.io",
-"ats": "greenhouse",
-"boards": "greenhouse:moloco",
-"watch": "watched (3 h)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, feed:SimplifyJobs, feed:theoxiong, simplify-intern"
 },
 {
 "company": "TELUS Digital",
@@ -9328,6 +9328,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "feed:intern-engine, simplify-newgrad"
+},
+{
+"company": "Michelin",
+"countries": "US/CA",
+"roles_seen": 7,
+"tech_roles_now": 0,
+"roles_2027_28": 1,
+"last_seen": "2026-12-15",
+"careers_site": "https://michelinhr.wd3.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:michelinhr.wd3/Michelin",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "crawler, feed:SimplifyJobs, simplify-intern, simplify-newgrad, watcher"
 },
 {
 "company": "Netsmart",
@@ -28483,21 +28498,6 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:speedyapply, simplify-intern, simplify-newgrad, watch"
-},
-{
-"company": "Michelin",
-"countries": "US/CA",
-"roles_seen": 6,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-10-15",
-"careers_site": "https://michelinhr.wd3.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:michelinhr.wd3/Michelin",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 },
 {
 "company": "MKS Instruments",
@@ -57373,6 +57373,21 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:SimplifyJobs, simplify-newgrad"
+},
+{
+"company": "FirstEnergy",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-20",
+"careers_site": "https://fa-etjd-saasfaprod1.fa.ocs.oraclecloud.com",
+"ats": "oracle",
+"boards": "oracle:fa-etjd-saasfaprod1.fa.ocs.oraclecloud.com/FirstEnergyCareers",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
 },
 {
 "company": "Fiskars Group",
@@ -86578,21 +86593,6 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, simplify-intern"
-},
-{
-"company": "FirstEnergy",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-07-24",
-"careers_site": "https://fa-etjd-saasfaprod1.fa.ocs.oraclecloud.com",
-"ats": "oracle",
-"boards": "oracle:fa-etjd-saasfaprod1.fa.ocs.oraclecloud.com/FirstEnergyCareers",
-"watch": "watched (added)",
-"site_alerts": "email",
-"veer_signed_up": "no",
-"sources": "simplify-newgrad"
 },
 {
 "company": "FIS",
