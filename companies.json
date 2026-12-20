@@ -15,6 +15,21 @@
 "sources": "feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:internatlas, feed:phd-cookllm, feed:speedyapply, feed:vanshb03, feed:workopia-uk, feed:workopia-us, simplify-"
 },
 {
+"company": "Royal Bank of Canada",
+"countries": "UK/US/CA",
+"roles_seen": 449,
+"tech_roles_now": 0,
+"roles_2027_28": 95,
+"last_seen": "2026-12-19",
+"careers_site": "https://rbc.wd3.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:rbc.wd3/RBCEARLYTALENT1; workday:rbc.wd3/rbcglobal1; workday:rbc.wd3/ExternalPrivatePostingStudents",
+"watch": "watched (15-30 min)",
+"site_alerts": "account",
+"veer_signed_up": "yes: talent community",
+"sources": "crawler, feed:Bobwillrule, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:csjobs, feed:francklin, feed:frogg, feed:grind.fyi, feed:negarprh, feed:ottawa-radar, feed:speedyapply, feed:toronto-radar, fee"
+},
+{
 "company": "RTX",
 "countries": "UK/US/CA",
 "roles_seen": 985,
@@ -28,21 +43,6 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:applyguy, feed:dereC4, feed:intern-engine, feed:internatlas, feed:notify-ds-us, feed:notify-intl, feed:vanshb03, feed:zapply, feed:zshah101, simp"
-},
-{
-"company": "Royal Bank of Canada",
-"countries": "UK/US/CA",
-"roles_seen": 414,
-"tech_roles_now": 0,
-"roles_2027_28": 60,
-"last_seen": "2026-12-19",
-"careers_site": "https://rbc.wd3.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:rbc.wd3/RBCEARLYTALENT1; workday:rbc.wd3/rbcglobal1; workday:rbc.wd3/ExternalPrivatePostingStudents",
-"watch": "watched (15-30 min)",
-"site_alerts": "account",
-"veer_signed_up": "yes: talent community",
-"sources": "crawler, feed:Bobwillrule, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:csjobs, feed:francklin, feed:frogg, feed:grind.fyi, feed:negarprh, feed:ottawa-radar, feed:speedyapply, feed:toronto-radar, fee"
 },
 {
 "company": "Waymo",
@@ -162,7 +162,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:dereC4, feed:employer-site, feed:intern-engine, feed:speedyapply, simplify-intern, simplify-newgrad"
+"sources": "crawler, feed:SimplifyJobs, feed:dereC4, feed:employer-site, feed:intern-engine, feed:speedyapply, feed:zshah101, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Vertiv",
@@ -507,7 +507,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:Bobwillrule, feed:Discord, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:internatlas, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "census, crawler, feed:Bobwillrule, feed:Discord, feed:career site, feed:dereC4, feed:internatlas, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Google",
@@ -630,6 +630,21 @@
 "sources": "census, crawler, feed:SimplifyJobs, feed:kevin2023, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
+"company": "Bank of Montreal",
+"countries": "US/CA",
+"roles_seen": 176,
+"tech_roles_now": 0,
+"roles_2027_28": 15,
+"last_seen": "2026-12-19",
+"careers_site": "https://bmo.wd3.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:bmo.wd3/Privileged; workday:bmo.wd3/External; workday:bmo.wd3/Campus",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "yes: Workday alert",
+"sources": "crawler, feed:Bobwillrule, feed:SimplifyJobs, feed:csjobs, feed:dereC4, feed:grind.fyi, feed:kevin2023, feed:ottawa-radar, feed:vanshb03, feed:workopia-us, simplify-intern, simplify-newgrad, watcher"
+},
+{
 "company": "GlobalFoundries",
 "countries": "US",
 "roles_seen": 150,
@@ -703,21 +718,6 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:Discord, feed:SimplifyJobs, feed:dereC4, feed:dreamwork, feed:internatlas, feed:kevin2023, feed:notify-ds-us, feed:speedyapply, feed:vanshb03, feed:zapply, simplify-intern, simplify-newg"
-},
-{
-"company": "Bank of Montreal",
-"countries": "US/CA",
-"roles_seen": 175,
-"tech_roles_now": 0,
-"roles_2027_28": 14,
-"last_seen": "2026-12-19",
-"careers_site": "https://bmo.wd3.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:bmo.wd3/Privileged; workday:bmo.wd3/External; workday:bmo.wd3/Campus",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "yes: Workday alert",
-"sources": "crawler, feed:Bobwillrule, feed:SimplifyJobs, feed:csjobs, feed:dereC4, feed:grind.fyi, feed:kevin2023, feed:ottawa-radar, feed:vanshb03, feed:workopia-us, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Motorola Solutions",
@@ -887,7 +887,7 @@
 {
 "company": "Sierra Nevada Corporation",
 "countries": "US",
-"roles_seen": 47,
+"roles_seen": 49,
 "tech_roles_now": 0,
 "roles_2027_28": 12,
 "last_seen": "2026-12-18",
@@ -3030,6 +3030,21 @@
 "sources": "feed:dereC4, feed:vanshb03"
 },
 {
+"company": "Millennium",
+"countries": "UK/US",
+"roles_seen": 5,
+"tech_roles_now": 3,
+"roles_2027_28": 5,
+"last_seen": "2026-11-13",
+"careers_site": "https://campusjobs.mlp.com",
+"ats": "workday",
+"boards": "workday:mlp.wd5/mlpcareers; workable:millennium-5",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "census, crawler, feed:quantscraper"
+},
+{
 "company": "Gaig",
 "countries": "US",
 "roles_seen": 5,
@@ -3043,21 +3058,6 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:dreamwork"
-},
-{
-"company": "Millennium",
-"countries": "UK/US",
-"roles_seen": 5,
-"tech_roles_now": 0,
-"roles_2027_28": 5,
-"last_seen": "2026-11-13",
-"careers_site": "https://campusjobs.mlp.com",
-"ats": "workday",
-"boards": "workday:mlp.wd5/mlpcareers",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "crawler, feed:quantscraper"
 },
 {
 "company": "MSD",
@@ -3417,7 +3417,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:Discord, feed:dereC4, feed:employer-site, feed:workopia-us, simplify-intern, simplify-newgrad, watch"
+"sources": "census, crawler, feed:Discord, feed:employer-site, feed:workopia-us, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Heron Power",
@@ -3853,21 +3853,6 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:dreamwork"
-},
-{
-"company": "LineVision",
-"countries": "US",
-"roles_seen": 4,
-"tech_roles_now": 0,
-"roles_2027_28": 4,
-"last_seen": "2026-12-18",
-"careers_site": "https://recruiting.paylocity.com",
-"ats": "",
-"boards": "",
-"watch": "no board found",
-"site_alerts": "unknown",
-"veer_signed_up": "no",
-"sources": "feed:kevin2023"
 },
 {
 "company": "Sharkninjaoperatingllc",
@@ -5730,21 +5715,6 @@
 "sources": "census, crawler, feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
-"company": "Eversource Energy",
-"countries": "UK/US",
-"roles_seen": 17,
-"tech_roles_now": 0,
-"roles_2027_28": 2,
-"last_seen": "2026-12-18",
-"careers_site": "https://eversource.wd1.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:eversource.wd1/ExternalSite",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:dereC4, feed:internatlas, feed:speedyapply, simplify-intern, simplify-newgrad"
-},
-{
 "company": "Vermeer",
 "countries": "US",
 "roles_seen": 17,
@@ -6118,6 +6088,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "feed:SimplifyJobs, simplify-intern, simplify-newgrad"
+},
+{
+"company": "Rocket Companies",
+"countries": "US",
+"roles_seen": 10,
+"tech_roles_now": 0,
+"roles_2027_28": 2,
+"last_seen": "2026-12-19",
+"careers_site": "https://quickenloans.wd5.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:quickenloans.wd5/rocket_careers",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "feed:SimplifyJobs, feed:intern-engine, feed:zapply, simplify-intern, simplify-newgrad"
 },
 {
 "company": "University of Ottawa",
@@ -7410,6 +7395,21 @@
 "sources": "feed:SimplifyJobs, simplify-intern"
 },
 {
+"company": "LINEVISION",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 0,
+"roles_2027_28": 2,
+"last_seen": "2026-12-18",
+"careers_site": "https://recruiting.paylocity.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:kevin2023"
+},
+{
 "company": "Manufacturers and Traders Trust",
 "countries": "US",
 "roles_seen": 2,
@@ -7562,17 +7562,17 @@
 {
 "company": "KLA",
 "countries": "UK/US",
-"roles_seen": 291,
+"roles_seen": 292,
 "tech_roles_now": 0,
 "roles_2027_28": 1,
-"last_seen": "2026-12-18",
+"last_seen": "2026-12-20",
 "careers_site": "https://kla.wd1.myworkdayjobs.com",
 "ats": "workday",
 "boards": "workday:kla.wd1/Search; workday:kla.wd1/annarbor; workday:kla.wd1/ur",
 "watch": "watched (15-30 min)",
 "site_alerts": "account",
 "veer_signed_up": "yes: Workday alert",
-"sources": "crawler, feed:SimplifyJobs, feed:dereC4, feed:dreamwork, feed:intern-engine, feed:internatlas, feed:speedyapply, feed:vanshb03, feed:workopia-us, feed:zapply-ml, simplify-intern, simplify-newgrad, wat"
+"sources": "crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:dereC4, feed:dreamwork, feed:intern-engine, feed:internatlas, feed:speedyapply, feed:vanshb03, feed:workopia-us, feed:zapply-ml, simplify-intern,"
 },
 {
 "company": "Hewlett Packard Enterprise",
@@ -7770,21 +7770,6 @@
 "sources": "crawler, feed:SimplifyJobs, feed:grind.fyi, simplify-intern, simplify-newgrad"
 },
 {
-"company": "Susquehanna International Group (SIG)",
-"countries": "UK/US",
-"roles_seen": 43,
-"tech_roles_now": 0,
-"roles_2027_28": 1,
-"last_seen": "2026-12-01",
-"careers_site": "https://careers-sig.icims.com",
-"ats": "icims",
-"boards": "icims:careers-sig.icims.com",
-"watch": "watched (15-30 min)",
-"site_alerts": "email",
-"veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
-},
-{
 "company": "Noblis",
 "countries": "US",
 "roles_seen": 42,
@@ -7798,6 +7783,21 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:SimplifyJobs, feed:dereC4, feed:speedyapply, simplify-intern, simplify-newgrad, watch"
+},
+{
+"company": "Susquehanna International Group (SIG)",
+"countries": "UK/US",
+"roles_seen": 42,
+"tech_roles_now": 0,
+"roles_2027_28": 1,
+"last_seen": "2026-12-01",
+"careers_site": "https://careers-sig.icims.com",
+"ats": "icims",
+"boards": "icims:careers-sig.icims.com",
+"watch": "watched (15-30 min)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "feed:SimplifyJobs, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Abbott",
@@ -8142,7 +8142,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "account",
 "veer_signed_up": "pending: needs Veer to sign in",
-"sources": "crawler, feed:SimplifyJobs, feed:dereC4, feed:internatlas, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+"sources": "crawler, feed:SimplifyJobs, feed:dereC4, feed:internatlas, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "S&P Global",
@@ -8280,6 +8280,21 @@
 "sources": "feed:SimplifyJobs, feed:csjobs, feed:intern-engine, feed:kevin2023, simplify-intern, simplify-newgrad"
 },
 {
+"company": "HPE",
+"countries": "US/CA",
+"roles_seen": 17,
+"tech_roles_now": 0,
+"roles_2027_28": 1,
+"last_seen": "2026-12-18",
+"careers_site": "https://hpe.wd5.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:hpe.wd5/Jobsathpe",
+"watch": "watched (15-30 min)",
+"site_alerts": "account",
+"veer_signed_up": "no: company switched alerts off (watched instead)",
+"sources": "feed:dereC4, feed:dreamwork, feed:dreamworkhq, feed:vanshb03, feed:zapply, feed:zapply-ml"
+},
+{
 "company": "Caesars Entertainment",
 "countries": "UK/US",
 "roles_seen": 16,
@@ -8310,19 +8325,19 @@
 "sources": "crawler, feed:SimplifyJobs, feed:dereC4, feed:dreamwork, feed:internatlas, simplify-intern, simplify-newgrad"
 },
 {
-"company": "HPE",
-"countries": "US/CA",
+"company": "Eversource Energy",
+"countries": "UK/US",
 "roles_seen": 16,
 "tech_roles_now": 0,
 "roles_2027_28": 1,
 "last_seen": "2026-12-18",
-"careers_site": "https://hpe.wd5.myworkdayjobs.com",
+"careers_site": "https://eversource.wd1.myworkdayjobs.com",
 "ats": "workday",
-"boards": "workday:hpe.wd5/Jobsathpe",
-"watch": "watched (15-30 min)",
+"boards": "workday:eversource.wd1/ExternalSite",
+"watch": "watched (added)",
 "site_alerts": "account",
-"veer_signed_up": "no: company switched alerts off (watched instead)",
-"sources": "feed:dereC4, feed:dreamwork, feed:dreamworkhq, feed:vanshb03, feed:zapply"
+"veer_signed_up": "no",
+"sources": "crawler, feed:SimplifyJobs, feed:internatlas, feed:speedyapply, simplify-intern, simplify-newgrad"
 },
 {
 "company": "M.C. Dean",
@@ -8878,21 +8893,6 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:applyguy, feed:vanshb03, simplify-intern, simplify-newgrad"
-},
-{
-"company": "Rocket Companies",
-"countries": "US",
-"roles_seen": 9,
-"tech_roles_now": 0,
-"roles_2027_28": 1,
-"last_seen": "2026-12-17",
-"careers_site": "https://quickenloans.wd5.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:quickenloans.wd5/rocket_careers",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, feed:intern-engine, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Sargent & Lundy",
@@ -12135,21 +12135,6 @@
 "sources": "census, crawler, simplify-intern, watch"
 },
 {
-"company": "Carbonbetter",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 4,
-"roles_2027_28": 1,
-"last_seen": "2026-12-18",
-"careers_site": "https://jobseveryhour.com",
-"ats": "recruitee",
-"boards": "recruitee:carbonbetter",
-"watch": "watched (added)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, feed:simba"
-},
-{
 "company": "Mbooth",
 "countries": "US",
 "roles_seen": 1,
@@ -13170,6 +13155,21 @@
 "sources": "feed:dreamwork"
 },
 {
+"company": "Nissan Motor Corporation",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 1,
+"last_seen": "2026-12-20",
+"careers_site": "",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:Indeed/LinkedIn"
+},
+{
 "company": "OPOWER",
 "countries": "US",
 "roles_seen": 1,
@@ -13772,7 +13772,7 @@
 {
 "company": "Microsoft",
 "countries": "UK/US/CA",
-"roles_seen": 351,
+"roles_seen": 350,
 "tech_roles_now": 57,
 "roles_2027_28": 0,
 "last_seen": "2026-12-19",
@@ -14082,7 +14082,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:dereC4, feed:intern-engine, feed:vanshb03, simplify-intern, simplify-newgrad"
+"sources": "census, crawler, feed:SimplifyJobs, feed:dereC4, feed:vanshb03, feed:zshah101, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Leonardo",
@@ -14940,6 +14940,21 @@
 "sources": "census, simplify-newgrad"
 },
 {
+"company": "Caterpillar Inc.",
+"countries": "UK/US/CA",
+"roles_seen": 40,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-20",
+"careers_site": "https://cat.wd5.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:cat.wd5/CaterpillarCareers",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:internatlas, feed:speedyapply, simplify-intern, simplify-newgrad"
+},
+{
 "company": "Wells Fargo",
 "countries": "UK/US",
 "roles_seen": 40,
@@ -14953,21 +14968,6 @@
 "site_alerts": "account",
 "veer_signed_up": "yes: Workday alert",
 "sources": "feed:dereC4, feed:speedyapply, simplify-intern, simplify-newgrad"
-},
-{
-"company": "Caterpillar Inc.",
-"countries": "UK/US/CA",
-"roles_seen": 39,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-16",
-"careers_site": "https://cat.wd5.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:cat.wd5/CaterpillarCareers",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:internatlas, feed:speedyapply, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Ernst & Young",
@@ -16065,21 +16065,6 @@
 "sources": "crawler, feed:SimplifyJobs, feed:dreamworkhq, feed:notify-intl, feed:speedyapply, simplify-intern, simplify-newgrad, watch"
 },
 {
-"company": "Proofpoint",
-"countries": "UK/US/CA",
-"roles_seen": 24,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-19",
-"careers_site": "https://proofpoint.wd5.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:proofpoint.wd5/proofpointcareers",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:Bobwillrule, feed:Discord, feed:Indeed/LinkedIn, feed:dereC4, feed:grind.fyi, feed:internatlas, feed:speedyapply, simplify-intern, simplify-newgrad"
-},
-{
 "company": "RaceTrac",
 "countries": "US",
 "roles_seen": 24,
@@ -16243,6 +16228,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:dereC4, feed:internatlas, simplify-intern, simplify-newgrad"
+},
+{
+"company": "Proofpoint",
+"countries": "UK/US/CA",
+"roles_seen": 23,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-19",
+"careers_site": "https://proofpoint.wd5.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:proofpoint.wd5/proofpointcareers",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "feed:Bobwillrule, feed:Discord, feed:Indeed/LinkedIn, feed:dereC4, feed:grind.fyi, feed:internatlas, feed:speedyapply, simplify-intern, simplify-newgrad"
 },
 {
 "company": "SAIC",
@@ -16767,7 +16767,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:dereC4, feed:intern-engine, feed:internatlas, simplify-intern"
+"sources": "crawler, feed:SimplifyJobs, feed:dereC4, feed:internatlas, feed:zshah101, simplify-intern"
 },
 {
 "company": "Entrust",
@@ -17655,6 +17655,21 @@
 "sources": "census, simplify-intern, simplify-newgrad"
 },
 {
+"company": "Advanced Energy",
+"countries": "US",
+"roles_seen": 16,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-20",
+"careers_site": "https://jobs.advanced-energy.com",
+"ats": "successfactors",
+"boards": "successfactors:jobs.advanced-energy.com",
+"watch": "watched (15-30 min)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "feed:Indeed/LinkedIn, feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch"
+},
+{
 "company": "Altice USA",
 "countries": "US",
 "roles_seen": 16,
@@ -18090,21 +18105,6 @@
 "sources": "census, crawler, feed:SimplifyJobs, feed:dereC4, simplify-intern, simplify-newgrad"
 },
 {
-"company": "Advanced Energy",
-"countries": "US",
-"roles_seen": 15,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-05",
-"careers_site": "https://jobs.advanced-energy.com",
-"ats": "successfactors",
-"boards": "successfactors:jobs.advanced-energy.com",
-"watch": "watched (15-30 min)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch"
-},
-{
 "company": "Akima",
 "countries": "US",
 "roles_seen": 15,
@@ -18177,7 +18177,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:intern-engine, simplify-intern"
+"sources": "crawler, feed:SimplifyJobs, feed:intern-engine, feed:zshah101, simplify-intern"
 },
 {
 "company": "Castleton Commodities International",
@@ -19302,7 +19302,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:dereC4, simplify-intern, simplify-newgrad, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:employer-site, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "The Allen Institute for AI",
@@ -20202,7 +20202,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:intern-engine, simplify-intern, simplify-newgrad"
+"sources": "crawler, feed:SimplifyJobs, feed:speedyapply, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Calamos Investments",
@@ -20338,21 +20338,6 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "simplify-newgrad"
-},
-{
-"company": "National Interstate Insurance",
-"countries": "US",
-"roles_seen": 12,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-19",
-"careers_site": "https://gaig.wd1.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:gaig.wd1/GAIG_External",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:dereC4, feed:internatlas, feed:vanshb03, feed:zapply-ml"
 },
 {
 "company": "NatWest Group",
@@ -21103,6 +21088,21 @@
 "site_alerts": "account",
 "veer_signed_up": "pending: needs Veer to sign in",
 "sources": "crawler, feed:SimplifyJobs, feed:speedyapply, simplify-newgrad, watch"
+},
+{
+"company": "National Interstate Insurance",
+"countries": "US",
+"roles_seen": 11,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-19",
+"careers_site": "https://gaig.wd1.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:gaig.wd1/GAIG_External",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "feed:dereC4, feed:internatlas, feed:vanshb03"
 },
 {
 "company": "Nebo",
@@ -28845,6 +28845,21 @@
 "sources": "feed:dereC4, simplify-intern, simplify-newgrad"
 },
 {
+"company": "Sysco",
+"countries": "US",
+"roles_seen": 6,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-18",
+"careers_site": "https://wd5.myworkdaysite.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:zapply, simplify-intern, simplify-newgrad"
+},
+{
 "company": "TD Synnex",
 "countries": "UK/US/CA",
 "roles_seen": 6,
@@ -32068,21 +32083,6 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:SimplifyJobs, feed:speedyapply, simplify-newgrad"
-},
-{
-"company": "Sysco",
-"countries": "US",
-"roles_seen": 5,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-18",
-"careers_site": "https://wd5.myworkdaysite.com",
-"ats": "",
-"boards": "",
-"watch": "no board found",
-"site_alerts": "unknown",
-"veer_signed_up": "no",
-"sources": "feed:Indeed/LinkedIn, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Techtronic Industries (TTI)",
@@ -38610,6 +38610,21 @@
 "sources": "census, feed:nihalmohammed18, simplify-newgrad"
 },
 {
+"company": "Block",
+"countries": "US/CA",
+"roles_seen": 3,
+"tech_roles_now": 62,
+"roles_2027_28": 0,
+"last_seen": "2026-09-24",
+"careers_site": "http://block.xyz",
+"ats": "greenhouse",
+"boards": "greenhouse:block; ashby:block-labs; workable:block-llp",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, simplify-intern, simplify-newgrad, watch"
+},
+{
 "company": "Zone 5 Technologies",
 "countries": "US",
 "roles_seen": 3,
@@ -38638,21 +38653,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, feed:Discord, simplify-intern, watcher"
-},
-{
-"company": "Block",
-"countries": "US/CA",
-"roles_seen": 3,
-"tech_roles_now": 58,
-"roles_2027_28": 0,
-"last_seen": "2026-09-24",
-"careers_site": "http://block.xyz",
-"ats": "greenhouse",
-"boards": "greenhouse:block; ashby:block-labs",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "EliseAI",
@@ -39597,7 +39597,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:employer-site, simplify-intern, simplify-newgrad, watch"
+"sources": "census, crawler, feed:speedyapply, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Sony Music Entertainment",
@@ -40827,7 +40827,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:employer-site, simplify-intern, watch"
+"sources": "census, crawler, feed:speedyapply, simplify-intern, watch"
 },
 {
 "company": "General Magic",
@@ -48045,6 +48045,21 @@
 "sources": "census, crawler, feed:SimplifyJobs, simplify-intern, watch"
 },
 {
+"company": "Rho",
+"countries": "UK/US",
+"roles_seen": 2,
+"tech_roles_now": 16,
+"roles_2027_28": 0,
+"last_seen": "2026-08-05",
+"careers_site": "https://jobs.ashbyhq.com",
+"ats": "ashby",
+"boards": "ashby:rho; workable:rhoworld",
+"watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, simplify-intern"
+},
+{
 "company": "Tessera Labs",
 "countries": "US",
 "roles_seen": 2,
@@ -48133,21 +48148,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, simplify-newgrad"
-},
-{
-"company": "Rho",
-"countries": "US",
-"roles_seen": 2,
-"tech_roles_now": 15,
-"roles_2027_28": 0,
-"last_seen": "2026-08-05",
-"careers_site": "https://jobs.ashbyhq.com",
-"ats": "ashby",
-"boards": "ashby:rho",
-"watch": "watched (3 h)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, simplify-intern"
 },
 {
 "company": "Serve Robotics",
@@ -48463,6 +48463,21 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census, simplify-newgrad"
+},
+{
+"company": "AtriCure",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 12,
+"roles_2027_28": 0,
+"last_seen": "2026-11-24",
+"careers_site": "https://job-boards.greenhouse.io",
+"ats": "greenhouse",
+"boards": "greenhouse:co-op_intern; greenhouse:atricure",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, crawler, feed:employer-site, simplify-intern, watch"
 },
 {
 "company": "AttoTude",
@@ -52528,21 +52543,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
-},
-{
-"company": "AtriCure",
-"countries": "US",
-"roles_seen": 2,
-"tech_roles_now": 1,
-"roles_2027_28": 0,
-"last_seen": "2026-11-24",
-"careers_site": "https://job-boards.greenhouse.io",
-"ats": "greenhouse",
-"boards": "greenhouse:co-op_intern",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, feed:employer-site, simplify-intern, watch"
 },
 {
 "company": "Attention Arc",
@@ -61095,21 +61095,6 @@
 "sources": "simplify-newgrad"
 },
 {
-"company": "Northumbria University",
-"countries": "UK",
-"roles_seen": 2,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-07-03",
-"careers_site": "https://fa-etnb-saasfaprod1.fa.ocs.oraclecloud.com",
-"ats": "oracle",
-"boards": "oracle:fa-etnb-saasfaprod1.fa.ocs.oraclecloud.com/CX_1001",
-"watch": "watched (added)",
-"site_alerts": "email",
-"veer_signed_up": "no",
-"sources": "simplify-newgrad"
-},
-{
 "company": "Northwest Bank",
 "countries": "US",
 "roles_seen": 2,
@@ -67770,6 +67755,21 @@
 "sources": "census, simplify-intern"
 },
 {
+"company": "Moonshot",
+"countries": "UK/US/CA",
+"roles_seen": 1,
+"tech_roles_now": 11,
+"roles_2027_28": 0,
+"last_seen": "2026-12-19",
+"careers_site": "",
+"ats": "ashby",
+"boards": "ashby:moonshot",
+"watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, feed:nihalmohammed18"
+},
+{
 "company": "New Era Technology",
 "countries": "US",
 "roles_seen": 1,
@@ -69585,6 +69585,21 @@
 "sources": "census, simplify-newgrad"
 },
 {
+"company": "Reach",
+"countries": "UK/US/CA",
+"roles_seen": 1,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "2026-11-24",
+"careers_site": "https://jobs.lever.co",
+"ats": "ashby",
+"boards": "ashby:reach; smartrecruiters:reachplc; workable:reach-europe; lever:reachpower",
+"watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, simplify-intern"
+},
+{
 "company": "ReflexRobotics",
 "countries": "US",
 "roles_seen": 1,
@@ -70273,21 +70288,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:grind.fyi, watch"
-},
-{
-"company": "Reach",
-"countries": "UK/US",
-"roles_seen": 1,
-"tech_roles_now": 6,
-"roles_2027_28": 0,
-"last_seen": "2026-11-24",
-"careers_site": "https://jobs.lever.co",
-"ats": "ashby",
-"boards": "ashby:reach; smartrecruiters:reachplc; lever:reachpower",
-"watch": "watched (3 h)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, simplify-intern"
 },
 {
 "company": "Reach3 Insights",
@@ -74985,6 +74985,21 @@
 "sources": "census, simplify-newgrad"
 },
 {
+"company": "Rational",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "2026-12-16",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rational",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census, feed:YC"
+},
+{
 "company": "Red Rabbit Robotics",
 "countries": "US/CA",
 "roles_seen": 1,
@@ -76273,21 +76288,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:speedyapply, watch"
-},
-{
-"company": "Moonshot",
-"countries": "US/CA",
-"roles_seen": 1,
-"tech_roles_now": 1,
-"roles_2027_28": 0,
-"last_seen": "2026-12-19",
-"careers_site": "",
-"ats": "ashby",
-"boards": "ashby:moonshot",
-"watch": "watched (3 h)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, feed:nihalmohammed18"
 },
 {
 "company": "Morse Micro",
@@ -78020,7 +78020,7 @@
 "roles_seen": 1,
 "tech_roles_now": 0,
 "roles_2027_28": 0,
-"last_seen": "2026-12-19",
+"last_seen": "2026-12-20",
 "careers_site": "https://eofd.fa.us6.oraclecloud.com",
 "ats": "oracle",
 "boards": "oracle:eofd.fa.us6.oraclecloud.com/CX_1001",
@@ -87375,21 +87375,6 @@
 "sources": "simplify-newgrad"
 },
 {
-"company": "Gentuity",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-18",
-"careers_site": "https://recruiting.paylocity.com",
-"ats": "",
-"boards": "",
-"watch": "no board found",
-"site_alerts": "unknown",
-"veer_signed_up": "no",
-"sources": "feed:kevin2023"
-},
-{
 "company": "GetHearth.com",
 "countries": "US",
 "roles_seen": 1,
@@ -91185,6 +91170,21 @@
 "sources": "feed:YC"
 },
 {
+"company": "Legacy Bank",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-20",
+"careers_site": "https://jobseveryhour.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:simba"
+},
+{
 "company": "LegalZoom",
 "countries": "US",
 "roles_seen": 1,
@@ -92337,7 +92337,7 @@
 "watch": "no board found",
 "site_alerts": "unknown",
 "veer_signed_up": "no",
-"sources": "feed:dereC4"
+"sources": "feed:speedyapply"
 },
 {
 "company": "McCoy’s",
@@ -92952,7 +92952,7 @@
 "watch": "no board found",
 "site_alerts": "unknown",
 "veer_signed_up": "no",
-"sources": "feed:kevin2023"
+"sources": "feed:dereC4"
 },
 {
 "company": "Mind Computing",
@@ -94318,6 +94318,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "simplify-intern"
+},
+{
+"company": "Northumbria University",
+"countries": "UK",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-07-03",
+"careers_site": "https://fa-etnb-saasfaprod1.fa.ocs.oraclecloud.com",
+"ats": "oracle",
+"boards": "oracle:fa-etnb-saasfaprod1.fa.ocs.oraclecloud.com/CX_1001",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
 },
 {
 "company": "Northwaysports",
@@ -97410,21 +97425,6 @@
 "sources": "simplify-newgrad, watch"
 },
 {
-"company": "Rational",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-16",
-"careers_site": "",
-"ats": "",
-"boards": "",
-"watch": "no board found",
-"site_alerts": "unknown",
-"veer_signed_up": "no",
-"sources": "feed:YC"
-},
-{
 "company": "RayzeBio",
 "countries": "US",
 "roles_seen": 1,
@@ -97633,6 +97633,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "simplify-intern"
+},
+{
+"company": "Remote Hunter",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-20",
+"careers_site": "",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:Indeed/LinkedIn"
 },
 {
 "company": "Repligen",
@@ -105000,6 +105015,21 @@
 "sources": "census"
 },
 {
+"company": "Heartstrings Pet Hospice, In-Home Euthanasia & Aftercare",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 265,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:heartstrings-pet-hospice-in-home-euthanasiaand-aftercare",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Wyetechllc",
 "countries": "US",
 "roles_seen": 0,
@@ -105041,6 +105071,21 @@
 "boards": "ashby:alpacahealth",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Sapsol Technologies Inc",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 224,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:sapsol-technologies-inc-7",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -105280,6 +105325,21 @@
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:Miratech1",
 "watch": "watched (3 h)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "ICBD",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 135,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:icbd-holdings",
+"watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
@@ -105630,6 +105690,21 @@
 "sources": "census"
 },
 {
+"company": "Rimkus",
+"countries": "UK/US/CA",
+"roles_seen": 0,
+"tech_roles_now": 85,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rimkus",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "G MASS",
 "countries": "UK/US",
 "roles_seen": 0,
@@ -105656,6 +105731,21 @@
 "boards": "greenhouse:digitalocean98",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Turing Enterprise Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 82,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:turing-enterprise-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -106140,6 +106230,21 @@
 "sources": "census, crawler, watch"
 },
 {
+"company": "Huzzle",
+"countries": "UK/US/CA",
+"roles_seen": 0,
+"tech_roles_now": 64,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:huzzle",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Albireo Energy",
 "countries": "US",
 "roles_seen": 0,
@@ -106470,6 +106575,21 @@
 "sources": "census"
 },
 {
+"company": "Two95 International Inc.",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 56,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:two95-international-inc-3",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Urbancompass",
 "countries": "US",
 "roles_seen": 0,
@@ -106770,6 +106890,21 @@
 "sources": "census"
 },
 {
+"company": "Bespoketechnologies",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 48,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:bespoketechnologies",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Convenientmd",
 "countries": "US",
 "roles_seen": 0,
@@ -106995,6 +107130,21 @@
 "sources": "census"
 },
 {
+"company": "Umbra",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 46,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:umbra-1",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Beehive Industries",
 "countries": "US",
 "roles_seen": 0,
@@ -107109,6 +107259,21 @@
 "careers_site": "",
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:CheckPointSoftwareTechnologies2",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "OpenDataJobs",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 43,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:opendatajobs",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -107411,6 +107576,21 @@
 "boards": "greenhouse:humanagency",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "ITAC",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 40,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:itac-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -108300,6 +108480,21 @@
 "sources": "census"
 },
 {
+"company": "Runware",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 33,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:runware",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Twenty",
 "countries": "US",
 "roles_seen": 0,
@@ -108600,6 +108795,21 @@
 "sources": "census"
 },
 {
+"company": "Rising Edge Group",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 31,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:risingedgegroup",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "T1 Energy",
 "countries": "US",
 "roles_seen": 0,
@@ -108776,6 +108986,21 @@
 "boards": "ashby:owner",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "SNIPEBRIDGE",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 30,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:snipebridge",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -109260,6 +109485,21 @@
 "sources": "census"
 },
 {
+"company": "LV8D Solutions",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 28,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:lv8d-solutions",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Mks2Technologies",
 "countries": "US",
 "roles_seen": 0,
@@ -109650,6 +109890,21 @@
 "sources": "census"
 },
 {
+"company": "VitalHire",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 27,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vitalhire",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "C3El",
 "countries": "US",
 "roles_seen": 0,
@@ -109676,6 +109931,21 @@
 "boards": "lever:crypto",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Egon Zehnder",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 26,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ezrecruiting",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -109725,6 +109995,21 @@
 "sources": "census"
 },
 {
+"company": "Gibsondunn",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 26,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:gibsondunn",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "PM2CM",
 "countries": "US",
 "roles_seen": 0,
@@ -109751,6 +110036,21 @@
 "boards": "ashby:ScribdInc",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "STACK IT Recruitment",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 26,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:stack-it-recruitment",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -109935,6 +110235,21 @@
 "sources": "census"
 },
 {
+"company": "QuantumLoopAI",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 25,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:quantumloopai",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Secure IQ Services",
 "countries": "US/CA",
 "roles_seen": 0,
@@ -110066,6 +110381,21 @@
 "boards": "greenhouse:heartflowinc",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Irth Solutions",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 24,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:irth-solutions",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -110430,6 +110760,21 @@
 "sources": "census"
 },
 {
+"company": "Universal Quantum",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 23,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:universalquantum",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Wilsonelserattorneys",
 "countries": "US",
 "roles_seen": 0,
@@ -110456,6 +110801,21 @@
 "boards": "lever:woodardcurran",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "American Operations Corporation",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 22,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:american-operations-corporation",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -110816,6 +111176,21 @@
 "boards": "bamboohr:tulip",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "USA Clinics Group",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 22,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:usa-vein-clinics",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -111285,6 +111660,21 @@
 "sources": "census"
 },
 {
+"company": "Futurex",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 20,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:futurex-1",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Gavindebeckerassociates",
 "countries": "US",
 "roles_seen": 0,
@@ -111326,6 +111716,21 @@
 "boards": "ashby:goteleport",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Innovative Rocket Technologies Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 20,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:innovative-rocket-technologies-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -112110,6 +112515,21 @@
 "sources": "census"
 },
 {
+"company": "Xenon7",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 19,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:xenon7",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Zuora",
 "countries": "UK/US",
 "roles_seen": 0,
@@ -112331,6 +112751,21 @@
 "boards": "greenhouse:gavindebeckerassociatesindeed",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "IESE Solutions",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 18,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:iese-solutions",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -112659,6 +113094,21 @@
 "careers_site": "",
 "ats": "workable",
 "boards": "workable:theinclab",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Tutor Me Education",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 18,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:tutor-me-education-1",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -113715,6 +114165,21 @@
 "sources": "census"
 },
 {
+"company": "Infosys Consulting - Europe",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 16,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:infosys-consulting-europe",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "KDA Consulting Inc",
 "countries": "US",
 "roles_seen": 0,
@@ -113831,6 +114296,21 @@
 "boards": "greenhouse:outsideanalytics",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Paragon Cyber Solutions",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 16,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:paragoncybersolutions",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -114011,6 +114491,21 @@
 "boards": "greenhouse:thevascularcaregroup",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Universal Business Team",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 16,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ubteam",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -114431,6 +114926,21 @@
 "boards": "greenhouse:itd",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "KPI Solutions",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 15,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:kueckerpulseintegration",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -117120,6 +117630,21 @@
 "sources": "census"
 },
 {
+"company": "Versa Networks",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 13,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:versa-networks",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Versana",
 "countries": "US",
 "roles_seen": 0,
@@ -117341,6 +117866,21 @@
 "boards": "rippling:anaconda",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Aran Industries",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 12,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:aran-industries-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -117825,6 +118365,21 @@
 "sources": "census"
 },
 {
+"company": "Gallo Mechanical",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 12,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:gallo-mechanical-1",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Gray Swan AI",
 "countries": "US",
 "roles_seen": 0,
@@ -117866,6 +118421,21 @@
 "boards": "greenhouse:hyliion",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Innovaccer Analytics",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 12,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:innovaccer-analytics",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -118050,6 +118620,21 @@
 "sources": "census"
 },
 {
+"company": "moomoo",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 12,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:moomoo",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Mudflap",
 "countries": "US",
 "roles_seen": 0,
@@ -118061,6 +118646,21 @@
 "boards": "ashby:mudflap",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "MWResource, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 12,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mwresource-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -118346,6 +118946,21 @@
 "boards": "ashby:scribe",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Seasoned Recruitment",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 12,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:healthcarerecruiter",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -118753,6 +119368,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, watch"
+},
+{
+"company": "49 Solutions",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 11,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:49-solutions-1",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
 },
 {
 "company": "act digital",
@@ -119490,6 +120120,21 @@
 "sources": "census"
 },
 {
+"company": "Intuition Machines, Inc.",
+"countries": "UK/US/CA",
+"roles_seen": 0,
+"tech_roles_now": 11,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:imachines",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Ironmountainsolutions",
 "countries": "US",
 "roles_seen": 0,
@@ -119619,6 +120264,21 @@
 "careers_site": "",
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:LevelOneRoboticsAndControlsInc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Libra Solutions",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 11,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:libra-solutions",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -120521,6 +121181,21 @@
 "boards": "greenhouse:absolicsinc",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "AD Education",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 10,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:icmp-6",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -122145,6 +122820,21 @@
 "sources": "census"
 },
 {
+"company": "ReminderMedia",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 10,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:remindermedia",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Reserv",
 "countries": "US",
 "roles_seen": 0,
@@ -122186,6 +122876,21 @@
 "boards": "greenhouse:rockstargames",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "ROGERCO, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 10,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:roger-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -122460,6 +123165,21 @@
 "sources": "census"
 },
 {
+"company": "Uptalent.io",
+"countries": "UK/US/CA",
+"roles_seen": 0,
+"tech_roles_now": 10,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:uptalent-dot-i-o",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Usamechasp",
 "countries": "US",
 "roles_seen": 0,
@@ -122711,6 +123431,21 @@
 "boards": "lever:agiloft",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "American Battery Technology Company",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 9,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:americanbatterytechnologycompany",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -123345,6 +124080,21 @@
 "sources": "census, crawler, watch"
 },
 {
+"company": "Hamiltonian Dynamics",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 9,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hamiltonian-dynamics",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "HelloKindred",
 "countries": "UK",
 "roles_seen": 0,
@@ -123385,6 +124135,36 @@
 "ats": "greenhouse",
 "boards": "greenhouse:hubspotjobs",
 "watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Hulcan",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 9,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hulcan",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Illumiallc",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 9,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:illumiallc",
+"watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census"
@@ -123476,6 +124256,21 @@
 "boards": "ashby:krea",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Kroo Bank Ltd",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 9,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:kroo",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -124290,6 +125085,21 @@
 "sources": "census"
 },
 {
+"company": "TRL11, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 9,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:trl11-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Turion Space",
 "countries": "US",
 "roles_seen": 0,
@@ -124331,6 +125141,21 @@
 "boards": "greenhouse:vailclinicincdbavailhealthhospital",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Valard Construction",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 9,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:valard-construction-lp",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -124526,6 +125351,21 @@
 "boards": "greenhouse:alamarbiosciences",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "ALL.SPACE",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 8,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:allspace",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -124751,6 +125591,21 @@
 "boards": "greenhouse:avidxchangeinc",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Aviture",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 8,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:aviture",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -125445,6 +126300,21 @@
 "sources": "census"
 },
 {
+"company": "Gridmaticinc",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 8,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:gridmaticinc",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Harmattan Ai",
 "countries": "US",
 "roles_seen": 0,
@@ -125505,6 +126375,21 @@
 "sources": "census"
 },
 {
+"company": "Hometown Urgent Care",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 8,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hometown-urgent-care",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Inchargeenergy",
 "countries": "US",
 "roles_seen": 0,
@@ -125561,6 +126446,21 @@
 "boards": "lever:ispace-inc",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "iT1",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 8,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:it1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -125820,6 +126720,21 @@
 "sources": "census"
 },
 {
+"company": "LoopMe",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 8,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:loopme",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Lunar",
 "countries": "UK/US",
 "roles_seen": 0,
@@ -126000,6 +126915,21 @@
 "sources": "census"
 },
 {
+"company": "Murmuration",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 8,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:murmuration",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "NXTKEY CORPORATION",
 "countries": "US",
 "roles_seen": 0,
@@ -126010,6 +126940,21 @@
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:NXTKEYCORPORATION",
 "watch": "watched (3 h)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "OCT Consulting, LLC",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 8,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:oct-consulting-llc",
+"watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
@@ -126735,6 +127680,21 @@
 "sources": "census"
 },
 {
+"company": "Tudi Mechanical Systems",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 8,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:tudi",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Tycho Ai",
 "countries": "US",
 "roles_seen": 0,
@@ -127440,6 +128400,21 @@
 "sources": "census"
 },
 {
+"company": "AWC Process Solutions Ltd.",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:awcsolutions",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Axicom",
 "countries": "UK/US",
 "roles_seen": 0,
@@ -127496,6 +128471,21 @@
 "boards": "workable:bce",
 "watch": "watched (added)",
 "site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Beelinemedicines",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:beelinemedicines",
+"watch": "watched (added)",
+"site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -127571,6 +128561,21 @@
 "boards": "lever:bloomwellcare",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Blue United Sourcing",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:blue-united-sourcing",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -127841,6 +128846,21 @@
 "boards": "ashby:column",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Company",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:t63",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -128370,6 +129390,21 @@
 "sources": "census"
 },
 {
+"company": "Great Basin Industrial",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mygbi",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Groupe Helios",
 "countries": "CA",
 "roles_seen": 0,
@@ -128471,6 +129506,21 @@
 "boards": "ashby:hone",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Huntsville Memorial Hospital",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:huntsville-memorial-hospital",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -128801,6 +129851,21 @@
 "boards": "ashby:middesk",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Mitchell Construction Group LLC",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mitchell-construction-group-llc",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -129975,6 +131040,21 @@
 "sources": "census"
 },
 {
+"company": "Unit8 SA",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:unit8",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "United Flow Technologies",
 "countries": "US",
 "roles_seen": 0,
@@ -129986,6 +131066,21 @@
 "boards": "lever:uft",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "UWorld, LLC",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:uworld",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -130110,6 +131205,21 @@
 "sources": "census"
 },
 {
+"company": "Whitespace",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:inthwhitespace",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Winbro Group Technologies",
 "countries": "UK/US",
 "roles_seen": 0,
@@ -130196,6 +131306,21 @@
 "boards": "ashby:wynd-labs",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Xora Innovation",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:xora-innovation",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -130365,6 +131490,21 @@
 "sources": "census"
 },
 {
+"company": "Acorn Product Development, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:acorn-product-development",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Afresh",
 "countries": "US",
 "roles_seen": 0,
@@ -130376,6 +131516,21 @@
 "boards": "greenhouse:afresh",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "AG Barr",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ag-barr",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -130749,6 +131904,21 @@
 "careers_site": "",
 "ats": "rippling",
 "boards": "rippling:atmoszero-careers",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Autotrader",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:autotrader",
 "watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
@@ -131895,6 +133065,21 @@
 "sources": "census"
 },
 {
+"company": "hermeneutic research",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hermeneutic",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Hiddenlayer",
 "countries": "UK/US",
 "roles_seen": 0,
@@ -132176,6 +133361,21 @@
 "boards": "greenhouse:inspiremedicalsystemsinc",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "interactive investor",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:interactive-investor",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -132716,6 +133916,21 @@
 "boards": "greenhouse:newsweek",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Nextern",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:nextern",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -133335,6 +134550,21 @@
 "sources": "census"
 },
 {
+"company": "Resonant Link Medical",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:resonant-link-medical",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Revin",
 "countries": "US",
 "roles_seen": 0,
@@ -133830,6 +135060,21 @@
 "sources": "census"
 },
 {
+"company": "Surrozen",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:surrozen",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "SWARCO",
 "countries": "UK",
 "roles_seen": 0,
@@ -133871,6 +135116,21 @@
 "boards": "lever:tendo",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "TestTrick Testing",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:testtrick-testing",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -134085,6 +135345,21 @@
 "sources": "census"
 },
 {
+"company": "University of Dubuque",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:universityofdubuque",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Valarian",
 "countries": "UK",
 "roles_seen": 0,
@@ -134126,6 +135401,21 @@
 "boards": "ashby:valthos",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Valutico",
+"countries": "UK/US/CA",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:valutico-2",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -134186,6 +135476,21 @@
 "boards": "greenhouse:veir",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Verneek",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:verneek",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -134276,6 +135581,21 @@
 "boards": "greenhouse:vmlenterprisesolutions",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Vogt Power",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 6,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vogtpower",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -135371,6 +136691,21 @@
 "boards": "ashby:chariotclaims",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Checkmate",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:itsacheckmate-dot-com",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -136875,6 +138210,36 @@
 "sources": "census"
 },
 {
+"company": "Immediate Media Co",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:immediate-media-co",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Incadigitalinc",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:incadigitalinc",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Infinitus",
 "countries": "US",
 "roles_seen": 0,
@@ -137115,6 +138480,21 @@
 "sources": "census"
 },
 {
+"company": "King City Gardens",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:king-city-gardens",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Kittitas Valley Healthcare",
 "countries": "US",
 "roles_seen": 0,
@@ -137351,6 +138731,21 @@
 "boards": "ashby:mandolin",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Maneva",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:maneva",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -137726,6 +139121,21 @@
 "boards": "ashby:navi",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Ndax Canada Inc.",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ndax",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -138716,6 +140126,21 @@
 "boards": "ashby:sable",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Sand Cherry Associates",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:sand-cherry-associates-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -139740,6 +141165,21 @@
 "sources": "census"
 },
 {
+"company": "Vero HR Ltd",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vero-hr-ltd",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Verticalsemi",
 "countries": "US",
 "roles_seen": 0,
@@ -139751,6 +141191,21 @@
 "boards": "ashby:verticalsemi",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Visit.org",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:visit",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -139976,6 +141431,21 @@
 "boards": "greenhouse:yubico",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Zealthy",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:zealthy",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -140340,6 +141810,21 @@
 "sources": "census"
 },
 {
+"company": "Almag Aluminum",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:almag-aluminum",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Amplio",
 "countries": "US",
 "roles_seen": 0,
@@ -140366,6 +141851,21 @@
 "boards": "lever:amsty",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Analytic Solutions Group",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:analytic-solutions-group",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -140650,6 +142150,21 @@
 "ats": "ashby",
 "boards": "ashby:atomic",
 "watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Atomicindustriesinc",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:atomicindustriesinc",
+"watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census"
@@ -141165,6 +142680,21 @@
 "sources": "census"
 },
 {
+"company": "Carbonbetter",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "recruitee",
+"boards": "recruitee:carbonbetter",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Careers Neuronetics",
 "countries": "US",
 "roles_seen": 0,
@@ -141610,6 +143140,21 @@
 "ats": "lever",
 "boards": "lever:controlup",
 "watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Coretelligent",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:coretelligent",
+"watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census"
@@ -142680,6 +144225,21 @@
 "sources": "census"
 },
 {
+"company": "Fullstack Academy",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:fullstackacademy",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Futran Solutions",
 "countries": "US",
 "roles_seen": 0,
@@ -143265,6 +144825,21 @@
 "sources": "census"
 },
 {
+"company": "HSI",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hsi-1",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Huddleup",
 "countries": "US",
 "roles_seen": 0,
@@ -143340,6 +144915,21 @@
 "sources": "census"
 },
 {
+"company": "Immortals",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:joinimmortals",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Incard",
 "countries": "UK",
 "roles_seen": 0,
@@ -143396,6 +144986,21 @@
 "boards": "greenhouse:inflectionai",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Infopro Digital Services Limited",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:infopro-digital",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -144105,6 +145710,21 @@
 "sources": "census"
 },
 {
+"company": "LondonEnergy",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:london-energy-1",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Lonza",
 "countries": "US",
 "roles_seen": 0,
@@ -144159,6 +145779,21 @@
 "careers_site": "",
 "ats": "workable",
 "boards": "workable:lv-petroleum",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "LVIS",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:lvis-team",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -144285,6 +145920,21 @@
 "sources": "census"
 },
 {
+"company": "Mark III Construction",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mark-iii-construction",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Massive Rocket",
 "countries": "UK",
 "roles_seen": 0,
@@ -144326,6 +145976,21 @@
 "boards": "ashby:maybern",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "MBA CSi",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mbacsi",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -144581,6 +146246,21 @@
 "boards": "ashby:morpho",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Moss Holding Company",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:moss-holding-company",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -144896,6 +146576,21 @@
 "boards": "greenhouse:obracapitalinc",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "ODORZX INC.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:odorzx",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -145275,6 +146970,21 @@
 "sources": "census"
 },
 {
+"company": "PIC",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:pension-services-corporation-limited",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Pinterestjobadvertisements",
 "countries": "US",
 "roles_seen": 0,
@@ -145635,6 +147345,21 @@
 "sources": "census"
 },
 {
+"company": "Rail Delivery Group",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rail-delivery-group",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Rainforest Pay",
 "countries": "US",
 "roles_seen": 0,
@@ -145665,6 +147390,21 @@
 "sources": "census"
 },
 {
+"company": "Rand Europe",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rand-europe",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Ravenna",
 "countries": "US",
 "roles_seen": 0,
@@ -145676,6 +147416,51 @@
 "boards": "ashby:ravenna",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "RDI",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rditrials",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Rea",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:reaadvisory",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Recite Me",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:recite-me",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -145755,6 +147540,21 @@
 "sources": "census"
 },
 {
+"company": "Rezilient Health",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rezilient",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Ridealso",
 "countries": "US",
 "roles_seen": 0,
@@ -145766,6 +147566,21 @@
 "boards": "ashby:Ridealso",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "RISE Robotics",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rise-robotics",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -146010,6 +147825,21 @@
 "sources": "census"
 },
 {
+"company": "Sedona Digital",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:sedona-digital",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Septerna",
 "countries": "US",
 "roles_seen": 0,
@@ -146040,6 +147870,21 @@
 "sources": "census"
 },
 {
+"company": "Serenity Mental Health Centers",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:serenity-mental-health-centers",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Servicechampions",
 "countries": "US",
 "roles_seen": 0,
@@ -146051,6 +147896,21 @@
 "boards": "greenhouse:servicechampions",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Shift Robotics",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:shift-robotics",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -146685,6 +148545,21 @@
 "sources": "census"
 },
 {
+"company": "Technologist, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:technologist-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Tecovas",
 "countries": "US",
 "roles_seen": 0,
@@ -147116,6 +148991,21 @@
 "boards": "greenhouse:unframe",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Unison Group",
+"countries": "UK/US/CA",
+"roles_seen": 0,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:unisongroup",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -148080,6 +149970,21 @@
 "sources": "census"
 },
 {
+"company": "Acumen Technology",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:acumentechnology",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Adaptive",
 "countries": "US",
 "roles_seen": 0,
@@ -148905,6 +150810,21 @@
 "sources": "census"
 },
 {
+"company": "Assala Energy",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:assala-energy",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Astrid Entertainment",
 "countries": "UK",
 "roles_seen": 0,
@@ -149310,6 +151230,21 @@
 "sources": "census"
 },
 {
+"company": "Beamlink",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:beamlink",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Bedford Industries",
 "countries": "US",
 "roles_seen": 0,
@@ -149455,6 +151390,21 @@
 "ats": "greenhouse",
 "boards": "greenhouse:bishopfox",
 "watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Blackoretechnologiesinc",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:blackoretechnologiesinc",
+"watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census"
@@ -149715,6 +151665,21 @@
 "sources": "census"
 },
 {
+"company": "Broadpin",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:quistor",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Bronco Ai",
 "countries": "US",
 "roles_seen": 0,
@@ -149745,6 +151710,21 @@
 "sources": "census"
 },
 {
+"company": "BST Gallagher Flynn",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:bst-gallagher-flynn",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Built Robotics",
 "countries": "US",
 "roles_seen": 0,
@@ -149756,6 +151736,21 @@
 "boards": "ashby:built-robotics",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Bully Pulpit International",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:bully-pulpit-international-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -150930,6 +152925,21 @@
 "sources": "census"
 },
 {
+"company": "DBSync Inc",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mydbsync",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Dealeron",
 "countries": "US",
 "roles_seen": 0,
@@ -151755,6 +153765,21 @@
 "sources": "census"
 },
 {
+"company": "Everyday Electric",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:renewhome",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Evolving Web",
 "countries": "CA",
 "roles_seen": 0,
@@ -152295,6 +154320,21 @@
 "sources": "census"
 },
 {
+"company": "FutureSearch",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:futuresearch",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "FutureSoft Consulting Inc",
 "countries": "US",
 "roles_seen": 0,
@@ -152336,6 +154376,21 @@
 "boards": "greenhouse:gapinternational",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "GBE Alliance",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:gbe-alliance",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -152670,6 +154725,21 @@
 "sources": "census"
 },
 {
+"company": "Hanwhaconvergence",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:hanwhaconvergence",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Hapticarobotics",
 "countries": "US",
 "roles_seen": 0,
@@ -152865,6 +154935,21 @@
 "sources": "census"
 },
 {
+"company": "Hometrack",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hometrack",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Homevision",
 "countries": "US",
 "roles_seen": 0,
@@ -152955,6 +155040,21 @@
 "sources": "census"
 },
 {
+"company": "Idea Entity",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:idea-entity",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Iheartjane",
 "countries": "US",
 "roles_seen": 0,
@@ -153015,6 +155115,21 @@
 "sources": "census"
 },
 {
+"company": "Indexindustries",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:indexindustries",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Industrious",
 "countries": "US",
 "roles_seen": 0,
@@ -153041,6 +155156,21 @@
 "boards": "ashby:inertia",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "InfoTrack US",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:infotrack-us",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -153240,6 +155370,21 @@
 "sources": "census"
 },
 {
+"company": "Invision AI",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:invisionai",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Irestore",
 "countries": "US",
 "roles_seen": 0,
@@ -153341,6 +155486,21 @@
 "boards": "smartrecruiters:itmanagementcorpdba101voice",
 "watch": "watched (3 h)",
 "site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Itcss",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:itcss",
+"watch": "watched (added)",
+"site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -153656,6 +155816,21 @@
 "boards": "ashby:knownwell",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Kraft & Kennedy",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:kraftkennedy",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -154391,6 +156566,21 @@
 "boards": "lever:moonpig",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Moreton Capital Partners",
+"countries": "UK/US/CA",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:moreton-capital-partners",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -155370,6 +157560,21 @@
 "sources": "census"
 },
 {
+"company": "Panthera Grid Partners, LLC",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:urban-grid-solar-projects",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Parabilismed",
 "countries": "UK",
 "roles_seen": 0,
@@ -155396,6 +157601,21 @@
 "boards": "greenhouse:parachutehealth",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Parallelz",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:parallelz",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -155726,6 +157946,21 @@
 "boards": "greenhouse:pmc",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Portless",
+"countries": "UK/US/CA",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:portless",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -156300,6 +158535,21 @@
 "sources": "census"
 },
 {
+"company": "Rentokil Initial",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rentokil-initial",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Rentspree",
 "countries": "US",
 "roles_seen": 0,
@@ -156465,6 +158715,21 @@
 "sources": "census"
 },
 {
+"company": "Rocky Talkie",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rocky-talkie",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Rondoenergy",
 "countries": "US",
 "roles_seen": 0,
@@ -156615,6 +158880,21 @@
 "sources": "census"
 },
 {
+"company": "Sago",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:sago-group",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Sait",
 "countries": "CA",
 "roles_seen": 0,
@@ -156656,6 +158936,21 @@
 "boards": "ashby:SalesPatriot",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Salvo Software",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:salvo-software",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -156960,6 +159255,21 @@
 "sources": "census"
 },
 {
+"company": "Sewell Group",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:sewell-group",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Shakudo",
 "countries": "US/CA",
 "roles_seen": 0,
@@ -157245,6 +159555,21 @@
 "sources": "census"
 },
 {
+"company": "SOPHiA GENETICS",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:sophia-genetics",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Spacedinosaurs",
 "countries": "CA",
 "roles_seen": 0,
@@ -157500,6 +159825,21 @@
 "sources": "census"
 },
 {
+"company": "Stellar Cyber",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:stellar-cyber",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Stellic",
 "countries": "US",
 "roles_seen": 0,
@@ -157695,6 +160035,21 @@
 "sources": "census"
 },
 {
+"company": "Sustainable Energy First",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:sefirst",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Swiftsolar",
 "countries": "US",
 "roles_seen": 0,
@@ -157736,6 +160091,21 @@
 "boards": "greenhouse:syndigo",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "T-Tech",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ttech",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -158340,6 +160710,21 @@
 "sources": "census"
 },
 {
+"company": "Tyk Technologies",
+"countries": "UK/CA",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:tyk-technologies",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "TyraBiosciences",
 "countries": "US",
 "roles_seen": 0,
@@ -158445,6 +160830,21 @@
 "sources": "census"
 },
 {
+"company": "United Mechanical",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:united-mechanical",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Uniti",
 "countries": "US",
 "roles_seen": 0,
@@ -158516,6 +160916,21 @@
 "boards": "ashby:upvest",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Usercentrics",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:usercentrics",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -158595,6 +161010,21 @@
 "sources": "census"
 },
 {
+"company": "Velsera",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:velsera",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Venteur",
 "countries": "US",
 "roles_seen": 0,
@@ -158670,6 +161100,21 @@
 "sources": "census"
 },
 {
+"company": "Victor Sierra Aviation",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:victor-sierra",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Vision33",
 "countries": "CA",
 "roles_seen": 0,
@@ -158681,6 +161126,21 @@
 "boards": "bamboohr:vision33",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Visualsoft",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:visualsoft",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -158698,6 +161158,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, watch"
+},
+{
+"company": "Vix Technology & Kuba",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vix-technology",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
 },
 {
 "company": "Viz.ai",
@@ -158741,6 +161216,21 @@
 "boards": "greenhouse:volohealth",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Vomela",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vomela",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -158846,6 +161336,21 @@
 "boards": "lever:watchguard",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "WaveStrong, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:wavestrong",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -159026,6 +161531,21 @@
 "boards": "greenhouse:xebiausa",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "XTM International",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 3,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:xtm",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -159450,6 +161970,21 @@
 "sources": "census"
 },
 {
+"company": "Activ",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:activ-2",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Adaptive Innovations",
 "countries": "US",
 "roles_seen": 0,
@@ -159671,6 +162206,21 @@
 "boards": "greenhouse:akuity",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "alexanderwang",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:alexanderwang",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -160425,6 +162975,21 @@
 "sources": "census"
 },
 {
+"company": "Atimi",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:atimi",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Atlasonc",
 "countries": "US",
 "roles_seen": 0,
@@ -160935,6 +163500,21 @@
 "sources": "census"
 },
 {
+"company": "Besxar",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:besxar",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Bettinghero",
 "countries": "CA",
 "roles_seen": 0,
@@ -161370,6 +163950,21 @@
 "sources": "census"
 },
 {
+"company": "Boundless Networks, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:boundless-networks-inc-1",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Bozzuto",
 "countries": "US",
 "roles_seen": 0,
@@ -161636,6 +164231,21 @@
 "boards": "lever:businesswire",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "BusPlanner",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:busplanner",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -165885,6 +168495,21 @@
 "sources": "census"
 },
 {
+"company": "Hackman Capital",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hackman-capital",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Halcyon",
 "countries": "US",
 "roles_seen": 0,
@@ -165911,6 +168536,21 @@
 "boards": "ashby:hamilton-ai",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Hammer Media",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hammer-media",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -166065,6 +168705,21 @@
 "sources": "census"
 },
 {
+"company": "HealthOp Solutions",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:healthop-solutions",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Healthtech 1",
 "countries": "UK",
 "roles_seen": 0,
@@ -166110,6 +168765,21 @@
 "sources": "census"
 },
 {
+"company": "HelloGov AI",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hellogov",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Helpscout",
 "countries": "US",
 "roles_seen": 0,
@@ -166121,6 +168791,21 @@
 "boards": "ashby:helpscout",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Hex Trust",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hextrust",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -166215,6 +168900,21 @@
 "sources": "census"
 },
 {
+"company": "HIROTEC AMERICA",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hirotec-america",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Hmbl Tech",
 "countries": "US",
 "roles_seen": 0,
@@ -166226,6 +168926,21 @@
 "boards": "lever:hmbl-tech",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Hoffmann Brothers",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hoffmann-brothers",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -166305,6 +169020,21 @@
 "sources": "census"
 },
 {
+"company": "Hospitable",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hospitable",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "HowGood",
 "countries": "US",
 "roles_seen": 0,
@@ -166316,6 +169046,21 @@
 "boards": "lever:HowGood",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "HR One",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hr-one",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -166470,6 +169215,21 @@
 "sources": "census"
 },
 {
+"company": "Impact Clients",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:impact-clients",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Impulse",
 "countries": "US",
 "roles_seen": 0,
@@ -166526,6 +169286,21 @@
 "boards": "greenhouse:incode",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Indian Creek School",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:indiancreekschool",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -166590,6 +169365,21 @@
 "sources": "census"
 },
 {
+"company": "Innovative Hematology, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:indiana-hemophiliaand-thrombosis-center",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "InPost",
 "countries": "US",
 "roles_seen": 0,
@@ -166614,6 +169404,21 @@
 "careers_site": "",
 "ats": "bamboohr",
 "boards": "bamboohr:inputglobal",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Inquismedicalinc",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:inquismedicalinc",
 "watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
@@ -166646,6 +169451,21 @@
 "boards": "greenhouse:insight",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Integrated Technologies, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:integrated-technologies-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -167070,6 +169890,21 @@
 "sources": "census"
 },
 {
+"company": "K18Inc",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:k18inc",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Kadmos3",
 "countries": "UK",
 "roles_seen": 0,
@@ -167081,6 +169916,21 @@
 "boards": "greenhouse:kadmos3",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Kansas Surgery & Recovery Center",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:kansas-surgery-and-recovery-center",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -167145,6 +169995,21 @@
 "sources": "census"
 },
 {
+"company": "Kinisla",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:kinisla",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Kiswe",
 "countries": "US",
 "roles_seen": 0,
@@ -167171,6 +170036,21 @@
 "boards": "lever:kivaconfections",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Kleen Test Products",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:kleen-test-products",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -167471,6 +170351,21 @@
 "boards": "greenhouse:ledgy",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Leena AI",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:leena-ai",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -168150,6 +171045,21 @@
 "sources": "census"
 },
 {
+"company": "Marcura",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:marcura",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Mariadbplc",
 "countries": "US",
 "roles_seen": 0,
@@ -168206,6 +171116,21 @@
 "boards": "lever:masterycharter",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Mate.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:usemate",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -168480,6 +171405,21 @@
 "sources": "census"
 },
 {
+"company": "Mesh Systems",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:meshsystems",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Mezzettacareers",
 "countries": "US",
 "roles_seen": 0,
@@ -168705,6 +171645,21 @@
 "sources": "census"
 },
 {
+"company": "Montera",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:montera",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Moonbug Entertainment",
 "countries": "UK",
 "roles_seen": 0,
@@ -168714,6 +171669,21 @@
 "careers_site": "",
 "ats": "workable",
 "boards": "workable:moonbug-entertainment",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "MPF Federal",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mpf-federal-4",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -169106,6 +172076,21 @@
 "boards": "greenhouse:nomnom",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "North Park University",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:north-park-university",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -170025,6 +173010,21 @@
 "sources": "census"
 },
 {
+"company": "Permutable",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:permutable",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "PetLabCo.",
 "countries": "UK/US",
 "roles_seen": 0,
@@ -170111,6 +173111,21 @@
 "boards": "ashby:pilot-fiber",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Pineapple Contracts",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:pineapple-contracts",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -170985,6 +174000,21 @@
 "sources": "census"
 },
 {
+"company": "Rapsodo",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rapsodo",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Raslegalgroup",
 "countries": "US",
 "roles_seen": 0,
@@ -171180,6 +174210,21 @@
 "sources": "census"
 },
 {
+"company": "Renmoney",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:renmoney",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Revealtech",
 "countries": "UK/US",
 "roles_seen": 0,
@@ -171225,6 +174270,21 @@
 "sources": "census"
 },
 {
+"company": "RHONDOS Inc",
+"countries": "UK/US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rhondos-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Ribbit Computers",
 "countries": "US",
 "roles_seen": 0,
@@ -171234,6 +174294,21 @@
 "careers_site": "",
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:RibbitComputers",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Riccobene Associates Family Dentistry",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:riccobene-associates-family-dentistry",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -171345,6 +174420,21 @@
 "sources": "census, crawler, watch"
 },
 {
+"company": "Riverside Insights",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:riverside-insights",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Robin Radar",
 "countries": "US",
 "roles_seen": 0,
@@ -171356,6 +174446,36 @@
 "boards": "ashby:robin-radar",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Rocket.net",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rocket-dot-n-et",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Rockford",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rockford",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -171495,6 +174615,21 @@
 "sources": "census"
 },
 {
+"company": "Rythm Health",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rythm",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "RyzLabs",
 "countries": "US",
 "roles_seen": 0,
@@ -171570,6 +174705,21 @@
 "sources": "census"
 },
 {
+"company": "SalesCaptain",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:salescaptain",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Salsify",
 "countries": "UK/US",
 "roles_seen": 0,
@@ -171641,6 +174791,21 @@
 "boards": "greenhouse:schimenticonstructioncompany",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "School of Coding",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:school-of-coding",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -172329,6 +175494,21 @@
 "careers_site": "",
 "ats": "workable",
 "boards": "workable:smartlogic",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Smartstream Limited",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:smartstream",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -173055,6 +176235,21 @@
 "sources": "census"
 },
 {
+"company": "SysLogic, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:syslogic-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Systemiq",
 "countries": "UK",
 "roles_seen": 0,
@@ -173580,6 +176775,21 @@
 "sources": "census"
 },
 {
+"company": "Thebes Group",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:thebes-group",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Thedotcollective",
 "countries": "UK",
 "roles_seen": 0,
@@ -173925,6 +177135,21 @@
 "sources": "census"
 },
 {
+"company": "Tri-Mach Group Inc.",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:tri-mach-group-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Triedge Investments",
 "countries": "US",
 "roles_seen": 0,
@@ -174030,6 +177255,21 @@
 "sources": "census"
 },
 {
+"company": "uMed",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:umed",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Unblocked",
 "countries": "CA",
 "roles_seen": 0,
@@ -174090,6 +177330,21 @@
 "sources": "census"
 },
 {
+"company": "United Pipeline Systems, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:united-pipeline-systems",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Unitedmasterstranslation",
 "countries": "US",
 "roles_seen": 0,
@@ -174101,6 +177356,21 @@
 "boards": "greenhouse:unitedmasterstranslation",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "University of Mount Saint Vincent",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:university-of-mount-saint-vincent",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -174210,6 +177480,21 @@
 "sources": "census"
 },
 {
+"company": "Valor Protection Safety Agency",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vpsa",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Vandenboomassociates",
 "countries": "US",
 "roles_seen": 0,
@@ -174311,6 +177596,21 @@
 "boards": "greenhouse:vectara",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Velociti Solutions",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:velociti-solutions",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -174431,6 +177731,21 @@
 "boards": "greenhouse:vianttechnology",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "VIAS Infrastructure",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vias-infrastructure",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -174705,6 +178020,21 @@
 "sources": "census"
 },
 {
+"company": "WeatherBug",
+"countries": "US/CA",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:weatherbug",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Webstacks",
 "countries": "US",
 "roles_seen": 0,
@@ -174765,6 +178095,21 @@
 "sources": "census"
 },
 {
+"company": "WEVO",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:wevo",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Wheelhouse",
 "countries": "US",
 "roles_seen": 0,
@@ -174791,6 +178136,21 @@
 "boards": "greenhouse:whogivesacrap",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Wifinity",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:wifinity-4",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -175350,6 +178710,21 @@
 "sources": "census"
 },
 {
+"company": "3i",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:3i-1",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "3Imembers",
 "countries": "US",
 "roles_seen": 0,
@@ -175875,6 +179250,21 @@
 "sources": "census"
 },
 {
+"company": "ActivTrak",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:activtrak",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Actusverto",
 "countries": "UK",
 "roles_seen": 0,
@@ -176111,6 +179501,21 @@
 "boards": "ashby:adjoe",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Admiral Communities",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:admiral-communities-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -176820,6 +180225,21 @@
 "sources": "census"
 },
 {
+"company": "American Concrete Products",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:american-concrete",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Americandatanetwork",
 "countries": "US",
 "roles_seen": 0,
@@ -177015,6 +180435,21 @@
 "sources": "census"
 },
 {
+"company": "Anglo-Eastern Ship Management",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:angloeastern",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Angusreid",
 "countries": "CA",
 "roles_seen": 0,
@@ -177116,6 +180551,21 @@
 "boards": "ashby:anyvan",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Aperture",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:aperture-london",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -177645,6 +181095,21 @@
 "sources": "census"
 },
 {
+"company": "Ascera",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ascera",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "ASCO Equipment",
 "countries": "US",
 "roles_seen": 0,
@@ -177690,6 +181155,21 @@
 "sources": "census"
 },
 {
+"company": "AsiaVerify",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:asiaverify",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Asset Recruit",
 "countries": "UK",
 "roles_seen": 0,
@@ -177716,6 +181196,21 @@
 "boards": "greenhouse:assetreality",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "AssistRx",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:assist-rx",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -177945,6 +181440,21 @@
 "sources": "census"
 },
 {
+"company": "Avacone",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:avacone",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Avalynpharma",
 "countries": "US",
 "roles_seen": 0,
@@ -177956,6 +181466,21 @@
 "boards": "greenhouse:avalynpharma",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Avam",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:avam",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -178200,6 +181725,21 @@
 "sources": "census"
 },
 {
+"company": "Ballinger Group",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ballingerco",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Bamko",
 "countries": "US",
 "roles_seen": 0,
@@ -178410,6 +181950,21 @@
 "sources": "census"
 },
 {
+"company": "Behavioral Health Works",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:behavioral-health-works",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Behavox",
 "countries": "CA",
 "roles_seen": 0,
@@ -178420,6 +181975,21 @@
 "ats": "greenhouse",
 "boards": "greenhouse:behavox",
 "watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Beis",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:beis",
+"watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census"
@@ -178605,6 +182175,21 @@
 "sources": "census"
 },
 {
+"company": "Bgbx",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:bgbx",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "BHFT",
 "countries": "US",
 "roles_seen": 0,
@@ -178645,6 +182230,21 @@
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:bicycletherapeutics",
 "watch": "watched (3 h)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Big Spaceship",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:bigspaceship",
+"watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
@@ -178795,6 +182395,21 @@
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:BlackcodAssetManagement",
 "watch": "watched (3 h)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Blair Health",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:blair-health-inc",
+"watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
@@ -179126,6 +182741,21 @@
 "boards": "greenhouse:bosapropertiesinc",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Botsync",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:botsync-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -179516,6 +183146,21 @@
 "boards": "lever:brilliant",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Brilliant Corners",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:brilliant-corners",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -181210,6 +184855,21 @@
 "ats": "ashby",
 "boards": "ashby:compound",
 "watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Comprehensivemobilecare",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:comprehensivemobilecare",
+"watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census"
@@ -184320,6 +187980,21 @@
 "sources": "census"
 },
 {
+"company": "Fastbreak AI",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:fastbreak-ai",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Fastspring",
 "countries": "US",
 "roles_seen": 0,
@@ -184725,6 +188400,21 @@
 "sources": "census"
 },
 {
+"company": "Flusso Ltd",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:flusso-ltd",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Flutterflow",
 "countries": "US",
 "roles_seen": 0,
@@ -184770,6 +188460,21 @@
 "sources": "census"
 },
 {
+"company": "fme Life Sciences",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:fme-us-llc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "FOODMatch",
 "countries": "US",
 "roles_seen": 0,
@@ -184811,6 +188516,21 @@
 "boards": "greenhouse:forafinancial",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Foresight Works Ltd",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:foresight-works",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -185400,6 +189120,21 @@
 "sources": "census"
 },
 {
+"company": "Getwireless",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:getwireless",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Giant Pictures",
 "countries": "US",
 "roles_seen": 0,
@@ -185610,6 +189345,21 @@
 "sources": "census"
 },
 {
+"company": "Gould & Ratner LLP",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:gouldand-ratner",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Govdash",
 "countries": "US",
 "roles_seen": 0,
@@ -185711,6 +189461,21 @@
 "boards": "ashby:grapevine",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Grapple Law",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:grapple-law",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -186075,6 +189840,21 @@
 "sources": "census"
 },
 {
+"company": "GXA",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:gxa-it",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "H2 Performance Consulting",
 "countries": "US",
 "roles_seen": 0,
@@ -186330,6 +190110,21 @@
 "sources": "census"
 },
 {
+"company": "Healthcare Management Administrators",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:healthcare-management-administrators",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Healthlink",
 "countries": "US",
 "roles_seen": 0,
@@ -186435,6 +190230,21 @@
 "sources": "census"
 },
 {
+"company": "Heritage Healthcare Services",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:heritage-healthcare-services",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Hexagonbio",
 "countries": "US",
 "roles_seen": 0,
@@ -186460,6 +190270,21 @@
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:Hexagroup",
 "watch": "watched (3 h)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Hi-Altitude Brands",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hialtitudebrands",
+"watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
@@ -186491,6 +190316,21 @@
 "boards": "greenhouse:higherlogic",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Highland Spring Group",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:highland-spring-group",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -186536,6 +190376,21 @@
 "boards": "greenhouse:hillhousehome",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Hilo By Aktiia",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hilobyaktiia",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -186615,6 +190470,21 @@
 "sources": "census"
 },
 {
+"company": "HOA Talent",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hoa-talent",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "HoistGroup",
 "countries": "UK",
 "roles_seen": 0,
@@ -186625,6 +190495,36 @@
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:HoistGroup",
 "watch": "watched (3 h)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Hold Brothers",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hold-brothers",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Holiday Extras",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:holiday-extras",
+"watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
@@ -186840,6 +190740,21 @@
 "sources": "census"
 },
 {
+"company": "hosting.com",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hosting-dot-c-om",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Howardair",
 "countries": "US",
 "roles_seen": 0,
@@ -186915,6 +190830,21 @@
 "sources": "census"
 },
 {
+"company": "Human Made, makers of Altis DXP",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:humanmade",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Humata",
 "countries": "US",
 "roles_seen": 0,
@@ -186945,6 +190875,21 @@
 "sources": "census"
 },
 {
+"company": "Hutch",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:hutch",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Hydrow",
 "countries": "US",
 "roles_seen": 0,
@@ -186955,6 +190900,21 @@
 "ats": "lever",
 "boards": "lever:Hydrow",
 "watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Hyperquakellc",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:hyperquakellc",
+"watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census"
@@ -186984,6 +190944,21 @@
 "careers_site": "",
 "ats": "bamboohr",
 "boards": "bamboohr:ibis",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Icemiller",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:icemiller",
 "watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
@@ -187110,6 +191085,21 @@
 "sources": "census"
 },
 {
+"company": "Impact Life",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:impactlifetoday",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Impartner Software",
 "countries": "UK",
 "roles_seen": 0,
@@ -187121,6 +191111,21 @@
 "boards": "rippling:impartner-software",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Impec Group",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:impec-group",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -187380,6 +191385,51 @@
 "sources": "census"
 },
 {
+"company": "Input Zero Technologies",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:input-zero-technologies-1",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Insight Assurance",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:insight-assurance",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Insight Investment",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:insight-investment",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Insightrx",
 "countries": "US",
 "roles_seen": 0,
@@ -187515,6 +191565,21 @@
 "sources": "census"
 },
 {
+"company": "IntelliShift",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:intellishift",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Inter",
 "countries": "US",
 "roles_seen": 0,
@@ -187571,6 +191636,21 @@
 "boards": "bamboohr:internetsociety",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Interocean",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:interocean",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -187665,6 +191745,21 @@
 "sources": "census"
 },
 {
+"company": "Ionos2",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "greenhouse",
+"boards": "greenhouse:ionos2",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "IOTA GROUP",
 "countries": "US",
 "roles_seen": 0,
@@ -187706,6 +191801,21 @@
 "boards": "lever:ippon",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "iPullRank",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ipullrank",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -187755,6 +191865,21 @@
 "sources": "census"
 },
 {
+"company": "Isla",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:islacare",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Istaridigital.Ai",
 "countries": "US",
 "roles_seen": 0,
@@ -187766,6 +191891,21 @@
 "boards": "lever:istaridigital.ai",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "it's electric",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:itselectric",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -187811,6 +191951,21 @@
 "boards": "greenhouse:itftherapeutics",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Ivyhill Technologies LLC",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ivyhill-technologies-llc",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -188561,6 +192716,21 @@
 "boards": "ashby:kiso-technology",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Kitt",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:kitt",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -189510,6 +193680,21 @@
 "sources": "census"
 },
 {
+"company": "Lookout Tavern",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:lookout-tavern",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "LottieFiles",
 "countries": "US",
 "roles_seen": 0,
@@ -189660,6 +193845,21 @@
 "sources": "census"
 },
 {
+"company": "Lumina Corp",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:luminacorp",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Luminaryhospice",
 "countries": "US",
 "roles_seen": 0,
@@ -189750,6 +193950,36 @@
 "sources": "census"
 },
 {
+"company": "M/A/R/C Research, LLC",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mslash-aslash-rslash-c-research-llc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "M/I Homes",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mi-homes",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "M0Dbathenextthingltd",
 "countries": "US",
 "roles_seen": 0,
@@ -189761,6 +193991,21 @@
 "boards": "greenhouse:m0dbathenextthingltd",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Macphie Ltd",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:macphie-ltd",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -190155,6 +194400,21 @@
 "sources": "census"
 },
 {
+"company": "Mavida Health",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mavida-health",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Maxima Consulting",
 "countries": "US",
 "roles_seen": 0,
@@ -190515,6 +194775,21 @@
 "sources": "census"
 },
 {
+"company": "Mesa Quantum Systems",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mesa-quantum-systems",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Metal",
 "countries": "US",
 "roles_seen": 0,
@@ -190556,6 +194831,21 @@
 "boards": "lever:metopera",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Metova",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:metova",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -190665,6 +194955,21 @@
 "sources": "census"
 },
 {
+"company": "Micrographia Bio",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:micrographia-bio",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Middle Seat",
 "countries": "US",
 "roles_seen": 0,
@@ -190706,6 +195011,21 @@
 "boards": "ashby:mightyacorndigital",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Miller Transportation Group",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:miller-transportation-group-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -191055,6 +195375,21 @@
 "sources": "census"
 },
 {
+"company": "Movement Labs",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:movement-labs",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Moxie",
 "countries": "US",
 "roles_seen": 0,
@@ -191130,6 +195465,21 @@
 "sources": "census"
 },
 {
+"company": "MVP360 Management",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mvp360-management",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Mydnainc",
 "countries": "US",
 "roles_seen": 0,
@@ -191156,6 +195506,36 @@
 "boards": "greenhouse:myfitnesspal",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Mythwright",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mythwright",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Müller`s Solutions",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:mullers-solutions-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -191201,6 +195581,21 @@
 "boards": "lever:nainnorcal",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "NALA",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:nalamoney",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -191274,6 +195669,21 @@
 "careers_site": "",
 "ats": "workable",
 "boards": "workable:nhfca",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "National Western Center",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:national-western-center",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -191381,6 +195791,21 @@
 "boards": "ashby:nelo",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Nelson Education LTD",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:nelson-education",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -192750,6 +197175,21 @@
 "sources": "census"
 },
 {
+"company": "Ordr",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ordr-2",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Orion Health",
 "countries": "CA",
 "roles_seen": 0,
@@ -192840,6 +197280,21 @@
 "sources": "census"
 },
 {
+"company": "Our Home",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:ourhomesnacks",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Outcomesai",
 "countries": "US",
 "roles_seen": 0,
@@ -192866,6 +197321,21 @@
 "boards": "greenhouse:outlookamusements",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Over The Moon",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:over-the-moon-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -192971,6 +197441,21 @@
 "boards": "greenhouse:pagerhealth",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Paleovalley & Wild Pastures",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:paleovalley-wildpastures",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -193710,6 +198195,21 @@
 "sources": "census"
 },
 {
+"company": "PIX4D",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:pix4d",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Planningcenter",
 "countries": "US",
 "roles_seen": 0,
@@ -193991,6 +198491,21 @@
 "boards": "greenhouse:pontera",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Porsche Cars GB Ltd",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:porsche-cars-gb-ltd",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -194460,6 +198975,21 @@
 "sources": "census"
 },
 {
+"company": "Propello Cloud",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:propello-cloud",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Prophecysimpledatalabs",
 "countries": "US",
 "roles_seen": 0,
@@ -194471,6 +199001,21 @@
 "boards": "greenhouse:prophecysimpledatalabs",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "proSapient",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:prosapient",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -194544,6 +199089,21 @@
 "careers_site": "",
 "ats": "workable",
 "boards": "workable:provadohealth",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Provider1st",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:provider1st",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -194865,6 +199425,21 @@
 "sources": "census"
 },
 {
+"company": "Quanticate",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:quanticate",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Quantum World Technologies",
 "countries": "US",
 "roles_seen": 0,
@@ -194925,6 +199500,36 @@
 "sources": "census"
 },
 {
+"company": "Race Communications",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:racecommunications",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "RAD Software",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:raddevelopment",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Rapporttherapeutics",
 "countries": "US",
 "roles_seen": 0,
@@ -194936,6 +199541,36 @@
 "boards": "greenhouse:rapporttherapeutics",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Rapyuta Robotics",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rapyuta-robotics",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Raspberry Pi",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:raspberrypi",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -194985,6 +199620,21 @@
 "sources": "census"
 },
 {
+"company": "re:act marketing ltd",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:re-act-marketing-ltd",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Readysettechnologyinc",
 "countries": "US",
 "roles_seen": 0,
@@ -194996,6 +199646,21 @@
 "boards": "greenhouse:readysettechnologyinc",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "REAL DEV INC",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:real-dev-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -195060,6 +199725,21 @@
 "sources": "census"
 },
 {
+"company": "Recurly",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:recurly",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Red Oak",
 "countries": "US",
 "roles_seen": 0,
@@ -195105,6 +199785,21 @@
 "sources": "census"
 },
 {
+"company": "REDspace",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:redspace",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Reed Construction",
 "countries": "US",
 "roles_seen": 0,
@@ -195115,6 +199810,36 @@
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:ReedConstruction",
 "watch": "watched (3 h)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "REEDS Jewelers",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:reeds",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Reeve",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:reeve",
+"watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
@@ -195210,6 +199935,21 @@
 "sources": "census"
 },
 {
+"company": "RemoFirst",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:remofirst",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Remotasks",
 "countries": "US",
 "roles_seen": 0,
@@ -195235,6 +199975,21 @@
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:Renaud-Bray",
 "watch": "watched (3 h)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Reno Orthopedic Center",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:reno-orthopedic-center",
+"watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
@@ -195330,6 +200085,21 @@
 "sources": "census"
 },
 {
+"company": "Reusables.com",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:reusables-dot-c-om",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Revaly",
 "countries": "CA",
 "roles_seen": 0,
@@ -195405,6 +200175,21 @@
 "sources": "census"
 },
 {
+"company": "Revive Media",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:revive-media",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Revivn",
 "countries": "US",
 "roles_seen": 0,
@@ -195431,6 +200216,21 @@
 "boards": "rippling:revonecompanies_recruiting",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "RFI Global",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rfiglobal",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -195476,6 +200276,21 @@
 "boards": "lever:rightformula",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "RightsHelper",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rightshelper",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -195750,6 +200565,21 @@
 "sources": "census"
 },
 {
+"company": "RVT Group",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:rvt-group",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Rxvantage",
 "countries": "US",
 "roles_seen": 0,
@@ -196014,6 +200844,21 @@
 "careers_site": "",
 "ats": "workable",
 "boards": "workable:sawhorse-productions",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "SBA Grupė",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:uab-koncernas-sba",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -196635,6 +201480,21 @@
 "sources": "census"
 },
 {
+"company": "Showforce",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:showforce-uk",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Showpad",
 "countries": "UK",
 "roles_seen": 0,
@@ -196646,6 +201506,21 @@
 "boards": "greenhouse:showpad",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Sidekick",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:sidekicktool",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -196845,6 +201720,21 @@
 "sources": "census"
 },
 {
+"company": "Sincere Corporation",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:sincere",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Singularitysix",
 "countries": "CA",
 "roles_seen": 0,
@@ -196856,6 +201746,21 @@
 "boards": "greenhouse:singularitysix",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Singulier",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:singulier",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -197355,6 +202260,21 @@
 "sources": "census"
 },
 {
+"company": "SP Associates",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:sp-associates",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Sparkfund",
 "countries": "US",
 "roles_seen": 0,
@@ -197595,6 +202515,21 @@
 "sources": "census"
 },
 {
+"company": "St. Catherine's School",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:st-catherines-school",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Stable",
 "countries": "US",
 "roles_seen": 0,
@@ -197664,6 +202599,21 @@
 "careers_site": "",
 "ats": "workable",
 "boards": "workable:starlink-aviation",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Statara Solutions",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:statara-solutions",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -197785,6 +202735,21 @@
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:StreemEnergy",
 "watch": "watched (3 h)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Stride Treglown",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:stride-treglown",
+"watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
@@ -198360,6 +203325,21 @@
 "sources": "census"
 },
 {
+"company": "Tata Consumer Products - USA",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:tata-consumer-products",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Tavrn",
 "countries": "US",
 "roles_seen": 0,
@@ -198461,6 +203441,21 @@
 "boards": "greenhouse:teikametrics",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "TEKenable",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:tekenable",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -198570,6 +203565,21 @@
 "sources": "census"
 },
 {
+"company": "TFWireless Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:tfwireless-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Tgc",
 "countries": "UK",
 "roles_seen": 0,
@@ -198630,6 +203640,21 @@
 "sources": "census"
 },
 {
+"company": "The HALO Trust",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:the-halo-trust",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "The Health Management Academy",
 "countries": "US",
 "roles_seen": 0,
@@ -198641,6 +203666,21 @@
 "boards": "greenhouse:thehealthmanagementacademy",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "The June",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:the-june",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -198686,6 +203726,21 @@
 "boards": "ashby:The-Pinnacle-School",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "The Vault",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:the-vault-2",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -198836,6 +203891,21 @@
 "boards": "lever:therealdeal",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Thermulon",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:thermulon",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -199350,6 +204420,21 @@
 "sources": "census"
 },
 {
+"company": "Tri Source & Nearstaff Solutions",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:tri-source-international",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Triggerdev",
 "countries": "UK",
 "roles_seen": 0,
@@ -199425,6 +204510,21 @@
 "sources": "census"
 },
 {
+"company": "Triptease",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:triptease",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Troveo",
 "countries": "US",
 "roles_seen": 0,
@@ -199436,6 +204536,21 @@
 "boards": "ashby:troveo",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "TRP Infrastructures Services",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:trp-infrastructures",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -199485,6 +204600,21 @@
 "sources": "census"
 },
 {
+"company": "Trybe",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:trybe-2",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "TTEC",
 "countries": "US",
 "roles_seen": 0,
@@ -199515,6 +204645,21 @@
 "sources": "census"
 },
 {
+"company": "Turbine Finance",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:turbine-finance",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Turbotenant",
 "countries": "US",
 "roles_seen": 0,
@@ -199541,6 +204686,21 @@
 "boards": "ashby:turnkey",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "tvg",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:tvg-hospitality",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -199680,6 +204840,21 @@
 "sources": "census"
 },
 {
+"company": "Uncapped",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:uncapped",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Uncovr",
 "countries": "US",
 "roles_seen": 0,
@@ -199770,6 +204945,21 @@
 "sources": "census"
 },
 {
+"company": "Union of Concerned Scientists",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:union-of-concerned-scientists",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Unit4",
 "countries": "UK",
 "roles_seen": 0,
@@ -199780,6 +204970,21 @@
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:Unit44",
 "watch": "watched (3 h)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Unitary",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:unitary",
+"watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
@@ -199815,6 +205020,21 @@
 "sources": "census"
 },
 {
+"company": "UNTUCKit",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:untuckit",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "UpCodes",
 "countries": "US",
 "roles_seen": 0,
@@ -199826,6 +205046,21 @@
 "boards": "ashby:UpCodes",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Updraft",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:updraft",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -199856,6 +205091,36 @@
 "boards": "greenhouse:upkeep",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Upkoi, Inc",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:upkoi-inc",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "UpSmith",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:upsmith-1",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -200010,6 +205275,21 @@
 "sources": "census"
 },
 {
+"company": "Valis",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:valis",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Valorepartners",
 "countries": "US",
 "roles_seen": 0,
@@ -200051,6 +205331,21 @@
 "boards": "ashby:vanishid",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Vatica Health",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vatica-health",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -200160,6 +205455,21 @@
 "sources": "census"
 },
 {
+"company": "Veracross",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:veracross",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Verdance",
 "countries": "US",
 "roles_seen": 0,
@@ -200205,6 +205515,21 @@
 "sources": "census"
 },
 {
+"company": "veritree",
+"countries": "CA",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:veritree",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Verticalbridge",
 "countries": "US",
 "roles_seen": 0,
@@ -200231,6 +205556,21 @@
 "boards": "ashby:verto",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Vesta Home",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vestahome",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -200370,6 +205710,21 @@
 "sources": "census"
 },
 {
+"company": "Vinmar International",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vinmar-international",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Viome",
 "countries": "US",
 "roles_seen": 0,
@@ -200415,6 +205770,21 @@
 "sources": "census"
 },
 {
+"company": "Vision Ford-Lincoln",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vision-ford-lincoln",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Vision Fr Limited",
 "countries": "UK",
 "roles_seen": 0,
@@ -200441,6 +205811,36 @@
 "boards": "greenhouse:visionairy",
 "watch": "watched (added)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Vista Group",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vista-group",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "VividFront",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vividfront",
+"watch": "watched (added)",
+"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -200565,6 +205965,36 @@
 "sources": "census"
 },
 {
+"company": "Vouched",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vouched",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Vovi",
+"countries": "UK",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:vovi",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
 "company": "Voxmedia",
 "countries": "US",
 "roles_seen": 0,
@@ -200679,6 +206109,21 @@
 "careers_site": "",
 "ats": "smartrecruiters",
 "boards": "smartrecruiters:WaterManagement",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "Water.org",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:waterorg",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
@@ -201309,6 +206754,21 @@
 "careers_site": "",
 "ats": "workable",
 "boards": "workable:wpt-global",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census"
+},
+{
+"company": "WRMC, Inc.",
+"countries": "US",
+"roles_seen": 0,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "",
+"careers_site": "",
+"ats": "workable",
+"boards": "workable:wrmc",
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",

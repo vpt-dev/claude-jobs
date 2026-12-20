@@ -1,7 +1,7 @@
 {
- "built": "2026-12-20T07:00Z",
- "companies": 13505,
- "companies_hiring_last_30_days": 3002,
+ "built": "2026-12-20T11:56Z",
+ "companies": 13869,
+ "companies_hiring_last_30_days": 3003,
  "of_those_watched_directly": 2100,
  "not_watched": [
   {
@@ -503,6 +503,12 @@
    "why": "no board found"
   },
   {
+   "company": "Sysco",
+   "roles_seen": 6,
+   "careers_site": "https://wd5.myworkdaysite.com",
+   "why": "no board found"
+  },
+  {
    "company": "Teradata",
    "roles_seen": 6,
    "careers_site": "https://careers.teradata.com",
@@ -659,12 +665,6 @@
    "why": "no board found"
   },
   {
-   "company": "Sysco",
-   "roles_seen": 5,
-   "careers_site": "https://wd5.myworkdaysite.com",
-   "why": "no board found"
-  },
-  {
    "company": "Whisker",
    "roles_seen": 5,
    "careers_site": "https://recruiting.paylocity.com",
@@ -686,12 +686,6 @@
    "company": "BMW AG",
    "roles_seen": 4,
    "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "LineVision",
-   "roles_seen": 4,
-   "careers_site": "https://recruiting.paylocity.com",
    "why": "no board found"
   },
   {
@@ -1202,6 +1196,12 @@
    "company": "Meyer Distributing",
    "roles_seen": 3,
    "careers_site": "https://recruiting.paylocity.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Motion",
+   "roles_seen": 3,
+   "careers_site": "",
    "why": "no board found"
   }
  ]
