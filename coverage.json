@@ -1,12 +1,12 @@
 {
- "built": "2026-12-20T01:23Z",
- "companies": 13506,
- "companies_hiring_last_30_days": 3003,
- "of_those_watched_directly": 2102,
+ "built": "2026-12-20T05:20Z",
+ "companies": 13505,
+ "companies_hiring_last_30_days": 3002,
+ "of_those_watched_directly": 2100,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 394,
+   "roles_seen": 395,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
@@ -42,7 +42,7 @@
   },
   {
    "company": "Synopsys",
-   "roles_seen": 45,
+   "roles_seen": 47,
    "careers_site": "https://synopsys.avature.net",
    "why": "system not readable yet (avature)"
   },
@@ -329,12 +329,6 @@
    "why": "no board found"
   },
   {
-   "company": "CGI",
-   "roles_seen": 9,
-   "careers_site": "https://workopia.io",
-   "why": "no board found"
-  },
-  {
    "company": "Applied Research Associates",
    "roles_seen": 9,
    "careers_site": "https://recruiting.ultipro.com",
@@ -426,6 +420,12 @@
   },
   {
    "company": "BMW Group",
+   "roles_seen": 7,
+   "careers_site": "https://workopia.io",
+   "why": "no board found"
+  },
+  {
+   "company": "CGI",
    "roles_seen": 7,
    "careers_site": "https://workopia.io",
    "why": "no board found"
@@ -1061,12 +1061,6 @@
    "why": "no board found"
   },
   {
-   "company": "Campbell Soup Company",
-   "roles_seen": 3,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
    "company": "Canadian National Railway",
    "roles_seen": 3,
    "careers_site": "https://careers.cn.ca",
@@ -1202,6 +1196,12 @@
    "company": "Mesirow",
    "roles_seen": 3,
    "careers_site": "https://recruiting2.ultipro.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Meyer Distributing",
+   "roles_seen": 3,
+   "careers_site": "https://recruiting.paylocity.com",
    "why": "no board found"
   }
  ]
