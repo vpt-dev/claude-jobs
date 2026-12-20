@@ -1,8 +1,8 @@
 {
- "built": "2026-12-20T12:39Z",
- "companies": 13869,
- "companies_hiring_last_30_days": 3003,
- "of_those_watched_directly": 2100,
+ "built": "2026-12-20T13:47Z",
+ "companies": 13876,
+ "companies_hiring_last_30_days": 3007,
+ "of_those_watched_directly": 2090,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -12,13 +12,13 @@
   },
   {
    "company": "Meta",
-   "roles_seen": 329,
+   "roles_seen": 326,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
   {
    "company": "IBM",
-   "roles_seen": 66,
+   "roles_seen": 70,
    "careers_site": "https://careers.ibm.com",
    "why": "no board found"
   },
@@ -149,12 +149,6 @@
    "why": "no board found"
   },
   {
-   "company": "SambaNova",
-   "roles_seen": 16,
-   "careers_site": "https://sambanova.ai",
-   "why": "no board found"
-  },
-  {
    "company": "Peripheral",
    "roles_seen": 15,
    "careers_site": "https://jobs.dover.com",
@@ -201,6 +195,12 @@
    "roles_seen": 14,
    "careers_site": "https://lbl.taleo.net",
    "why": "system not readable yet (taleo)"
+  },
+  {
+   "company": "SambaNova",
+   "roles_seen": 14,
+   "careers_site": "",
+   "why": "no board found"
   },
   {
    "company": "Impulse Space",
@@ -443,10 +443,22 @@
    "why": "no board found"
   },
   {
+   "company": "Knoll",
+   "roles_seen": 7,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "National Bank of Canada",
    "roles_seen": 7,
    "careers_site": "https://bnc.avature.net",
    "why": "system not readable yet (avature)"
+  },
+  {
+   "company": "Sysco",
+   "roles_seen": 7,
+   "careers_site": "https://wd5.myworkdaysite.com",
+   "why": "no board found"
   },
   {
    "company": "WME Express",
@@ -503,12 +515,6 @@
    "why": "no board found"
   },
   {
-   "company": "Sysco",
-   "roles_seen": 6,
-   "careers_site": "https://wd5.myworkdaysite.com",
-   "why": "no board found"
-  },
-  {
    "company": "Teradata",
    "roles_seen": 6,
    "careers_site": "https://careers.teradata.com",
@@ -518,6 +524,12 @@
    "company": "UBS",
    "roles_seen": 6,
    "careers_site": "https://jobs.ubs.com",
+   "why": "no board found"
+  },
+  {
+   "company": "VAST Data",
+   "roles_seen": 6,
+   "careers_site": "https://www.comeet.com",
    "why": "no board found"
   },
   {
@@ -560,6 +572,12 @@
    "company": "Affirm Payments",
    "roles_seen": 5,
    "careers_site": "https://workopia.io",
+   "why": "no board found"
+  },
+  {
+   "company": "Helcim",
+   "roles_seen": 5,
+   "careers_site": "https://helcim.careers.hibob.com",
    "why": "no board found"
   },
   {
@@ -623,12 +641,6 @@
    "why": "no board found"
   },
   {
-   "company": "Nightwing",
-   "roles_seen": 5,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
    "company": "Propio Language Services",
    "roles_seen": 5,
    "careers_site": "https://recruiting.paylocity.com",
@@ -689,6 +701,12 @@
    "why": "no board found"
   },
   {
+   "company": "Hakkōda, an IBM Company",
+   "roles_seen": 4,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Sharkninjaoperatingllc",
    "roles_seen": 4,
    "careers_site": "",
@@ -704,12 +722,6 @@
    "company": "Activision",
    "roles_seen": 4,
    "careers_site": "https://careers.activision.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Anduril Industries",
-   "roles_seen": 4,
-   "careers_site": "https://workopia.io",
    "why": "no board found"
   },
   {
@@ -809,9 +821,9 @@
    "why": "no board found"
   },
   {
-   "company": "Helcim",
+   "company": "GAOTek",
    "roles_seen": 4,
-   "careers_site": "https://helcim.careers.hibob.com",
+   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -959,12 +971,6 @@
    "why": "system not readable yet (avature)"
   },
   {
-   "company": "VAST Data",
-   "roles_seen": 4,
-   "careers_site": "https://www.comeet.com",
-   "why": "no board found"
-  },
-  {
    "company": "VivSoft Technologies",
    "roles_seen": 4,
    "careers_site": "https://vivsofttechnologiesfa.applytojob.com",
@@ -995,9 +1001,15 @@
    "why": "no board found"
   },
   {
-   "company": "Hakkōda, an IBM Company",
+   "company": "Sledgehammer Games",
    "roles_seen": 3,
    "careers_site": "",
+   "why": "no board found"
+  },
+  {
+   "company": "Anduril Industries",
+   "roles_seen": 3,
+   "careers_site": "https://workopia.io",
    "why": "no board found"
   },
   {
@@ -1121,12 +1133,6 @@
    "why": "no board found"
   },
   {
-   "company": "GAOTek",
-   "roles_seen": 3,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
    "company": "HiArc",
    "roles_seen": 3,
    "careers_site": "https://jobs.dayforcehcm.com",
@@ -1196,12 +1202,6 @@
    "company": "Meyer Distributing",
    "roles_seen": 3,
    "careers_site": "https://recruiting.paylocity.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Motion",
-   "roles_seen": 3,
-   "careers_site": "",
    "why": "no board found"
   }
  ]
