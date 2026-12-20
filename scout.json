@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T12:49Z",
+ "generated": "2026-12-20T08:17Z",
  "status": {
   "github": {
    "ok": 27,
@@ -10,7 +10,7 @@
    "ok": 0,
    "failed": 12,
    "oauth": false,
-   "last_error": "rss: HTTP Error 404: Not Found"
+   "last_error": "rss: HTTP Error 429: Too Many Requests"
   },
   "hn": {
    "ok": 4,
@@ -19,150 +19,98 @@
  },
  "github_new": [
   {
-   "repo": "angelnikolov/remote-jobs",
-   "url": "https://github.com/angelnikolov/remote-jobs",
-   "stars": 5,
-   "created": "2026-11-14",
-   "pushed": "2026-12-19",
-   "description": "Remote developer jobs open worldwide, plus remote junior and internship roles. Updated daily.",
+   "repo": "gladia-research-group/perseus",
+   "url": "https://github.com/gladia-research-group/perseus",
+   "stars": 43,
+   "created": "2026-08-18",
+   "pushed": "2026-12-18",
+   "description": "(FHE.org 2027, talk) A framework for encrypted transformer inference on single and multi GPU. We implement complex slots utilization for decoding, packing awareness for sparse bootstrap placement, and",
    "topics": [
-    "developer-jobs",
-    "jobs",
-    "junior-developer",
-    "remote-jobs",
-    "remote-work",
-    "work-from-anywhere"
+    "bert",
+    "bootstrapping",
+    "ckks",
+    "cnn",
+    "fhe",
+    "flow-matching",
+    "gemma-2b",
+    "gpt-2"
    ],
    "known": false,
    "queries": [
+    "placement 2027"
+   ],
+   "list_like": true,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-20"
+  },
+  {
+   "repo": "lvzaixian/jobflow",
+   "url": "https://github.com/lvzaixian/jobflow",
+   "stars": 6,
+   "created": "2026-11-06",
+   "pushed": "2026-12-17",
+   "description": "Local-first AI-agent job & internship workbench: multi-channel discovery, tailored one-page resumes, side-by-side review, and two-gate delivery.",
+   "topics": [
+    "ai-agent",
+    "claude-code",
+    "codex",
+    "internship",
+    "job-search",
+    "local-first",
+    "resume"
+   ],
+   "known": false,
+   "queries": [
+    "ai internships",
+    "topic:internship"
+   ],
+   "list_like": true,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-20"
+  },
+  {
+   "repo": "FresherFlow/FresherFlow",
+   "url": "https://github.com/FresherFlow/FresherFlow",
+   "stars": 5,
+   "created": "2026-02-02",
+   "pushed": "2026-12-20",
+   "description": "Verified jobs, internships, and walk-in opportunities for students and fresh graduates across India.",
+   "topics": [
+    "android",
+    "android-application",
+    "app",
+    "application",
+    "careers",
+    "entry-level",
+    "fresher-jobs",
+    "india"
+   ],
+   "known": false,
+   "queries": [
+    "topic:internships",
     "topic:jobs"
    ],
    "list_like": true,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
+   "first_seen_by_scout": "2026-12-20"
   },
   {
-   "repo": "durable-workflow/workflow",
-   "url": "https://github.com/durable-workflow/workflow",
-   "stars": 1311,
-   "created": "2022-02-25",
-   "pushed": "2026-12-19",
-   "description": "Core package for defining and running durable workflows and activities. Supports long-running persistent workflows, retries, queues, parallel execution, workflow monitoring, dedicated storage connecti",
+   "repo": "Usertreej/the-shape-of-income",
+   "url": "https://github.com/Usertreej/the-shape-of-income",
+   "stars": 106,
+   "created": "2026-12-18",
+   "pushed": "2026-12-20",
+   "description": "《收入的结构》：劳动定价、议价与杠杆的算账手册。254 条，五卷，约 9 万字——写给没背景、想靠工作和接单把收入顶上去的普通人（第二版，Markdown + PDF）",
    "topics": [
-    "background-jobs",
-    "bpm",
-    "bpmn",
-    "durable-execution",
-    "durable-functions",
-    "durable-workflow",
-    "jobs",
-    "laravel"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "distantsoil/Kestrelapp",
-   "url": "https://github.com/distantsoil/Kestrelapp",
-   "stars": 14,
-   "created": "2026-10-17",
-   "pushed": "2026-12-19",
-   "description": "Kestrel is a free, local-first desktop app for any job seeker. It finds openings, explains why they fit, and helps you prepare your resume. You choose where to apply. It runs on Windows, macOS or Linu",
-   "topics": [
-    "career-tools",
-    "careers",
-    "cover-letter",
-    "job-board",
-    "job-search",
-    "job-tracker",
-    "jobs",
-    "resume-analyzer"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-board",
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "buddynext/buddynext",
-   "url": "https://github.com/buddynext/buddynext",
-   "stars": 11,
-   "created": "2026-03-21",
-   "pushed": "2026-12-19",
-   "description": "BuddyNext: the WordPress community plugin and hub of the Wbcom Collection. Activity feed, Spaces, profiles, messaging and moderation. A self-hosted alternative to BuddyBoss, Skool and Circle.",
-   "topics": [
-    "activity-feed",
-    "booking",
-    "buddyboss-alternative",
-    "buddypress-alternative",
-    "circle-alternative",
-    "community",
-    "community-platform",
-    "directory"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-board"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "ScarletVIS/CareerAssist",
-   "url": "https://github.com/ScarletVIS/CareerAssist",
-   "stars": 10,
-   "created": "2026-12-11",
-   "pushed": "2026-12-19",
-   "description": "Open-source job search assistant. Track applications, tailor resumes, automate job hunting and prepare for interviews. Local-first, optional AI. Windows, macOS & Linux.",
-   "topics": [
-    "career-development",
-    "cover-letter",
-    "desktop-app",
-    "interview-preparation",
-    "job-application-tracker",
-    "job-hunting",
-    "job-matching",
-    "job-search"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
-  },
-  {
-   "repo": "ShaneLevs/GoodJob",
-   "url": "https://github.com/ShaneLevs/GoodJob",
-   "stars": 3,
-   "created": "2026-10-25",
-   "pushed": "2026-12-19",
-   "description": "",
-   "topics": [
-    "agent",
-    "ai-agent",
-    "ai-sdk",
     "career",
-    "desktop-app",
-    "electron",
-    "electron-app",
-    "interview-practice"
+    "chinese",
+    "handbook",
+    "job-search",
+    "resume",
+    "salary-negotiation"
    ],
    "known": false,
    "queries": [
@@ -171,14 +119,106 @@
    "list_like": false,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-19"
+   "first_seen_by_scout": "2026-12-20"
+  },
+  {
+   "repo": "gzchenhao/openhire",
+   "url": "https://github.com/gzchenhao/openhire",
+   "stars": 18,
+   "created": "2026-07-14",
+   "pushed": "2026-12-20",
+   "description": "Companies screen you with AI. Screen them back. Eight job-search commands for your AI assistant, with their own data: is the job still open, is the company real, did the posting you applied to close. ",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "ashby",
+    "ats",
+    "autonomous-driving",
+    "claude",
+    "claude-code",
+    "claude-skills"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-20"
+  },
+  {
+   "repo": "poferraz/career-ops",
+   "url": "https://github.com/poferraz/career-ops",
+   "stars": 9,
+   "created": "2026-03-22",
+   "pushed": "2026-12-20",
+   "description": "No slop. Just strategy. An evidence-tiered AI agent skill for resumes, interviews, LinkedIn, outreach, and job search.",
+   "topics": [
+    "agent-skills",
+    "agentic-coding",
+    "ai-tools",
+    "antigravity",
+    "career",
+    "claude-code",
+    "claude-skills",
+    "codex"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-20"
+  },
+  {
+   "repo": "Rowuni/R-Tracker",
+   "url": "https://github.com/Rowuni/R-Tracker",
+   "stars": 3,
+   "created": "2026-12-10",
+   "pushed": "2026-12-20",
+   "description": "Suivi de candidatures (stage, alternance, CDI) 100 % local, avec recherche d'offres par IA (prompts, Claude Code, MCP) et extension navigateur. Windows, macOS, Linux.",
+   "topics": [
+    "ia",
+    "job-search",
+    "react",
+    "recherche-emploi",
+    "tracker-emploi",
+    "typescript"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-20"
   }
  ],
  "github_rising_known": [],
  "sites_mentioned": [
   {
+   "site": "defconfranklin.com",
+   "posts": 1,
+   "known": false,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50972440"
+   ]
+  },
+  {
+   "site": "nrwa.org",
+   "posts": 1,
+   "known": false,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50972440"
+   ]
+  },
+  {
    "site": "github.com",
-   "posts": 7,
+   "posts": 5,
    "known": true,
    "examples": [
     "https://news.ycombinator.com/item?id=50890060",
@@ -206,15 +246,6 @@
    ]
   },
   {
-   "site": "transcore.com",
-   "posts": 2,
-   "known": true,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50813488",
-    "https://news.ycombinator.com/item?id=50813488"
-   ]
-  },
-  {
    "site": "recruiting2.ultipro.com",
    "posts": 2,
    "known": true,
@@ -224,12 +255,12 @@
    ]
   },
   {
-   "site": "bikejobboard.com",
+   "site": "transcore.com",
    "posts": 2,
    "known": true,
    "examples": [
-    "https://news.ycombinator.com/item?id=50882028",
-    "https://news.ycombinator.com/item?id=50778753"
+    "https://news.ycombinator.com/item?id=50813488",
+    "https://news.ycombinator.com/item?id=50813488"
    ]
   },
   {
@@ -281,7 +312,7 @@
    ]
   },
   {
-   "site": "chinaevhome.com",
+   "site": "theguardian.com",
    "posts": 1,
    "known": true,
    "examples": [
@@ -289,7 +320,7 @@
    ]
   },
   {
-   "site": "theguardian.com",
+   "site": "chinaevhome.com",
    "posts": 1,
    "known": true,
    "examples": [
@@ -318,6 +349,14 @@
    "known": true,
    "examples": [
     "https://news.ycombinator.com/item?id=50926771"
+   ]
+  },
+  {
+   "site": "bikejobboard.com",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50882028"
    ]
   },
   {
@@ -406,15 +445,6 @@
    "stars": null
   },
   {
-   "repo": "msnotfound/fleetorch",
-   "posts": 1,
-   "known": true,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50797495"
-   ],
-   "stars": null
-  },
-  {
    "repo": "msnotfound/mnemium",
    "posts": 1,
    "known": true,
@@ -424,7 +454,16 @@
    "stars": null
   },
   {
-   "repo": "oxidecomputer/cockroach",
+   "repo": "msnotfound/fleetorch",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50797495"
+   ],
+   "stars": null
+  },
+  {
+   "repo": "cockroachdb/cockroach",
    "posts": 1,
    "known": true,
    "examples": [
@@ -433,7 +472,7 @@
    "stars": null
   },
   {
-   "repo": "cockroachdb/cockroach",
+   "repo": "oxidecomputer/cockroach",
    "posts": 1,
    "known": true,
    "examples": [
@@ -488,7 +527,7 @@
   }
  ],
  "named_counts": {
-  "github": 20,
+  "github": 19,
   "linkedin": 12,
   "indeed": 4,
   "adzuna": 1,
@@ -735,38 +774,31 @@
    "sub": "HN"
   },
   {
-   "title": "NSF – Accelerated Bachelor's to PhD (AccelPhD)",
-   "url": "https://news.ycombinator.com/item?id=50781250",
-   "date": "2026-12-06",
-   "q": "internship",
+   "title": "SoCal cop tracked wife with Flock cameras for 2 years, prosecutors say",
+   "url": "https://news.ycombinator.com/item?id=50972709",
+   "date": "2026-12-20",
+   "q": "job board",
    "sub": "HN"
   },
   {
-   "title": "NSF – Accelerated Bachelor's to PhD (AccelPhD)",
-   "url": "https://news.ycombinator.com/item?id=50780977",
-   "date": "2026-12-06",
-   "q": "internship",
+   "title": "Malware Iran Used on US Water Utilities Was Disruptive, Simple, Likely AI-Coded",
+   "url": "https://news.ycombinator.com/item?id=50972440",
+   "date": "2026-12-20",
+   "q": "job board",
    "sub": "HN"
   },
   {
-   "title": "Ask HN: Who wants to be hired? (December 2026)",
-   "url": "https://news.ycombinator.com/item?id=50778826",
-   "date": "2026-12-05",
-   "q": "internship",
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "url": "https://news.ycombinator.com/item?id=50971065",
+   "date": "2026-12-19",
+   "q": "job board",
    "sub": "HN"
   },
   {
-   "title": "Ask HN: Who wants to be hired? (December 2026)",
-   "url": "https://news.ycombinator.com/item?id=50774741",
-   "date": "2026-12-05",
-   "q": "internship",
-   "sub": "HN"
-  },
-  {
-   "title": "Ask HN: Who wants to be hired? (December 2026)",
-   "url": "https://news.ycombinator.com/item?id=50773512",
-   "date": "2026-12-05",
-   "q": "internship",
+   "title": "Self-hosting your own media considered harmful according to YouTube (2025)",
+   "url": "https://news.ycombinator.com/item?id=50969081",
+   "date": "2026-12-19",
+   "q": "job board",
    "sub": "HN"
   },
   {
@@ -912,6 +944,13 @@
   {
    "title": "Researcher releases iOS zero-day after no response from Apple",
    "url": "https://news.ycombinator.com/item?id=50922361",
+   "date": "2026-12-16",
+   "q": "job board",
+   "sub": "HN"
+  },
+  {
+   "title": "Show HN: I'm done with GitHub minutes for good. Now I run CI on a spare phone",
+   "url": "https://news.ycombinator.com/item?id=50916956",
    "date": "2026-12-16",
    "q": "job board",
    "sub": "HN"
