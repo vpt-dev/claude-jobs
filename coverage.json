@@ -1,8 +1,8 @@
 {
- "built": "2026-12-19T21:38Z",
- "companies": 13509,
- "companies_hiring_last_30_days": 3069,
- "of_those_watched_directly": 2145,
+ "built": "2026-12-20T01:23Z",
+ "companies": 13506,
+ "companies_hiring_last_30_days": 3003,
+ "of_those_watched_directly": 2102,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -167,12 +167,6 @@
    "why": "no board found"
   },
   {
-   "company": "Western Alliance",
-   "roles_seen": 15,
-   "careers_site": "https://wd5.myworkdaysite.com",
-   "why": "no board found"
-  },
-  {
    "company": "TechInsights",
    "roles_seen": 15,
    "careers_site": "https://techinsights.applytojob.com",
@@ -263,6 +257,12 @@
    "why": "no board found"
   },
   {
+   "company": "Western Alliance",
+   "roles_seen": 11,
+   "careers_site": "https://wd5.myworkdaysite.com",
+   "why": "no board found"
+  },
+  {
    "company": "William Blair",
    "roles_seen": 11,
    "careers_site": "https://www.williamblair.com",
@@ -273,12 +273,6 @@
    "roles_seen": 11,
    "careers_site": "https://aerotech.applytojob.com",
    "why": "no board found"
-  },
-  {
-   "company": "Altamira Technologies",
-   "roles_seen": 11,
-   "careers_site": "https://jobs.jobvite.com",
-   "why": "system not readable yet (jobvite)"
   },
   {
    "company": "Little Caesars Enterprises",
@@ -659,12 +653,6 @@
    "why": "system not readable yet (jobvite)"
   },
   {
-   "company": "SMX",
-   "roles_seen": 5,
-   "careers_site": "https://www.smxtech.com",
-   "why": "no board found"
-  },
-  {
    "company": "Synectic Solutions",
    "roles_seen": 5,
    "careers_site": "https://synecsolu.applytojob.com",
@@ -809,6 +797,12 @@
    "why": "no board found"
   },
   {
+   "company": "CN",
+   "roles_seen": 4,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Dymon Asia Capital",
    "roles_seen": 4,
    "careers_site": "https://job-boards.anz.greenhouse.io",
@@ -830,12 +824,6 @@
    "company": "Helvar",
    "roles_seen": 4,
    "careers_site": "https://helvarhelvarc-690395.careers.hibob.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Intelliforce-IT Solutions Group",
-   "roles_seen": 4,
-   "careers_site": "https://intelliforceitsolutionsgroup.applytojob.com",
    "why": "no board found"
   },
   {
@@ -927,6 +915,12 @@
    "roles_seen": 4,
    "careers_site": "https://jobs.jobvite.com",
    "why": "system not readable yet (jobvite)"
+  },
+  {
+   "company": "SMX",
+   "roles_seen": 4,
+   "careers_site": "https://www.smxtech.com",
+   "why": "no board found"
   },
   {
    "company": "Swiss Re",
@@ -1175,12 +1169,6 @@
    "why": "no board found"
   },
   {
-   "company": "Ixana",
-   "roles_seen": 3,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
    "company": "Lands' End",
    "roles_seen": 3,
    "careers_site": "https://recruiting2.ultipro.com",
@@ -1202,6 +1190,18 @@
    "company": "LSA : London Success Academy",
    "roles_seen": 3,
    "careers_site": "",
+   "why": "no board found"
+  },
+  {
+   "company": "McKinstry",
+   "roles_seen": 3,
+   "careers_site": "https://jobs.jobvite.com",
+   "why": "system not readable yet (jobvite)"
+  },
+  {
+   "company": "Mesirow",
+   "roles_seen": 3,
+   "careers_site": "https://recruiting2.ultipro.com",
    "why": "no board found"
   }
  ]
