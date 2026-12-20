@@ -1,8 +1,8 @@
 {
- "built": "2026-12-20T21:48Z",
- "companies": 13871,
- "companies_hiring_last_30_days": 3003,
- "of_those_watched_directly": 2089,
+ "built": "2026-12-20T22:44Z",
+ "companies": 13874,
+ "companies_hiring_last_30_days": 3009,
+ "of_those_watched_directly": 2090,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -18,7 +18,7 @@
   },
   {
    "company": "IBM",
-   "roles_seen": 70,
+   "roles_seen": 71,
    "careers_site": "https://careers.ibm.com",
    "why": "no board found"
   },
@@ -191,12 +191,6 @@
    "why": "system not readable yet (jobvite)"
   },
   {
-   "company": "Lawrence Berkeley National Laboratory",
-   "roles_seen": 14,
-   "careers_site": "https://lbl.taleo.net",
-   "why": "system not readable yet (taleo)"
-  },
-  {
    "company": "SambaNova",
    "roles_seen": 14,
    "careers_site": "",
@@ -237,6 +231,12 @@
    "roles_seen": 13,
    "careers_site": "https://recruiting.paylocity.com",
    "why": "no board found"
+  },
+  {
+   "company": "Lawrence Berkeley National Laboratory",
+   "roles_seen": 13,
+   "careers_site": "https://lbl.taleo.net",
+   "why": "system not readable yet (taleo)"
   },
   {
    "company": "Tyler Technologies",
@@ -299,6 +299,12 @@
    "why": "no board found"
   },
   {
+   "company": "Chicago Transit Authority",
+   "roles_seen": 10,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Hunter Douglas",
    "roles_seen": 10,
    "careers_site": "https://jobs.hunterdouglas.com",
@@ -324,12 +330,6 @@
   },
   {
    "company": "IG Wealth Management",
-   "roles_seen": 9,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "Chicago Transit Authority",
    "roles_seen": 9,
    "careers_site": "",
    "why": "no board found"
@@ -551,6 +551,12 @@
    "why": "no board found"
   },
   {
+   "company": "Astranis Space Technologies",
+   "roles_seen": 5,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Gaig",
    "roles_seen": 5,
    "careers_site": "",
@@ -690,12 +696,6 @@
   },
   {
    "company": "Addepar1",
-   "roles_seen": 4,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "Astranis Space Technologies",
    "roles_seen": 4,
    "careers_site": "",
    "why": "no board found"
@@ -878,6 +878,12 @@
    "company": "Mawer Investment Management",
    "roles_seen": 4,
    "careers_site": "https://recruiting.ultipro.ca",
+   "why": "no board found"
+  },
+  {
+   "company": "Motion",
+   "roles_seen": 4,
+   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -1197,12 +1203,6 @@
    "roles_seen": 3,
    "careers_site": "https://jobs.jobvite.com",
    "why": "system not readable yet (jobvite)"
-  },
-  {
-   "company": "Mesirow",
-   "roles_seen": 3,
-   "careers_site": "https://recruiting2.ultipro.com",
-   "why": "no board found"
   }
  ]
 }
