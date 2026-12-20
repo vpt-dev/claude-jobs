@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T05:20Z",
+ "built": "2026-12-20T07:00Z",
  "companies": 13505,
  "companies_hiring_last_30_days": 3002,
  "of_those_watched_directly": 2100,
@@ -83,12 +83,6 @@
    "why": "system not readable yet (avature)"
   },
   {
-   "company": "Nutanix",
-   "roles_seen": 25,
-   "careers_site": "https://jobs.jobvite.com",
-   "why": "system not readable yet (jobvite)"
-  },
-  {
    "company": "Commonwealth of Massachusetts",
    "roles_seen": 24,
    "careers_site": "https://massanf.taleo.net",
@@ -99,6 +93,12 @@
    "roles_seen": 24,
    "careers_site": "https://recruiting.ultipro.com",
    "why": "no board found"
+  },
+  {
+   "company": "Nutanix",
+   "roles_seen": 24,
+   "careers_site": "https://jobs.jobvite.com",
+   "why": "system not readable yet (jobvite)"
   },
   {
    "company": "X Development",

@@ -8025,21 +8025,6 @@
 "sources": "feed:SimplifyJobs, feed:csjobs, feed:notify-intl, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
-"company": "Nutanix",
-"countries": "UK/US/CA",
-"roles_seen": 25,
-"tech_roles_now": 0,
-"roles_2027_28": 1,
-"last_seen": "2026-12-18",
-"careers_site": "https://jobs.jobvite.com",
-"ats": "jobvite",
-"boards": "jobvite:nutanix",
-"watch": "system not readable yet (jobvite)",
-"site_alerts": "email",
-"veer_signed_up": "no",
-"sources": "feed:negarprh, simplify-intern, simplify-newgrad"
-},
-{
 "company": "CAS",
 "countries": "US",
 "roles_seen": 24,
@@ -8083,6 +8068,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "feed:SimplifyJobs, feed:workopia-uk, simplify-intern, simplify-newgrad"
+},
+{
+"company": "Nutanix",
+"countries": "UK/US/CA",
+"roles_seen": 24,
+"tech_roles_now": 0,
+"roles_2027_28": 1,
+"last_seen": "2026-12-18",
+"careers_site": "https://jobs.jobvite.com",
+"ats": "jobvite",
+"boards": "jobvite:nutanix",
+"watch": "system not readable yet (jobvite)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "feed:negarprh, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Uber",
@@ -17985,21 +17985,6 @@
 "sources": "crawler, feed:dereC4, simplify-intern, simplify-newgrad, watch"
 },
 {
-"company": "Anthropic",
-"countries": "UK/US/CA",
-"roles_seen": 15,
-"tech_roles_now": 437,
-"roles_2027_28": 0,
-"last_seen": "2026-12-18",
-"careers_site": "https://job-boards.greenhouse.io",
-"ats": "greenhouse",
-"boards": "greenhouse:anthropic; greenhouse:claudecorps",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:career site, simplify-intern, simplify-newgrad, watch, watcher"
-},
-{
 "company": "EOS IT Solutions",
 "countries": "UK/US",
 "roles_seen": 15,
@@ -19198,6 +19183,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "feed:Bobwillrule, feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch"
+},
+{
+"company": "Anthropic",
+"countries": "UK/US/CA",
+"roles_seen": 13,
+"tech_roles_now": 437,
+"roles_2027_28": 0,
+"last_seen": "2026-12-18",
+"careers_site": "https://job-boards.greenhouse.io",
+"ats": "greenhouse",
+"boards": "greenhouse:anthropic; greenhouse:claudecorps",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, crawler, feed:SimplifyJobs, feed:career site, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Wise",
@@ -33450,6 +33450,21 @@
 "sources": "census, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 },
 {
+"company": "iManage",
+"countries": "US",
+"roles_seen": 4,
+"tech_roles_now": 12,
+"roles_2027_28": 0,
+"last_seen": "2026-12-19",
+"careers_site": "https://imanagecom.applytojob.com",
+"ats": "greenhouse",
+"boards": "greenhouse:imanage",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, feed:SimplifyJobs, feed:aprameyak, simplify-newgrad"
+},
+{
 "company": "Oratomic",
 "countries": "US",
 "roles_seen": 4,
@@ -36448,21 +36463,6 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:applyguy, feed:dereC4, feed:speedyapply, watch"
-},
-{
-"company": "iManage",
-"countries": "US",
-"roles_seen": 4,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-19",
-"careers_site": "https://imanagecom.applytojob.com",
-"ats": "greenhouse",
-"boards": "greenhouse:imanage",
-"watch": "watched (added)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, feed:aprameyak, simplify-newgrad"
 },
 {
 "company": "Intelliforce-IT Solutions Group",
@@ -72240,6 +72240,21 @@
 "sources": "census, crawler, simplify-intern, watch"
 },
 {
+"company": "Parambil",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 4,
+"roles_2027_28": 0,
+"last_seen": "2026-12-20",
+"careers_site": "https://jobs.ashbyhq.com",
+"ats": "ashby",
+"boards": "ashby:parambil",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, simplify-newgrad"
+},
+{
 "company": "Peakhealth AI Inc",
 "countries": "US",
 "roles_seen": 1,
@@ -95518,21 +95533,6 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:dereC4"
-},
-{
-"company": "Parambil",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-20",
-"careers_site": "https://jobs.ashbyhq.com",
-"ats": "ashby",
-"boards": "ashby:parambil",
-"watch": "watched (added)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "simplify-newgrad"
 },
 {
 "company": "Park Place Technologies",
