@@ -1,0 +1,46 @@
+name: InternDB employers
+# Weekly: read InternDB's employer list (interndb.io is a review site with about 1,300 employers that take tech interns,
+# mostly Canada and the US; it has no job postings) and look for the careers boards of the ones we do not know yet.
+# Boards found are saved as interndb_boards.json on watch-data (not main: every commit to main starts a Cloudflare
+# Pages build), where the census reads them; interndb.json lists the employers still not covered. See tools/interndb.py.
+on:
+  schedule:
+    - cron: "47 4 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [interndb-companies]
+    paths: [tools/interndb.py, .github/workflows/interndb.yml]
+permissions:
+  contents: write
+concurrency:
+  group: watch-data-interndb
+  cancel-in-progress: false
+jobs:
+  interndb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the saved state
+        run: |
+          git fetch -q --depth=1 origin watch-data
+          git worktree add -q state FETCH_HEAD
+      - name: Find boards of InternDB employers
+        run: python3 -u tools/interndb.py --state state ${{ github.ref != 'refs/heads/main' && '--max 40' || '' }}
+      - name: Save it
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd state
+          git config --global user.name "claude-jobs watcher"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add interndb_boards.json interndb.json
+          git diff --cached --quiet && { echo "Nothing changed."; exit 0; }
+          git commit -q -m "InternDB employers $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:refs/heads/watch-data && exit 0
+            git pull -q --rebase -X theirs origin watch-data; sleep 10
+          done
+          exit 1

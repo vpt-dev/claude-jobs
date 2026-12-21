@@ -3,8 +3,9 @@
 analyst role (any level) in the UK, US or Canada.
 
 Boards come from data/watch/boards.json, data/watch/wide_boards.json, data/companies/extra_boards.json, seeds.json
-and, in the --state folder, discovered.json and cc_boards.json (tools/cc_boards.py: every board the Common Crawl index
-has seen). Results go to census.json in the --state folder:
+and, in the --state folder, discovered.json, cc_boards.json (tools/cc_boards.py: every board the Common Crawl index
+has seen) and interndb_boards.json (tools/interndb.py: boards of employers InternDB lists). Results go to census.json
+in the --state folder:
 
   {"greenhouse|stripe": {"company": "Stripe", "ats": "greenhouse", "board": "stripe", "jobs": 412, "tech": 260,
                          "tech_cc": {"US": 180, "UK": 20, "CA": 12}, "checked": "2026-12-18", "error": ""}}
@@ -90,7 +91,8 @@ def universe(state):
     seen, out = set(), []
     lists = [os.path.join(ROOT, "data", "watch", "boards.json"), os.path.join(ROOT, "seeds.json"),
              os.path.join(state, "discovered.json"), os.path.join(ROOT, "data", "watch", "wide_boards.json"),
-             os.path.join(ROOT, "data", "companies", "extra_boards.json"), os.path.join(state, "cc_boards.json")]
+             os.path.join(ROOT, "data", "companies", "extra_boards.json"), os.path.join(state, "cc_boards.json"),
+             os.path.join(state, "interndb_boards.json")]
     for p in lists:
         for b in load(p, []):
             if not isinstance(b, dict) or b.get("ats") not in READ or b["ats"] in SKIP_ATS or not b.get("board"):

@@ -228,3 +228,64 @@ check(_cc.name("workday", "nvidia.wd5/NVIDIAExternalCareerSite") == "Nvidia", "c
 _n = _cen.count([{"title": "Software Engineer", "locations": ["London, UK"]}, {"title": "Barista", "locations": ["Toronto, ON"]},
                  {"title": "Data Analyst", "locations": ["Austin, TX"]}, {"title": "ML Engineer", "locations": ["Berlin, Germany"]}])
 check(_n[0] == 4 and _n[1] == 3 and _n[2] == {"UK": 1, "US": 1}, "census: counts tech roles by country", str(_n))
+# tools/interndb.py: InternDB's employer list -> boards we do not know yet (no network: the job systems are faked).
+import interndb as _idb  # noqa: E402
+import tempfile as _idt  # noqa: E402
+import urllib.error as _ide  # noqa: E402
+check(_idb.addresses("Credit Karma") == ["greenhouse:creditkarma", "ashby:creditkarma", "ashby:credit-karma", "lever:creditkarma", "lever:credit-karma"],
+      "interndb: addresses for a two-word name", str(_idb.addresses("Credit Karma")))
+check(_idb.addresses("Kardium Inc") == ["greenhouse:kardium"] and _idb.addresses("Frontier") == ["greenhouse:frontier"] and _idb.addresses("3M") == [],
+      "interndb: short or everyday names only tried where the board names its owner", str(_idb.addresses("Kardium Inc")))
+check(_idb.same_name("Coursera, Inc.", "Coursera") and _idb.same_name("Fidelity Investments", "Fidelity") and _idb.same_name("Hub Spot", "HubSpot")
+      and not _idb.same_name("Checkr", "Check") and not _idb.same_name("", "Check"), "interndb: a board's name must be the employer's")
+
+
+def _idb_get(url):
+    _idb_get.asked.append(url)
+    if url.endswith("/v1/boards/qwertia"):
+        return {"name": "Qwertia"}
+    if url.endswith("/v1/boards/qwertia/jobs"):
+        return {"jobs": [{"title": "Software Engineer Intern"}]}
+    if url.endswith("/v1/boards/zzcheck"):
+        return {"name": "Zzcheckr"}  # someone else's board
+    if url.endswith("/v1/boards/zzemptyco"):
+        return {"name": "Zzemptyco"}
+    if url.endswith("/v1/boards/zzemptyco/jobs"):
+        return {"jobs": []}
+    if "api.lever.co/v0/postings/zzquantum-health?" in url:
+        return [{"text": "Analyst"}]
+    if "/v1/boards/zzbusyco" in url:
+        raise _ide.HTTPError(url, 429, "busy", {}, None)
+    raise _ide.HTTPError(url, 404, "not found", {}, None)
+
+
+with _idt.TemporaryDirectory() as _d:
+    import datetime as _iddt
+    import json as _idj
+    import os as _ido
+    with open(_ido.path.join(_d, "cc_boards.json"), "w") as _f:
+        _idj.dump([{"company": "Zzknownco", "ats": "greenhouse", "board": "zzknownco"}], _f)
+    with open(_ido.path.join(_d, "companies.json"), "w") as _f:
+        _idj.dump([{"company": "Zzloblaw Companies"}, {"company": "Zzknownco"}], _f)
+    _rows = [{"name": n, "reviewCount": r, "countryStats": {"Canada": {"reviewCount": r}, "US": {"reviewCount": 0}}}
+             for n, r in (("Zzknownco", 9), ("Qwertia", 2), ("Zzcheck", 0), ("Zzemptyco", 0), ("Zzquantum Health", 0), ("Zzloblaw", 2), ("Zzbell", 1), ("Zzbusyco", 0))]
+    _idb_get.asked = []
+    _day = _iddt.date(2026, 12, 21)
+    _s = _idb.run(_d, _rows, get=_idb_get, today=_day, pause=0)
+    _b = _idj.load(open(_ido.path.join(_d, "interndb_boards.json")))
+    _st = _idj.load(open(_ido.path.join(_d, "interndb.json")))
+    check(sorted((x["ats"], x["board"], x["company"]) for x in _b) == [("greenhouse", "qwertia", "Qwertia"), ("lever", "zzquantum-health", "Zzquantum Health")],
+          "interndb: keeps boards that exist, are the employer's and have a posting", str(_b))
+    check(not any("/boards/zzknownco" in u for u in _idb_get.asked), "interndb: a board already known is not asked for again")
+    check([u["company"] for u in _st["unmatched"]] == ["Zzbell", "Zzbusyco", "Zzcheck", "Zzemptyco"] and _st["unmatched"][0]["reviewed_in"] == "Canada",
+          "interndb: lists employers with no board and not in the directory, most reviewed first", str(_st["unmatched"]))
+    check("greenhouse:zzbusyco" not in _st["tried"] and _st["tried"].get("greenhouse:zzcheck") == "2026-12-21", "interndb: an unanswered check is asked again next run", str(_st["tried"]))
+    check("greenhouse|qwertia" in {x["key"] for x in _cen.universe(_d)}, "census: reads the boards interndb.py found")
+    _idb_get.asked = []
+    _s2 = _idb.run(_d, _rows, get=_idb_get, today=_day + _iddt.timedelta(days=7), pause=0)
+    check(_s2["new_this_run"] == 0 and _s2["boards_found"] == 2 and all("zzbusyco" in u for u in _idb_get.asked),
+          "interndb: a week later only the unanswered employer is asked again", str(_idb_get.asked))
+    _idb_get.asked = []
+    _idb.run(_d, _rows, get=_idb_get, today=_day + _iddt.timedelta(days=40), pause=0)
+    check(any("/boards/zzcheck" in u for u in _idb_get.asked) and not any("qwertia" in u for u in _idb_get.asked),
+          "interndb: boards not found are retried after a month, found ones are not", str(_idb_get.asked))
