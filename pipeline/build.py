@@ -519,6 +519,40 @@ for fn, src, (ci, ti, li, ui, di, pi), dc, local in MORE_LISTS:
         where = (local_dc if dc == "XX" else dc) if dc == "XX" else dc
         add(src, comp, re.sub(r"\s*🆕\s*$", "", title), split_locs(c[li]), url, typ, any_date(c[di]),
             salary=parse_salary(c[pi]) if pi is not None and c[pi].strip() else None, default_country=where, local=local)
+# Lists added by the daily source scout (scout.py). Read with the poller's header-matched table reader, so a new list
+# needs only a line here and in fetch.sh. file, source name, type ("Internship", "New Grad" or "auto" from the title),
+# country for a bare town name. Non-technical rows are dropped.
+from alerts.lists import table_listings  # noqa: E402
+AUTO_LISTS = [
+    ("zapply_ca_intern.md", "zapply-canada", "Internship", "CA"),
+    ("zapply_ca_jobs.md", "zapply-canada-jobs", "auto", "CA"),
+    ("applyguy_ng.md", "applyguy-newgrad", "New Grad", "US"),
+    ("searchtern.md", "searchtern", "auto", "US"),
+    ("cyber2027.md", "cyber-2027", "auto", "US"),
+    ("dw_open.md", "dreamworkhq-open", "Internship", "US"),
+    ("qs_aiml.md", "quantscraper-ai", "auto", "US"),
+    ("cavlero_eu.md", "cavlero-europe", "Internship", "XX"),
+    ("ambicuity_ng.md", "ambicuity-newgrad", "New Grad", "US"),
+    ("lampzi_ng_us.md", "lampzi-newgrad", "New Grad", "US"),
+    # Jobright's daily GitHub lists (links go to jobright.ai, so each is looked up on the employer's site). 21 Dec 2026.
+    ("jr_swe_intern.md", "jobright-swe", "Internship", "US"),
+    ("jr_eng_intern.md", "jobright-eng", "Internship", "US"),
+    ("jr_data_intern.md", "jobright-data", "Internship", "US"),
+    ("jr_pm_intern.md", "jobright-pm", "Internship", "US"),
+    ("jr_ba_intern.md", "jobright-ba", "Internship", "US"),
+    ("jr_swe_ng.md", "jobright-swe-ng", "New Grad", "US"),
+    ("jr_data_ng.md", "jobright-data-ng", "New Grad", "US"),
+]
+for fn, src, typ, dc in AUTO_LISTS:
+    if not os.path.exists(f"{RAW}/{fn}"):
+        continue
+    for x in table_listings(src, open(f"{RAW}/{fn}", encoding="utf-8").read()):
+        if classify(x["title"]) == "Other":
+            continue
+        t = typ if typ != "auto" else ("New Grad" if re.search(r"new[- ]?grad|graduate|entry[- ]level|junior|early[- ]career|\b(I|1)\b$", x["title"], re.I)
+                                       and not re.search(r"intern|co-?op|placement", x["title"], re.I) else
+                                       "Internship" if re.search(r"intern|co-?op|placement|student", x["title"], re.I) else "New Grad")
+        add(src, x["company"], x["title"], x["locs"], x["url"], t, x["posted"] or None, default_country=dc)
 for _fn in ("ats_jobs.json", "reed_jobs.json"):
     if not os.path.exists(f"{RAW}/{_fn}"):
         continue
