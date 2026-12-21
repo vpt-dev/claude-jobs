@@ -1,8 +1,8 @@
 {
- "built": "2026-12-20T22:44Z",
- "companies": 13874,
- "companies_hiring_last_30_days": 3009,
- "of_those_watched_directly": 2090,
+ "built": "2026-12-21T02:39Z",
+ "companies": 13870,
+ "companies_hiring_last_30_days": 2933,
+ "of_those_watched_directly": 2050,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -42,7 +42,7 @@
   },
   {
    "company": "Synopsys",
-   "roles_seen": 47,
+   "roles_seen": 46,
    "careers_site": "https://synopsys.avature.net",
    "why": "system not readable yet (avature)"
   },
@@ -467,12 +467,6 @@
    "why": "no board found"
   },
   {
-   "company": "FightCamp",
-   "roles_seen": 6,
-   "careers_site": "https://swejoblists.com",
-   "why": "no board found"
-  },
-  {
    "company": "Rbcglobal1",
    "roles_seen": 6,
    "careers_site": "",
@@ -581,12 +575,6 @@
    "why": "no board found"
   },
   {
-   "company": "Affirm Payments",
-   "roles_seen": 5,
-   "careers_site": "https://workopia.io",
-   "why": "no board found"
-  },
-  {
    "company": "Helcim",
    "roles_seen": 5,
    "careers_site": "https://helcim.careers.hibob.com",
@@ -609,12 +597,6 @@
    "roles_seen": 5,
    "careers_site": "https://recruiting.ultipro.com",
    "why": "no board found"
-  },
-  {
-   "company": "ActioNet",
-   "roles_seen": 5,
-   "careers_site": "https://jobs.jobvite.com",
-   "why": "system not readable yet (jobvite)"
   },
   {
    "company": "ATSG",
@@ -707,6 +689,12 @@
    "why": "no board found"
   },
   {
+   "company": "FightCamp",
+   "roles_seen": 4,
+   "careers_site": "https://swejoblists.com",
+   "why": "no board found"
+  },
+  {
    "company": "Hakkōda, an IBM Company",
    "roles_seen": 4,
    "careers_site": "",
@@ -737,7 +725,7 @@
    "why": "no board found"
   },
   {
-   "company": "Amazon Commercial Services Pty Ltd - F47",
+   "company": "Affirm Payments",
    "roles_seen": 4,
    "careers_site": "https://workopia.io",
    "why": "no board found"
@@ -801,12 +789,6 @@
    "roles_seen": 4,
    "careers_site": "https://jobs.jobvite.com",
    "why": "system not readable yet (jobvite)"
-  },
-  {
-   "company": "Centralized Supply Chain Services",
-   "roles_seen": 4,
-   "careers_site": "https://recruiting2.ultipro.com",
-   "why": "no board found"
   },
   {
    "company": "CN",
@@ -902,12 +884,6 @@
    "company": "Nucleus Group",
    "roles_seen": 4,
    "careers_site": "https://nucleusfinancial.careers.hibob.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Park National Bank",
-   "roles_seen": 4,
-   "careers_site": "https://recruiting.ultipro.com",
    "why": "no board found"
   },
   {
@@ -1016,6 +992,12 @@
    "company": "Sledgehammer Games",
    "roles_seen": 3,
    "careers_site": "",
+   "why": "no board found"
+  },
+  {
+   "company": "Amazon Commercial Services Pty Ltd - F47",
+   "roles_seen": 3,
+   "careers_site": "https://workopia.io",
    "why": "no board found"
   },
   {
@@ -1203,6 +1185,24 @@
    "roles_seen": 3,
    "careers_site": "https://jobs.jobvite.com",
    "why": "system not readable yet (jobvite)"
+  },
+  {
+   "company": "Mesirow",
+   "roles_seen": 3,
+   "careers_site": "https://recruiting2.ultipro.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Meyer Distributing",
+   "roles_seen": 3,
+   "careers_site": "https://recruiting.paylocity.com",
+   "why": "no board found"
+  },
+  {
+   "company": "NationsBenefits",
+   "roles_seen": 3,
+   "careers_site": "https://nationsbenefits.breezy.hr",
+   "why": "no board found"
   }
  ]
 }
