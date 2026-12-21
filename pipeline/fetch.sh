@@ -65,6 +65,14 @@ get qs_aiml.md quant-scraper/AI-ML-Internships-New-Grad-2027/HEAD/README.md
 get cavlero_eu.md cavlero/Tech-Internships-Europe/HEAD/README.md
 get ambicuity_ng.md ambicuity/New-Grad-Jobs/HEAD/README.md
 get lampzi_ng_us.md lampzi/New-Grad-Jobs-US/HEAD/README.md
+# Jobright's daily lists (source scout, 21 Dec 2026).
+get jr_swe_intern.md jobright-ai/2026-Software-Engineer-Internship/HEAD/README.md
+get jr_eng_intern.md jobright-ai/2026-Engineer-Internship/HEAD/README.md
+get jr_data_intern.md jobright-ai/2026-Data-Analysis-Internship/HEAD/README.md
+get jr_pm_intern.md jobright-ai/2026-Product-Management-Internship/HEAD/README.md
+get jr_ba_intern.md jobright-ai/2026-Business-Analyst-Internship/HEAD/README.md
+get jr_swe_ng.md jobright-ai/2026-Software-Engineer-New-Grad/HEAD/README.md
+get jr_data_ng.md jobright-ai/2026-Data-Analysis-New-Grad/HEAD/README.md
 # Roles the career-site watcher (watch.py) found in the last 45 days, on its own branch.
 get watch_new.json vpt-dev/claude-jobs/watch-data/new.json
 # When each role was first seen, as the 30-minute refresh (refresh_fast.sh) last recorded it, on its own branch.

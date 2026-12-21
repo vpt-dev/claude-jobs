@@ -108,6 +108,11 @@ WIDE_TABLES = [
     ("dreamworkhq-open", "dreamworkhq/Open-Tech-Internships-2027/main/README.md", "United States"),
     ("quantscraper-ai", "quant-scraper/AI-ML-Internships-New-Grad-2027/main/README.md", ""),
     ("cavlero-europe", "cavlero/Tech-Internships-Europe/main/README.md", ""),
+    # Jobright's daily lists (newest 100 each; links to jobright.ai, so rows are looked up). 21 Dec 2026.
+    ("jobright-swe", "jobright-ai/2026-Software-Engineer-Internship/master/README.md", ""),
+    ("jobright-eng", "jobright-ai/2026-Engineer-Internship/master/README.md", ""),
+    ("jobright-data", "jobright-ai/2026-Data-Analysis-Internship/master/README.md", ""),
+    ("jobright-ba", "jobright-ai/2026-Business-Analyst-Internship/master/README.md", ""),
 ]
 # Lists written as "#### Company" headings with "- [Title](link)<br><sup>Location&emsp;age</sup>" bullets.
 HEADING_LISTS = [

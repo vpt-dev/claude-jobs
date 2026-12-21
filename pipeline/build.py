@@ -534,6 +534,14 @@ AUTO_LISTS = [
     ("cavlero_eu.md", "cavlero-europe", "Internship", "XX"),
     ("ambicuity_ng.md", "ambicuity-newgrad", "New Grad", "US"),
     ("lampzi_ng_us.md", "lampzi-newgrad", "New Grad", "US"),
+    # Jobright's daily GitHub lists (links go to jobright.ai, so each is looked up on the employer's site). 21 Dec 2026.
+    ("jr_swe_intern.md", "jobright-swe", "Internship", "US"),
+    ("jr_eng_intern.md", "jobright-eng", "Internship", "US"),
+    ("jr_data_intern.md", "jobright-data", "Internship", "US"),
+    ("jr_pm_intern.md", "jobright-pm", "Internship", "US"),
+    ("jr_ba_intern.md", "jobright-ba", "Internship", "US"),
+    ("jr_swe_ng.md", "jobright-swe-ng", "New Grad", "US"),
+    ("jr_data_ng.md", "jobright-data-ng", "New Grad", "US"),
 ]
 for fn, src, typ, dc in AUTO_LISTS:
     if not os.path.exists(f"{RAW}/{fn}"):
