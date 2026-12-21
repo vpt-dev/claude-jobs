@@ -1,8 +1,8 @@
 {
- "built": "2026-12-21T09:37Z",
- "companies": 13872,
- "companies_hiring_last_30_days": 2941,
- "of_those_watched_directly": 2056,
+ "built": "2026-12-21T15:49Z",
+ "companies": 13876,
+ "companies_hiring_last_30_days": 2956,
+ "of_those_watched_directly": 2071,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -107,16 +107,16 @@
    "why": "no board found"
   },
   {
+   "company": "ManTech",
+   "roles_seen": 22,
+   "careers_site": "https://mantech.avature.net",
+   "why": "system not readable yet (avature)"
+  },
+  {
    "company": "United Airlines",
    "roles_seen": 21,
    "careers_site": "https://careers.united.com",
    "why": "no board found"
-  },
-  {
-   "company": "ManTech",
-   "roles_seen": 21,
-   "careers_site": "https://mantech.avature.net",
-   "why": "system not readable yet (avature)"
   },
   {
    "company": "ASRC Federal",
