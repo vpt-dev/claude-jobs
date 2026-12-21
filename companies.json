@@ -3915,6 +3915,21 @@
 "sources": "census, crawler, feed:Discord, feed:career site, feed:csjobs, feed:employer-site, feed:intern-engine, feed:nihalmohammed18, feed:notify-intl, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
+"company": "Robert Bosch Venture Capital",
+"countries": "UK/US",
+"roles_seen": 90,
+"tech_roles_now": 0,
+"roles_2027_28": 3,
+"last_seen": "2026-12-21",
+"careers_site": "https://jobs.smartrecruiters.com",
+"ats": "smartrecruiters",
+"boards": "smartrecruiters:BoschGroup",
+"watch": "watched (15-30 min)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "crawler, feed:SimplifyJobs, feed:career site, feed:employer-site, feed:theoxiong, simplify-intern, simplify-newgrad, watch, watcher"
+},
+{
 "company": "Citi",
 "countries": "UK/US/CA",
 "roles_seen": 89,
@@ -3943,21 +3958,6 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:intern-engine, feed:negarprh, simplify-intern, simplify-newgrad"
-},
-{
-"company": "Robert Bosch Venture Capital",
-"countries": "UK/US",
-"roles_seen": 89,
-"tech_roles_now": 0,
-"roles_2027_28": 3,
-"last_seen": "2026-12-21",
-"careers_site": "https://jobs.smartrecruiters.com",
-"ats": "smartrecruiters",
-"boards": "smartrecruiters:BoschGroup",
-"watch": "watched (15-30 min)",
-"site_alerts": "email",
-"veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:career site, feed:employer-site, feed:theoxiong, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Visa",
@@ -4007,10 +4007,10 @@
 {
 "company": "Lockheed Martin",
 "countries": "UK/US/CA",
-"roles_seen": 65,
+"roles_seen": 66,
 "tech_roles_now": 0,
 "roles_2027_28": 3,
-"last_seen": "2026-12-19",
+"last_seen": "2026-12-21",
 "careers_site": "https://lockheedmartin.eightfold.ai",
 "ats": "eightfold",
 "boards": "eightfold:lockheedmartin.eightfold.ai|lockheedmartin.com",
@@ -7637,10 +7637,10 @@
 {
 "company": "Emerson Electric",
 "countries": "UK/US",
-"roles_seen": 91,
+"roles_seen": 93,
 "tech_roles_now": 0,
 "roles_2027_28": 1,
-"last_seen": "2026-12-18",
+"last_seen": "2026-12-21",
 "careers_site": "https://hdjq.fa.us2.oraclecloud.com",
 "ats": "oracle",
 "boards": "oracle:hdjq.fa.us2.oraclecloud.com/CX_1",
