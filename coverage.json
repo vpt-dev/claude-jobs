@@ -1,12 +1,12 @@
 {
- "built": "2026-12-22T02:21Z",
- "companies": 13985,
- "companies_hiring_last_30_days": 3046,
- "of_those_watched_directly": 2141,
+ "built": "2026-12-22T09:27Z",
+ "companies": 13991,
+ "companies_hiring_last_30_days": 3056,
+ "of_those_watched_directly": 2145,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 399,
+   "roles_seen": 398,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
@@ -18,7 +18,7 @@
   },
   {
    "company": "IBM",
-   "roles_seen": 68,
+   "roles_seen": 70,
    "careers_site": "https://careers.ibm.com",
    "why": "no board found"
   },
@@ -89,6 +89,12 @@
    "why": "system not readable yet (avature)"
   },
   {
+   "company": "ManTech",
+   "roles_seen": 25,
+   "careers_site": "https://mantech.avature.net",
+   "why": "system not readable yet (avature)"
+  },
+  {
    "company": "Commonwealth of Massachusetts",
    "roles_seen": 24,
    "careers_site": "https://massanf.taleo.net",
@@ -107,12 +113,6 @@
    "why": "system not readable yet (jobvite)"
   },
   {
-   "company": "ManTech",
-   "roles_seen": 24,
-   "careers_site": "https://mantech.avature.net",
-   "why": "system not readable yet (avature)"
-  },
-  {
    "company": "X Development",
    "roles_seen": 23,
    "careers_site": "https://x.company",
@@ -120,7 +120,7 @@
   },
   {
    "company": "United Airlines",
-   "roles_seen": 22,
+   "roles_seen": 21,
    "careers_site": "https://careers.united.com",
    "why": "no board found"
   },
@@ -569,6 +569,12 @@
    "why": "no board found"
   },
   {
+   "company": "Encore Global",
+   "roles_seen": 5,
+   "careers_site": "https://recruiting2.ultipro.com",
+   "why": "no board found"
+  },
+  {
    "company": "Helcim",
    "roles_seen": 5,
    "careers_site": "https://helcim.careers.hibob.com",
@@ -689,6 +695,12 @@
    "why": "no board found"
   },
   {
+   "company": "Hakkōda, an IBM Company",
+   "roles_seen": 4,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Sharkninjaoperatingllc",
    "roles_seen": 4,
    "careers_site": "",
@@ -734,12 +746,6 @@
    "company": "IGM Financial",
    "roles_seen": 4,
    "careers_site": "https://career17.sapsf.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Encore Global",
-   "roles_seen": 4,
-   "careers_site": "https://workopia.io",
    "why": "no board found"
   },
   {
@@ -962,12 +968,6 @@
    "company": "Expedition Technology",
    "roles_seen": 3,
    "careers_site": "https://jobs.gem.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Hakkōda, an IBM",
-   "roles_seen": 3,
-   "careers_site": "",
    "why": "no board found"
   },
   {
