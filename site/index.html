@@ -588,7 +588,7 @@ function unstatused(){ // every filter but My status
     if(st.type.length && !st.type.includes(r[C.type])) return false;
     if(st.cat.length && !st.cat.includes(r[C.cat])) return false;
     if(st.term!=='any' && !r[C.terms].includes(st.term)) return false;
-    if(age>=1 && daysOld(when(r))>age) return false;
+    if(age>=1 && daysOld(when(r))>age){ const d=stampOf(r); if(!d || now-d>age*864e5) return false; }
     if(age && age<1){ const d=stampOf(r); if(!d || now-d>36e5) return false; }
     if(!payOk(r)) return false;
     for(const w of q) if(!r.s.includes(w)) return false;
