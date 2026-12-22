@@ -1,143 +1,139 @@
 [
  {
   "active": true,
-  "category": "Software",
-  "company_name": "KLA",
-  "date_posted": 1797974068,
-  "first_seen": "2026-12-22T21:14:28",
-  "id": "watch-2de33b0fed08",
+  "category": "Other",
+  "company_name": "Amazon",
+  "date_posted": 1797973565,
+  "first_seen": "2026-12-22T21:06:05",
+  "id": "watch-f11b5bdcc274",
   "is_visible": true,
   "locations": [
-   "Ann Arbor, MI",
+   "Temple Terrace, Florida, USA",
    "United States"
   ],
-  "posted": "2026-12-16",
-  "source": "workday:kla.wd1/ur",
+  "posted": "2026-12-22",
+  "source": "amazon:amazon",
   "sponsorship": "",
   "terms": [],
-  "title": "Software Engineering Intern",
-  "type": "Internship",
-  "url": "https://kla.wd1.myworkdayjobs.com/ur/job/Ann-Arbor-MI/Software-Engineering-Intern_2641821-2"
+  "title": "Mechatronic Apprentice I",
+  "type": "New Grad",
+  "url": "https://www.amazon.jobs/en/jobs/10635979/mechatronic-apprentice-i"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "WSP",
+  "date_posted": 1797973565,
+  "first_seen": "2026-12-22T21:06:05",
+  "id": "watch-25c22cb498a5",
+  "is_visible": true,
+  "locations": [
+   "Elko, NV, United States"
+  ],
+  "posted": "2026-12-22",
+  "source": "oracle:emit.fa.ca3.oraclecloud.com/CX_2001",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Early Career Civil/Geotechnical Engineering",
+  "type": "New Grad",
+  "url": "https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/101710"
  },
  {
   "active": true,
   "category": "Data, AI & Stats",
-  "company_name": "KLA",
-  "date_posted": 1797974068,
-  "first_seen": "2026-12-22T21:14:28",
-  "id": "watch-48c797f2114c",
+  "company_name": "Chubb",
+  "date_posted": 1797973565,
+  "first_seen": "2026-12-22T21:06:05",
+  "id": "watch-855291798159",
   "is_visible": true,
   "locations": [
-   "Ann Arbor, MI",
-   "United States"
+   "Markham, ON, Canada"
   ],
-  "posted": "2026-12-15",
-  "source": "workday:kla.wd1/ur",
+  "posted": "2026-12-22",
+  "source": "oracle:fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/CX_2001",
   "sponsorship": "",
   "terms": [],
-  "title": "AI/ML Software Engineer - Intern",
+  "title": "Summer Intern, Analytics",
   "type": "Internship",
-  "url": "https://kla.wd1.myworkdayjobs.com/ur/job/Ann-Arbor-MI/AI-ML-Software-Engineer---Intern_2641701"
+  "url": "https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/39746"
  },
  {
   "active": true,
-  "category": "Hardware",
-  "company_name": "KLA",
-  "date_posted": 1797974068,
-  "first_seen": "2026-12-22T21:14:28",
-  "id": "watch-79be26e839f4",
+  "category": "Quant",
+  "company_name": "Chubb",
+  "date_posted": 1797973565,
+  "first_seen": "2026-12-22T21:06:05",
+  "id": "watch-8cd7a21a5b7f",
   "is_visible": true,
   "locations": [
-   "Milpitas, CA",
-   "United States"
+   "Markham, ON, Canada"
   ],
-  "posted": "2026-12-11",
-  "source": "workday:kla.wd1/ur",
+  "posted": "2026-12-22",
+  "source": "oracle:fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/CX_2001",
   "sponsorship": "",
   "terms": [],
-  "title": "Mechanical Design Engineer Intern",
+  "title": "Summer Intern, Actuary",
   "type": "Internship",
-  "url": "https://kla.wd1.myworkdayjobs.com/ur/job/Milpitas-CA/Mechanical-Design-Engineer-Intern_2643835-1"
- },
- {
-  "active": true,
-  "category": "Software",
-  "company_name": "KLA",
-  "date_posted": 1797974068,
-  "first_seen": "2026-12-22T21:14:28",
-  "id": "watch-46725b0026ef",
-  "is_visible": true,
-  "locations": [
-   "Milpitas, CA",
-   "United States"
-  ],
-  "posted": "2026-12-09",
-  "source": "workday:kla.wd1/ur",
-  "sponsorship": "",
-  "terms": [],
-  "title": "Systems Engineering Intern",
-  "type": "Internship",
-  "url": "https://kla.wd1.myworkdayjobs.com/ur/job/Milpitas-CA/Systems-Engineering-Intern_2643794"
- },
- {
-  "active": true,
-  "category": "Hardware",
-  "company_name": "KLA",
-  "date_posted": 1797974068,
-  "first_seen": "2026-12-22T21:14:28",
-  "id": "watch-030870fc5fbe",
-  "is_visible": true,
-  "locations": [
-   "Milpitas, CA",
-   "United States"
-  ],
-  "posted": "2026-12-07",
-  "source": "workday:kla.wd1/ur",
-  "sponsorship": "",
-  "terms": [],
-  "title": "Electrical Engineering Intern",
-  "type": "Internship",
-  "url": "https://kla.wd1.myworkdayjobs.com/ur/job/Milpitas-CA/Electrical-Engineering-Intern_2643759"
- },
- {
-  "active": true,
-  "category": "Data, AI & Stats",
-  "company_name": "KLA",
-  "date_posted": 1797974068,
-  "first_seen": "2026-12-22T21:14:28",
-  "id": "watch-6af923bbd3b0",
-  "is_visible": true,
-  "locations": [
-   "Milpitas, CA",
-   "United States"
-  ],
-  "posted": "2026-12-05",
-  "source": "workday:kla.wd1/ur",
-  "sponsorship": "",
-  "terms": [],
-  "title": "Materials Science & Data Analytics R&D Intern",
-  "type": "Internship",
-  "url": "https://kla.wd1.myworkdayjobs.com/ur/job/Milpitas-CA/Materials-Science---Data-Analytics-R-D-Intern_2643463"
+  "url": "https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/39752"
  },
  {
   "active": true,
   "category": "Software",
-  "company_name": "KLA",
-  "date_posted": 1797974068,
-  "first_seen": "2026-12-22T21:14:28",
-  "id": "watch-4e4f6890357d",
+  "company_name": "Northwell Health",
+  "date_posted": 1797973565,
+  "first_seen": "2026-12-22T21:06:05",
+  "id": "watch-cd2d73ad35af",
   "is_visible": true,
   "locations": [
-   "Boise, ID",
-   "United States"
+   "Lake Success, Nassau, United States"
   ],
-  "posted": "2026-12-02",
-  "source": "workday:kla.wd1/ur",
+  "posted": "2026-12-22",
+  "source": "oracle:eppr.fa.us2.oraclecloud.com/CX_2",
   "sponsorship": "",
   "terms": [],
-  "title": "Internship Field Service Engineer",
+  "title": "Software Engineer Intern, Urology",
   "type": "Internship",
-  "url": "https://kla.wd1.myworkdayjobs.com/ur/job/Boise-ID/Internship-Field-Service-Engineer_2643705-2"
+  "url": "https://eppr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/job/207157"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Lifestance",
+  "date_posted": 1797973565,
+  "first_seen": "2026-12-22T21:06:05",
+  "id": "watch-bf7f26313097",
+  "is_visible": true,
+  "locations": [
+   "Encinitas, CA",
+   "United States"
+  ],
+  "posted": "2026-12-22",
+  "source": "lever:lifestance",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Clinical Testing Psychologist (PsyD & PhD)",
+  "type": "New Grad",
+  "url": "https://jobs.lever.co/lifestance/d6e198a4-d281-4fbd-93ce-1b8ae218b140"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Lifestance",
+  "date_posted": 1797973565,
+  "first_seen": "2026-12-22T21:06:05",
+  "id": "watch-8e98cf25fcfd",
+  "is_visible": true,
+  "locations": [
+   "San Antonio, TX",
+   "United States"
+  ],
+  "posted": "2026-12-22",
+  "source": "lever:lifestance",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Outpatient Clinical Testing Psychologist (PhD, PsyD)",
+  "type": "New Grad",
+  "url": "https://jobs.lever.co/lifestance/f03fcd91-c4aa-43db-b2f0-eab9a394e1a0"
  },
  {
   "active": true,
