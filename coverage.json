@@ -1,12 +1,12 @@
 {
- "built": "2026-12-22T17:09Z",
- "companies": 14365,
- "companies_hiring_last_30_days": 3528,
- "of_those_watched_directly": 2375,
+ "built": "2026-12-22T22:22Z",
+ "companies": 14390,
+ "companies_hiring_last_30_days": 3579,
+ "of_those_watched_directly": 2407,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 402,
+   "roles_seen": 403,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
@@ -90,7 +90,7 @@
   },
   {
    "company": "Two Sigma",
-   "roles_seen": 28,
+   "roles_seen": 29,
    "careers_site": "https://twosigma.avature.net",
    "why": "system not readable yet (avature)"
   },
@@ -467,6 +467,12 @@
    "why": "no board found"
   },
   {
+   "company": "HII",
+   "roles_seen": 7,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Indie",
    "roles_seen": 7,
    "careers_site": "https://www.indie.inc",
@@ -559,7 +565,7 @@
   {
    "company": "Precision Drilling",
    "roles_seen": 6,
-   "careers_site": "https://career4.successfactors.com",
+   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -629,6 +635,12 @@
    "why": "no board found"
   },
   {
+   "company": "HDR",
+   "roles_seen": 5,
+   "careers_site": "https://hdr.taleo.net",
+   "why": "system not readable yet (taleo)"
+  },
+  {
    "company": "Infinitive",
    "roles_seen": 5,
    "careers_site": "https://infinitive.applytojob.com",
@@ -692,6 +704,12 @@
    "company": "Propio Language Services",
    "roles_seen": 5,
    "careers_site": "https://recruiting.paylocity.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Punch Through",
+   "roles_seen": 5,
+   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -809,10 +827,10 @@
    "why": "no board found"
   },
   {
-   "company": "HDR",
+   "company": "Kiewit",
    "roles_seen": 4,
-   "careers_site": "https://hdr.taleo.net",
-   "why": "system not readable yet (taleo)"
+   "careers_site": "",
+   "why": "no board found"
   },
   {
    "company": "Allen Lund Company",
@@ -1079,6 +1097,12 @@
    "why": "no board found"
   },
   {
+   "company": "Bunge",
+   "roles_seen": 3,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Burns Engineering",
    "roles_seen": 3,
    "careers_site": "https://www.burns-group.com",
@@ -1178,30 +1202,6 @@
    "company": "Citi Handlowy",
    "roles_seen": 3,
    "careers_site": "https://workopia.io",
-   "why": "no board found"
-  },
-  {
-   "company": "Clarius Mobile Health",
-   "roles_seen": 3,
-   "careers_site": "https://www.comeet.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Cleveland Metroparks",
-   "roles_seen": 3,
-   "careers_site": "https://myjobs.adp.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Cognizant",
-   "roles_seen": 3,
-   "careers_site": "https://careers.cognizant.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Connor, Clark & Lunn Financial Group",
-   "roles_seen": 3,
-   "careers_site": "https://cclfg.cclgroup.com",
    "why": "no board found"
   }
  ]
