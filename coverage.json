@@ -1,8 +1,8 @@
 {
- "built": "2026-12-22T23:20Z",
- "companies": 14390,
- "companies_hiring_last_30_days": 3579,
- "of_those_watched_directly": 2407,
+ "built": "2026-12-23T02:55Z",
+ "companies": 14402,
+ "companies_hiring_last_30_days": 3585,
+ "of_those_watched_directly": 2408,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -12,13 +12,13 @@
   },
   {
    "company": "Meta",
-   "roles_seen": 334,
+   "roles_seen": 336,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
   {
    "company": "IBM",
-   "roles_seen": 78,
+   "roles_seen": 77,
    "careers_site": "https://careers.ibm.com",
    "why": "no board found"
   },
@@ -30,27 +30,27 @@
   },
   {
    "company": "Citadel",
-   "roles_seen": 52,
+   "roles_seen": 54,
    "careers_site": "https://www.citadel.com",
    "why": "no board found"
   },
   {
    "company": "Citadel Securities",
-   "roles_seen": 50,
+   "roles_seen": 52,
    "careers_site": "https://www.citadelsecurities.com",
    "why": "no board found"
+  },
+  {
+   "company": "Synopsys",
+   "roles_seen": 48,
+   "careers_site": "https://synopsys.avature.net",
+   "why": "system not readable yet (avature)"
   },
   {
    "company": "Metropolitan Transportation Authority",
    "roles_seen": 46,
    "careers_site": "https://jobs.jobvite.com",
    "why": "system not readable yet (jobvite)"
-  },
-  {
-   "company": "Synopsys",
-   "roles_seen": 44,
-   "careers_site": "https://synopsys.avature.net",
-   "why": "system not readable yet (avature)"
   },
   {
    "company": "Intuit",
@@ -60,7 +60,7 @@
   },
   {
    "company": "Textron",
-   "roles_seen": 40,
+   "roles_seen": 39,
    "careers_site": "https://textron.taleo.net",
    "why": "system not readable yet (taleo)"
   },
@@ -138,7 +138,7 @@
   },
   {
    "company": "ASRC Federal",
-   "roles_seen": 19,
+   "roles_seen": 21,
    "careers_site": "https://jobs.dayforcehcm.com",
    "why": "system not readable yet (dayforce)"
   },
@@ -147,6 +147,12 @@
    "roles_seen": 18,
    "careers_site": "https://recruiting2.ultipro.com",
    "why": "no board found"
+  },
+  {
+   "company": "Port Authority NY NJ",
+   "roles_seen": 18,
+   "careers_site": "https://jobs.jobvite.com",
+   "why": "system not readable yet (jobvite)"
   },
   {
    "company": "Space Dynamics Laboratory",
@@ -159,12 +165,6 @@
    "roles_seen": 17,
    "careers_site": "https://idtus.pinpointhq.com",
    "why": "no board found"
-  },
-  {
-   "company": "Port Authority NY NJ",
-   "roles_seen": 17,
-   "careers_site": "https://jobs.jobvite.com",
-   "why": "system not readable yet (jobvite)"
   },
   {
    "company": "Southern Farm Bureau Life Insurance",
@@ -239,6 +239,12 @@
    "why": "no board found"
   },
   {
+   "company": "Teradyne",
+   "roles_seen": 13,
+   "careers_site": "https://jobs.teradyne.com",
+   "why": "no board found"
+  },
+  {
    "company": "Wolverine Trading",
    "roles_seen": 13,
    "careers_site": "https://wolve.pinpointhq.com",
@@ -261,12 +267,6 @@
    "roles_seen": 13,
    "careers_site": "https://lbl.taleo.net",
    "why": "system not readable yet (taleo)"
-  },
-  {
-   "company": "Teradyne",
-   "roles_seen": 12,
-   "careers_site": "https://jobs.teradyne.com",
-   "why": "no board found"
   },
   {
    "company": "Tyler Technologies",
@@ -629,12 +629,6 @@
    "why": "no board found"
   },
   {
-   "company": "Encore Global",
-   "roles_seen": 5,
-   "careers_site": "https://recruiting2.ultipro.com",
-   "why": "no board found"
-  },
-  {
    "company": "HDR",
    "roles_seen": 5,
    "careers_site": "https://hdr.taleo.net",
@@ -809,12 +803,6 @@
    "why": "no board found"
   },
   {
-   "company": "Affirm Payments",
-   "roles_seen": 4,
-   "careers_site": "https://workopia.io",
-   "why": "no board found"
-  },
-  {
    "company": "Beli",
    "roles_seen": 4,
    "careers_site": "https://beli.breezy.hr",
@@ -824,12 +812,6 @@
    "company": "CohnReznick",
    "roles_seen": 4,
    "careers_site": "https://cohnreznick.tal.net",
-   "why": "no board found"
-  },
-  {
-   "company": "Kiewit",
-   "roles_seen": 4,
-   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -863,9 +845,9 @@
    "why": "no board found"
   },
   {
-   "company": "Elucid",
+   "company": "Encore Global",
    "roles_seen": 4,
-   "careers_site": "https://elucid.applytojob.com",
+   "careers_site": "https://recruiting2.ultipro.com",
    "why": "no board found"
   },
   {
@@ -974,6 +956,12 @@
    "company": "Setpoint Medical Corporation",
    "roles_seen": 4,
    "careers_site": "https://recruiting.paylocity.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Tata Consultancy Services",
+   "roles_seen": 4,
+   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -1091,7 +1079,7 @@
    "why": "no board found"
   },
   {
-   "company": "Willis Towers Watson",
+   "company": "Affirm Payments",
    "roles_seen": 3,
    "careers_site": "https://workopia.io",
    "why": "no board found"
@@ -1121,6 +1109,12 @@
    "why": "no board found"
   },
   {
+   "company": "Jacobs",
+   "roles_seen": 3,
+   "careers_site": "https://careers.jacobs.com",
+   "why": "no board found"
+  },
+  {
    "company": "Koch",
    "roles_seen": 3,
    "careers_site": "https://koch.avature.net",
@@ -1142,6 +1136,12 @@
    "company": "ATA Engineering",
    "roles_seen": 3,
    "careers_site": "https://ataengineering.applytojob.com",
+   "why": "no board found"
+  },
+  {
+   "company": "AV",
+   "roles_seen": 3,
+   "careers_site": "",
    "why": "no board found"
   },
   {
