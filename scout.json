@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T08:17Z",
+ "generated": "2026-12-23T14:23Z",
  "status": {
   "github": {
    "ok": 27,
@@ -19,234 +19,95 @@
  },
  "github_new": [
   {
-   "repo": "RajeebLochan/Uber_Data_Analytics",
-   "url": "https://github.com/RajeebLochan/Uber_Data_Analytics",
-   "stars": 5,
-   "created": "2025-04-16",
-   "pushed": "2026-12-23",
-   "description": "🚖 An interactive Power BI dashboard analyzing Uber ride data. Tracks key KPIs like total trips, fare, distance, duration & night trip percentage. Built using Power Query, DAX & data modeling to uncove",
+   "repo": "ValeriiZhyla/job-radar",
+   "url": "https://github.com/ValeriiZhyla/job-radar",
+   "stars": 31,
+   "created": "2026-11-08",
+   "pushed": "2026-12-22",
+   "description": "Self-hosted AI job-search workspace with freehire collection, BYOK OpenRouter screening, Telegram alerts, and tracking.",
    "topics": [
-    "capstoneproject",
-    "data",
-    "data-analysis",
-    "data-visualization",
-    "g2fsds",
-    "powerbi",
-    "suretrust",
-    "uber"
-   ],
-   "known": false,
-   "queries": [
-    "internship tracker"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
-  },
-  {
-   "repo": "erentoklu/Erasmus-Internship-Companies",
-   "url": "https://github.com/erentoklu/Erasmus-Internship-Companies",
-   "stars": 4,
-   "created": "2026-07-29",
-   "pushed": "2026-12-23",
-   "description": "Search 1,783+ European companies for Erasmus internships, internships, and job opportunities.",
-   "topics": [
-    "erasmus",
-    "erasmus-plus",
-    "europe",
-    "international-students",
-    "internship",
-    "internship-finder",
-    "internship-platform",
-    "internships"
-   ],
-   "known": false,
-   "queries": [
-    "europe internships",
-    "topic:internships",
-    "topic:job-search",
-    "topic:jobs",
-    "topic:internship"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
-  },
-  {
-   "repo": "umutyesildal/daily-berlin-jobs",
-   "url": "https://github.com/umutyesildal/daily-berlin-jobs",
-   "stars": 4,
-   "created": "2025-10-26",
-   "pushed": "2026-12-23",
-   "description": "Open-source Berlin engineering job board and crawler. 1,400+ live roles from company career sites and LinkedIn, updated daily.",
-   "topics": [
-    "berlin",
+    "ai-automation",
+    "byok",
+    "byok-ai",
+    "docker-compose",
+    "fastapi",
+    "job-application",
     "job-board",
-    "jobs",
-    "nextjs",
-    "open-source",
-    "python",
-    "web-scraping"
+    "job-search"
    ],
    "known": false,
    "queries": [
     "topic:job-board"
    ],
-   "list_like": true,
+   "list_like": false,
    "delta_1d": null,
    "delta_7d": null,
    "first_seen_by_scout": "2026-12-23"
   },
   {
-   "repo": "XiaHarry/2026-2027-H1B-Sponsor-Jobs",
-   "url": "https://github.com/XiaHarry/2026-2027-H1B-Sponsor-Jobs",
-   "stars": 3,
-   "created": "2026-12-03",
+   "repo": "kalil0321/map",
+   "url": "https://github.com/kalil0321/map",
+   "stars": 26,
+   "created": "2025-12-03",
    "pushed": "2026-12-22",
-   "description": "Daily auto-updated directory of 2026-2027 US Internships & New Grad roles at verified H-1B / F-1 OPT sponsor companies (Wall Street IB, Quant, Big Tech/AI, Consulting, FinTech, Pharma). Powered by liv",
+   "description": "An open-source job-data + geospatial visualization platform for tech roles.",
    "topics": [
-    "2026-internships",
-    "consulting",
-    "f1-visa",
-    "h1b",
-    "h1b-sponsor",
-    "internships",
-    "investment-banking",
-    "jobs"
-   ],
-   "known": false,
-   "queries": [
-    "internships 2027",
-    "new grad 2027",
-    "2027 jobs",
-    "quant internships",
-    "ai internships",
-    "topic:new-grad"
-   ],
-   "list_like": true,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
-  },
-  {
-   "repo": "mogretici/nestlens",
-   "url": "https://github.com/mogretici/nestlens",
-   "stars": 48,
-   "created": "2025-12-22",
-   "pushed": "2026-12-23",
-   "description": "Laravel Telescope-inspired debugging and monitoring for NestJS. Track requests, queries, exceptions, jobs and 15 more watchers in a real-time dashboard, and let AI agents read it over MCP.",
-   "topics": [
-    "bull",
-    "cache",
-    "claude-code",
-    "dashboard",
-    "debugging",
-    "developer-tools",
-    "devtools",
-    "jobs"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
-  },
-  {
-   "repo": "samthaka/matchcv",
-   "url": "https://github.com/samthaka/matchcv",
-   "stars": 15,
-   "created": "2026-11-01",
-   "pushed": "2026-12-23",
-   "description": "Resume builder and job-description matcher that parses resumes, creates ATS-friendly PDFs, and proposes tailored resume improvements using Groq and Gemini.",
-   "topics": [
-    "ai",
-    "jobs"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
-  },
-  {
-   "repo": "Growlancer-Official/Growlanzo",
-   "url": "https://github.com/Growlancer-Official/Growlanzo",
-   "stars": 5,
-   "created": "2026-06-22",
-   "pushed": "2026-12-23",
-   "description": "AI-powered freelancing marketplace connecting businesses with skilled freelancers through intelligent matching, secure payments, and seamless project collaboration.",
-   "topics": [
-    "ai",
-    "artificial-intelligence",
-    "freelancing",
+    "career",
+    "data-visualization",
+    "internship",
     "jobs",
-    "marketplace",
-    "nextjs",
-    "postgresql",
-    "productivity"
+    "jobsearch",
+    "map"
+   ],
+   "known": false,
+   "queries": [
+    "topic:internship"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-23"
+  },
+  {
+   "repo": "QQQ20002000/job-compass",
+   "url": "https://github.com/QQQ20002000/job-compass",
+   "stars": 6,
+   "created": "2026-12-22",
+   "pushed": "2026-12-23",
+   "description": "求职罗盘 · job-compass：跑在本地文件夹里的全专业在校生 AI 实习猎手工作区",
+   "topics": [
+    "ai-agent",
+    "claude-code",
+    "internship",
+    "job-search",
+    "markdown",
+    "python",
+    "zero-dependency"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search",
+    "topic:internship"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-23"
+  },
+  {
+   "repo": "roadrunner-server/nats",
+   "url": "https://github.com/roadrunner-server/nats",
+   "stars": 3,
+   "created": "2022-01-13",
+   "pushed": "2026-12-23",
+   "description": "RoadRunner NATS plugin",
+   "topics": [
+    "jobs",
+    "nats"
    ],
    "known": false,
    "queries": [
     "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
-  },
-  {
-   "repo": "QuestBokwe/jarvis",
-   "url": "https://github.com/QuestBokwe/jarvis",
-   "stars": 3,
-   "created": "2026-12-17",
-   "pushed": "2026-12-23",
-   "description": "A job search assistant for Claude Code: finds jobs that fit your resume, scores them and builds tailored packets. It prepares, you decide.",
-   "topics": [
-    "ai-agents",
-    "ai-security",
-    "claude-code",
-    "job-search",
-    "prompt-injection",
-    "python",
-    "sqlite"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
-  },
-  {
-   "repo": "Refloow/Refloow-Process-Manager",
-   "url": "https://github.com/Refloow/Refloow-Process-Manager",
-   "stars": 3,
-   "created": "2026-12-18",
-   "pushed": "2026-12-23",
-   "description": "Keep Node.js bots, Python scripts, batch files & scheduled jobs running 24/7 with no command prompt. No accounts or ads. Free, local-first desktop process manager with auto-start on boot, crash recove",
-   "topics": [
-    "auto-restart",
-    "background-processes",
-    "bot-manager",
-    "cron",
-    "desktop-app",
-    "electron",
-    "keep-alive",
-    "log-viewer"
-   ],
-   "known": false,
-   "queries": [
-    "job alerts bot"
    ],
    "list_like": false,
    "delta_1d": null,
@@ -257,11 +118,11 @@
  "github_rising_known": [],
  "sites_mentioned": [
   {
-   "site": "hum.pub",
+   "site": "huggingface.co",
    "posts": 1,
    "known": false,
    "examples": [
-    "https://news.ycombinator.com/item?id=51018495"
+    "https://news.ycombinator.com/item?id=50986015"
    ]
   },
   {
@@ -308,6 +169,14 @@
    ]
   },
   {
+   "site": "hum.pub",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=51018495"
+   ]
+  },
+  {
    "site": "poros-mcp.vercel.app",
    "posts": 1,
    "known": true,
@@ -324,14 +193,6 @@
    ]
   },
   {
-   "site": "defconfranklin.com",
-   "posts": 1,
-   "known": true,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50972440"
-   ]
-  },
-  {
    "site": "nrwa.org",
    "posts": 1,
    "known": true,
@@ -340,7 +201,15 @@
    ]
   },
   {
-   "site": "xxcancel.com",
+   "site": "defconfranklin.com",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50972440"
+   ]
+  },
+  {
+   "site": "job-boards.greenhouse.io",
    "posts": 1,
    "known": true,
    "examples": [
@@ -348,7 +217,7 @@
    ]
   },
   {
-   "site": "job-boards.greenhouse.io",
+   "site": "xxcancel.com",
    "posts": 1,
    "known": true,
    "examples": [
@@ -412,14 +281,6 @@
    ]
   },
   {
-   "site": "russiamatters.org",
-   "posts": 1,
-   "known": true,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50995277"
-   ]
-  },
-  {
    "site": "a16z.com",
    "posts": 1,
    "known": true,
@@ -429,15 +290,6 @@
   }
  ],
  "repos_mentioned": [
-  {
-   "repo": "arden-hq/arden",
-   "posts": 1,
-   "known": false,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50927116"
-   ],
-   "stars": null
-  },
   {
    "repo": "Jobs-Jobs-Jobs/H1B-Sponsor-Jobs",
    "posts": 2,
@@ -467,7 +319,7 @@
    "stars": null
   },
   {
-   "repo": "oxidecomputer/cockroach",
+   "repo": "cockroachdb/cockroach",
    "posts": 1,
    "known": true,
    "examples": [
@@ -476,7 +328,7 @@
    "stars": null
   },
   {
-   "repo": "cockroachdb/cockroach",
+   "repo": "oxidecomputer/cockroach",
    "posts": 1,
    "known": true,
    "examples": [
@@ -510,6 +362,15 @@
     "https://news.ycombinator.com/item?id=50904575"
    ],
    "stars": null
+  },
+  {
+   "repo": "arden-hq/arden",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50927116"
+   ],
+   "stars": null
   }
  ],
  "named_counts": {
@@ -521,6 +382,13 @@
   "simplify": 1
  },
  "posts": [
+  {
+   "title": "Sage-A1.5-27B: open 27B scores 93.2 on GAIA, above GPT-5.6-sol's 88.3",
+   "url": "https://news.ycombinator.com/item?id=50986015",
+   "date": "2026-12-21",
+   "q": "internship",
+   "sub": "HN"
+  },
   {
    "title": "It's already too late",
    "url": "https://news.ycombinator.com/item?id=50979640",
@@ -767,6 +635,13 @@
    "sub": "HN"
   },
   {
+   "title": "It's already too late",
+   "url": "https://news.ycombinator.com/item?id=50979600",
+   "date": "2026-12-20",
+   "q": "job board",
+   "sub": "HN"
+  },
+  {
    "title": "SoCal cop tracked wife with Flock cameras for 2 years, prosecutors say",
    "url": "https://news.ycombinator.com/item?id=50972709",
    "date": "2026-12-20",
@@ -924,20 +799,6 @@
    "title": "I don't want to brag but I solved cell phones in the classroom",
    "url": "https://news.ycombinator.com/item?id=50915332",
    "date": "2026-12-16",
-   "q": "job board",
-   "sub": "HN"
-  },
-  {
-   "title": "Show HN: CV Maker – a local-first job search app that works with Claude (MCP)",
-   "url": "https://news.ycombinator.com/item?id=50905802",
-   "date": "2026-12-15",
-   "q": "job board",
-   "sub": "HN"
-  },
-  {
-   "title": "Show HN: Jobwatch – a local job-board watcher and application tracker",
-   "url": "https://news.ycombinator.com/item?id=50904575",
-   "date": "2026-12-15",
    "q": "job board",
    "sub": "HN"
   }
