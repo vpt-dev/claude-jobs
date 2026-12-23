@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T14:41Z",
+ "generated": "2026-12-23T08:17Z",
  "status": {
   "github": {
    "ok": 27,
@@ -19,211 +19,132 @@
  },
  "github_new": [
   {
-   "repo": "qa-brasil/qa-challenges",
-   "url": "https://github.com/qa-brasil/qa-challenges",
-   "stars": 213,
-   "created": "2020-12-16",
-   "pushed": "2026-12-22",
-   "description": "A public list of open-source challenges from jobs around the world",
+   "repo": "RajeebLochan/Uber_Data_Analytics",
+   "url": "https://github.com/RajeebLochan/Uber_Data_Analytics",
+   "stars": 5,
+   "created": "2025-04-16",
+   "pushed": "2026-12-23",
+   "description": "🚖 An interactive Power BI dashboard analyzing Uber ride data. Tracks key KPIs like total trips, fare, distance, duration & night trip percentage. Built using Power Query, DAX & data modeling to uncove",
    "topics": [
-    "challenges",
-    "interview-test",
-    "jobs",
-    "quality-assurance-tests",
-    "testing-tools"
+    "capstoneproject",
+    "data",
+    "data-analysis",
+    "data-visualization",
+    "g2fsds",
+    "powerbi",
+    "suretrust",
+    "uber"
    ],
    "known": false,
    "queries": [
-    "topic:jobs"
+    "internship tracker"
    ],
    "list_like": true,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-22"
+   "first_seen_by_scout": "2026-12-23"
   },
   {
-   "repo": "MBSTUPC/tech-companies-in-bangladesh",
-   "url": "https://github.com/MBSTUPC/tech-companies-in-bangladesh",
-   "stars": 649,
-   "created": "2018-10-10",
-   "pushed": "2026-12-22",
-   "description": "List of tech companies to help developers to find job.",
-   "topics": [
-    "bangladesh",
-    "jobs",
-    "jobsearch",
-    "jobseeker",
-    "tech-companies"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-22"
-  },
-  {
-   "repo": "kpconnell/laravel-jobwarden",
-   "url": "https://github.com/kpconnell/laravel-jobwarden",
-   "stars": 67,
-   "created": "2026-07-01",
-   "pushed": "2026-12-22",
-   "description": "A database-backed alternative to Horizon & Laravel Queues — durable jobs, sophisticated batches, high observability & scheduling that survive worker and host crashes, with no Redis to operate.",
-   "topics": [
-    "background-jobs",
-    "batch-processing",
-    "cron",
-    "dashboard",
-    "horizon-alternative",
-    "job-queue",
-    "jobs",
-    "laravel"
-   ],
-   "known": false,
-   "queries": [
-    "topic:jobs"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-22"
-  },
-  {
-   "repo": "feritzcan2/AutoJob",
-   "url": "https://github.com/feritzcan2/AutoJob",
-   "stars": 20,
-   "created": "2026-09-25",
-   "pushed": "2026-12-22",
-   "description": "AI job search & auto-apply desktop app: finds jobs on LinkedIn, Indeed, StepStone and 25+ job sites, scores them against your CV, applies for you and writes a cover letter for every job.",
-   "topics": [
-    "ai-agent",
-    "ai-job-application",
-    "ai-job-search",
-    "auto-apply",
-    "career",
-    "claude",
-    "cover-letter-generator",
-    "desktop-app"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-board",
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-22"
-  },
-  {
-   "repo": "Woolball/job-catcher",
-   "url": "https://github.com/Woolball/job-catcher",
-   "stars": 18,
-   "created": "2024-08-30",
-   "pushed": "2026-12-22",
-   "description": "A better job search based on semantic matching",
-   "topics": [
-    "job-search",
-    "semantic-matching",
-    "semantic-search"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-22"
-  },
-  {
-   "repo": "m-bonanno/job-radar",
-   "url": "https://github.com/m-bonanno/job-radar",
-   "stars": 8,
-   "created": "2026-12-01",
-   "pushed": "2026-12-22",
-   "description": "Job alerts for Italy: an AI on your own computer compares job postings with your CV and sends the best ones to Telegram. Self-hosted, local AI, no telemetry.",
-   "topics": [
-    "docker",
-    "italy",
-    "job-alerts",
-    "job-search",
-    "llama-cpp",
-    "local-llm",
-    "ollama",
-    "privacy"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-22"
-  },
-  {
-   "repo": "DrawOffer/drawoffer",
-   "url": "https://github.com/DrawOffer/drawoffer",
-   "stars": 7,
-   "created": "2026-11-16",
-   "pushed": "2026-12-22",
-   "description": "DrawOffer 职绘 · AI 求职助手的 macOS / Windows 原生桌面客户端：简历编辑、岗位看板、面试排期、AI 模拟面试",
-   "topics": [
-    "ai",
-    "ai-interview",
-    "career",
-    "interview",
-    "job-search",
-    "macos",
-    "mock-interview",
-    "resume"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-22"
-  },
-  {
-   "repo": "mindful-dev25/interview-ready-ai",
-   "url": "https://github.com/mindful-dev25/interview-ready-ai",
+   "repo": "erentoklu/Erasmus-Internship-Companies",
+   "url": "https://github.com/erentoklu/Erasmus-Internship-Companies",
    "stars": 4,
-   "created": "2026-05-01",
-   "pushed": "2026-12-22",
-   "description": "Paste a job posting, add your resume, and get role-specific interview questions with answers drawn from your own experience",
+   "created": "2026-07-29",
+   "pushed": "2026-12-23",
+   "description": "Search 1,783+ European companies for Erasmus internships, internships, and job opportunities.",
    "topics": [
-    "ai-agents",
-    "anthropic",
-    "career",
-    "claude",
-    "fastapi",
-    "interview-preparation",
-    "job-search",
-    "llm"
+    "erasmus",
+    "erasmus-plus",
+    "europe",
+    "international-students",
+    "internship",
+    "internship-finder",
+    "internship-platform",
+    "internships"
    ],
    "known": false,
    "queries": [
-    "topic:job-search"
+    "europe internships",
+    "topic:internships",
+    "topic:job-search",
+    "topic:jobs",
+    "topic:internship"
    ],
-   "list_like": false,
+   "list_like": true,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-22"
+   "first_seen_by_scout": "2026-12-23"
   },
   {
-   "repo": "justlovemaki/PromptHub",
-   "url": "https://github.com/justlovemaki/PromptHub",
-   "stars": 3,
-   "created": "2025-09-28",
-   "pushed": "2026-12-22",
-   "description": "",
+   "repo": "umutyesildal/daily-berlin-jobs",
+   "url": "https://github.com/umutyesildal/daily-berlin-jobs",
+   "stars": 4,
+   "created": "2025-10-26",
+   "pushed": "2026-12-23",
+   "description": "Open-source Berlin engineering job board and crawler. 1,400+ live roles from company career sites and LinkedIn, updated daily.",
    "topics": [
+    "berlin",
+    "job-board",
+    "jobs",
+    "nextjs",
+    "open-source",
+    "python",
+    "web-scraping"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-board"
+   ],
+   "list_like": true,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-23"
+  },
+  {
+   "repo": "XiaHarry/2026-2027-H1B-Sponsor-Jobs",
+   "url": "https://github.com/XiaHarry/2026-2027-H1B-Sponsor-Jobs",
+   "stars": 3,
+   "created": "2026-12-03",
+   "pushed": "2026-12-22",
+   "description": "Daily auto-updated directory of 2026-2027 US Internships & New Grad roles at verified H-1B / F-1 OPT sponsor companies (Wall Street IB, Quant, Big Tech/AI, Consulting, FinTech, Pharma). Powered by liv",
+   "topics": [
+    "2026-internships",
+    "consulting",
+    "f1-visa",
+    "h1b",
+    "h1b-sponsor",
+    "internships",
+    "investment-banking",
+    "jobs"
+   ],
+   "known": false,
+   "queries": [
+    "internships 2027",
+    "new grad 2027",
+    "2027 jobs",
+    "quant internships",
+    "ai internships",
+    "topic:new-grad"
+   ],
+   "list_like": true,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-23"
+  },
+  {
+   "repo": "mogretici/nestlens",
+   "url": "https://github.com/mogretici/nestlens",
+   "stars": 48,
+   "created": "2025-12-22",
+   "pushed": "2026-12-23",
+   "description": "Laravel Telescope-inspired debugging and monitoring for NestJS. Track requests, queries, exceptions, jobs and 15 more watchers in a real-time dashboard, and let AI agents read it over MCP.",
+   "topics": [
+    "bull",
+    "cache",
+    "claude-code",
+    "dashboard",
+    "debugging",
+    "developer-tools",
+    "devtools",
     "jobs"
    ],
    "known": false,
@@ -233,11 +154,116 @@
    "list_like": false,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-22"
+   "first_seen_by_scout": "2026-12-23"
+  },
+  {
+   "repo": "samthaka/matchcv",
+   "url": "https://github.com/samthaka/matchcv",
+   "stars": 15,
+   "created": "2026-11-01",
+   "pushed": "2026-12-23",
+   "description": "Resume builder and job-description matcher that parses resumes, creates ATS-friendly PDFs, and proposes tailored resume improvements using Groq and Gemini.",
+   "topics": [
+    "ai",
+    "jobs"
+   ],
+   "known": false,
+   "queries": [
+    "topic:jobs"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-23"
+  },
+  {
+   "repo": "Growlancer-Official/Growlanzo",
+   "url": "https://github.com/Growlancer-Official/Growlanzo",
+   "stars": 5,
+   "created": "2026-06-22",
+   "pushed": "2026-12-23",
+   "description": "AI-powered freelancing marketplace connecting businesses with skilled freelancers through intelligent matching, secure payments, and seamless project collaboration.",
+   "topics": [
+    "ai",
+    "artificial-intelligence",
+    "freelancing",
+    "jobs",
+    "marketplace",
+    "nextjs",
+    "postgresql",
+    "productivity"
+   ],
+   "known": false,
+   "queries": [
+    "topic:jobs"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-23"
+  },
+  {
+   "repo": "QuestBokwe/jarvis",
+   "url": "https://github.com/QuestBokwe/jarvis",
+   "stars": 3,
+   "created": "2026-12-17",
+   "pushed": "2026-12-23",
+   "description": "A job search assistant for Claude Code: finds jobs that fit your resume, scores them and builds tailored packets. It prepares, you decide.",
+   "topics": [
+    "ai-agents",
+    "ai-security",
+    "claude-code",
+    "job-search",
+    "prompt-injection",
+    "python",
+    "sqlite"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-23"
+  },
+  {
+   "repo": "Refloow/Refloow-Process-Manager",
+   "url": "https://github.com/Refloow/Refloow-Process-Manager",
+   "stars": 3,
+   "created": "2026-12-18",
+   "pushed": "2026-12-23",
+   "description": "Keep Node.js bots, Python scripts, batch files & scheduled jobs running 24/7 with no command prompt. No accounts or ads. Free, local-first desktop process manager with auto-start on boot, crash recove",
+   "topics": [
+    "auto-restart",
+    "background-processes",
+    "bot-manager",
+    "cron",
+    "desktop-app",
+    "electron",
+    "keep-alive",
+    "log-viewer"
+   ],
+   "known": false,
+   "queries": [
+    "job alerts bot"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-23"
   }
  ],
  "github_rising_known": [],
  "sites_mentioned": [
+  {
+   "site": "hum.pub",
+   "posts": 1,
+   "known": false,
+   "examples": [
+    "https://news.ycombinator.com/item?id=51018495"
+   ]
+  },
   {
    "site": "github.com",
    "posts": 3,
@@ -255,24 +281,6 @@
    "examples": [
     "https://news.ycombinator.com/item?id=50895415",
     "https://news.ycombinator.com/item?id=50895401"
-   ]
-  },
-  {
-   "site": "transcore.com",
-   "posts": 2,
-   "known": true,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50813488",
-    "https://news.ycombinator.com/item?id=50813488"
-   ]
-  },
-  {
-   "site": "recruiting2.ultipro.com",
-   "posts": 2,
-   "known": true,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50813488",
-    "https://news.ycombinator.com/item?id=50813488"
    ]
   },
   {
@@ -422,6 +430,15 @@
  ],
  "repos_mentioned": [
   {
+   "repo": "arden-hq/arden",
+   "posts": 1,
+   "known": false,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50927116"
+   ],
+   "stars": null
+  },
+  {
    "repo": "Jobs-Jobs-Jobs/H1B-Sponsor-Jobs",
    "posts": 2,
    "known": true,
@@ -438,7 +455,7 @@
    "examples": [
     "https://news.ycombinator.com/item?id=50994446"
    ],
-   "stars": 13
+   "stars": 14
   },
   {
    "repo": "TanbirRamim/orchez",
@@ -450,7 +467,7 @@
    "stars": null
   },
   {
-   "repo": "cockroachdb/cockroach",
+   "repo": "oxidecomputer/cockroach",
    "posts": 1,
    "known": true,
    "examples": [
@@ -459,7 +476,7 @@
    "stars": null
   },
   {
-   "repo": "oxidecomputer/cockroach",
+   "repo": "cockroachdb/cockroach",
    "posts": 1,
    "known": true,
    "examples": [
@@ -673,24 +690,10 @@
    "sub": "HN"
   },
   {
-   "title": "Ask HN: Who wants to be hired? (December 2026)",
-   "url": "https://news.ycombinator.com/item?id=50818351",
-   "date": "2026-12-09",
-   "q": "internship",
-   "sub": "HN"
-  },
-  {
-   "title": "Ask HN: Who is hiring? (December 2026)",
-   "url": "https://news.ycombinator.com/item?id=50813488",
-   "date": "2026-12-08",
-   "q": "internship",
-   "sub": "HN"
-  },
-  {
-   "title": "Ask HN: I'm Burned Out",
-   "url": "https://news.ycombinator.com/item?id=50812188",
-   "date": "2026-12-08",
-   "q": "internship",
+   "title": "9,190 Bids for One $9 Job: A Live Snapshot of Agent Bounty Boards",
+   "url": "https://news.ycombinator.com/item?id=51018495",
+   "date": "2026-12-23",
+   "q": "job board",
    "sub": "HN"
   },
   {
@@ -921,6 +924,20 @@
    "title": "I don't want to brag but I solved cell phones in the classroom",
    "url": "https://news.ycombinator.com/item?id=50915332",
    "date": "2026-12-16",
+   "q": "job board",
+   "sub": "HN"
+  },
+  {
+   "title": "Show HN: CV Maker – a local-first job search app that works with Claude (MCP)",
+   "url": "https://news.ycombinator.com/item?id=50905802",
+   "date": "2026-12-15",
+   "q": "job board",
+   "sub": "HN"
+  },
+  {
+   "title": "Show HN: Jobwatch – a local job-board watcher and application tracker",
+   "url": "https://news.ycombinator.com/item?id=50904575",
+   "date": "2026-12-15",
    "q": "job board",
    "sub": "HN"
   }
