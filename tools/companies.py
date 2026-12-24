@@ -52,9 +52,10 @@ ALERTS = {"workday": "account", "greenhouse": "none", "lever": "none", "ashby": 
           "workable": "email", "oracle": "email", "jibe": "email", "icims": "email", "eightfold": "account",
           "successfactors": "account", "bamboohr": "none", "rippling": "none", "ukg": "account", "recruitee": "none",
           "amazon": "account", "apple": "account", "tiktok": "account", "google": "account", "meta": "account", "tesla": "none",
-          "avature": "account", "taleo": "account", "jobvite": "email", "phenom": "email", "dayforce": "account"}
+          "avature": "account", "taleo": "account", "jobvite": "email", "phenom": "email", "dayforce": "account",
+          "jazzhr": "none", "teamtailor": "email", "breezy": "none", "pinpoint": "none"}
 READABLE = {"workday", "greenhouse", "lever", "ashby", "smartrecruiters", "workable", "oracle", "jibe", "icims", "eightfold",
-            "successfactors", "bamboohr", "rippling", "amazon", "apple", "google", "tiktok", "recruitee"}
+            "successfactors", "bamboohr", "rippling", "amazon", "apple", "google", "tiktok", "recruitee", "jazzhr", "teamtailor", "jobvite", "breezy", "pinpoint"}
 SUFFIX = re.compile(r"\b(inc|incorporated|ltd|limited|llc|llp|plc|corp|corporation|co|company|group|holdings|the|"
                     r"technologies|technology|labs?|canada|usa|us|uk|na|north america)\b")
 
@@ -113,6 +114,9 @@ def board_of(url):
         return "workable", seg[0].lower()
     if h.endswith(".recruitee.com") and h.split(".")[0] not in ("www", "app", "api"):
         return "recruitee", h.split(".")[0]
+    for end, ats in ((".applytojob.com", "jazzhr"), (".teamtailor.com", "teamtailor"), (".breezy.hr", "breezy"), (".pinpointhq.com", "pinpoint")):
+        if h.endswith(end) and h[:-len(end)] not in ("www", "app", "api", "career", "careers"):
+            return ats, h[:-len(end)]
     if h.endswith("amazon.jobs") or h.startswith("atoz.amazon"):
         return "amazon", "amazon"
     if h == "jobs.apple.com":

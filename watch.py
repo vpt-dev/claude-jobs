@@ -235,7 +235,8 @@ def save_state(name, data):
 
 
 # Systems whose reader returns everything the board lists, so a role missing from a good read has been taken down.
-WHOLE_BOARD = {"greenhouse", "lever", "ashby", "smartrecruiters", "workable", "recruitee", "bamboohr", "rippling"}
+WHOLE_BOARD = {"greenhouse", "lever", "ashby", "smartrecruiters", "workable", "recruitee", "bamboohr", "rippling",
+               "jazzhr", "teamtailor", "breezy", "pinpoint"}
 # The others are searched by keyword (or, for Workday, mostly newest first), so a role can be open and not come up in a
 # search. It is dropped once its site has been searched in full this many days after the role last came up. Time in
 # which the site could not be read does not count, so a few weeks with the Mac off do not empty the list; LOST_DAYS does.
