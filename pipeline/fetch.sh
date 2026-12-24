@@ -73,6 +73,15 @@ get jr_pm_intern.md jobright-ai/2026-Product-Management-Internship/HEAD/README.m
 get jr_ba_intern.md jobright-ai/2026-Business-Analyst-Internship/HEAD/README.md
 get jr_swe_ng.md jobright-ai/2026-Software-Engineer-New-Grad/HEAD/README.md
 get jr_data_ng.md jobright-ai/2026-Data-Analysis-New-Grad/HEAD/README.md
+# InternScout per-field lists (source scout, 24 Dec 2026).
+get iscout_swe.md bpmcginley/internships-every-major/HEAD/fields/software-engineering.md
+get iscout_data.md bpmcginley/internships-every-major/HEAD/fields/data-science.md
+get iscout_ml.md bpmcginley/internships-every-major/HEAD/fields/machine-learning-ai.md
+get iscout_cyber.md bpmcginley/internships-every-major/HEAD/fields/cybersecurity.md
+get iscout_hw.md bpmcginley/internships-every-major/HEAD/fields/hardware-engineering.md
+get iscout_ee.md bpmcginley/internships-every-major/HEAD/fields/electrical-engineering.md
+get iscout_pm.md bpmcginley/internships-every-major/HEAD/fields/product-management.md
+get iscout_quant.md bpmcginley/internships-every-major/HEAD/fields/quantitative-finance.md
 # Roles the career-site watcher (watch.py) found in the last 45 days, on its own branch.
 get watch_new.json vpt-dev/claude-jobs/watch-data/new.json
 # When each role was first seen, as the 30-minute refresh (refresh_fast.sh) last recorded it, on its own branch.
