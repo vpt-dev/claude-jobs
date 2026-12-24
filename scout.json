@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T14:23Z",
+ "generated": "2026-12-24T08:17Z",
  "status": {
   "github": {
    "ok": 27,
@@ -19,91 +19,336 @@
  },
  "github_new": [
   {
-   "repo": "ValeriiZhyla/job-radar",
-   "url": "https://github.com/ValeriiZhyla/job-radar",
-   "stars": 31,
-   "created": "2026-11-08",
-   "pushed": "2026-12-22",
-   "description": "Self-hosted AI job-search workspace with freehire collection, BYOK OpenRouter screening, Telegram alerts, and tracking.",
+   "repo": "coawp-com/Canadian-Engineering-Internships-2027",
+   "url": "https://github.com/coawp-com/Canadian-Engineering-Internships-2027",
+   "stars": 3,
+   "created": "2026-11-15",
+   "pushed": "2026-12-24",
+   "description": "Summer, Fall and Winter 2027 engineering internships and co-ops in Canada: mechanical, electrical, civil, chemical, manufacturing and hardware engineering, in Toronto, Montreal, Calgary, Vancouver and",
    "topics": [
-    "ai-automation",
-    "byok",
-    "byok-ai",
-    "docker-compose",
-    "fastapi",
-    "job-application",
-    "job-board",
-    "job-search"
+    "2027-internships",
+    "canada",
+    "canada-coop",
+    "canada-internships",
+    "canadian-engineering-internships",
+    "canadian-internships",
+    "co-op",
+    "coop"
    ],
    "known": false,
    "queries": [
-    "topic:job-board"
+    "internships 2027",
+    "summer 2027 internships",
+    "2027 jobs",
+    "canada internships",
+    "co-op 2027",
+    "topic:internships",
+    "topic:jobs",
+    "topic:summer-2027-internships"
    ],
-   "list_like": false,
+   "list_like": true,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
+   "first_seen_by_scout": "2026-12-24"
   },
   {
-   "repo": "kalil0321/map",
-   "url": "https://github.com/kalil0321/map",
-   "stars": 26,
-   "created": "2025-12-03",
-   "pushed": "2026-12-22",
-   "description": "An open-source job-data + geospatial visualization platform for tech roles.",
-   "topics": [
-    "career",
-    "data-visualization",
-    "internship",
-    "jobs",
-    "jobsearch",
-    "map"
-   ],
-   "known": false,
-   "queries": [
-    "topic:internship"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
-  },
-  {
-   "repo": "QQQ20002000/job-compass",
-   "url": "https://github.com/QQQ20002000/job-compass",
-   "stars": 6,
-   "created": "2026-12-22",
-   "pushed": "2026-12-23",
-   "description": "求职罗盘 · job-compass：跑在本地文件夹里的全专业在校生 AI 实习猎手工作区",
+   "repo": "sommons-1589/headhunter-ai-job-search-agent",
+   "url": "https://github.com/sommons-1589/headhunter-ai-job-search-agent",
+   "stars": 51,
+   "created": "2026-12-23",
+   "pushed": "2026-12-24",
+   "description": "HeadHunter AI Job Search Agent automates resume matching, vacancy discovery, and custom cover letter submissions across job platforms. Job seekers use it to filter relevant roles, streamline applicati",
    "topics": [
     "ai-agent",
-    "claude-code",
-    "internship",
+    "automation",
+    "hh-ru",
+    "hh-ru-scraper",
     "job-search",
-    "markdown",
-    "python",
-    "zero-dependency"
+    "llama3",
+    "ollama",
+    "playwright"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-24"
+  },
+  {
+   "repo": "AndiBird/job-search-relay",
+   "url": "https://github.com/AndiBird/job-search-relay",
+   "stars": 20,
+   "created": "2026-12-23",
+   "pushed": "2026-12-24",
+   "description": "Job search for AI agents. Verify openings, tailor résumés and coordinate applications without duplicates. Búsqueda de empleo privada con tu asistente de IA. ES / EN · Free for personal use.",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "busqueda-de-empleo",
+    "career",
+    "javascript",
+    "job-application-tracker",
+    "job-search",
+    "multi-agent"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-24"
+  },
+  {
+   "repo": "santoshtanugula/clarity-open-tools",
+   "url": "https://github.com/santoshtanugula/clarity-open-tools",
+   "stars": 18,
+   "created": "2026-12-13",
+   "pushed": "2026-12-24",
+   "description": "Free, open career tools: score your CV line by line, match it to a job post, and practise interviews built from your CV and that job. No sign-up. Your CV stays in your browser.",
+   "topics": [
+    "ats",
+    "career",
+    "cv",
+    "interview-practice",
+    "job-search",
+    "mock-interview",
+    "open-source",
+    "resume"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-24"
+  },
+  {
+   "repo": "elearningplugins/briansjobsearch-mcp",
+   "url": "https://github.com/elearningplugins/briansjobsearch-mcp",
+   "stars": 13,
+   "created": "2026-08-23",
+   "pushed": "2026-12-24",
+   "description": "Local MCP server for fresh, still live job discovery directly from Greenhouse, Lever, Ashby, Workday, and dozens of other ATS platforms. No API key required for the core workflow.",
+   "topics": [
+    "ai-agents",
+    "ashby",
+    "ats",
+    "career",
+    "career-tools",
+    "cli",
+    "greenhouse",
+    "job-board"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-board",
+    "topic:job-search",
+    "topic:jobs"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-24"
+  },
+  {
+   "repo": "Applire/Applire",
+   "url": "https://github.com/Applire/Applire",
+   "stars": 8,
+   "created": "2026-03-07",
+   "pushed": "2026-12-24",
+   "description": "Open-source AI-powered CV tailoring platform for the DACH job market",
+   "topics": [
+    "agpl",
+    "ai",
+    "career",
+    "cover-letter",
+    "cv",
+    "dach",
+    "fastapi",
+    "job-application"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-24"
+  },
+  {
+   "repo": "aranculleton/last-job-search",
+   "url": "https://github.com/aranculleton/last-job-search",
+   "stars": 6,
+   "created": "2026-10-14",
+   "pushed": "2026-12-24",
+   "description": "An AI agent system on Claude Code that runs your whole job search: finds and scores roles, creates and tailors your resume for every role, finds who to message on LinkedIn, and reminds you to follow u",
+   "topics": [
+    "agent-skills",
+    "agentic-ai",
+    "ai-agents",
+    "ats",
+    "ats-optimization",
+    "ats-resume",
+    "career",
+    "career-development"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-24"
+  },
+  {
+   "repo": "weeeha/Jobsmith",
+   "url": "https://github.com/weeeha/Jobsmith",
+   "stars": 5,
+   "created": "2026-09-18",
+   "pushed": "2026-12-24",
+   "description": "One app for a whole job search: find, qualify, apply, research, prepare for each interview stage, debrief. Open source (AGPL-3.0) and self-hostable.",
+   "topics": [
+    "ai-sdk",
+    "drizzle-orm",
+    "job-search",
+    "nextjs",
+    "postgresql",
+    "react",
+    "self-hosted",
+    "shadcn"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-24"
+  },
+  {
+   "repo": "wera-jobs/Wera",
+   "url": "https://github.com/wera-jobs/Wera",
+   "stars": 4,
+   "created": "2026-10-06",
+   "pushed": "2026-12-24",
+   "description": "A smart job radar that scores roles against a user's resume",
+   "topics": [
+    "ai",
+    "docker",
+    "go",
+    "job-search",
+    "llm",
+    "llm-agents",
+    "llm-inference",
+    "llm-tools"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-24"
+  },
+  {
+   "repo": "trackly-app/trackly-cli",
+   "url": "https://github.com/trackly-app/trackly-cli",
+   "stars": 3,
+   "created": "2026-03-07",
+   "pushed": "2026-12-23",
+   "description": "Trackly job search CLI and MCP server for Claude, ChatGPT, Codex and Cursor. Filter roles, locations, salary and sponsorship; track applications.",
+   "topics": [
+    "ai-agent",
+    "ai-tools",
+    "career",
+    "chatgpt",
+    "claude-code",
+    "cli",
+    "codex",
+    "internships"
+   ],
+   "known": false,
+   "queries": [
+    "topic:internships"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-24"
+  },
+  {
+   "repo": "ahab8055/AutoApply",
+   "url": "https://github.com/ahab8055/AutoApply",
+   "stars": 3,
+   "created": "2026-12-04",
+   "pushed": "2026-12-24",
+   "description": "Open-source, self-hosted AI job search + auto-apply platform: finds jobs, scores matches, tailors resumes, fills and submits applications with a review queue.",
+   "topics": [
+    "automation",
+    "chrome-extension",
+    "job-search",
+    "llm",
+    "nestjs",
+    "nextjs",
+    "self-hosted"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-24"
+  },
+  {
+   "repo": "jojaden/jobhunt",
+   "url": "https://github.com/jojaden/jobhunt",
+   "stars": 3,
+   "created": "2026-09-29",
+   "pushed": "2026-12-24",
+   "description": "한국 개발자 구직 전 과정을 돕는 AI 에이전트 스킬 — 공고 찾기·평가, 맞춤 이력서·자기소개서, 면접 준비, 지원 관리 (Codex·Claude Code·Grok 등)",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "claude-skill",
+    "codex",
+    "job",
+    "job-search",
+    "job-tracker"
    ],
    "known": false,
    "queries": [
     "topic:job-search",
-    "topic:internship"
+    "topic:jobs"
    ],
    "list_like": false,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
+   "first_seen_by_scout": "2026-12-24"
   },
   {
-   "repo": "roadrunner-server/nats",
-   "url": "https://github.com/roadrunner-server/nats",
+   "repo": "accuknox/accuknox-jobs",
+   "url": "https://github.com/accuknox/accuknox-jobs",
    "stars": 3,
-   "created": "2022-01-13",
-   "pushed": "2026-12-23",
-   "description": "RoadRunner NATS plugin",
+   "created": "2023-11-16",
+   "pushed": "2026-12-24",
+   "description": "AccuKnox jobs to handle execution and reporting of findings based on open source or in-house tools",
    "topics": [
     "jobs",
-    "nats"
+    "k8s"
    ],
    "known": false,
    "queries": [
@@ -112,19 +357,11 @@
    "list_like": false,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-23"
+   "first_seen_by_scout": "2026-12-24"
   }
  ],
  "github_rising_known": [],
  "sites_mentioned": [
-  {
-   "site": "huggingface.co",
-   "posts": 1,
-   "known": false,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50986015"
-   ]
-  },
   {
    "site": "github.com",
    "posts": 3,
@@ -193,14 +430,6 @@
    ]
   },
   {
-   "site": "nrwa.org",
-   "posts": 1,
-   "known": true,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50972440"
-   ]
-  },
-  {
    "site": "defconfranklin.com",
    "posts": 1,
    "known": true,
@@ -209,7 +438,15 @@
    ]
   },
   {
-   "site": "job-boards.greenhouse.io",
+   "site": "nrwa.org",
+   "posts": 1,
+   "known": true,
+   "examples": [
+    "https://news.ycombinator.com/item?id=50972440"
+   ]
+  },
+  {
+   "site": "xxcancel.com",
    "posts": 1,
    "known": true,
    "examples": [
@@ -217,7 +454,7 @@
    ]
   },
   {
-   "site": "xxcancel.com",
+   "site": "job-boards.greenhouse.io",
    "posts": 1,
    "known": true,
    "examples": [
@@ -273,14 +510,6 @@
    ]
   },
   {
-   "site": "archive.today",
-   "posts": 1,
-   "known": true,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50827427"
-   ]
-  },
-  {
    "site": "a16z.com",
    "posts": 1,
    "known": true,
@@ -319,7 +548,7 @@
    "stars": null
   },
   {
-   "repo": "cockroachdb/cockroach",
+   "repo": "oxidecomputer/cockroach",
    "posts": 1,
    "known": true,
    "examples": [
@@ -328,7 +557,7 @@
    "stars": null
   },
   {
-   "repo": "oxidecomputer/cockroach",
+   "repo": "cockroachdb/cockroach",
    "posts": 1,
    "known": true,
    "examples": [
@@ -374,21 +603,13 @@
   }
  ],
  "named_counts": {
-  "github": 15,
+  "github": 14,
   "linkedin": 6,
-  "indeed": 2,
+  "indeed": 3,
   "adzuna": 1,
-  "monster": 1,
   "simplify": 1
  },
  "posts": [
-  {
-   "title": "Sage-A1.5-27B: open 27B scores 93.2 on GAIA, above GPT-5.6-sol's 88.3",
-   "url": "https://news.ycombinator.com/item?id=50986015",
-   "date": "2026-12-21",
-   "q": "internship",
-   "sub": "HN"
-  },
   {
    "title": "It's already too late",
    "url": "https://news.ycombinator.com/item?id=50979640",
@@ -551,10 +772,24 @@
    "sub": "HN"
   },
   {
-   "title": "Ask HN: Who wants to be hired? (December 2026)",
-   "url": "https://news.ycombinator.com/item?id=50832906",
-   "date": "2026-12-10",
-   "q": "internship",
+   "title": "Anyone Remember How YC Started and Aaron Swartz? Part 2",
+   "url": "https://news.ycombinator.com/item?id=51033134",
+   "date": "2026-12-24",
+   "q": "job board",
+   "sub": "HN"
+  },
+  {
+   "title": "The great AI freakout is coming",
+   "url": "https://news.ycombinator.com/item?id=51025816",
+   "date": "2026-12-23",
+   "q": "job board",
+   "sub": "HN"
+  },
+  {
+   "title": "I do not consent to be governed by AI corporations",
+   "url": "https://news.ycombinator.com/item?id=51024220",
+   "date": "2026-12-23",
+   "q": "job board",
    "sub": "HN"
   },
   {
@@ -791,13 +1026,6 @@
   {
    "title": "Show HN: I'm done with GitHub minutes for good. Now I run CI on a spare phone",
    "url": "https://news.ycombinator.com/item?id=50916956",
-   "date": "2026-12-16",
-   "q": "job board",
-   "sub": "HN"
-  },
-  {
-   "title": "I don't want to brag but I solved cell phones in the classroom",
-   "url": "https://news.ycombinator.com/item?id=50915332",
    "date": "2026-12-16",
    "q": "job board",
    "sub": "HN"
