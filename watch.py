@@ -69,6 +69,9 @@ WD_HOSTS = 3        # Workday hosts read at the same time (one board at a time o
 # Hiring systems added Dec 2026 that are searched by keyword (crawl.SEARCH_TERMS): each board costs several requests.
 SEARCHED = {"oracle", "jibe", "eightfold", "ukg", "successfactors", "avature", "icims", "amazon", "apple", "google", "tiktok"}
 SEARCH_EVERY = 55  # minutes: about hourly, given the 15-minute passes
+# Searching stops after this many minutes in a pass and the sites left over are first in the next one: on 24 Dec 2026, reading
+# them all in one pass held up the 15-minute boards, the save and every other workflow (tools/tick.py) for over 45 minutes.
+SEARCH_MINUTES = 8
 # iCIMS and Jibe started refusing GitHub's runners (504s / timeouts from 17 Dec) after hourly keyword searches of
 # ~200 sites: read them every 3 hours instead.
 # Avature lists 6 to 10 roles a page, so a site costs up to 24 requests: every 2 hours.
@@ -208,6 +211,12 @@ def load_json(path, default):
         return json.load(open(path, encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return default
+
+
+def board_name(board):
+    """A company name for a board found without one: "cadence.wd1/University_CST" -> "Cadence"."""
+    labels = [x for x in re.split(r"[./|]", board) if x not in ("careers", "jobs", "apply", "www")]
+    return (labels or [board])[0].replace("-", " ").replace("_", " ").title()
 
 
 def load_state(name, default):
@@ -401,7 +410,7 @@ def main(argv):
     for b in found_boards:
         if b["ats"] in FETCH and (b["ats"], b["board"].lower()) not in have:
             have.add((b["ats"], b["board"].lower()))
-            boards.append(dict(b, discovered=True, slow=not b.get("recent", True)))
+            boards.append(dict(b, discovered=True, slow=not b.get("recent", True), company=b.get("company") or board_name(b["board"])))
     mac = "--only-workday" in argv
     mine, theirs = (MAC, "") if mac else ("", MAC)
     seen = merge_seen(load_state(f"seen{mine}.json", {"boards": {}, "urls": {}}), load_state(f"seen{theirs}.json", {}))
@@ -433,9 +442,22 @@ def main(argv):
         wide = [dict(b, wide=True) for b in slow_other + load("wide_boards.json", []) if (b["ats"], b["board"].lower()) not in have
                 and last.get(b["board"], "") <= wide_due]
         other += sorted(wide, key=lambda b: last.get(b["board"], ""))[:WIDE_PER_PASS]
+    # The one-request boards first, then the searched sites, the ones read longest ago first, until their time is up.
+    other.sort(key=lambda b: (b["ats"] in SEARCHED, last.get(b["board"], "") if b["ats"] in SEARCHED else ""))
+    search_began = []
+
+    def left(seed):
+        if seed["ats"] not in SEARCHED:
+            return False
+        search_began.append(time.time())
+        return search_began[-1] > search_began[0] + 60 * SEARCH_MINUTES
+
     with cf.ThreadPoolExecutor(6) as pool:  # 6 at a time: ~1,300 boards over a few minutes, spread over 5 services
-        for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), other):
-            results.append((seed, rows, err))
+        for out in pool.map(lambda s: None if left(s) else read_board(s, seen_urls), other):
+            if out is None:
+                continue
+            seed, rows, err = out
+            results.append(out)
             if (seed["ats"] in SEARCHED or seed.get("wide")) and not err.startswith(("busy", "no answer")):  # a site that errors also waits
                 last[seed["board"]] = stamp
     # Workday boards one at a time, the ones tried longest ago first, so a board that keeps answering 429 goes to the back
