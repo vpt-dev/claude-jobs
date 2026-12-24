@@ -40,7 +40,7 @@ CRAWL_DAYS = 10       # the weekly read of employer boards
 REED_DAYS = 7
 SOURCE_DAYS = 4       # a list that has been empty or far smaller than usual for this long
 SITE_MB = 20          # Cloudflare Pages refuses a file over 25 MB
-UNREAD_SHARE = 0.8    # of one hiring system's sites failing
+UNREAD_SHARE = 0.6    # of one hiring system's sites failing
 
 
 def load(path, default=None):

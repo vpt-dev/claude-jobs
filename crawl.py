@@ -31,6 +31,7 @@ import urllib.request
 
 import eligibility as E
 import places
+import season
 
 UA = "early-career-jobs-board/0.1 (personal job search tool)"
 TIMEOUT = 25
@@ -409,16 +410,20 @@ def rippling(s):
 
 
 # The title link's attributes come in either order (class before or after href) on different sites.
+_SF_NONE = re.compile(r"no (open )?(positions|jobs|results|vacancies|opportunities)|0 (results|jobs)|not find any|no matching|returned no", re.I)
 _SF_ROW = re.compile(r'<a(?=[^>]*class="jobTitle-link)[^>]*href="(/job/[^"]+)"[^>]*>(.*?)</a>(.*?)(?=<a[^>]*class="jobTitle-link|</table>|$)', re.S)
 
 
 def successfactors(s):
     """SAP SuccessFactors career sites (L3Harris, Skyworks, Celestica, Capgemini...). board = host. HTML search pages."""
-    out, seen = [], set()
+    out, seen, blank, about = [], set(), True, ""
     for term in SEARCH_TERMS:
         for page in range(SEARCH_PAGES):
             h = get_html(f"https://{s['board']}/search/?q={_q(term)}&sortColumn=referencedate&sortDirection=desc&startrow={25 * page}")
             rows = _SF_ROW.findall(h)
+            if not rows and not out:
+                blank = blank and not _SF_NONE.search(h)
+                about = about or text((re.search(r"<title[^>]*>(.*?)</title>", h, re.S | re.I) or [""] * 2)[1])[:60] or f"{len(h)} characters, no title"
             for path, title, rest in rows:
                 if path in seen:
                     continue
@@ -435,6 +440,8 @@ def successfactors(s):
             if len(rows) < 25:
                 break
             time.sleep(PAUSE)
+    if not out and blank:  # no roles and no "no results" wording either: not the search page this reads (every site, 17-24 Dec 2026)
+        raise ValueError(f"no job list on the page: {about}")
     return out
 
 
@@ -489,7 +496,7 @@ def amazon(s):
     """amazon.jobs search.json: newest first, one page of 100 per early-career word and country."""
     out, seen = [], set()
     for country in BIG_COUNTRIES["amazon"]:
-        for term in ("intern", "graduate", "2027", "university", "apprentice", "phd"):
+        for term in ("intern", "graduate", str(season.YEAR), "university", "apprentice", "phd"):
             q = urllib.parse.urlencode({"base_query": term, "sort": "recent", "result_limit": 100, "offset": 0, "country[]": country})
             d = get(f"https://www.amazon.jobs/en/search.json?{q}")
             for j in d.get("jobs", []):
@@ -572,7 +579,7 @@ def google(s):
 def tiktok(s):
     """TikTok (lifeattiktok.com) job search API: every intern and graduate posting, filtered to the UK, US and Canada."""
     out, seen = [], set()
-    for term in ("intern", "graduate", "new grad", "2027"):
+    for term in ("intern", "graduate", "new grad", str(season.YEAR)):
         for off in range(0, 3000, 100):
             body = {"recruitment_id_list": [], "job_category_id_list": [], "subject_id_list": [], "location_code_list": [],
                     "keyword": term, "limit": 100, "offset": off}

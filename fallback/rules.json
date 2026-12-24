@@ -6,7 +6,7 @@
   "us_citizens_only_ok": false,
   "categories": ["Software", "Data & AI"],
   "data_only_if_no_software_role": true,
-  "terms_ok": ["Summer 2027", "2027 start"],
+  "terms_ok": ["{label}", "{year} start"],
   "undated_ok": true,
   "drop_ruled_out": true,
   "keep_days": 120,

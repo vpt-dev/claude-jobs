@@ -29,6 +29,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import identity  # noqa: E402
+import season  # noqa: E402
 from alerts.parse import parse  # noqa: E402
 
 STATE = "/mnt/project-files/auto-apply"
@@ -44,7 +45,7 @@ BLOCK = [
     ("senior", re.compile(r"\bsenior\b|\bsr\.?\b|\bstaff\b|principal|\blead\b|manager|director|head of", re.I)),
     ("quant", re.compile(r"\bquant|trader\b|trading (intern|analyst)|quantitative", re.I)),
     ("phd", re.compile(r"\bph\.?d\b|doctoral|postdoc", re.I)),
-    ("not summer 2027", re.compile(r"(winter|fall|autumn|spring) 20\d\d|summer 2026|\b2026\b(?!.*2027)", re.I)),
+    (season.NOT_NOW, season.OTHER_SEASON),
     ("non-tech", re.compile(r"marketing|sales|\bhr\b|human resources|recruit|finance intern|accounting|legal|"
                             r"mechanical|civil|chemical|electrical engineer|manufacturing|supply chain|procurement|"
                             r"communications|design intern|graphic|\bux\b|ui designer|(business|corporate|sales) develop(ment|er)|\bmba\b|audit(?!.*data)", re.I)),
@@ -52,7 +53,7 @@ BLOCK = [
 # Recruiters, job boards and training firms that appear as the "company" on alerts.
 AGENCIES = re.compile(r"targetjobs|ededge|jobgether|hays\b|mthree|gradcracker|prospects|bright network|ratemyplacement|"
                       r"higherin|talent ?(hub|pool)|recruit|staffing|consult(ing|ancy) group|careerpuck|jobright|"
-                      r"simplify|dataannotation|outlier|turing\b|crossover|actively hiring|confidential|stealth", re.I)
+                      r"simplify|dataannotation|outlier|\bturing\b|crossover|actively hiring|confidential|stealth", re.I)
 
 
 def today():
@@ -249,11 +250,7 @@ def pref(title, countries):
     return score * 10 + (2 if set(countries) & {"UK", "CA"} else 0)
 
 
-TERMS_OK = re.compile(r"summer 2027|2027 start", re.I)
-
-
-def terms_ok(terms):
-    return not terms or any(TERMS_OK.search(t) for t in terms)
+terms_ok = season.terms_ok
 
 
 def resolve(state, site):
@@ -284,7 +281,7 @@ def resolve(state, site):
                 continue  # this vacancy was looked at before, or the employer wanted US work rights
             (linkless if identity.is_indirect(r[6]) or identity.no_read(r[6]) else good).append(r)
         if good:
-            best = max(good, key=lambda r: (pref(r[1], r[3]), "Summer 2027" in r[17], {"M": 3, "C": 2, "U": 1}.get((elig.get(r[18]) or ["U"])[0], 1)))
+            best = max(good, key=lambda r: (pref(r[1], r[3]), season.LABEL in r[17], {"M": 3, "C": 2, "U": 1}.get((elig.get(r[18]) or ["U"])[0], 1)))
             e = elig.get(best[18])
             note = f"from {group[0]['source']} alert: {group[0]['title']}; site eligibility {e[0] if e else 'not judged'}"
             if company in prior:
