@@ -1,0 +1,46 @@
+name: Health check
+# Every two hours: check that every feed is still arriving and keep the issue "Job system health" in step (tools/health.py).
+# health.json (branch health-data) holds the same result for the site or an app to read.
+on:
+  schedule:
+    - cron: "38 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  actions: read
+concurrency:
+  group: health
+  cancel-in-progress: false
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the data branches
+        run: |
+          S="$RUNNER_TEMP/state"; mkdir -p "$S"; T="$S/times.tsv"; : > "$T"
+          for b in watch-data site-data job-feed jobspy-data startups-data interndock-data discord-data scout-data; do
+            git fetch -q --depth=1 origin "$b" || continue
+            mkdir -p "$S/$b"; git archive FETCH_HEAD | tar -x -C "$S/$b"
+            printf '%s\t%s\n' "$b" "$(git log -1 --format=%cI FETCH_HEAD)" >> "$T"
+          done
+          git fetch -q --depth=60 origin main
+          printf 'main-refresh\t%s\n' "$(git log -1 --format=%cI --grep='^Refresh listings' FETCH_HEAD)" >> "$T"
+          python3 -c "import json,sys; json.dump(dict(l.rstrip('\n').split('\t') for l in open(sys.argv[1])), open(sys.argv[2], 'w'))" "$T" "$S/times.json"
+      - name: Check them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p "$RUNNER_TEMP/out" && python3 tools/health.py --state "$RUNNER_TEMP/state" --issue --out "$RUNNER_TEMP/out/health.json"
+      - name: Publish the result
+        run: |
+          cd "$RUNNER_TEMP/out" && git init -q -b health-data
+          git config user.name "claude-jobs health"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add health.json
+          git commit -q -m "Health $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" health-data
