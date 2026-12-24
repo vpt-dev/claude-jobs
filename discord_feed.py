@@ -7,7 +7,7 @@ How it fits together:
   * His bot ("claude-jobs reader") is in that server only, with View Channels + Read Message History, and the
     Message Content intent switched on in the Developer Portal. It never posts.
   * .github/workflows/discord.yml runs this every 15 minutes with the bot token (repository secret
-    DISCORD_BOT_TOKEN). It reads the last 100 messages of each channel in discord_channels.json and writes the
+    DISCORD_BOT_TOKEN). It reads each channel in discord_channels.json back to the last post saved and writes the
     job posts to discord.json on the discord-data branch, in the SimplifyJobs listings.json shape, so
     fallback/feed.py (the website's Job Feed) and alerts/lists.py (the apply queue) read it like the YC file.
 
@@ -134,6 +134,25 @@ def get(path, token):
     raise RuntimeError("rate limited: " + path)
 
 
+KEEP = 8000  # roles, about three weeks of posts
+MAX_PAGES = 30  # of 100 messages: about two weeks of posts at December 2026's pace
+
+
+def messages(channel, token, last=0, fetch=None):
+    """A channel's messages back to the newest one already saved. Runs can be six hours apart and the job bots post about
+    100 messages in one hour, so reading only the latest 100 lost about half the posts in some gaps."""
+    fetch = fetch or get
+    out, before = [], ""
+    for _ in range(MAX_PAGES if last else 1):
+        page = fetch(f"/channels/{channel}/messages?limit=100" + (f"&before={before}" if before else ""), token)
+        out += page
+        if len(page) < 100 or min(int(m["id"]) for m in page) <= last:
+            break
+        before = min(page, key=lambda m: int(m["id"]))["id"]
+        time.sleep(0.5)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--channels", default=os.path.join(ROOT, "discord_channels.json"))
@@ -152,16 +171,20 @@ def main(argv=None):
     if os.path.exists(a.out):  # keep what earlier runs saw, so a post stays listed after it scrolls out of the last 100
         for x in json.load(open(a.out)).get("listings", []):
             old[x["url"]] = x
-    errors = []
+    errors, last = [], {}  # last: channel -> newest message saved from it
+    for x in old.values():
+        d = x.get("discord") or {}
+        if d.get("channel") and str(d.get("message") or "").isdigit():
+            last[d["channel"]] = max(last.get(d["channel"], 0), int(d["message"]))
     for ch in cfg["channels"]:
         try:
-            msgs = get(f"/channels/{ch['id']}/messages?limit=100", token)
+            msgs = messages(ch["id"], token, last.get(ch["id"], 0))
         except Exception as e:  # one broken channel must not stop the rest
             errors.append(f"{ch.get('name', ch['id'])}: {e}")
             continue
         for x in parse(msgs, "Discord: " + ch.get("name", ch["id"])):
             old.setdefault(x["url"], x)
-    keep = sorted(old.values(), key=lambda x: x.get("posted", ""), reverse=True)[:2000]
+    keep = sorted(old.values(), key=lambda x: x.get("posted", ""), reverse=True)[:KEEP]
     json.dump({"generated": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "errors": errors, "listings": keep},
               open(a.out, "w"), ensure_ascii=False, indent=0)
     print(f"{len(keep)} Discord roles; errors: {errors or 'none'}")

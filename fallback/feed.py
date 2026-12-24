@@ -46,7 +46,7 @@ SWE = re.compile(r"software|\bswe\b|\bsde\b|developer|full[- ]?stack|back[- ]?en
                  r"programm|technology intern|\bit\b intern", re.I)
 DATA = re.compile(r"data|machine learning|\bml\b|\bai\b|analytics|artificial intelligence|research scien|applied scien", re.I)
 QUANT = re.compile(r"\bquant(?!um)|trader\b|trading|quantitative|\bstrats?\b|actuar", re.I)
-NEWGRAD = re.compile(r"new grad|graduate|entry[- ]level|early career|junior|associate|full[- ]time|\b20(2[6-9]) start", re.I)
+NEWGRAD = re.compile(r"new grad|graduate|entry[- ]level|early career|junior|associate|full[- ]time|\b20(2[6-9]|3\d) start", re.I)
 INTERN = F.ROLE
 NOT_TECH = dict(F.BLOCK)["non-tech"]
 SENIOR = dict(F.BLOCK)["senior"]

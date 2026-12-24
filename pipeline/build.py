@@ -75,7 +75,7 @@ def iso_posted(v, today=None):
     return None
 
 
-def add(src, company, title, locs, url, typ, posted=None, cat=None, salary=None, tier="", default_country="US", sponsor="", degrees=(), terms=(), evidence=None, countries=None, deadline="", local=None):
+def add(src, company, title, locs, url, typ, posted=None, cat=None, salary=None, tier="", default_country="US", sponsor="", degrees=(), terms=(), evidence=None, countries=None, deadline="", local=None, since=""):
     company = html.unescape(re.sub(r"\s+", " ", company)).strip(" *")
     title = html.unescape(re.sub(r"\s+", " ", title)).replace("🆕", "").replace("🔥", "").strip(" *")
     if not company or not title or not url.startswith("http"):
@@ -106,13 +106,13 @@ def add(src, company, title, locs, url, typ, posted=None, cat=None, salary=None,
         if t not in ts:
             ts.append(t)
     if not ts and typ == "New Grad":
-        m = re.search(r"\b(20(?:26|27|28))\b", tl)
+        m = re.search(r"\b(20[2-3]\d)\b", tl)
         if m:
             ts.append(f"{m.group(1)} start")
     posted = iso_posted(posted)
     jobs.append(dict(src=src, company=company, title=title, locs=locs, url=url.strip(), type=typ, posted=posted,
                      cat=cat or classify(title), salary=salary, tier=tier, dc=default_country, sponsor=sponsor, deg=deg, terms=ts, ev=evidence, fixed=countries, deadline=deadline or "",
-                     local=default_country in ("UK", "CA") if local is None else local))
+                     local=default_country in ("UK", "CA") if local is None else local, since=(since or "")[:10]))
 
 
 def epoch_date(e):
@@ -583,18 +583,44 @@ for _fn in ("ats_jobs.json", "reed_jobs.json"):
             default_country="UK" if reed else "??", evidence=ev, deadline=x.get("deadline") or "",
             countries=(x.get("countries") or ["??"]) if "quality" in x and not reed else None)
 
-# ---- career sites read every 15-30 minutes by watch.py (watch-data branch new.json; added Dec 2026) ----
-# Mostly the same employers as the crawl above, plus hiring systems the crawl does not read (Oracle, iCIMS, Eightfold,
-# SuccessFactors, UKG, BambooHR, Rippling). Every technical field is kept; the apply side keeps its own rules.
-if os.path.exists(f"{RAW}/watch_new.json"):
+# ---- career sites read every 15-30 minutes by watch.py (watch-data branch; added Dec 2026) ----
+# watch_new.json holds the roles that appeared after a site was first read. watch_roles*.json hold every wanted role open now,
+# including the ones already up at that first read: until 24 Dec 2026 those were recorded as seen and shown nowhere, on
+# the belief that the crawl above covers them, but it reads about 2,200 boards and the watcher over 18,000. The Mac's file is the
+# Workday one: Workday refuses GitHub's runners. Every technical field is kept; the apply side keeps its own rules.
+def saved(fn):
+    """A JSON file from the download folder, or None when it is missing, empty or cut short."""
     try:
-        _watch = json.load(open(f"{RAW}/watch_new.json"))
-    except ValueError:
-        _watch = []
-    for x in _watch if isinstance(_watch, list) else []:
-        add("career-site watcher", x.get("company_name", ""), x.get("title", ""), x.get("locations") or [], x.get("url", ""),
-            x.get("type") or "Internship", iso_posted(x.get("posted")) or iso_posted(x.get("first_seen")), cat=x.get("category"),
-            default_country="??")
+        return json.load(open(f"{RAW}/{fn}", encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+_watch = list(saved("watch_new.json") or [])
+for _fn in ("watch_roles.json", "watch_roles_workday.json"):
+    _watch += list((saved(_fn) or {}).values())
+_had = set()
+for x in _watch:
+    if not isinstance(x, dict) or (x.get("url"), x.get("title")) in _had:
+        continue
+    _had.add((x.get("url"), x.get("title")))
+    add("career-site watcher", x.get("company_name", ""), x.get("title", ""), x.get("locations") or [], x.get("url", ""),
+        x.get("type") or "Internship", iso_posted(x.get("posted")) or iso_posted(x.get("first_seen")), cat=x.get("category"),
+        default_country="??", since=x.get("first_seen") or "")
+
+# ---- feeds GitHub Actions collects on their own branches (jobspy.yml, startups.yml, discord.yml, interndock.yml) ----
+# The hourly poller has read them since they were built; the site reads them since 24 Dec 2026. They cover every field, so
+# only early-career technical titles are taken.
+from crawl import INTERN as INTERN_TITLE, wanted as _wanted  # noqa: E402
+for _fn, _src in (("jobspy.json", "indeed-linkedin"), ("yc.json", "yc-startups"), ("discord.json", "discord"), ("interndock.json", "interndock")):
+    _doc = saved(_fn)
+    for x in (_doc.get("listings") or []) if isinstance(_doc, dict) else []:
+        if not isinstance(x, dict) or not x.get("active", True) or not _wanted(x.get("title") or ""):
+            continue
+        _day = iso_posted(x.get("posted") or x.get("created") or x.get("first_seen")) or epoch_date(x.get("date_posted"))
+        add(_src, x.get("company_name") or "", x["title"], x.get("locations") or [], x.get("url") or "",
+            x.get("type") if x.get("type") in ("Internship", "New Grad") else "Internship" if INTERN_TITLE.search(x["title"]) else "New Grad",
+            _day, terms=x.get("terms") or (), default_country="??", since=x.get("first_seen") or "")
 
 # ---- collected by hand from employer career sites ----
 import os
@@ -747,6 +773,7 @@ def absorb(g, j, same_posting):
     for k in ("salary", "tier", "sponsor", "deadline"):
         if j.get(k) and not g.get(k):
             g[k] = j[k]
+    g["since"] = min(filter(None, (g.get("since"), j.get("since"))), default="")
     g["deg"] |= j["deg"]
     for t in j["terms"]:
         if t not in g["terms"]:
@@ -961,7 +988,10 @@ for j in merged.values():
     since = first_seen["ids"].get(jid) or first_seen["roles"].get(role)
     if not since:
         since = (posted if posted and posted <= TODAY.isoformat() else (TODAY - DAY).isoformat()) if seeding else TODAY.isoformat()
-        if not seeding:
+        # The watcher or a feed may have seen it on an earlier day: then it is new to the site, but not a new role.
+        earlier = bool(j.get("since")) and j["since"] < since
+        since = j["since"] if earlier else since
+        if not seeding and not earlier:
             seen_at[jid] = NOW
     first_seen["ids"][jid] = since
     first_seen["roles"][role] = min(since, first_seen["roles"].get(role, since))

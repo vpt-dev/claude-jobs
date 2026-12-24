@@ -84,6 +84,14 @@ get iscout_pm.md bpmcginley/internships-every-major/HEAD/fields/product-manageme
 get iscout_quant.md bpmcginley/internships-every-major/HEAD/fields/quantitative-finance.md
 # Roles the career-site watcher (watch.py) found in the last 45 days, on its own branch.
 get watch_new.json vpt-dev/claude-jobs/watch-data/new.json
+# Every wanted role open now on the sites the watcher reads: from GitHub's runner, and Workday from the Mac.
+get watch_roles.json vpt-dev/claude-jobs/watch-data/roles.json
+get watch_roles_workday.json vpt-dev/claude-jobs/watch-data/roles_workday.json
+# Feeds collected on their own branches: Indeed and LinkedIn searches, YC startups, Discord job posts, InternDock.
+get jobspy.json vpt-dev/claude-jobs/jobspy-data/jobspy.json
+get yc.json vpt-dev/claude-jobs/startups-data/yc.json
+get discord.json vpt-dev/claude-jobs/discord-data/discord.json
+get interndock.json vpt-dev/claude-jobs/interndock-data/interndock.json
 # When each role was first seen, as the 30-minute refresh (refresh_fast.sh) last recorded it, on its own branch.
 get seen_live.json vpt-dev/claude-jobs/site-data/first_seen.json
 echo fetched
