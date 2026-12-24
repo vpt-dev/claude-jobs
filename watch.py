@@ -72,8 +72,8 @@ SEARCH_EVERY = 55  # minutes: about hourly, given the 15-minute passes
 # Searching stops after this many minutes in a pass and the sites left over are first in the next one: on 24 Dec 2026, reading
 # them all in one pass held up the 15-minute boards, the save and every other workflow (tools/tick.py) for over 45 minutes.
 SEARCH_MINUTES = 8
-# iCIMS and Jibe started refusing GitHub's runners (504s / timeouts from 17 Dec) after hourly keyword searches of
-# ~200 sites: read them every 3 hours instead.
+# iCIMS and Jibe (its sister system) stopped answering on 17 Dec 2026. That was an iCIMS outage for everyone after a security
+# incident, not GitHub being refused; every 3 hours is kept because there are over 500 of these sites.
 # Avature lists 6 to 10 roles a page, so a site costs up to 24 requests: every 2 hours.
 ATS_EVERY = {"icims": 180, "jibe": 180, "avature": 120}
 # data/watch/wide_boards.json: ~11,000 smaller Greenhouse/Ashby/Lever/SmartRecruiters boards from open-jobs

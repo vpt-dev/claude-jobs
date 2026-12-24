@@ -25,6 +25,7 @@ EVERY = {  # minutes between starts
     "companies.yml": 480,
     "crawl.yml": 24 * 60,  # the daily refresh
 }
+RETRY = 120  # minutes until a failed run is tried again: the daily refresh would otherwise wait a day
 SLACK = 3  # minutes early that still counts as due, so a pass that ends just before the time does not wait for the next one
 API = "https://api.github.com/repos/"
 
@@ -46,6 +47,8 @@ def due(run, every, now):
     age = (now - began).total_seconds() / 60
     if run["status"] != "completed":
         return age > 12 * 60  # one stuck in the queue for half a day no longer holds the next one back
+    if run.get("conclusion") in ("failure", "timed_out"):
+        every = min(every, RETRY)
     return age >= every - SLACK
 
 

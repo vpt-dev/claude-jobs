@@ -13,6 +13,8 @@ _now = _dt.datetime(2027, 1, 10, 12, 0, tzinfo=_dt.timezone.utc)
 _run = lambda mins, status="completed": {"created_at": (_now - _dt.timedelta(minutes=mins)).strftime("%Y-%m-%dT%H:%M:%SZ"), "status": status}
 check(_tick.due(None, 30, _now), "tick: a workflow that never ran is due")
 check(_tick.due(_run(31), 30, _now) and _tick.due(_run(28), 30, _now) and not _tick.due(_run(10), 30, _now), "tick: due once its time is up")
+check(_tick.due(dict(_run(130), conclusion="failure"), 1440, _now) and not _tick.due(dict(_run(60), conclusion="failure"), 1440, _now)
+      and not _tick.due(dict(_run(130), conclusion="success"), 1440, _now), "tick: a failed run is tried again after two hours")
 check(not _tick.due(_run(90, "in_progress"), 30, _now), "tick: nothing is started on top of a running one")
 check(_tick.due(_run(800, "queued"), 30, _now), "tick: one stuck in the queue does not block for ever")
 
