@@ -1,8 +1,8 @@
 {
- "built": "2026-12-24T18:58Z",
- "companies": 14634,
- "companies_hiring_last_30_days": 4066,
- "of_those_watched_directly": 2823,
+ "built": "2026-12-24T19:11Z",
+ "companies": 14639,
+ "companies_hiring_last_30_days": 4070,
+ "of_those_watched_directly": 2821,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -311,6 +311,12 @@
    "why": "no board found"
   },
   {
+   "company": "SLB",
+   "roles_seen": 8,
+   "careers_site": "https://careers.slb.com",
+   "why": "no board found"
+  },
+  {
    "company": "AFL",
    "roles_seen": 8,
    "careers_site": "https://recruiting.ultipro.com",
@@ -349,6 +355,12 @@
   {
    "company": "Welltower",
    "roles_seen": 8,
+   "careers_site": "https://recruiting.ultipro.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Summit Credit Union",
+   "roles_seen": 7,
    "careers_site": "https://recruiting.ultipro.com",
    "why": "no board found"
   },
@@ -422,12 +434,6 @@
    "company": "Anduril Industries",
    "roles_seen": 6,
    "careers_site": "https://workopia.io",
-   "why": "no board found"
-  },
-  {
-   "company": "Summit Credit Union",
-   "roles_seen": 6,
-   "careers_site": "https://recruiting.ultipro.com",
    "why": "no board found"
   },
   {
@@ -641,12 +647,6 @@
    "why": "no board found"
   },
   {
-   "company": "SLB",
-   "roles_seen": 5,
-   "careers_site": "https://careers.slb.com",
-   "why": "no board found"
-  },
-  {
    "company": "SMX",
    "roles_seen": 5,
    "careers_site": "https://www.smxtech.com",
@@ -813,6 +813,12 @@
    "roles_seen": 4,
    "careers_site": "",
    "why": "no board found"
+  },
+  {
+   "company": "Landmark Credit Union",
+   "roles_seen": 4,
+   "careers_site": "https://jobs.dayforcehcm.com",
+   "why": "system not readable yet (dayforce)"
   },
   {
    "company": "Lasting Change",
@@ -1197,12 +1203,6 @@
    "roles_seen": 3,
    "careers_site": "https://jobs.dayforcehcm.com",
    "why": "system not readable yet (dayforce)"
-  },
-  {
-   "company": "Honda",
-   "roles_seen": 3,
-   "careers_site": "https://careers.honda.com",
-   "why": "no board found"
   }
  ]
 }
