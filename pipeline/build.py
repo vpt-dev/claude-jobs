@@ -551,17 +551,32 @@ AUTO_LISTS = [
     ("iscout_ee.md", "internscout-ee", "Internship", "US"),
     ("iscout_pm.md", "internscout-pm", "Internship", "US"),
     ("iscout_quant.md", "internscout-quant", "Internship", "US"),
+    # Lists the hourly poller (alerts/lists.py) already read that were never shown here. 24 Dec 2026.
+    ("zapply_us.md", "zapply", "Internship", "US"),
+    ("zapply_ml.md", "zapply-ml", "Internship", "XX"),
+    ("derec4.md", "dereC4", "auto", "XX"),
+    ("theoxiong.md", "theoxiong", "Internship", "US"),
+    ("kevin2023.md", "kevin2023", "Internship", "XX"),
+    ("resumax.md", "resumax", "Internship", "XX"),
+    ("applyguy_i.md", "applyguy", "Internship", "US"),
+    ("simba.md", "simba", "Internship", "XX"),
+    ("simonesiega.md", "eu-simonesiega", "auto", "XX"),
+    ("workopia_uk.md", "workopia-uk", "auto", "UK"),
+    ("workopia_us.md", "workopia-us", "auto", "US"),
 ]
+# These two mix ordinary jobs in, so a title must say it is for students or new graduates.
+SAYS_EARLY = {"workopia-uk", "workopia-us"}
+EARLY_TITLE = re.compile(r"\bintern|co-?op\b|placement|student|graduate|\bgrads?\b|entry[- ]level|early[- ]career|apprentice|industrial year|summer|20\d\d", re.I)
 for fn, src, typ, dc in AUTO_LISTS:
     if not os.path.exists(f"{RAW}/{fn}"):
         continue
     for x in table_listings(src, open(f"{RAW}/{fn}", encoding="utf-8").read()):
-        if classify(x["title"]) == "Other":
+        if classify(x["title"]) == "Other" or (src in SAYS_EARLY and not EARLY_TITLE.search(x["title"])):
             continue
         t = typ if typ != "auto" else ("New Grad" if re.search(r"new[- ]?grad|graduate|entry[- ]level|junior|early[- ]career|\b(I|1)\b$", x["title"], re.I)
                                        and not re.search(r"intern|co-?op|placement", x["title"], re.I) else
                                        "Internship" if re.search(r"intern|co-?op|placement|student", x["title"], re.I) else "New Grad")
-        add(src, x["company"], x["title"], x["locs"], x["url"], t, x["posted"] or None, default_country=dc)
+        add(src, x["company"], re.sub(r"\s*[✅🆕🔥]+\s*$", "", x["title"]), x["locs"], x["url"], t, x["posted"] or None, default_country=dc)
 for _fn in ("ats_jobs.json", "reed_jobs.json"):
     if not os.path.exists(f"{RAW}/{_fn}"):
         continue
