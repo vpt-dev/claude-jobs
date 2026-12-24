@@ -113,6 +113,11 @@ WIDE_TABLES = [
     ("jobright-eng", "jobright-ai/2026-Engineer-Internship/master/README.md", ""),
     ("jobright-data", "jobright-ai/2026-Data-Analysis-Internship/master/README.md", ""),
     ("jobright-ba", "jobright-ai/2026-Business-Analyst-Internship/master/README.md", ""),
+    # InternScout per-field lists (newest 200 each). 24 Dec 2026.
+    ("internscout-swe", "bpmcginley/internships-every-major/main/fields/software-engineering.md", ""),
+    ("internscout-data", "bpmcginley/internships-every-major/main/fields/data-science.md", ""),
+    ("internscout-ml", "bpmcginley/internships-every-major/main/fields/machine-learning-ai.md", ""),
+    ("internscout-cyber", "bpmcginley/internships-every-major/main/fields/cybersecurity.md", ""),
 ]
 # Lists written as "#### Company" headings with "- [Title](link)<br><sup>Location&emsp;age</sup>" bullets.
 HEADING_LISTS = [

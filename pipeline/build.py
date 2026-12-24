@@ -542,6 +542,15 @@ AUTO_LISTS = [
     ("jr_ba_intern.md", "jobright-ba", "Internship", "US"),
     ("jr_swe_ng.md", "jobright-swe-ng", "New Grad", "US"),
     ("jr_data_ng.md", "jobright-data-ng", "New Grad", "US"),
+    # InternScout (internscout.org) per-field lists, newest 200 each. 24 Dec 2026.
+    ("iscout_swe.md", "internscout-swe", "Internship", "US"),
+    ("iscout_data.md", "internscout-data", "Internship", "US"),
+    ("iscout_ml.md", "internscout-ml", "Internship", "US"),
+    ("iscout_cyber.md", "internscout-cyber", "Internship", "US"),
+    ("iscout_hw.md", "internscout-hw", "Internship", "US"),
+    ("iscout_ee.md", "internscout-ee", "Internship", "US"),
+    ("iscout_pm.md", "internscout-pm", "Internship", "US"),
+    ("iscout_quant.md", "internscout-quant", "Internship", "US"),
 ]
 for fn, src, typ, dc in AUTO_LISTS:
     if not os.path.exists(f"{RAW}/{fn}"):
