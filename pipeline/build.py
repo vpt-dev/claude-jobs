@@ -76,6 +76,8 @@ def iso_posted(v, today=None):
 
 
 def add(src, company, title, locs, url, typ, posted=None, cat=None, salary=None, tier="", default_country="US", sponsor="", degrees=(), terms=(), evidence=None, countries=None, deadline="", local=None, since=""):
+    if not all(isinstance(v, str) for v in (company, title, url)):
+        return  # one row with no company name stopped every refresh on 24 Dec 2026
     company = html.unescape(re.sub(r"\s+", " ", company)).strip(" *")
     title = html.unescape(re.sub(r"\s+", " ", title)).replace("🆕", "").replace("🔥", "").strip(" *")
     if not company or not title or not url.startswith("http"):

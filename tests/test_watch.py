@@ -84,3 +84,21 @@ _kept = {}
 _w.update_roles(_kept, _sd, [_row], {}, "2027-01-01")
 _w.update_roles(_kept, _sd, [dict(_row, locations=[], countries=["??"])], {"u1": "2027-01-01"}, "2027-01-02")
 check("McLean, VA, US" in _kept["u1"]["locations"], "watch: a known place is not lost", str(_kept))
+
+# Searched sites get a fixed time in each pass; the ones left over come first in the next. A board found without a company gets a name.
+check(_w.board_name("cadence.wd1/University_CST") == "Cadence" and _w.board_name("careers.acme.com") == "Acme", "watch: a name for a nameless board")
+_d2 = _tempfile.mkdtemp(); _s2 = _os.path.join(_d2, "state"); _os.makedirs(_s2)
+_json.dump([_board("icims", f"s{n}.icims.com", f"S{n}") for n in range(3)] + [_board("greenhouse", "acme", "Acme")], open(_os.path.join(_d2, "boards.json"), "w"))
+_json.dump([{"ats": "greenhouse", "board": "no-name", "company": None}], open(_os.path.join(_s2, "discovered.json"), "w"))
+_json.dump({"boards": {}, "urls": {}, "last_read": {"s0.icims.com": "2026-01-02", "s1.icims.com": "2026-01-01"}}, open(_os.path.join(_s2, "seen.json"), "w"))
+_was = (_w.DIR, _w.STATE, _w.FETCH, _w.SEARCH_MINUTES)
+_w.DIR, _w.STATE, _state = _d2, _s2, _s2
+_order = []
+_w.FETCH = {"greenhouse": lambda s: [_job(s, "Data Intern", "London, UK", "https://x.com/" + s["board"])], "icims": lambda s: _order.append(s["board"]) or []}
+_w.SEARCH_MINUTES = -1
+_run("--skip-workday")
+check(not _order and _get("roles.json")["https://x.com/no-name"]["company_name"] == "No Name", "watch: no time left for searches, the other boards still read", str(_order))
+_w.SEARCH_MINUTES = 5
+_run("--skip-workday")
+check(sorted(_order) == ["s0.icims.com", "s1.icims.com", "s2.icims.com"], "watch: the sites left over are read next time", str(_order))
+_w.DIR, _w.STATE, _w.FETCH, _w.SEARCH_MINUTES = _was
