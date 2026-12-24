@@ -421,7 +421,7 @@ def _fragments(h):
 def _places(frags, company):
     """The pieces that name a place. "Tesco UK" beside "Bengaluru" is the brand, so it only counts when nothing else does."""
     frags = [f.replace("_", ", ") if re.match(r"[A-Z]{2}_", f) else f for f in frags]  # "US_CT_Stamford"
-    found = [f for f in frags if len(f) <= 90 and places.countries([f]) != ["??"]]
+    found = [f for f in frags if len(f) <= 90 and not re.search(r"\b(requisition|job|req) id\b", f, re.I) and places.countries([f]) != ["??"]]
     own = company.lower().split()[0]
     return [f for f in found if not f.lower().startswith(own)] or found
 
@@ -454,6 +454,30 @@ _SF_NONE = re.compile(r"no (open )?(positions|jobs|results|vacancies|opportuniti
 _SF_ID = re.compile(r"/job/[^/?#]+/(\d{6,})/?(?:[?#]|$)")
 
 
+def _sf_script(s):
+    """SuccessFactors sites whose page fills in the list by script (Deloitte Canada, Bombardier, Skyworks...): the same list as JSON."""
+    out, seen = [], set()
+    for term in SEARCH_TERMS:
+        for page in range(SEARCH_PAGES):
+            d = get(f"https://{s['board']}/services/recruiting/v1/jobs", {
+                "locale": "en_US", "pageNumber": page, "sortBy": "date", "keywords": term, "location": "", "facetFilters": {}, "brand": "",
+                "skills": [], "categoryId": 0, "alertId": "", "rcmCandidateId": ""}, tries=1)
+            if "jobSearchResult" not in d:
+                raise ValueError("no list")
+            rows = [j.get("response") or {} for j in d["jobSearchResult"] or []]
+            for j in rows:
+                jid, title = str(j.get("id") or ""), j.get("unifiedStandardTitle") or ""
+                if not jid or not title or jid in seen:
+                    continue
+                seen.add(jid)
+                locs = [text(x) for x in j.get("jobLocationShort") or [] if isinstance(x, str)]
+                out.append(job(s, title, locs, f"https://{s['board']}/job/{j.get('unifiedUrlTitle') or 'job'}/{jid}-en_US"))
+            if len(rows) < 10:
+                break
+            time.sleep(PAUSE)
+    return out
+
+
 def successfactors(s):
     """SAP SuccessFactors career sites (L3Harris, Skyworks, Celestica, Capgemini...). board = host. HTML search pages."""
     out, seen, blank, about, base = [], set(), True, "", f"https://{s['board']}/"
@@ -477,12 +501,26 @@ def successfactors(s):
                         posted = datetime.datetime.strptime(text(date.group(1)), "%b %d, %Y").date().isoformat()
                     except ValueError:
                         pass
-                out.append(job(s, title, [text(loc.group(1))] if loc else _places(_fragments(rest), s["company"]), link, posted))
+                where = [text(loc.group(1))] if loc else _places(_fragments(rest), s["company"])
+                if not where:  # the link starts with the town: /job/New-York-Data-Intern-NY-10001/123/
+                    slug = urllib.parse.unquote(link.split("/job/")[1].split("/")[0]).replace("-", " ")
+                    where = _places([slug.split(re.split(r"\W", title)[0], 1)[0].strip()], s["company"])
+                out.append(job(s, title, where, link, posted))
             start += len(rows)  # 20, 25, 35 or 100 a page: each site sets its own
             if not rows or max([int(n) for n in re.findall(r"startrow=(\d+)", h)], default=0) < start:
                 break  # no link to a later page
             time.sleep(PAUSE)
-    if not out and blank:  # no roles and no "no results" wording either: not the search page this reads (every site, 17-24 Dec 2026)
+    if not out and blank:
+        try:
+            if not re.search(r"just a moment|denied|captcha|attention", about, re.I):  # a refusal is taken as one
+                return _sf_script(s)
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                raise
+            about += f"; its list answered HTTP {e.code}"
+        except (ValueError, OSError) as e:
+            about += f"; its list: {type(e).__name__}"
+        # no roles and no "no results" wording either: not the search page this reads (every site, 17-24 Dec 2026)
         raise ValueError(f"no job list on the page: {about}")
     return out
 

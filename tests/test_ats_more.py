@@ -98,6 +98,17 @@ try:
     except ValueError as e:
         check("Just a moment" in str(e), "successfactors: a page with no job list is reported", str(e))
 
+    # the page of a newer site fills its list in by script, from JSON
+    REPLIES = {"/search/?q=": "<title>Intern - Bombardier Jobs</title>", "/services/recruiting/v1/jobs": {"totalJobs": 1, "jobSearchResult": [
+        {"response": {"id": 7001, "unifiedStandardTitle": "Software Intern", "unifiedUrlTitle": "Software-Intern", "jobLocationShort": ["Montreal, Quebec, CA <br/>"]}}]}}
+    rows = crawl.successfactors(dict(_sf, board="jobs.bombardier.com"))
+    check(len(rows) == 1 and rows[0]["url"] == "https://jobs.bombardier.com/job/Software-Intern/7001-en_US" and rows[0]["locations"] == ["Montreal, Quebec, CA"],
+          "successfactors: a list filled in by script", str(rows))
+    # no place beside the title: the link names the town; "Requisition ID" is not Idaho
+    REPLIES = {"/search/?q=": '<a href="/job/New-York-HSBC-Data-Internship-NY-10001/1378904457/">HSBC Data Internship</a><span>Requisition ID</span>'}
+    rows = crawl.successfactors(_sf)
+    check(rows[0]["locations"] == ["New York"], "successfactors: the town from the link", str(rows))
+
     IC = ('<div class="row"><a href="https://careers-gdms.icims.com/jobs/90612/software-engineer-intern/job?in_iframe=1" class="iCIMS_Anchor" title="90612 - Software Engineer Intern">'
           '<h3>Software Engineer Intern</h3></a><div class="col-xs-6 header left"><span>US-AZ-Scottsdale</span></div></div>')
     REPLIES = {"/jobs/search": IC}

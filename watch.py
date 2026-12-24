@@ -326,7 +326,11 @@ def answered(ats, err):
             NO_ANSWER[ats] = 0
 
 
-BUSY_ATS = set()  # job-board services that answered 429 this pass: leave the rest of their boards for the next pass
+BUSY_ATS = collections.Counter()  # job-board services that answered 429 this pass, and how often: the rest of their boards wait
+# Systems where every employer has its own site: one that turns readers away says little about the others, so it takes three.
+# (On 24 Dec 2026 one Eightfold site that always answers 429 was first in line in every pass and kept all 24 from being read.)
+OWN_SITES = {"successfactors", "eightfold", "avature", "oracle", "jibe", "icims"}
+ASKED = "busy 429 (this site asked to slow down)"
 
 
 def read_board(seed, seen_urls):
@@ -339,7 +343,7 @@ def read_board(seed, seen_urls):
 
 def read_board_once(seed, seen_urls):
     """(seed, rows, error). Rows are wanted roles in UK/CA/US; postings not seen before get their detail page read."""
-    if seed["ats"] != "workday" and seed["ats"] in BUSY_ATS:
+    if seed["ats"] != "workday" and BUSY_ATS[seed["ats"]] >= (3 if seed["ats"] in OWN_SITES else 1):
         return seed, [], "busy 429 (service asked to slow down; left for the next pass)"
     if seed["ats"] != "workday" and NO_ANSWER[seed["ats"]] >= DEAD_AFTER:
         return seed, [], "no answer (this system's sites are not answering; left for the next pass)"
@@ -350,8 +354,8 @@ def read_board_once(seed, seen_urls):
         return seed, [], "busy 429 (left for the next run)"
     except urllib.error.HTTPError as e:
         if e.code == 429:
-            BUSY_ATS.add(seed["ats"])  # never keep knocking on a service that asks us to slow down
-            return seed, [], "busy 429 (service asked to slow down; left for the next pass)"
+            BUSY_ATS[seed["ats"]] += 1  # never keep knocking on a service that asks us to slow down
+            return seed, [], ASKED
         return seed, [], f"HTTPError {e.code} {str(e)[:80]}".strip()
     except Exception as e:
         return seed, [], f"{type(e).__name__} {getattr(e, 'code', '')} {str(e)[:80]}".strip()
@@ -458,7 +462,8 @@ def main(argv):
                 continue
             seed, rows, err = out
             results.append(out)
-            if (seed["ats"] in SEARCHED or seed.get("wide")) and not err.startswith(("busy", "no answer")):  # a site that errors also waits
+            if (seed["ats"] in SEARCHED and err == ASKED) or (  # to the back of the line, so it cannot hold up the others
+                    (seed["ats"] in SEARCHED or seed.get("wide")) and not err.startswith(("busy", "no answer"))):  # a site that errors also waits
                 last[seed["board"]] = stamp
     # Workday boards one at a time, the ones tried longest ago first, so a board that keeps answering 429 goes to the back
     # of the queue instead of blocking the rest (sorting by the last good read kept those few at the front of every run).
