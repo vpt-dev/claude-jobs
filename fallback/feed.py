@@ -32,6 +32,7 @@ sys.path.insert(0, ROOT)
 import crawl  # noqa: E402
 import identity  # noqa: E402
 import places  # noqa: E402
+import season  # noqa: E402
 from alerts import feed as F  # noqa: E402
 
 LIVE = [
@@ -321,6 +322,7 @@ def main(argv=None):
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args(argv)
     rules = json.load(open(a.rules))
+    rules["terms_ok"] = season.fill(rules["terms_ok"])
     os.makedirs(a.state, exist_ok=True)
     os.makedirs(a.out, exist_ok=True)
     sp = os.path.join(a.state, "seen.json")

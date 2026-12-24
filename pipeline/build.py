@@ -265,7 +265,7 @@ for line in open(f"{RAW}/sndsh.md", encoding="utf-8"):
 on = False
 for line in open(f"{RAW}/zshah.md", encoding="utf-8"):
     if line.startswith("## "):
-        on = line.startswith(("## Summer 2027", "## Fall 2026", "## Recently posted"))
+        on = bool(re.match(r"## ((Summer|Fall|Winter|Spring) 20\d\d|Recently posted)", line))
     if not on or not line.startswith("|"):
         continue
     c = cells(line)

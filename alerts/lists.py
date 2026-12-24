@@ -14,7 +14,7 @@ Usage (from the repository root):
 The first run (no lists_seen.tsv yet) records every current listing as seen and only considers listings posted in the
 last two days, so the backlog the daily site already covers is not queued again.
 
-Rules applied (from PLAYBOOK.md and Veer's notes): internships only, Summer 2027 (or undated), no quant / senior / new
+Rules applied (from PLAYBOOK.md and Veer's notes): internships only, this season (profile.json) or undated, no quant / senior / new
 grad / PhD / non-tech; UK, Canada or the US only; in the US software engineering roles only and never "U.S.
 Citizenship is Required"; a data/ML role only when the site has no software intern role at that company; one role per
 company, never a company already applied to or queued.
@@ -555,7 +555,7 @@ def judge(x, site_swe):
     if why:
         return why, set()
     if x["terms"] and not feed.terms_ok(x["terms"]):
-        return "not summer 2027", set()
+        return feed.season.NOT_NOW, set()
     # YC postings carry no term; one up for over six months is most likely from an earlier cycle.
     if x["src"] == "yc" and x["posted"] and x["posted"] < (datetime.date.today() - datetime.timedelta(days=YC_MAX_AGE)).isoformat():
         return "YC posting over six months old", set()

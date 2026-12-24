@@ -31,16 +31,18 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+from season import YEAR
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UA = "linux:claude-jobs-scout:v1.0 (personal job-source scout; github.com/vpt-dev/claude-jobs)"
 
 # GitHub searches for job/internship list repos. Kept broad: the point is to notice what we don't read yet.
 GITHUB_QUERIES = [
-    "internships 2027", "summer 2027 internships", "new grad 2027", "2027 jobs", "internship tracker",
+    f"internships {YEAR}", f"summer {YEAR} internships", f"new grad {YEAR}", f"{YEAR} jobs", "internship tracker",
     "canada internships", "canadian tech internships", "uk internships", "london internships", "europe internships",
-    "co-op 2027", "placement 2027", "quant internships", "ai internships", "ml internships", "phd internships",
+    f"co-op {YEAR}", f"placement {YEAR}", "quant internships", "ai internships", "ml internships", "phd internships",
     "topic:internships", "topic:new-grad", "topic:job-board", "topic:job-search", "topic:jobs", "topic:job-listings",
-    "topic:summer-2027-internships", "topic:internship", "topic:newgrad", "job alerts bot", "career page tracker",
+    f"topic:summer-{YEAR}-internships", "topic:internship", "topic:newgrad", "job alerts bot", "career page tracker",
 ]
 GITHUB_MIN_STARS = 3
 # A repo that looks like a list of roles (what the feed can read), not a tool or a course.
@@ -54,7 +56,7 @@ SUBREDDITS = ["csMajors", "cscareerquestions", "cscareerquestionsCAD", "cscareer
 REDDIT_QUERIES = [
     "internship job board", "where to find internships", "internship list github", "internship tracker",
     "found my internship", "job board recommendation", "new grad list", "discord internships", "job alerts",
-    "best site for jobs", "simplify alternative", "internships 2027",
+    "best site for jobs", "simplify alternative", f"internships {YEAR}",
 ]
 HN_QUERIES = ["internship", "job board", "new grad jobs", "who is hiring intern"]
 

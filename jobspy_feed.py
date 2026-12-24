@@ -18,6 +18,8 @@ import os
 import sys
 import time
 
+import season
+
 # (search term, location, Indeed/Glassdoor country). UK and Canada first: Veer can work there without sponsorship.
 SEARCHES = [
     ("software engineer intern", "United Kingdom", "uk"),
@@ -27,7 +29,7 @@ SEARCHES = [
     ("software engineer intern", "Canada", "canada"),
     ("software developer co-op", "Toronto, ON", "canada"),
     ("machine learning intern", "Canada", "canada"),
-    ("software engineer intern summer 2027", "United States", "usa"),
+    (f"software engineer intern {season.LABEL.lower()}", "United States", "usa"),
     ("software engineering intern", "United States", "usa"),
 ]
 # Tested 18 Dec 2026 from a GitHub runner: Indeed answers; LinkedIn often answers 429 and Glassdoor 403 (they block

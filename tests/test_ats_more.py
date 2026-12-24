@@ -74,6 +74,16 @@ try:
     rows = crawl.successfactors({"company": "Celestica", "ats": "successfactors", "board": "careers.celestica.com"})
     check(len(rows) == 1 and rows[0]["title"] == "Student Intern, Engineering", "successfactors: class before href", str(rows))
 
+    _sf = {"company": "Acme", "ats": "successfactors", "board": "jobs.acme.com"}
+    REPLIES = {"/search/?q=": "<title>Search</title><p>There are currently no open positions matching your search.</p>"}
+    check(crawl.successfactors(_sf) == [], "successfactors: a search with no results is not an error")
+    REPLIES = {"/search/?q=": "<html><title>Just a moment</title></html>"}
+    try:
+        crawl.successfactors(_sf)
+        check(False, "successfactors: a page with no job list is reported")
+    except ValueError as e:
+        check("Just a moment" in str(e), "successfactors: a page with no job list is reported", str(e))
+
     IC = ('<div class="row"><a href="https://careers-gdms.icims.com/jobs/90612/software-engineer-intern/job?in_iframe=1" class="iCIMS_Anchor" title="90612 - Software Engineer Intern">'
           '<h3>Software Engineer Intern</h3></a><div class="col-xs-6 header left"><span>US-AZ-Scottsdale</span></div></div>')
     REPLIES = {"/jobs/search": IC}

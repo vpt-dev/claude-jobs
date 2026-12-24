@@ -78,11 +78,13 @@ Edit [`fallback/rules.json`](rules.json) on github.com (pencil icon, commit to m
 | `countries` | UK, CA, US | drop `"US"` |
 | `us_software_only` | true | false to see US data/AI roles |
 | `categories` | Software, Data & AI | |
-| `terms_ok` | Summer 2027, 2027 start | `["Summer 2028"]` next season |
+| `terms_ok` | `{label}`, `{year} start` | filled in from `target` in `profile.json`, so leave it |
 | `keep_days` | 120 | how long a role stays in the feed |
 
-For next season also update `profile.json` (target year) and the list URLs in `fallback/feed.py` (`LIVE`), which
-name the 2027 lists.
+**For the next season change one line: `target` in `profile.json`** (for example `{"season": "summer", "year": 2028}`), and the
+study dates above it if they have changed. The term rules, title filters and searches all read it (`season.py`). Lists
+whose names hold a year (`Summer2027-Internships`) mostly rename themselves and GitHub forwards the old address; the
+"Job system health" issue names any that stop, and it asks for the new season from July.
 
 ## When something looks wrong
 
