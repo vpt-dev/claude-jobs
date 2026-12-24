@@ -1,7 +1,539 @@
 {
- "updated": "2026-12-23T22:54:04+00:00",
+ "updated": "2026-12-24T03:15:19+00:00",
  "errors": [],
  "listings": [
+  {
+   "id": "jobspy:558b01baa25cdfb9",
+   "company_name": "Civil Service World",
+   "title": "Student Placement - Junior Software Developer",
+   "locations": [
+    "Plymouth, England, UK"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503877234",
+   "board_url": "https://www.linkedin.com/jobs/view/4503877234",
+   "site": "linkedin",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:6b04c6aae78410b9",
+   "company_name": "targetjobs UK",
+   "title": "Cybersecurity & AI Analyst Intern (12 Month Internship, Summer 2027)",
+   "locations": [
+    "London Area, UK"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4504943952",
+   "board_url": "https://www.linkedin.com/jobs/view/4504943952",
+   "site": "linkedin",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:be153b164e70a940",
+   "company_name": "Rheinmetall",
+   "title": "Graduate Electronics Engineer",
+   "locations": [
+    "Newport, England, UK"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503877134",
+   "board_url": "https://www.linkedin.com/jobs/view/4503877134",
+   "site": "linkedin",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:8dc64e2bc434b7ea",
+   "company_name": "targetjobs UK",
+   "title": "Graduate Software and Platforms Engineer",
+   "locations": [
+    "Teddington, England, UK"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4504953572",
+   "board_url": "https://www.linkedin.com/jobs/view/4504953572",
+   "site": "linkedin",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:8fd5863257d36813",
+   "company_name": "targetjobs UK",
+   "title": "Summer Placement - Strategic Asset Management",
+   "locations": [
+    "Coventry, England, UK"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4504951688",
+   "board_url": "https://www.linkedin.com/jobs/view/4504951688",
+   "site": "linkedin",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:11ced5c9b7ca588c",
+   "company_name": "targetjobs UK",
+   "title": "York City First Team Performance Analyst Internship",
+   "locations": [
+    "York, England, UK"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4504956464",
+   "board_url": "https://www.linkedin.com/jobs/view/4504956464",
+   "site": "linkedin",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:83e78321666d3b6c",
+   "company_name": "Kiewit Corporation",
+   "title": "Machine Learning Intern - Kiewit Data Services (Summer 2027)",
+   "locations": [
+    "Omaha, NE, USA"
+   ],
+   "url": "https://kiewitcareers.kiewit.com/job/Omaha-Machine-Learning-Intern-Kiewit-Data-Services-%28Summer-2027%29-NE-68046/1461116200/",
+   "board_url": "https://www.indeed.com/viewjob?jk=453bbea71e9057b7",
+   "site": "indeed",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:93aebaff2fbedfac",
+   "company_name": "Boom Technology, Inc.",
+   "title": "Summer 2027 Engineering and Tech Internship",
+   "locations": [
+    "Denver, CO, USA"
+   ],
+   "url": "https://ats.rippling.com/boom-supersonic/jobs/4053f749-3d30-4d71-a64c-5fa79e162bbf?jobSite=Indeed",
+   "board_url": "https://www.indeed.com/viewjob?jk=b0559eae4d8cdbe8",
+   "site": "indeed",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:15a49ad7b711e23a",
+   "company_name": "SharkNinja",
+   "title": "Summer 2027 Electrical Engineering Intern (May to August)",
+   "locations": [
+    "Needham, MA, USA"
+   ],
+   "url": "https://grnh.se/0mr6wlxw6us",
+   "board_url": "https://www.indeed.com/viewjob?jk=651c7fdaa715f994",
+   "site": "indeed",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:db911085c99beb59",
+   "company_name": "Applied Technical Services LLC",
+   "title": "Mechanical Engineering Intern (Phoenix) - Summer 2027",
+   "locations": [
+    "Tempe, AZ, USA"
+   ],
+   "url": "https://www.paycomonline.net/v4/ats/web.php/portal/D1B7897110FF4B711E6764B6108EF2BE/jobs/419983?source=Indeed",
+   "board_url": "https://www.indeed.com/viewjob?jk=2cf8feeff5a9ed7e",
+   "site": "indeed",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:a6a86daf1b93f805",
+   "company_name": "Geronimo Power, LLC",
+   "title": "Electrical Engineering Intern",
+   "locations": [
+    "Bloomington, MN, USA"
+   ],
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=fbca7958-04ed-4a4a-8891-cf252ce432a2&ccId=19000101_000001&jobId=579984&source=IN&lang=en_US",
+   "board_url": "https://www.indeed.com/viewjob?jk=c2846bf9ccf711bd",
+   "site": "indeed",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:8394c1b845b8e86c",
+   "company_name": "Micron Technology",
+   "title": "Intern - AI Hardware and Memory Systems",
+   "locations": [
+    "Folsom, CA, USA"
+   ],
+   "url": "https://careers.micron.com/careers/job/44450231",
+   "board_url": "https://www.indeed.com/viewjob?jk=5d4c5ae39024b705",
+   "site": "indeed",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:245ef475d3b6619b",
+   "company_name": "Intuitive (Intuitive Surgical)",
+   "title": "AI Research Intern",
+   "locations": [
+    "Sunnyvale, CA, USA"
+   ],
+   "url": "https://careers.intuitive.com/en/jobs/744000168821019/JOB223889/ai-research-intern/",
+   "board_url": "https://www.indeed.com/viewjob?jk=9968d41c1b3409ac",
+   "site": "indeed",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:ce7f6974526fc528",
+   "company_name": "Los Alamos National Laboratory",
+   "title": "Computing, Algorithms, and Inference (CAI) Division Graduate Intern",
+   "locations": [
+    "Los Alamos, NM, USA"
+   ],
+   "url": "https://lanl.jobs/search/jobdetails/computing-algorithms-and-inference-cai-division-graduate-intern/64eab8da-2785-4db6-8cdb-79a1cc382e24",
+   "board_url": "https://www.indeed.com/viewjob?jk=7ed44a86262cd9da",
+   "site": "indeed",
+   "posted": "2026-12-24",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:2745ae7dd7019db6",
+   "company_name": "LIVINI",
+   "title": "SOFTWARE PRODUCT/APP DEVELOPMENT INTERN",
+   "locations": [
+    "UK"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503857552",
+   "board_url": "https://www.linkedin.com/jobs/view/4503857552",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:9a754623613b9c92",
+   "company_name": "ecobee",
+   "title": "Intern Engineering",
+   "locations": [
+    "Toronto, Ontario, Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4504942317",
+   "board_url": "https://www.linkedin.com/jobs/view/4504942317",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:49cbacb18aa03f0e",
+   "company_name": "Float",
+   "title": "Internship Program",
+   "locations": [
+    "Toronto, Ontario, Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503870184",
+   "board_url": "https://www.linkedin.com/jobs/view/4503870184",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:0953e3ca22963ddc",
+   "company_name": "IBM",
+   "title": "Stagiaire consultant SAP CA (mai 2027 - 4 mois)",
+   "locations": [
+    "Vancouver, British Columbia, Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503853873",
+   "board_url": "https://www.linkedin.com/jobs/view/4503853873",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:355bb0d1d0fcfd1a",
+   "company_name": "IBM",
+   "title": "SAP Consultant Intern (May 2027 - 4 Months)",
+   "locations": [
+    "Vancouver, British Columbia, Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503866223",
+   "board_url": "https://www.linkedin.com/jobs/view/4503866223",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:49a83bde58838464",
+   "company_name": "IBM",
+   "title": "Stagiaire consultant SAP CA (mai 2027 - 4 mois)",
+   "locations": [
+    "Toronto, Ontario, Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503853874",
+   "board_url": "https://www.linkedin.com/jobs/view/4503853874",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:51a280ad7edbea8d",
+   "company_name": "Deloitte",
+   "title": "Analyst Intern, Regulatory & Compliance Data & Technology Enablement- Summer 2027 - Toronto",
+   "locations": [
+    "Toronto, ON, Canada"
+   ],
+   "url": "https://careers.deloitte.ca/job/Toronto%2C-ON-Analyst-Intern%2C-Regulatory-&-Compliance-Data-&-Technology-Enablement-Summer-2027-Toronto-ON-M5H-0A9/1461029100/?feedId=140200&utm_source=Indeed&utm_campaign=Deloitte_Indeed",
+   "board_url": "https://ca.indeed.com/viewjob?jk=9846c77f55c26016",
+   "site": "indeed",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:1f489b1f2bc7ec8b",
+   "company_name": "IBM",
+   "title": "Technical Engineering Seller Intern \u2013 Entry Level Sales Program 2027",
+   "locations": [
+    "Calgary, Alberta, Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503846901",
+   "board_url": "https://www.linkedin.com/jobs/view/4503846901",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:40f86b0231da0ec2",
+   "company_name": "Canadian Natural Resources Limited (CNRL)",
+   "title": "Supply Chain Analytics Student",
+   "locations": [
+    "Calgary, Alberta, Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4505965969",
+   "board_url": "https://www.linkedin.com/jobs/view/4505965969",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:34f26ba9b4d5be06",
+   "company_name": "Ededge Groups",
+   "title": "Data Analyst Intern",
+   "locations": [
+    "Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4504910802",
+   "board_url": "https://www.linkedin.com/jobs/view/4504910802",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:7b8dc4b76cd3b800",
+   "company_name": "IBM",
+   "title": "SAP Consultant Intern (May 2027 - 4 Months)",
+   "locations": [
+    "Ottawa, Ontario, Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503865235",
+   "board_url": "https://www.linkedin.com/jobs/view/4503865235",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:fe4b98a43f15817a",
+   "company_name": "CN",
+   "title": "Intern-Analytique des donn\u00e9es environnementales et tableaux de bord",
+   "locations": [
+    "Toronto, Ontario, Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4497618886",
+   "board_url": "https://www.linkedin.com/jobs/view/4497618886",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:c56611a2670ea907",
+   "company_name": "Chobani",
+   "title": "Intern: Manufacturing Engineer",
+   "locations": [
+    "Twin Falls, ID, USA"
+   ],
+   "url": "https://careers.chobani.com/job/Twin-Falls-Intern-Manufacturing-Engineer-ID-83301/1461115300/",
+   "board_url": "https://www.indeed.com/viewjob?jk=d74932f0ee68bb38",
+   "site": "indeed",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:0520ec2f999e53bf",
+   "company_name": "Calpion Inc.",
+   "title": "AI Engineering Intern (Python & Agentic AI)",
+   "locations": [
+    "Addison, TX, USA"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4505996394",
+   "board_url": "https://www.linkedin.com/jobs/view/4505996394",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:683c9a8a57d44b5b",
+   "company_name": "Shield",
+   "title": "2027 Summer Intern - Hardware Test, Software Engineering #6342",
+   "locations": [
+    "Seattle, WA, USA"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4495153000",
+   "board_url": "https://www.linkedin.com/jobs/view/4495153000",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:6bb4548ef2ffd8a0",
+   "company_name": "Ingersoll Rand",
+   "title": "AI SAP, COE Intern",
+   "locations": [
+    "Davidson, NC, USA"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503857353",
+   "board_url": "https://www.linkedin.com/jobs/view/4503857353",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:39cc1e084f23553e",
+   "company_name": "Samsung Research America (SRA)",
+   "title": "2027 Summer Intern, Agentic Browser Research Engineer",
+   "locations": [
+    "Mountain View, CA, USA"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4504910679",
+   "board_url": "https://www.linkedin.com/jobs/view/4504910679",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:ea6d527e62b4b833",
+   "company_name": "Addepar",
+   "title": "AI Engineering Intern - Summer 2027",
+   "locations": [
+    "New York City Metropolitan Area"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4489650003",
+   "board_url": "https://www.linkedin.com/jobs/view/4489650003",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:323cdfb131677ecd",
+   "company_name": "PNC",
+   "title": "Technology Undergraduate Intern",
+   "locations": [
+    "Phoenix, AZ, USA"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4503855525",
+   "board_url": "https://www.linkedin.com/jobs/view/4503855525",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:367b76c7ac0c9755",
+   "company_name": "Pegasystems",
+   "title": "Software Engineering Intern, Customer Service and GenAI",
+   "locations": [
+    "Waltham, MA, USA"
+   ],
+   "url": "https://www.pega.com/about/careers/24257/software-engineering-intern-customer-service-and-genai-summer-2027",
+   "board_url": "https://www.indeed.com/viewjob?jk=9e4a76b401cf4881",
+   "site": "indeed",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:4abf016eb8c8f80e",
+   "company_name": "Pegasystems",
+   "title": "Cloud Engineering Intern",
+   "locations": [
+    "Waltham, MA, USA"
+   ],
+   "url": "https://www.pega.com/about/careers/24272/cloud-engineering-intern",
+   "board_url": "https://www.indeed.com/viewjob?jk=d29aa804ec496ac4",
+   "site": "indeed",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:523044dbc2618094",
+   "company_name": "Moss",
+   "title": "Data Analytics Spring Internship",
+   "locations": [
+    "Fort Lauderdale, FL, USA"
+   ],
+   "url": "https://mosscm.wd1.myworkdayjobs.com/en-US/Moss_Careers/job/FORT-LAUDERDALE-FL/Data-Analytics-Spring-Internship_R-3305",
+   "board_url": "https://www.indeed.com/viewjob?jk=862ca2a65b755ff8",
+   "site": "indeed",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:3f9c2240dc737ac4",
+   "company_name": "ENGELHART",
+   "title": "Quantitative Research Internship",
+   "locations": [
+    "Houston, TX, USA"
+   ],
+   "url": "https://grnh.se/8cfu7det1us",
+   "board_url": "https://www.indeed.com/viewjob?jk=4d9ffcacc881752e",
+   "site": "indeed",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
+  {
+   "id": "jobspy:945df2ce47387b3d",
+   "company_name": "Insight",
+   "title": "Workspace Al Change Management Intern",
+   "locations": [
+    "Chandler, AZ, USA"
+   ],
+   "url": "https://insight.eightfold.ai/careers/job/171844964066?domain=insight.com",
+   "board_url": "https://www.indeed.com/viewjob?jk=8881fc6069847775",
+   "site": "indeed",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-24"
+  },
   {
    "id": "jobspy:8f4d5de637fedc9d",
    "company_name": "targetjobs UK",
@@ -1281,7 +1813,7 @@
    "company_name": "CN",
    "title": "Intern-Stage Engineering Advanced Technology - Technologies de pointe de l'Ing\u00e9nierie",
    "locations": [
-    "Quebec, Canada"
+    "Montreal, Quebec, Canada"
    ],
    "url": "https://www.linkedin.com/jobs/view/4504694898",
    "board_url": "https://www.linkedin.com/jobs/view/4504694898",
@@ -2663,6 +3195,20 @@
    "first_seen": "2026-12-23"
   },
   {
+   "id": "jobspy:ecb0d94d63a84381",
+   "company_name": "MaRS Discovery District",
+   "title": "Intern, IT & Software Engineering - Summer 2027",
+   "locations": [
+    "Toronto, Ontario, Canada"
+   ],
+   "url": "https://www.linkedin.com/jobs/view/4504605880",
+   "board_url": "https://www.linkedin.com/jobs/view/4504605880",
+   "site": "linkedin",
+   "posted": "2026-12-23",
+   "active": true,
+   "first_seen": "2026-12-23"
+  },
+  {
    "id": "jobspy:1278e00bd9ad5f46",
    "company_name": "Hadean",
    "title": "Software Engineer Intern (2027 Start) - London",
@@ -2895,20 +3441,6 @@
    ],
    "url": "https://www.linkedin.com/jobs/view/4505484696",
    "board_url": "https://www.linkedin.com/jobs/view/4505484696",
-   "site": "linkedin",
-   "posted": "2026-12-22",
-   "active": true,
-   "first_seen": "2026-12-23"
-  },
-  {
-   "id": "jobspy:ecb0d94d63a84381",
-   "company_name": "MaRS Discovery District",
-   "title": "Intern, IT & Software Engineering - Summer 2027",
-   "locations": [
-    "Toronto, Ontario, Canada"
-   ],
-   "url": "https://www.linkedin.com/jobs/view/4504605880",
-   "board_url": "https://www.linkedin.com/jobs/view/4504605880",
    "site": "linkedin",
    "posted": "2026-12-22",
    "active": true,
