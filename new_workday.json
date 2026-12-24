@@ -1,6 +1,733 @@
 [
  {
   "active": true,
+  "category": "Software",
+  "company_name": "Curtiss-Wright",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-98af53a48b42",
+  "is_visible": true,
+  "locations": [
+   "US-NY-East Farmingdale (TR)",
+   "United States"
+  ],
+  "posted": "2026-12-24",
+  "source": "workday:curtisswright.wd1/cw_external_career_site",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Assembly & Test Trainee",
+  "type": "New Grad",
+  "url": "https://curtisswright.wd1.myworkdayjobs.com/cw_external_career_site/job/US-NY-East-Farmingdale-TR/Assembly---Test-Trainee_JR14598"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Hewlett Packard Enterprise",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-2f454c0d3f75",
+  "is_visible": true,
+  "locations": [
+   "Sunnyvale, California, United States of America"
+  ],
+  "posted": "2026-12-24",
+  "source": "workday:hpe.wd5/Jobsathpe",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Software Engineer I",
+  "type": "New Grad",
+  "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Sunnyvale-California-United-States-of-America/Software-Engineer-I_1220543"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Hewlett Packard Enterprise",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-b60308a86c67",
+  "is_visible": true,
+  "locations": [
+   "Sunnyvale, California, United States of America"
+  ],
+  "posted": "2026-12-24",
+  "source": "workday:hpe.wd5/Jobsathpe",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Software Engineer I",
+  "type": "New Grad",
+  "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Sunnyvale-California-United-States-of-America/Software-Engineer-I_1220541"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Hewlett Packard Enterprise",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-df6e94802f82",
+  "is_visible": true,
+  "locations": [
+   "Sunnyvale, California, United States of America"
+  ],
+  "posted": "2026-12-24",
+  "source": "workday:hpe.wd5/Jobsathpe",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Technology Solutions Intern",
+  "type": "Internship",
+  "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Sunnyvale-California-United-States-of-America/Technology-Solutions-Intern_1214137"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Hewlett Packard Enterprise",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-72c57ad8c11f",
+  "is_visible": true,
+  "locations": [
+   "Chippewa Falls, Wisconsin, United States of America"
+  ],
+  "posted": "2026-12-24",
+  "source": "workday:hpe.wd5/Jobsathpe",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Manufacturing/Industrial Engineer I",
+  "type": "New Grad",
+  "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Chippewa-Falls-Wisconsin-United-States-of-America/Manufacturing-Industrial-Engineer-I_1213084"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Hewlett Packard Enterprise",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-077f624c2866",
+  "is_visible": true,
+  "locations": [
+   "Sunnyvale, California, United States of America"
+  ],
+  "posted": "2026-12-24",
+  "source": "workday:hpe.wd5/ACJobSite",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Software Engineer I",
+  "type": "New Grad",
+  "url": "https://hpe.wd5.myworkdayjobs.com/ACJobSite/job/Sunnyvale-California-United-States-of-America/Software-Engineer-I_1220543-2"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Hewlett Packard Enterprise",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-62ee2f161a4b",
+  "is_visible": true,
+  "locations": [
+   "Sunnyvale, California, United States of America"
+  ],
+  "posted": "2026-12-24",
+  "source": "workday:hpe.wd5/ACJobSite",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Software Engineer I",
+  "type": "New Grad",
+  "url": "https://hpe.wd5.myworkdayjobs.com/ACJobSite/job/Sunnyvale-California-United-States-of-America/Software-Engineer-I_1220541-1"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Hewlett Packard Enterprise",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-f538ccb1b61e",
+  "is_visible": true,
+  "locations": [
+   "Sunnyvale, California, United States of America"
+  ],
+  "posted": "2026-12-24",
+  "source": "workday:hpe.wd5/WFMathpe",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Software Engineer I",
+  "type": "New Grad",
+  "url": "https://hpe.wd5.myworkdayjobs.com/WFMathpe/job/Sunnyvale-California-United-States-of-America/Software-Engineer-I_1220543-3"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Hewlett Packard Enterprise",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-190704e9f62d",
+  "is_visible": true,
+  "locations": [
+   "Sunnyvale, California, United States of America"
+  ],
+  "posted": "2026-12-24",
+  "source": "workday:hpe.wd5/WFMathpe",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Software Engineer I",
+  "type": "New Grad",
+  "url": "https://hpe.wd5.myworkdayjobs.com/WFMathpe/job/Sunnyvale-California-United-States-of-America/Software-Engineer-I_1220541-3"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-2450f8708f8c",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Scholar-Research-Associate_REQ20183947-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-a642054cb3d6",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   University Park Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/Postdoctoral-Scholar-Research-Associate_REQ20182953"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-ba020462dce9",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   University Park Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/Postdoctoral-Scholar---Research-Associate_REQ20098842"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-333284ef262e",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   University Park Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/Postdoctoral-Scholar---Research-Associate_REQ20181626-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-968d8a8296af",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Scholar---Research-Associate_REQ20182488"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-1ddff7282b24",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate   Cancer Genomics and Therapeutics",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Scholar---Research-Associate---Cancer-Genomics-and-Therapeutics_REQ20182825"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-54b9cbdaaddc",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Scholar---Research-Associate_REQ20182328"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-0e3a8e0f6b2d",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Scholar---Research-Associate_REQ20159325"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-69c21a5fb573",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   University Park Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/Postdoctoral-Scholar---Research-Associate_REQ20181062"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-11dbd07125d6",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Scholar-Research-Associate_REQ20178885-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-3928351b024c",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Scholar---Research-Associate_REQ20177476-1"
+ },
+ {
+  "active": true,
+  "category": "Hardware",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-c3b0f2e25e89",
+  "is_visible": true,
+  "locations": [
+   "Marina Del Rey CA",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Post Doctoral Researcher   Silicon Photonics for Computing Applications",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Marina-Del-Rey-CA/Post-Doctoral-Researcher---Silicon-Photonics-for-Computing-Applications_REQ20179720"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-d3d8725f53b2",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Scholar---Research-Associate_REQ20179389"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-16540ae31d92",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Scholar---Research-Associate_REQ20178830"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-b7fcd9a749c6",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Scholar-Research-Associate_REQ20174539"
+ },
+ {
+  "active": true,
+  "category": "Hardware",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-76343b7d28f5",
+  "is_visible": true,
+  "locations": [
+   "Arlington VA",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Post Doctoral Researcher   Silicon Photonics for Computing Applications",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Arlington-VA/Post-Doctoral-Researcher---Silicon-Photonics-for-Computing-Applications_REQ20172408"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-9d25061e524f",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   University Park Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Scholar   Research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/Postdoctoral-Scholar---Research-Associate_REQ20171208-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-a785ec2d68c6",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   Health Sciences Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Postdoctoral Researcher   Dr Jianfu Chen s Lab",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---Health-Sciences-Campus/Postdoctoral-Researcher---Dr-Jianfu-Chen-s-Lab_REQ20164378"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "University of Southern California",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-975de4f98617",
+  "is_visible": true,
+  "locations": [
+   "Los Angeles CA   University Park Campus",
+   "United States"
+  ],
+  "posted": "",
+  "source": "workday:usc.wd5/ExternalUSCCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "PostDoctoral research Associate",
+  "type": "New Grad",
+  "url": "https://usc.wd5.myworkdayjobs.com/ExternalUSCCareers/job/Los-Angeles-CA---University-Park-Campus/PostDoctoral-research-Associate_REQ20160796"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "KION Group",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-abe866a9487a",
+  "is_visible": true,
+  "locations": [
+   "Grand Rapids, MI, United States",
+   "Wauwatosa, WI, United States"
+  ],
+  "posted": "2026-11-09",
+  "source": "workday:kiongroup.wd3/kiongroup",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Controls Engineering Intern - Summer 2027",
+  "type": "Internship",
+  "url": "https://kiongroup.wd3.myworkdayjobs.com/kiongroup/job/Grand-Rapids-MI-United-States/Controls-Engineering-Intern---Summer-2027_JR-0098968-1"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "KION Group",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-79468e0844dd",
+  "is_visible": true,
+  "locations": [
+   "Grand Rapids, MI, United States"
+  ],
+  "posted": "2026-11-24",
+  "source": "workday:kiongroup.wd3/kiongroup",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Controls Engineer - Co-Op",
+  "type": "Internship",
+  "url": "https://kiongroup.wd3.myworkdayjobs.com/kiongroup/job/Grand-Rapids-MI-United-States/Controls-Engineer---Co-Op_JR-0089161-1"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "KION Group",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-ee36b3bd17e9",
+  "is_visible": true,
+  "locations": [
+   "Salt Lake City, UT, United States"
+  ],
+  "posted": "2026-12-01",
+  "source": "workday:kiongroup.wd3/kiongroup",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Controls Engineer (New Graduate / Early Career)",
+  "type": "New Grad",
+  "url": "https://kiongroup.wd3.myworkdayjobs.com/kiongroup/job/Salt-Lake-City-UT-United-States/Controls-Engineer--Early---Mid-Career-_JR-0093840-1"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "KION Group",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-70cac52c4afa",
+  "is_visible": true,
+  "locations": [
+   "Grand Rapids, MI, United States",
+   "Wauwatosa, WI, United States",
+   "Henrietta, NY, United States"
+  ],
+  "posted": "2026-12-17",
+  "source": "workday:kiongroup.wd3/kiongroup",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Controls Engineer (New Graduate/Early Career)",
+  "type": "New Grad",
+  "url": "https://kiongroup.wd3.myworkdayjobs.com/kiongroup/job/Grand-Rapids-MI-United-States/Controls-Engineer--New-Graduate-Early-Career-_JR-0096964-1"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "KION Group",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-d41decfd376f",
+  "is_visible": true,
+  "locations": [
+   "Liverpool, United Kingdom"
+  ],
+  "posted": "2026-06-05",
+  "source": "workday:kiongroup.wd3/kiongroup",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Resident Engineer",
+  "type": "New Grad",
+  "url": "https://kiongroup.wd3.myworkdayjobs.com/kiongroup/job/Liverpool-United-Kingdom/Resident-Engineer_JR-0089785-11"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "KION Group",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-340de7e4e8e8",
+  "is_visible": true,
+  "locations": [
+   "Wellingborough, United Kingdom",
+   "Ipswich, United Kingdom"
+  ],
+  "posted": "2026-09-18",
+  "source": "workday:kiongroup.wd3/kiongroup",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Resident Engineer",
+  "type": "New Grad",
+  "url": "https://kiongroup.wd3.myworkdayjobs.com/kiongroup/job/Wellingborough-United-Kingdom/Resident-Engineer_JR-0091873"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "KION Group",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-ec124a12a714",
+  "is_visible": true,
+  "locations": [
+   "Castleford, United Kingdom"
+  ],
+  "posted": "2026-09-14",
+  "source": "workday:kiongroup.wd3/kiongroup",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Resident  Engineer",
+  "type": "New Grad",
+  "url": "https://kiongroup.wd3.myworkdayjobs.com/kiongroup/job/Castleford-United-Kingdom/Resident--Engineer_JR-0096119-5"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "KION Group",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-fb40e2331828",
+  "is_visible": true,
+  "locations": [
+   "West Bromwich, United Kingdom"
+  ],
+  "posted": "2026-11-05",
+  "source": "workday:kiongroup.wd3/kiongroup",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Resident Engineer",
+  "type": "New Grad",
+  "url": "https://kiongroup.wd3.myworkdayjobs.com/kiongroup/job/West-Bromwich-United-Kingdom/Resident-Engineer_JR-0098793-4"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "KION Group",
+  "date_posted": 1798136795,
+  "first_seen": "2026-12-24T18:26:35",
+  "id": "watch-76d2886380ae",
+  "is_visible": true,
+  "locations": [
+   "West Bromwich, United Kingdom"
+  ],
+  "posted": "2026-11-19",
+  "source": "workday:kiongroup.wd3/kiongroup",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Resident Engineer",
+  "type": "New Grad",
+  "url": "https://kiongroup.wd3.myworkdayjobs.com/kiongroup/job/West-Bromwich-United-Kingdom/Resident-Engineer_JR-0099275-5"
+ },
+ {
+  "active": true,
   "category": "Data, AI & Stats",
   "company_name": "GlobalFoundries",
   "date_posted": 1798134360,
