@@ -43,6 +43,7 @@ jobs:
         env:
           LOOP: ${{ vars.WATCH_LOOP }}
           MAIN: ${{ github.ref == 'refs/heads/main' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           PASSES=22; { [ "$MAIN" != true ] || [ "$LOOP" = off ]; } && PASSES=1
           save() {
@@ -64,6 +65,8 @@ jobs:
             rc=0; python3 watch.py --state state --workday-every 30 || rc=$?
             [ "$rc" -ne 0 ] && [ "$rc" -ne 3 ] && echo "watch.py failed on this pass"
             if [ "$MAIN" = true ]; then save || echo "Could not save this pass."; fi
+            # Start the other scheduled workflows that are overdue: GitHub starts their cron lines only a few times a day.
+            if [ "$MAIN" = true ] && [ "$LOOP" != off ]; then python3 tools/tick.py || true; fi
             echo "::endgroup::"
             if [ "$rc" -eq 3 ] && [ "$pass" -lt "$PASSES" ]; then
               # Workday refuses this runner's address. Waiting here would keep the same address, so stop after a pause
