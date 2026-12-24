@@ -28,6 +28,10 @@ check(_s == "unparsed" and not _none, "alerts: unknown format is not guessed", _
 
 _tc = _feed.title_check
 check(_tc("Data Analyst Intern", "Ededge Groups") == "agency or job board", "alerts: agency dropped")
+for _c in ("Turing", "Turing Enterprises", "Rise Technical Recruitment", "Acme Consulting Group", "Hays"):
+    check(_tc("Software Engineer Intern", _c) == "agency or job board", f"alerts: agency dropped ({_c})")
+for _c in ("Charter Manufacturing", "AutoMetrics Manufacturing Technologies Inc", "Keyfactor, Inc. Campus Recruiting", "Boston Consulting Group", "Ankura Consulting Group"):
+    check(_tc("Software Engineer Intern", _c) == "", f"alerts: employer kept ({_c})")
 check(_tc("Software Engineer, New Grad", "X") != "", "alerts: new grad dropped")
 check(_tc("Quantitative Research Intern", "X") == "quant", "alerts: quant dropped", _tc("Quantitative Research Intern", "X"))
 check(_tc("Software Engineering Co-op (Winter 2027)", "X") == "not summer 2027", "alerts: winter co-op dropped")

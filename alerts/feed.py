@@ -50,9 +50,10 @@ BLOCK = [
                             r"mechanical|civil|chemical|electrical engineer|manufacturing|supply chain|procurement|"
                             r"communications|design intern|graphic|\bux\b|ui designer|(business|corporate|sales) develop(ment|er)|\bmba\b|audit(?!.*data)", re.I)),
 ]
-# Recruiters, job boards and training firms that appear as the "company" on alerts.
+# Recruiters, job boards and training firms that appear as the "company" on alerts. Employers whose names look alike are let
+# through: "... Manufacturing" (Turing), "Keyfactor Campus Recruiting", Boston Consulting Group.
 AGENCIES = re.compile(r"targetjobs|ededge|jobgether|hays\b|mthree|gradcracker|prospects|bright network|ratemyplacement|"
-                      r"higherin|talent ?(hub|pool)|recruit|staffing|consult(ing|ancy) group|careerpuck|jobright|"
+                      r"higherin|talent ?(hub|pool)|(?<!campus )(?<!university )recruit|staffing|(?<!boston )(?<!ankura )consult(ing|ancy) group|careerpuck|jobright|"
                       r"simplify|dataannotation|outlier|\bturing\b|crossover|actively hiring|confidential|stealth", re.I)
 
 
