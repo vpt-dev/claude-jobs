@@ -1,6 +1,30 @@
 {
  "runs": [
   {
+   "date": "2026-12-24",
+   "addresses_tried": 204,
+   "boards_found": [
+    {
+     "company": "Archer",
+     "board": "greenhouse:archer",
+     "early_career_roles": 0,
+     "uk_or_canada": 0
+    },
+    {
+     "company": "Hcompany",
+     "board": "ashby:hcompany",
+     "early_career_roles": 2,
+     "uk_or_canada": 2
+    },
+    {
+     "company": "Block",
+     "board": "greenhouse:block",
+     "early_career_roles": 2,
+     "uk_or_canada": 2
+    }
+   ]
+  },
+  {
    "date": "2026-12-23",
    "addresses_tried": 35,
    "boards_found": []
@@ -162,11 +186,6 @@
      "uk_or_canada": 0
     }
    ]
-  },
-  {
-   "date": "2026-12-07",
-   "addresses_tried": 1,
-   "boards_found": []
   }
  ]
 }
