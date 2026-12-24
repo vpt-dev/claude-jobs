@@ -59,6 +59,17 @@ watcher, and the site build shows them (`pipeline/build.py`). The Mac writes its
 GitHub's runner folds the Mac's finds into `new.json`. Once a week each Workday site is searched in full, which is how
 a role that has closed is noticed and dropped.
 
+## On-time runs and the health check
+
+GitHub starts scheduled runs only four to six times a day here, so the career-site watcher, which is always running,
+starts the overdue ones between its passes (`tools/tick.py`, with the minutes between runs for each). `health.yml` runs
+`tools/health.py` every two hours: it checks that every feed is still arriving and keeps one GitHub issue, "Job system
+health", open while something is wrong. GitHub emails the owner when it opens or a new problem joins it. The same result
+is `health.json` on the `health-data` branch.
+
+**For the next season change one line:** `target` in `profile.json`. `season.py` reads it, and every term rule, title
+filter and search reads that. The health check asks for it from July.
+
 ## The iPhone app
 
 The site installs as an app: open https://claude-jobs.pages.dev in Safari, press Share, then **Add to Home Screen**.

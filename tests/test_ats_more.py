@@ -74,6 +74,9 @@ try:
     rows = crawl.successfactors({"company": "Celestica", "ats": "successfactors", "board": "careers.celestica.com"})
     check(len(rows) == 1 and rows[0]["title"] == "Student Intern, Engineering", "successfactors: class before href", str(rows))
 
+    REPLIES = {"job-board/Flock%20Safety?": {"jobs": [{"title": "Software Engineer Intern", "location": "Atlanta, GA", "jobUrl": "https://jobs.ashbyhq.com/Flock%20Safety/1"}]}}
+    check(len(crawl.ashby({"company": "Flock Safety", "ats": "ashby", "board": "Flock Safety"})) == 1, "ashby: a board name with a space")
+
     _sf = {"company": "Acme", "ats": "successfactors", "board": "jobs.acme.com"}
     REPLIES = {"/search/?q=": "<title>Search</title><p>There are currently no open positions matching your search.</p>"}
     check(crawl.successfactors(_sf) == [], "successfactors: a search with no results is not an error")

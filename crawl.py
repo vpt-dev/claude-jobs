@@ -182,7 +182,7 @@ def lever(s):
 
 
 def ashby(s):
-    d = get(f"https://api.ashbyhq.com/posting-api/job-board/{s['board']}?includeCompensation=true")
+    d = get(f"https://api.ashbyhq.com/posting-api/job-board/{_q(s['board'])}?includeCompensation=true")
     out = []
     for j in d.get("jobs", []):
         locs = [j.get("location", "")] + [x.get("location", "") for x in j.get("secondaryLocations") or []]
