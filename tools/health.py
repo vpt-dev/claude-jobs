@@ -40,6 +40,7 @@ CRAWL_DAYS = 10       # the weekly read of employer boards
 REED_DAYS = 7
 SOURCE_DAYS = 4       # a list that has been empty or far smaller than usual for this long
 SITE_MB = 20          # Cloudflare Pages refuses a file over 25 MB
+READ_DAYS = 2
 UNREAD_SHARE = 0.6    # of one hiring system's sites failing
 
 
@@ -73,8 +74,9 @@ def site_health(path):
         return {}, 0
 
 
-def systems(state):
-    """Hiring system -> (sites with a result, sites failing, commonest error), from the watcher's status files."""
+def systems(state, now):
+    """Hiring system -> (sites with a result, sites failing, commonest error), from the watcher's status files. A site that
+    answered in the last READ_DAYS is not failing: some ask readers to slow down for a few hours most days."""
     ats = {}
     for f in ("boards.json", "wide_boards.json"):
         for b in load(os.path.join(ROOT, "data", "watch", f), []):
@@ -83,11 +85,18 @@ def systems(state):
         ats.setdefault(b["board"], b["ats"])
     status = dict(load(os.path.join(state, "watch-data", "status.json"), {}) or {})
     status.update(load(os.path.join(state, "watch-data", "status_workday.json"), {}) or {})
+    read = {}
+    for f in ("seen.json", "seen_workday.json"):
+        for board, day in ((load(os.path.join(state, "watch-data", f), {}) or {}).get("answered") or {}).items():
+            read[board] = max(day, read.get(board, ""))
+    recent = (now - datetime.timedelta(days=READ_DAYS)).strftime("%Y-%m-%d")
     out = collections.defaultdict(lambda: [0, 0, collections.Counter()])
     for board, s in status.items():
         a = out[ats.get(board, "?")]
         a[0] += 1
-        if not s.startswith("ok"):
+        if s.startswith("error busy") and board not in read:
+            continue  # never read since the watcher began to note it, and only asked to wait: too early to say
+        if not s.startswith("ok") and read.get(board, "") < recent:
             a[1] += 1
             a[2][re.sub(r"\s+", " ", re.sub(r"^error ", "", s))[:70]] += 1
     return {k: (n, bad, c.most_common(1)[0][0] if c else "") for k, (n, bad, c) in out.items() if k != "?"}
@@ -109,7 +118,7 @@ def check(state, now, times, runs=None, profile=None):
     daily = when(times.get("main-refresh"))
     if daily and (now - daily).total_seconds() > DAILY_HOURS * 3600:
         bad.append(("daily", f"**the daily refresh** has not published for {ago(daily, now)} (crawl.yml)."))
-    for name, (n, failing, err) in sorted(systems(state).items()):
+    for name, (n, failing, err) in sorted(systems(state, now).items()):
         if n >= 10 and failing / n >= UNREAD_SHARE:
             bad.append((f"system:{name}", f"**{name} careers sites**: {failing} of {n} cannot be read ({err})."))
     h, mb = site_health(os.path.join(state, "site-data", "data.js"))

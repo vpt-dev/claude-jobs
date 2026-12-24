@@ -59,6 +59,9 @@ _site(dict(_src, dead={"state": "low", "rows": 0, "usual": 900, "last_ok": "2027
 _watch({f"site{i}": "URLError timed out" for i in range(12)}, "2027-01-07T10:00:00Z")
 _bad = _keys(_st, _now, dict(_times, **{"discord-data": "2027-01-05T00:00:00Z"}), {"interndock.yml": ["failure"] * 5, "a.yml": ["cancelled", "success"]}, _profile)
 check(sorted(_bad) == ["branch:discord-data", "mac", "source:dead", "system:icims", "workflow:interndock.yml"], "health: names each dead feed", _bad)
+_json.dump({"workday_pass": "2027-01-10T10:00:00Z", "answered": {f"site{i}": "2027-01-09" for i in range(12)}},
+           open(_os.path.join(_st, "watch-data", "seen_workday.json"), "w"))
+check("system:icims" not in _keys(_st, _now, _times, {}, _profile), "health: sites read yesterday and busy now are not a fault")
 check("season" in _keys(_st, _dt.datetime(2027, 7, 2, tzinfo=_dt.timezone.utc), _times, {}, _profile), "health: asks for the next season once this one has begun")
 
 _issue = {}

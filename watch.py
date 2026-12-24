@@ -17,7 +17,7 @@ The state below lives in --state DIR. GitHub Actions keeps it on the "watch-data
 every-30-minutes commits do not rebuild the website each time:
   seen.json     {"boards": {board: first read}, "urls": {posting link: first seen}}: never report a role twice;
                 also "last_read"/"last_try" per board (Workday boards are read in order of last try) and "busy", the
-                number of 429 answers in a row per board
+                number of 429 answers in a row per board; "answered" is the day each board was last read successfully
   new.json      roles first seen in the last 45 days, newest first (what the poller reads)
   status.json   per board: "ok N" or the last error, so broken boards can be fixed
   roles.json    {posting link: role}: every wanted role open now on the boards read, new or not. The site build shows
@@ -238,7 +238,7 @@ def merge_seen(mine, other):
     """What either watcher has seen: the first sighting and the latest read win. "busy" and "last_try" stay each reader's
     own, because they describe how a site answers that connection, and "full" goes with its roles file."""
     out = dict(mine)
-    for part, pick in (("boards", min), ("urls", min), ("last_read", max), ("last_deep", max)):
+    for part, pick in (("boards", min), ("urls", min), ("last_read", max), ("last_deep", max), ("answered", max)):
         d = dict(mine.get(part) or {})
         for k, v in (other.get(part) or {}).items():
             d[k] = pick(d[k], v) if k in d else v
@@ -510,6 +510,7 @@ def main(argv):
         if err:
             print(f"{board}\t{status[board]}")
             continue
+        seen.setdefault("answered", {})[board] = today  # unlike last_read, never set by a read that failed (tools/health.py reads it)
         here = update_roles(roles, seed, rows, seen_urls, today)
         if seed["ats"] in WHOLE_BOARD:
             whole[f"{seed['ats']}:{board}"] = here
@@ -543,7 +544,7 @@ def main(argv):
     if not dry:
         if mac:  # only what the Mac reads: the rest is in the runner's copy
             wd_boards = {b["board"] for b in boards}
-            for part in ("boards", "last_read", "last_deep", "full", "unplaced"):
+            for part in ("boards", "last_read", "last_deep", "full", "unplaced", "answered"):
                 seen[part] = {k: v for k, v in (seen.get(part) or {}).items() if k in wd_boards}
             seen["urls"] = {u: d for u, d in seen_urls.items() if ".myworkdayjobs.com/" in u}
         save_state(f"seen{mine}.json", seen)
