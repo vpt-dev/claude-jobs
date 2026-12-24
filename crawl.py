@@ -415,7 +415,7 @@ _BUTTON = re.compile(r"(apply|view|read|learn|see|share|save|more|details|job|no
 
 def _fragments(h):
     """The separate pieces of text in some HTML, in reading order."""
-    return [f for f in (text(x) for x in re.split(r"[\n|•·]", html.unescape(re.sub(r"<[^>]+>", "\n", h)))) if f]
+    return [f for f in (text(x) for x in re.split(r"[\n|•·]", html.unescape(re.sub(r"<[^>]+>", "\n", re.sub(r"\s+", " ", h))))) if f]
 
 
 def _places(frags, company):

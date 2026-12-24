@@ -117,7 +117,7 @@ try:
     REPLIES = {"hadean.teamtailor.com/jobs": '<li><a href="https://hadean.teamtailor.com/jobs/8660838-software-engineer-intern"><span>Software Engineer Intern (2027 Start) - London</span></a><div><span>London</span><span>&middot;</span><span>Hybrid</span></div></li>'}
     rows = crawl.teamtailor({"company": "Hadean", "ats": "teamtailor", "board": "hadean"})
     check(len(rows) == 1 and rows[0]["locations"] == ["London"] and rows[0]["title"].startswith("Software"), "teamtailor: rows", str(rows))
-    REPLIES = {"search?q=intern": '<td><a href="/mta/job/opRWAfww">Data Analysis Intern</a></td><td>New York, NY</td>', "mta/jobs": '<td><a href="/mta/job/oOvWAfwz">IT Trainee</a></td><td>Brooklyn, NY</td>'}
+    REPLIES = {"search?q=intern": '<td><a href="/mta/job/opRWAfww">Data Analysis Intern</a></td><td>\n  New York,\n  NY\n</td>', "mta/jobs": '<td><a href="/mta/job/oOvWAfwz">IT Trainee</a></td><td>Brooklyn, NY</td>'}
     rows = crawl.jobvite({"company": "MTA", "ats": "jobvite", "board": "mta"})
     check([r["url"][-8:] for r in rows] == ["oOvWAfwz", "opRWAfww"] and rows[1]["locations"] == ["New York, NY"], "jobvite: main page and searches", str(rows))
     REPLIES = {"beli.breezy.hr/json": [{"id": "7f", "name": "Data Science Intern - Summer 2027", "url": "https://beli.breezy.hr/p/7f-data-science-intern", "published_date": "2026-11-10T01:00:00Z",
