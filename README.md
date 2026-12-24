@@ -53,6 +53,12 @@ rules. Workday answers GitHub's runners with 429 after a few boards, so each pas
 first and leaves the rest for the next pass; a site that keeps answering 429 goes to the back of the queue and no
 longer stops the pass, and a board read before is only paged until a page holds nothing new.
 
+`roles.json` on the same branch holds every wanted role open now on the boards read, whether or not it was new to the
+watcher, and the site build shows them (`pipeline/build.py`). The Mac writes its own copies (`new_workday.json`,
+`roles_workday.json`, `seen_workday.json`, `status_workday.json`) so that the two never overwrite each other's finds;
+GitHub's runner folds the Mac's finds into `new.json`. Once a week each Workday site is searched in full, which is how
+a role that has closed is noticed and dropped.
+
 ## The iPhone app
 
 The site installs as an app: open https://claude-jobs.pages.dev in Safari, press Share, then **Add to Home Screen**.

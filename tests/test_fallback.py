@@ -289,3 +289,14 @@ with _idt.TemporaryDirectory() as _d:
     _idb.run(_d, _rows, get=_idb_get, today=_day + _iddt.timedelta(days=40), pause=0)
     check(any("/boards/zzcheck" in u for u in _idb_get.asked) and not any("qwertia" in u for u in _idb_get.asked),
           "interndb: boards not found are retried after a month, found ones are not", str(_idb_get.asked))
+# Late runs: every message since the newest saved one is read, not only the latest 100.
+_all = [{"id": str(i)} for i in range(1000, 1450)]
+def _dfetch(path, token):
+    import re as _re
+    b = _re.search(r"before=(\d+)", path)
+    m = [x for x in _all if not b or int(x["id"]) < int(b.group(1))]
+    return sorted(m, key=lambda x: -int(x["id"]))[:100]
+_sl = _dc.time.sleep; _dc.time.sleep = lambda s: None
+check(len({m["id"] for m in _dc.messages("c", "t", 1200, _dfetch)} & {str(i) for i in range(1201, 1450)}) == 249, "discord: a long gap between runs is read back in full")
+check(len(_dc.messages("c", "t", 0, _dfetch)) == 100, "discord: the first read of a channel takes the latest 100")
+_dc.time.sleep = _sl

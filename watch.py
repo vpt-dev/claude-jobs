@@ -20,6 +20,11 @@ every-30-minutes commits do not rebuild the website each time:
                 number of 429 answers in a row per board
   new.json      roles first seen in the last 45 days, newest first (what the poller reads)
   status.json   per board: "ok N" or the last error, so broken boards can be fixed
+  roles.json    {posting link: role}: every wanted role open now on the boards read, new or not. The site build shows
+                these, so a role that was already up when its board was first read is on the site as well.
+The Mac (--only-workday) keeps its own copies, named *_workday.json, and each run reads the other's. Until 24 Dec 2026
+both wrote the same files; when they saved at the same time git kept one side's finds and dropped the other's (877 of
+4,585 roles were lost that way, for good, because seen.json still listed them).
 --dry-run       read and report, change no files.
 --workday-every MIN   read the Workday boards only when the last Workday pass was at least MIN minutes ago, so the
                 other boards can be read every 15 minutes while Workday (which answers 429 to fast readers) stays slow.
@@ -45,6 +50,7 @@ import urllib.request
 import crawl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+MAC = "_workday"  # the ending of the state files the Mac writes
 DIR = os.path.join(HERE, "data", "watch")  # boards.json; state files go to --state DIR (default the same folder)
 STATE = DIR
 KEEP_DAYS = 45  # the site's daily build reads new.json too (pipeline/fetch.sh), so finds stay a while
@@ -82,6 +88,8 @@ SEEN_BOARDS = set()  # boards read before: only their new pages are needed
 WD_QUICK_PAGES = 5   # newest-first pages read at most per quick check
 WD_DEEP_EVERY = 24 * 60  # minutes: each Workday board also gets the full early-career keyword search about daily
 DEEP_DUE = {}  # board -> True when its keyword search is due this pass (set by main)
+WD_FULL_EVERY = 7  # days: and once a week that search reads every page, so roles that are still open keep their place
+FULL_DUE = {}  # board -> True when that is due (set by main)
 
 
 _SITEMAP_LOC = re.compile(r"<loc>\s*(https://[^<]+?/job/([^/<]+)/([^/<]+?)_([A-Za-z0-9-]+))\s*</loc>")
@@ -153,7 +161,8 @@ def workday(seed, seen_urls=None):
                 if e.code != 429:
                     raise
                 if out:
-                    return out  # part of the search is better than none; the rest waits for the next search
+                    out[-1]["_cut"] = True  # part of the search is better than none; it does not count as a full one
+                    return out
                 rows = workday_sitemap(seed)  # refused from the start: the sitemap's 100 newest postings instead
                 for r in rows:
                     r["_partial"] = True  # tells main() the keyword search is still owed
@@ -215,15 +224,116 @@ def save_state(name, data):
     os.replace(p + ".tmp", p)
 
 
+# Systems whose reader returns everything the board lists, so a role missing from a good read has been taken down.
+WHOLE_BOARD = {"greenhouse", "lever", "ashby", "smartrecruiters", "workable", "recruitee", "bamboohr", "rippling"}
+# The others are searched by keyword (or, for Workday, mostly newest first), so a role can be open and not come up in a
+# search. It is dropped once its site has been searched in full this many days after the role last came up. Time in
+# which the site could not be read does not count, so a few weeks with the Mac off do not empty the list; LOST_DAYS does.
+UNSEEN_DAYS = 10
+LOST_DAYS = 60
+FORGET_DAYS = 180
+
+
+def merge_seen(mine, other):
+    """What either watcher has seen: the first sighting and the latest read win. "busy" and "last_try" stay each reader's
+    own, because they describe how a site answers that connection, and "full" goes with its roles file."""
+    out = dict(mine)
+    for part, pick in (("boards", min), ("urls", min), ("last_read", max), ("last_deep", max)):
+        d = dict(mine.get(part) or {})
+        for k, v in (other.get(part) or {}).items():
+            d[k] = pick(d[k], v) if k in d else v
+        out[part] = d
+    out["workday_pass"] = max(mine.get("workday_pass", ""), other.get("workday_pass", ""))
+    return out
+
+
+def merge_new(*lists):
+    """One list of finds, newest first, each role once with its earliest first_seen."""
+    by_id = {}
+    for x in (x for l in lists for x in l if isinstance(x, dict) and x.get("id")):
+        had = by_id.get(x["id"])
+        if had is None or x.get("first_seen", "") < had.get("first_seen", ""):
+            by_id[x["id"]] = x
+    return sorted(by_id.values(), key=lambda x: x.get("first_seen", ""), reverse=True)
+
+
+def update_roles(roles, seed, rows, seen_urls, today):
+    """Fold one good read of a board into roles.json's {link: role}."""
+    src = f"{seed['ats']}:{seed['board']}"
+    here = set()
+    for r in rows:
+        here.add(r["url"])
+        x = listing(r, (seen_urls.get(r["url"]) or today)[:10])
+        old = roles.get(r["url"]) or {}  # its first "posted" is kept: Workday soon says only "30+ days ago"
+        roles[r["url"]] = {"company_name": x["company_name"], "title": x["title"], "locations": x["locations"], "url": r["url"],
+                           "category": x["category"], "type": x["type"], "posted": min(filter(None, (x["posted"], old.get("posted"))), default=""),
+                           "first_seen": min(x["first_seen"], old.get("first_seen") or x["first_seen"]), "last_seen": today, "source": src}
+    return here
+
+
+def prune_roles(roles, whole, full, today):
+    """Drop roles taken down: gone from a board read whole in this pass (`whole`: source -> links on it), or not come up
+    in later full searches of their site (`full`: board -> day of the last one)."""
+    def before(day, n):
+        return (datetime.date.fromisoformat(day[:10]) - datetime.timedelta(days=n)).isoformat()
+    keep = {}
+    for u, x in roles.items():
+        src, last = x.get("source", ""), x.get("last_seen", "")
+        board = src.partition(":")[2]
+        if src in whole:
+            gone = u not in whole[src]
+        else:
+            gone = last < before(today, LOST_DAYS) or (board in full and last < before(full[board], UNSEEN_DAYS))
+        if not gone:
+            keep[u] = x
+    return keep
+
+
+def save_roles(name, roles):
+    """One role a line, sorted by link, so git stores only the lines that changed."""
+    p = os.path.join(STATE, name)
+    with open(p + ".tmp", "w", encoding="utf-8") as f:
+        f.write("{\n" + ",\n".join(json.dumps(u, ensure_ascii=False) + ":" + json.dumps(roles[u], ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+                                   for u in sorted(roles)) + "\n}\n")
+    os.replace(p + ".tmp", p)
+
+
+# A system whose sites stop answering at all (iCIMS and Jibe since 17 Dec 2026) used to cost up to an hour a pass, one
+# timeout per site. After this many sites in a row with no answer, the rest of that system waits for the next pass.
+DEAD_AFTER = 12
+NO_ANSWER = collections.Counter()
+NO_ANSWER_LOCK = threading.Lock()
+
+
+def answered(ats, err):
+    """Keep count of sites in a row on one system that gave no answer at all (an HTTP error is an answer)."""
+    with NO_ANSWER_LOCK:
+        if re.match(r"URLError|TimeoutError|ConnectionResetError|RemoteDisconnected", err):
+            NO_ANSWER[ats] += 1
+        elif not err.startswith(("busy", "no answer")):
+            NO_ANSWER[ats] = 0
+
+
 BUSY_ATS = set()  # job-board services that answered 429 this pass: leave the rest of their boards for the next pass
 
 
 def read_board(seed, seen_urls):
+    """read_board_once, keeping count of systems whose sites do not answer."""
+    out = read_board_once(seed, seen_urls)
+    if seed["ats"] != "workday":
+        answered(seed["ats"], out[2])
+    return out
+
+
+def read_board_once(seed, seen_urls):
     """(seed, rows, error). Rows are wanted roles in UK/CA/US; postings not seen before get their detail page read."""
     if seed["ats"] != "workday" and seed["ats"] in BUSY_ATS:
         return seed, [], "busy 429 (service asked to slow down; left for the next pass)"
+    if seed["ats"] != "workday" and NO_ANSWER[seed["ats"]] >= DEAD_AFTER:
+        return seed, [], "no answer (this system's sites are not answering; left for the next pass)"
     try:
-        rows = workday(seed, seen_urls if seed["board"] in SEEN_BOARDS else None) if seed["ats"] == "workday" else FETCH[seed["ats"]](seed)
+        # Paging stops at the first page with nothing new, except on a first read and in the weekly full search.
+        rows = workday(seed, seen_urls if seed["board"] in SEEN_BOARDS and not FULL_DUE.get(seed["board"]) else None) if seed["ats"] == "workday" else FETCH[seed["ats"]](seed)
     except Busy:
         return seed, [], "busy 429 (left for the next run)"
     except urllib.error.HTTPError as e:
@@ -238,7 +348,9 @@ def read_board(seed, seen_urls):
         if not r["url"] or r["url"] in urls or not crawl.wanted(r["title"]):
             continue
         urls.add(r["url"])
-        r["countries"] = crawl.countries(r["locations"], r["hints"])
+        r["countries"] = crawl.countries(r["locations"], r["hints"])  # [] = somewhere else, ["??"] = cannot tell
+        if not r["countries"]:
+            continue  # recognisably somewhere else
         if r["url"] not in seen_urls and r.get("_detail") and r["countries"] != ["US"]:
             try:
                 time.sleep(WD_PAUSE)
@@ -246,8 +358,8 @@ def read_board(seed, seen_urls):
                 r["countries"] = crawl.countries(r["locations"], r["hints"])
             except Exception:
                 pass
-        if r["countries"] and not set(r["countries"]) & set(NAMES):
-            continue  # recognisably somewhere else
+        if not r["countries"]:
+            continue  # the posting itself says somewhere else
         out.append(r)
     return seed, out, ""
 
@@ -287,9 +399,16 @@ def main(argv):
         if b["ats"] in FETCH and (b["ats"], b["board"].lower()) not in have:
             have.add((b["ats"], b["board"].lower()))
             boards.append(dict(b, discovered=True, slow=not b.get("recent", True)))
-    seen = load_state("seen.json", {"boards": {}, "urls": {}})
-    status = load_state("status.json", {})
-    new = load_state("new.json", [])
+    mac = "--only-workday" in argv
+    mine, theirs = (MAC, "") if mac else ("", MAC)
+    seen = merge_seen(load_state(f"seen{mine}.json", {"boards": {}, "urls": {}}), load_state(f"seen{theirs}.json", {}))
+    status = load_state(f"status{mine}.json", {})
+    # The Mac lists only its own finds; GitHub's runner folds them into new.json, the one list everything else reads.
+    new = load_state(f"new{mine}.json", []) if mac else merge_new(load_state("new.json", []), load_state(f"new{MAC}.json", []))
+    roles = load_state(f"roles{mine}.json", {})
+    if mac:
+        seen["workday_pass"] = load_state(f"seen{MAC}.json", {}).get("workday_pass", "")  # a few boards read by the runner are not a pass
+    today, whole, full, plain = stamp[:10], {}, seen.setdefault("full", {}), seen.setdefault("unplaced", {})
     seen_urls = seen["urls"]
     SEEN_BOARDS.update(seen["boards"])
     results = []
@@ -313,8 +432,8 @@ def main(argv):
         other += sorted(wide, key=lambda b: last.get(b["board"], ""))[:WIDE_PER_PASS]
     with cf.ThreadPoolExecutor(6) as pool:  # 6 at a time: ~1,300 boards over a few minutes, spread over 5 services
         for seed, rows, err in pool.map(lambda s: read_board(s, seen_urls), other):
-            results.append((seed["board"], rows, err))
-            if (seed["ats"] in SEARCHED or seed.get("wide")) and not err.startswith("busy"):  # a site that errors also waits
+            results.append((seed, rows, err))
+            if (seed["ats"] in SEARCHED or seed.get("wide")) and not err.startswith(("busy", "no answer")):  # a site that errors also waits
                 last[seed["board"]] = stamp
     # Workday boards one at a time, the ones tried longest ago first, so a board that keeps answering 429 goes to the back
     # of the queue instead of blocking the rest (sorting by the last good read kept those few at the front of every run).
@@ -326,12 +445,14 @@ def main(argv):
     deep_due = (now - datetime.timedelta(minutes=WD_DEEP_EVERY)).isoformat().replace("+00:00", "")
     wd = sorted((b for b in boards if b["ats"] == "workday" and (not b.get("slow") or last.get(b["board"], "") <= slow_due)),
                 key=lambda b: tried.get(b["board"]) or seen.get("last_read", {}).get(b["board"], ""))
+    full_due = (now - datetime.timedelta(days=WD_FULL_EVERY)).date().isoformat()
     last_wd = seen.get("workday_pass", "")
     if wd_every and last_wd and last_wd > (now - datetime.timedelta(minutes=wd_every)).isoformat().replace("+00:00", ""):
         print(f"Workday boards: last pass {last_wd}, next one due after {wd_every} minutes")
         wd = []
     for b in wd:
         DEEP_DUE[b["board"]] = deep.get(b["board"], "") <= deep_due
+        FULL_DUE[b["board"]] = DEEP_DUE[b["board"]] and full.get(b["board"], "") <= full_due
     # Workday sites live on a few dozen shared hosts (wd1, wd3, wd5...). Each host is read one board at a time with a pause,
     # and at most WD_HOSTS hosts at once, so no host sees more than one request every WD_PAUSE seconds from here.
     groups = collections.defaultdict(list)
@@ -372,7 +493,7 @@ def main(argv):
                 busy = busy if known_busy else busy + 1
             else:
                 busy = 0
-            res.append((seed["board"], rows, err))
+            res.append((dict(seed, full=was_deep and FULL_DUE.get(seed["board"], True) and not any(r.get("_cut") for r in rows)), rows, err))
         return res
 
     with cf.ThreadPoolExecutor(WD_HOSTS) as pool:
@@ -383,32 +504,52 @@ def main(argv):
         seen["workday_pass"] = stamp  # a pass refused outright (429s) does not count, so another reader may try
     found = []
     wide_names = {b["board"] for b in other if b.get("wide")}
-    for board, rows, err in results:
+    for seed, rows, err in results:
+        board = seed["board"]
         status[board] = f"error {err}" if err else f"ok {len(rows)}"
         if err:
             print(f"{board}\t{status[board]}")
             continue
+        here = update_roles(roles, seed, rows, seen_urls, today)
+        if seed["ats"] in WHOLE_BOARD:
+            whole[f"{seed['ats']}:{board}"] = here
+        elif seed["ats"] != "workday" or seed.get("full"):
+            full[board] = today
         baseline = board not in seen["boards"]
+        # Until 24 Dec 2026 roles whose place could not be told ("Remote", "2 Locations") were dropped here. The ones already
+        # up when a board is next read are old news: they go to roles.json, and only later ones count as new.
+        first_plain = board not in plain
+        plain.setdefault(board, today)
         if baseline:
             seen["boards"][board] = stamp[:10]
         for r in rows:
             if r["url"] in seen_urls:
                 continue
             seen_urls[r["url"]] = stamp[:10]
-            if not baseline:
+            if not baseline and not (first_plain and r["countries"] == ["??"]):
                 found.append(listing(r, stamp))
         if board not in wide_names or rows:  # ~1,200 wide boards a pass: only the ones with roles are printed
             print(f"{board}\t{status[board]}{' (first read: recorded as seen)' if baseline else ''}")
     cutoff = (now - datetime.timedelta(days=KEEP_DAYS)).isoformat()
-    new = sorted(found + [x for x in new if x.get("first_seen", "") >= cutoff[:19]], key=lambda x: x["first_seen"], reverse=True)
+    new = [x for x in merge_new(found, new) if x.get("first_seen", "") >= cutoff[:19]]
+    roles = prune_roles(roles, whole, full, today)
+    # Links are remembered so a role is never reported twice; one long gone need not be (the file would pass GitHub's limit in a year or two).
+    forget = (now - datetime.timedelta(days=FORGET_DAYS)).date().isoformat()
+    seen["urls"] = seen_urls = {u: d for u, d in seen_urls.items() if d >= forget or u in roles}
     for x in found:
         print(f"NEW\t{x['company_name']}\t{x['title']}\t{'/'.join(x['locations'])}\t{x['url']}")
     bad = [b for b, _, e in results if e]
-    print(json.dumps({"boards": len(results), "failed": len(bad), "new": len(found), "listed": len(new)}))
+    print(json.dumps({"boards": len(results), "failed": len(bad), "new": len(found), "listed": len(new), "open": len(roles)}))
     if not dry:
-        save_state("seen.json", seen)
-        save_state("status.json", status)
-        save_state("new.json", new)
+        if mac:  # only what the Mac reads: the rest is in the runner's copy
+            wd_boards = {b["board"] for b in boards}
+            for part in ("boards", "last_read", "last_deep", "full", "unplaced"):
+                seen[part] = {k: v for k, v in (seen.get(part) or {}).items() if k in wd_boards}
+            seen["urls"] = {u: d for u, d in seen_urls.items() if ".myworkdayjobs.com/" in u}
+        save_state(f"seen{mine}.json", seen)
+        save_state(f"status{mine}.json", status)
+        save_state(f"new{mine}.json", new)
+        save_roles(f"roles{mine}.json", roles)
     # Exit 3: Workday read nothing on this connection. The GitHub workflow then moves to a fresh runner (another address).
     return 3 if wd and not wd_ok else 0
 

@@ -46,10 +46,10 @@ INTERN = re.compile(r"\bintern(ship)?s?\b|co-?op\b|placement|summer (analyst|ass
                     r"summer (\w+ ){0,2}(analyst|developer|engineer|scientist)|"
                     r"\bstudents?\b(?! (success|services?|affairs|recruit\w*|loans?|advis\w*|support|experience|life|engagement|accounts?|financ\w*|housing|union|outcomes|records))", re.I)
 EARLY = re.compile(INTERN.pattern + r"|new grad|graduate|early career|entry[- ]level|university|campus|junior|\bjr\b|apprentice|trainee|"
-                   r"\(\d{1,2}(\s*[-–]\s*\d{1,2})? months?\)|" + r"associate (software|engineer|product manager)|\bapm\b|\b20(26|27|28) (start|grad)|"
+                   r"\(\d{1,2}(\s*[-–]\s*\d{1,2})? months?\)|" + r"associate (software|engineer|product manager)|\bapm\b|\b20(2[6-9]|3\d) (start|grad)|"
                    # widened Dec 2026 (Veer: "absolutely anything technical", incl. AI PhD / ML roles):
                    r"\bph\.?d\b|doctoral|post-?doc|\bresiden(cy|t)\b|\bfellow(ship)?s?\b|rotation(al)? program|"
-                   r"analyst (program(me)?|development|class)|\b20(27|28) (analyst|associate)|"
+                   r"analyst (program(me)?|development|class)|\b20(2[7-9]|3\d) (analyst|associate)|"
                    r"\b(engineer|developer|analyst|scientist|researcher|programmer|technologist)\s*,?\s*(I|1)\b(?!\s*[-/]\s*(II|2))", re.I)
 # Seniority words. Not applied to explicit internship titles: "Product Manager Intern" and
 # "Software Engineer Intern - 4 months" are internships.

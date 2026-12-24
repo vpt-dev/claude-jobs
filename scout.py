@@ -46,7 +46,7 @@ GITHUB_MIN_STARS = 3
 # A repo that looks like a list of roles (what the feed can read), not a tool or a course.
 LIST_LIKE = re.compile(r"intern|new[- ]?grad|co-?op|placement|graduate|entry[- ]level|early[- ]career|jobs? (list|board)|"
                        r"(list|tracker|directory|collection) of .*(jobs|roles|internships)|updated (daily|hourly|every)|"
-                       r"auto-?(updated|refreshing)|20(26|27|28)", re.I)
+                       r"auto-?(updated|refreshing)|20(2[6-9]|3\d)", re.I)
 # Reddit: subreddits where students talk about the search, and searches about where roles are found.
 SUBREDDITS = ["csMajors", "cscareerquestions", "cscareerquestionsCAD", "cscareerquestionsuk", "cscareerquestionsEU",
               "internships", "ukgraduates", "UniUK", "PersonalFinanceCanada", "uwaterloo", "UofT", "quant",
