@@ -1,18 +1,18 @@
 {
- "built": "2026-12-24T06:25Z",
- "companies": 14417,
- "companies_hiring_last_30_days": 3678,
- "of_those_watched_directly": 2484,
+ "built": "2026-12-24T11:53Z",
+ "companies": 14428,
+ "companies_hiring_last_30_days": 3701,
+ "of_those_watched_directly": 2502,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 405,
+   "roles_seen": 419,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
   {
    "company": "Meta",
-   "roles_seen": 334,
+   "roles_seen": 335,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
@@ -24,7 +24,7 @@
   },
   {
    "company": "IBM",
-   "roles_seen": 72,
+   "roles_seen": 73,
    "careers_site": "https://careers.ibm.com",
    "why": "no board found"
   },
@@ -167,27 +167,21 @@
    "why": "no board found"
   },
   {
-   "company": "SambaNova",
-   "roles_seen": 17,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
    "company": "Southern Farm Bureau Life Insurance",
    "roles_seen": 17,
    "careers_site": "https://recruiting2.ultipro.com",
    "why": "no board found"
   },
   {
-   "company": "North Atlantic Industries",
-   "roles_seen": 16,
-   "careers_site": "https://recruiting.paylocity.com",
-   "why": "no board found"
-  },
-  {
    "company": "Peripheral",
    "roles_seen": 15,
    "careers_site": "https://jobs.dover.com",
+   "why": "no board found"
+  },
+  {
+   "company": "North Atlantic Industries",
+   "roles_seen": 15,
+   "careers_site": "https://recruiting.paylocity.com",
    "why": "no board found"
   },
   {
@@ -207,6 +201,12 @@
    "roles_seen": 15,
    "careers_site": "https://jobs.dayforcehcm.com",
    "why": "system not readable yet (dayforce)"
+  },
+  {
+   "company": "SambaNova",
+   "roles_seen": 15,
+   "careers_site": "",
+   "why": "no board found"
   },
   {
    "company": "TechInsights",
@@ -365,12 +365,6 @@
    "why": "no board found"
   },
   {
-   "company": "eBay",
-   "roles_seen": 9,
-   "careers_site": "https://ebay.wd5.myworkdayjobs.com",
-   "why": "no board found"
-  },
-  {
    "company": "Internet Brands",
    "roles_seen": 9,
    "careers_site": "https://jobs.jobvite.com",
@@ -401,6 +395,12 @@
    "why": "system not readable yet (dayforce)"
   },
   {
+   "company": "Pegasystems",
+   "roles_seen": 8,
+   "careers_site": "https://www.pega.com",
+   "why": "no board found"
+  },
+  {
    "company": "BMW Group",
    "roles_seen": 8,
    "careers_site": "https://workopia.io",
@@ -422,6 +422,12 @@
    "company": "AFL",
    "roles_seen": 8,
    "careers_site": "https://recruiting.ultipro.com",
+   "why": "no board found"
+  },
+  {
+   "company": "eBay",
+   "roles_seen": 8,
+   "careers_site": "https://ebay.wd5.myworkdayjobs.com",
    "why": "no board found"
   },
   {
@@ -470,12 +476,6 @@
    "company": "Encore",
    "roles_seen": 7,
    "careers_site": "https://recruiting2.ultipro.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Pegasystems",
-   "roles_seen": 7,
-   "careers_site": "https://www.pega.com",
    "why": "no board found"
   },
   {
@@ -605,12 +605,6 @@
    "why": "no board found"
   },
   {
-   "company": "Gaig",
-   "roles_seen": 5,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
    "company": "IG Wealth Management",
    "roles_seen": 5,
    "careers_site": "https://career17.sapsf.com",
@@ -659,6 +653,12 @@
    "why": "system not readable yet (jobvite)"
   },
   {
+   "company": "C010 (FCRS = CH010) Novartis International AG",
+   "roles_seen": 5,
+   "careers_site": "https://novartis.wd3.myworkdayjobs.com",
+   "why": "no board found"
+  },
+  {
    "company": "CN",
    "roles_seen": 5,
    "careers_site": "",
@@ -692,12 +692,6 @@
    "company": "Infosys",
    "roles_seen": 5,
    "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "INTERA",
-   "roles_seen": 5,
-   "careers_site": "https://recruiting.paylocity.com",
    "why": "no board found"
   },
   {
@@ -867,6 +861,12 @@
    "roles_seen": 4,
    "careers_site": "https://jobs.jobvite.com",
    "why": "system not readable yet (jobvite)"
+  },
+  {
+   "company": "Consumers Credit Union",
+   "roles_seen": 4,
+   "careers_site": "https://recruiting2.ultipro.com",
+   "why": "no board found"
   },
   {
    "company": "DPR Construction",
@@ -1067,6 +1067,12 @@
    "why": "no board found"
   },
   {
+   "company": "Inversion",
+   "roles_seen": 3,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Sledgehammer Games",
    "roles_seen": 3,
    "careers_site": "",
@@ -1187,21 +1193,15 @@
    "why": "no board found"
   },
   {
-   "company": "Alexander Group",
-   "roles_seen": 3,
-   "careers_site": "https://recruiting.paylocity.com",
-   "why": "no board found"
-  },
-  {
-   "company": "ALS",
+   "company": "Aecon",
    "roles_seen": 3,
    "careers_site": "",
    "why": "no board found"
   },
   {
-   "company": "AO Globe Life",
+   "company": "Alexander Group",
    "roles_seen": 3,
-   "careers_site": "https://aoglobelifebrittmarieyarian.applytojob.com",
+   "careers_site": "https://recruiting.paylocity.com",
    "why": "no board found"
   }
  ]
