@@ -76,3 +76,11 @@ check(len(_n) == _w.DEAD_AFTER and _errs[-1].startswith("no answer"), "watch: a 
 _w.NO_ANSWER.clear()
 _w.DIR, _w.STATE, _w.FETCH, _w.workday, _w.WD_PAUSE = _keep
 _shutil.rmtree(_d)
+
+# A place read from the posting itself is kept when later passes only see the list's vague one.
+_sd = {"company": "Acme", "ats": "avature", "board": "a.com/careers"}
+_row = {"company": "Acme", "ats": "avature", "board": "a.com/careers", "title": "Data Intern", "url": "u1", "posted": "", "locations": ["McLean, VA, US"], "countries": ["US"]}
+_kept = {}
+_w.update_roles(_kept, _sd, [_row], {}, "2027-01-01")
+_w.update_roles(_kept, _sd, [dict(_row, locations=[], countries=["??"])], {"u1": "2027-01-01"}, "2027-01-02")
+check("McLean, VA, US" in _kept["u1"]["locations"], "watch: a known place is not lost", str(_kept))

@@ -5,7 +5,10 @@ import crawl
 for t in ["Research Scientist Intern (PhD)", "Quantitative Researcher - PhD Graduate", "AI Residency Program 2027", "Software Engineer I",
           "Postdoctoral Researcher, Machine Learning", "2027 Technology Analyst Program", "Machine Learning Fellow", "Analyst I, Data Engineering"]:
     check(crawl.wanted(t), "crawl (widened): keeps " + t)
-for t in ["Software Engineer II", "Senior Software Engineer I", "Marketing Fellow", "Senior Fellow, Strategy"]:
+for t in ["Member of Technical Staff (New Grad)", "PhD R&D Intern", "PhD Studentship: Causal Reinforcement Learning", "SWE Fellow",
+          "Deployment Strategist, New Grad"]:
+    check(crawl.wanted(t), "crawl (24 Dec): keeps " + t)
+for t in ["Staff Software Engineer, University Programs", "Software Engineer II", "Senior Software Engineer I", "Marketing Fellow", "Senior Fellow, Strategy"]:
     check(not crawl.wanted(t), "crawl (widened): drops " + t)
 for t, f in [("Quant Trader Intern", "Quant"), ("Quantum Computing Intern", "Software"), ("Business Analyst Intern", "Analyst"),
              ("Machine Learning Engineer Intern", "Data, AI & Stats"), ("FPGA Engineer Intern", "Hardware"), ("Software Engineer Intern", "Software")]:
@@ -93,5 +96,34 @@ try:
     rows = crawl.icims({"company": "General Dynamics Mission Systems", "ats": "icims", "board": "careers-gdms.icims.com"})
     check(len(rows) == 1 and rows[0]["title"] == "Software Engineer Intern" and crawl.countries(rows[0]["locations"], rows[0]["hints"]) == ["US"],
           "icims: rows", str(rows))
+
+    # Avature: a brand beside the place, a second link per role, and a next page (Tesco's and Deloitte's layout)
+    _av = {"company": "Tesco", "ats": "avature", "board": "careers.tesco.com/en_GB/careers"}
+    _p1 = ('<a href="/en_GB/careers/SearchJobs/intern/?jobRecordsPerPage=2&amp;jobOffset=2">Next &gt;&gt;</a>'
+           '<article><h3><a href="https://careers.tesco.com/en_GB/careers/JobDetail/Software-Engineer-Intern/209108?businessTitle=x">Software Engineer Intern</a></h3>'
+           '<div>Tesco UK &#8226; Welwyn Garden City &#8226; Posted 09-Dec-2026</div><a href="https://careers.tesco.com/en_GB/careers/JobDetail/Software-Engineer-Intern/209108">Read more</a></article>'
+           '<article><h3><a href="/en_GB/careers/JobDetail/Data-Intern/209109">Data Intern</a></h3><div>Tesco UK</div><span>Bengaluru, India</span></article>')
+    _p2 = '<article><a href="/en_GB/careers/JobDetail/209110"><b>Cyber Security Placement</b></a><span>London, UK</span></article>'
+    REPLIES = {"jobOffset=2": _p2, "/SearchJobs/intern/": _p1, "/SearchJobs/": "<title>Search</title><form action='/en_GB/careers/SearchJobs/'></form><p>0 results</p>"}
+    rows = crawl.avature(_av)
+    check([r["title"] for r in rows] == ["Software Engineer Intern", "Data Intern", "Cyber Security Placement"], "avature: titles over two pages", str(rows))
+    check(rows[0]["url"] == "https://careers.tesco.com/en_GB/careers/JobDetail/Software-Engineer-Intern/209108" and rows[0]["posted"] == "2026-12-09"
+          and rows[0]["locations"] == ["Welwyn Garden City"], "avature: link, date and place", str(rows[0]))
+    check(crawl.countries(rows[1]["locations"]) == [] and crawl.countries(rows[2]["locations"]) == ["UK"], "avature: the brand is not the place", str(rows[1:]))
+    # Synopsys and Booz Allen name no place in the list, so the posting is read
+    REPLIES = {"JobDetail?jobId=134878": "<dl><dt>Remote Work:</dt><dd>Hybrid</dd><dt>Location:</dt><dd>McLean,VA,US</dd></dl>",
+               "/SearchJobs/": '<a href="https://careers.boozallen.com/careers/JobDetail?jobId=134878">Software Engineer Intern</a><p>Ref #R0255712</p>'}
+    rows = crawl.avature({"company": "Booz Allen Hamilton", "ats": "avature", "board": "careers.boozallen.com/careers"})
+    check(len(rows) == 1 and rows[0]["url"].endswith("JobDetail?jobId=134878") and rows[0]["locations"] == [], "avature: a list with no places", str(rows))
+    crawl.detail(rows[0])
+    check(crawl.countries(rows[0]["locations"]) == ["US"], "avature: the posting names the place", str(rows[0]))
+    REPLIES = {"/SearchJobs/": "<title>Search</title><form action='/careers/SearchJobs/'></form><p>0 results</p>"}
+    check(crawl.avature(_av) == [], "avature: a search with no results is not an error")
+    REPLIES = {"careers.tesco.com": "<html><title>Just a moment</title></html>"}
+    try:
+        crawl.avature(_av)
+        check(False, "avature: a page with no job list is reported")
+    except ValueError as e:
+        check("Just a moment" in str(e), "avature: a page with no job list is reported", str(e))
 finally:
     crawl.get, crawl.get_html, crawl.PAUSE = _real_get, _real_html, _real_pause

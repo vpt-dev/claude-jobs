@@ -67,11 +67,12 @@ WD_HOSTS = 3        # Workday hosts read at the same time (one board at a time o
 
 
 # Hiring systems added Dec 2026 that are searched by keyword (crawl.SEARCH_TERMS): each board costs several requests.
-SEARCHED = {"oracle", "jibe", "eightfold", "ukg", "successfactors", "icims", "amazon", "apple", "google", "tiktok"}
+SEARCHED = {"oracle", "jibe", "eightfold", "ukg", "successfactors", "avature", "icims", "amazon", "apple", "google", "tiktok"}
 SEARCH_EVERY = 55  # minutes: about hourly, given the 15-minute passes
 # iCIMS and Jibe started refusing GitHub's runners (504s / timeouts from 17 Dec) after hourly keyword searches of
 # ~200 sites: read them every 3 hours instead.
-ATS_EVERY = {"icims": 180, "jibe": 180}
+# Avature lists 6 to 10 roles a page, so a site costs up to 24 requests: every 2 hours.
+ATS_EVERY = {"icims": 180, "jibe": 180, "avature": 120}
 # data/watch/wide_boards.json: ~11,000 smaller Greenhouse/Ashby/Lever/SmartRecruiters boards from open-jobs
 # (tools/wide_boards.py). Each is read about every WIDE_EVERY minutes, at most WIDE_PER_PASS per pass, longest-unread first.
 WIDE_EVERY = 180
@@ -265,7 +266,9 @@ def update_roles(roles, seed, rows, seen_urls, today):
         here.add(r["url"])
         x = listing(r, (seen_urls.get(r["url"]) or today)[:10])
         old = roles.get(r["url"]) or {}  # its first "posted" is kept: Workday soon says only "30+ days ago"
-        roles[r["url"]] = {"company_name": x["company_name"], "title": x["title"], "locations": x["locations"], "url": r["url"],
+        # a posting is opened once, when new: later passes see only the list's "3 Locations" or no place at all
+        locs = old["locations"] if r["countries"] == ["??"] and old.get("locations") else x["locations"]
+        roles[r["url"]] = {"company_name": x["company_name"], "title": x["title"], "locations": locs, "url": r["url"],
                            "category": x["category"], "type": x["type"], "posted": min(filter(None, (x["posted"], old.get("posted"))), default=""),
                            "first_seen": min(x["first_seen"], old.get("first_seen") or x["first_seen"]), "last_seen": today, "source": src}
     return here
