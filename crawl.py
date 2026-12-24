@@ -409,47 +409,8 @@ def rippling(s):
     return out
 
 
-# The title link's attributes come in either order (class before or after href) on different sites.
-_SF_NONE = re.compile(r"no (open )?(positions|jobs|results|vacancies|opportunities)|0 (results|jobs)|not find any|no matching|returned no", re.I)
-_SF_ROW = re.compile(r'<a(?=[^>]*class="jobTitle-link)[^>]*href="(/job/[^"]+)"[^>]*>(.*?)</a>(.*?)(?=<a[^>]*class="jobTitle-link|</table>|$)', re.S)
-
-
-def successfactors(s):
-    """SAP SuccessFactors career sites (L3Harris, Skyworks, Celestica, Capgemini...). board = host. HTML search pages."""
-    out, seen, blank, about = [], set(), True, ""
-    for term in SEARCH_TERMS:
-        for page in range(SEARCH_PAGES):
-            h = get_html(f"https://{s['board']}/search/?q={_q(term)}&sortColumn=referencedate&sortDirection=desc&startrow={25 * page}")
-            rows = _SF_ROW.findall(h)
-            if not rows and not out:
-                blank = blank and not _SF_NONE.search(h)
-                about = about or text((re.search(r"<title[^>]*>(.*?)</title>", h, re.S | re.I) or [""] * 2)[1])[:60] or f"{len(h)} characters, no title"
-            for path, title, rest in rows:
-                if path in seen:
-                    continue
-                seen.add(path)
-                loc = re.search(r'class="jobLocation"[^>]*>(.*?)</span>', rest, re.S)
-                date = re.search(r'class="jobDate"[^>]*>(.*?)</span>', rest, re.S)
-                posted = ""
-                if date:
-                    try:
-                        posted = datetime.datetime.strptime(text(date.group(1)), "%b %d, %Y").date().isoformat()
-                    except ValueError:
-                        pass
-                out.append(job(s, text(title), [text(loc.group(1)) if loc else ""], f"https://{s['board']}{path}", posted))
-            if len(rows) < 25:
-                break
-            time.sleep(PAUSE)
-    if not out and blank:  # no roles and no "no results" wording either: not the search page this reads (every site, 17-24 Dec 2026)
-        raise ValueError(f"no job list on the page: {about}")
-    return out
-
-
-_AV_LINK = re.compile(r'<a\b[^>]*?href="([^"]*?/JobDetail(?:/|\?)[^"]*)"[^>]*>(.*?)</a>', re.S | re.I)
-_AV_ID = re.compile(r"/JobDetail/(?:[^?#]*/)?(\d+)/?(?:[?#]|$)|[?&]jobId=(\d+)", re.I)
-_AV_NEXT = re.compile(r'href="([^"]*?/SearchJobs[^"]*?Offset=(\d+)[^"]*)"', re.I)
-_AV_BUTTON = re.compile(r"(apply|view|read|learn|see|share|save|more|details|job|now|online|here|\W)*", re.I)
-_AV_PAGES = 4  # most portals list 6 to 10 roles a page
+_ANCHOR = re.compile(r"""<a\b[^>]*?href=["']([^"']+)["'][^>]*>(.*?)</a>""", re.S | re.I)
+_BUTTON = re.compile(r"(apply|view|read|learn|see|share|save|more|details|job|now|online|here|\W)*", re.I)
 
 
 def _fragments(h):
@@ -465,6 +426,72 @@ def _places(frags, company):
     return [f for f in found if not f.lower().startswith(own)] or found
 
 
+def _linked_roles(h, base, role_id):
+    """The roles a page links to: [id, link, title, the HTML beside it]. Sites style their lists differently and often link a
+    role twice (title and "Read more", desktop and phone), so only the link and the text up to the next role are used."""
+    out, host = [], urllib.parse.urlsplit(base).netloc
+    for m in _ANCHOR.finditer(h):
+        link = urllib.parse.urljoin(base, html.unescape(m.group(1)))
+        rid = role_id.search(link)
+        if not rid or urllib.parse.urlsplit(link).netloc != host:
+            continue
+        rid, title = next(g for g in rid.groups() if g), text(m.group(2))
+        title = "" if _BUTTON.fullmatch(title) else title
+        if out and out[-1][0] == rid:
+            out[-1][2] = out[-1][2] or title
+            continue
+        if out:
+            out[-1][4] = m.start()
+        out.append([rid, link, title, m.end(), len(h)])
+    return [(rid, link, title, h[start:min(end, start + 4000)]) for rid, link, title, start, end in out if title]
+
+
+def _page_title(h):
+    return text((re.search(r"<title[^>]*>(.*?)</title>", h, re.S | re.I) or [""] * 2)[1])[:60] or f"{len(h)} characters, no title"
+
+
+_SF_NONE = re.compile(r"no (open )?(positions|jobs|results|vacancies|opportunities)|0 (results|jobs)|not find any|no matching|returned no", re.I)
+_SF_ID = re.compile(r"/job/[^/?#]+/(\d{6,})/?(?:[?#]|$)")
+
+
+def successfactors(s):
+    """SAP SuccessFactors career sites (L3Harris, Skyworks, Celestica, Capgemini...). board = host. HTML search pages."""
+    out, seen, blank, about, base = [], set(), True, "", f"https://{s['board']}/"
+    for term in SEARCH_TERMS:
+        start = 0
+        for _ in range(SEARCH_PAGES + 1):
+            h = get_html(f"{base}search/?q={_q(term)}&sortColumn=referencedate&sortDirection=desc&startrow={start}")
+            rows = _linked_roles(h, base, _SF_ID)
+            if not rows and not out:
+                blank = blank and not _SF_NONE.search(h)
+                about = about or _page_title(h)
+            for jid, link, title, rest in rows:
+                if jid in seen:
+                    continue
+                seen.add(jid)
+                loc = re.search(r'class="jobLocation[^"]*"[^>]*>(.*?)</span>', rest, re.S)
+                date = re.search(r'class="jobDate[^"]*"[^>]*>(.*?)</span>', rest, re.S)
+                posted = ""
+                if date:
+                    try:
+                        posted = datetime.datetime.strptime(text(date.group(1)), "%b %d, %Y").date().isoformat()
+                    except ValueError:
+                        pass
+                out.append(job(s, title, [text(loc.group(1))] if loc else _places(_fragments(rest), s["company"]), link, posted))
+            start += len(rows)  # 20, 25, 35 or 100 a page: each site sets its own
+            if not rows or max([int(n) for n in re.findall(r"startrow=(\d+)", h)], default=0) < start:
+                break  # no link to a later page
+            time.sleep(PAUSE)
+    if not out and blank:  # no roles and no "no results" wording either: not the search page this reads (every site, 17-24 Dec 2026)
+        raise ValueError(f"no job list on the page: {about}")
+    return out
+
+
+_AV_ID = re.compile(r"/JobDetail/(?:[^?#]*/)?(\d+)/?(?:[?#]|$)|[?&]jobId=(\d+)", re.I)
+_AV_NEXT = re.compile(r'href="([^"]*?/SearchJobs[^"]*?Offset=(\d+)[^"]*)"', re.I)
+_AV_PAGES = 4  # most portals list 6 to 10 roles a page
+
+
 def avature(s):
     """Avature career sites (Synopsys, Tesco, National Bank of Canada, Deloitte...). board = "host/portal path". HTML search pages.
     Each site lays its list out differently, so this relies only on the /JobDetail/ links and the text beside them."""
@@ -477,26 +504,13 @@ def avature(s):
             h = re.sub(r"<(script|style)\b.*?</\1>", " ", get_html(url), flags=re.S | re.I)
             if "searchjobs" in h.lower():
                 blank = False
-            about = about or text((re.search(r"<title[^>]*>(.*?)</title>", h, re.S | re.I) or [""] * 2)[1])[:60] or f"{len(h)} characters, no title"
-            roles = []  # [id, link, title, start of the text beside it, its end]: a role can have several links (title, "Read more")
-            for m in _AV_LINK.finditer(h):
-                link = urllib.parse.urljoin(base, html.unescape(m.group(1)))
-                jid = _AV_ID.search(link)
-                if not jid or urllib.parse.urlsplit(link).netloc != host:
-                    continue
-                jid, title = jid.group(1) or jid.group(2), text(m.group(2))
-                title = "" if _AV_BUTTON.fullmatch(title) else title
-                if roles and roles[-1][0] == jid:
-                    roles[-1][2] = roles[-1][2] or title
-                    continue
-                if roles:
-                    roles[-1][4] = m.start()
-                roles.append([jid, link, title, m.end(), len(h)])
-            for jid, link, title, start, end in roles:
-                if jid in seen or not title:
+            about = about or _page_title(h)
+            roles = _linked_roles(h, base, _AV_ID)
+            for jid, link, title, rest in roles:
+                if jid in seen:
                     continue
                 seen.add(jid)
-                frags = _fragments(h[start:min(end, start + 4000)])
+                frags = _fragments(rest)
                 posted = re.search(r"posted\W*(?:on\W*)?(\d{1,2}-[a-z]{3}-\d{4})", " ".join(frags), re.I)
                 if posted:
                     try:

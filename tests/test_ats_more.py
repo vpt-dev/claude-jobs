@@ -80,6 +80,14 @@ try:
     REPLIES = {"job-board/Flock%20Safety?": {"jobs": [{"title": "Software Engineer Intern", "location": "Atlanta, GA", "jobUrl": "https://jobs.ashbyhq.com/Flock%20Safety/1"}]}}
     check(len(crawl.ashby({"company": "Flock Safety", "ats": "ashby", "board": "Flock Safety"})) == 1, "ashby: a board name with a space")
 
+    # each site sets its own page size, some add a section to the link, and a role can be linked twice (desktop and phone)
+    _row = lambda n, pre="": (f'<tr><td><a href="{pre}/job/Leeds-Data-Intern/{n}/" class="jobTitle-link x">Data Intern {n}</a><span class="jobTitle visible-phone">'
+                              f'<a class="jobTitle-link" href="{pre}/job/Leeds-Data-Intern/{n}/">Data Intern {n}</a></span><span class="jobLocation visible-phone">Leeds, GB</span></td></tr>')
+    REPLIES = {"startrow=20": _row(2000001, "/Canada"), "/search/?q=": '<a href="?q=graduate&amp;startrow=20">2</a>' + "".join(_row(1000000 + n) for n in range(20))}
+    rows = crawl.successfactors({"company": "Mott MacDonald", "ats": "successfactors", "board": "apply.mottmac.com"})
+    check(len(rows) == 21 and rows[20]["url"] == "https://apply.mottmac.com/Canada/job/Leeds-Data-Intern/2000001/" and all(r["locations"] == ["Leeds, GB"] for r in rows),
+          "successfactors: page size, section and double links", str(len(rows)) + str(rows[-1:]))
+
     _sf = {"company": "Acme", "ats": "successfactors", "board": "jobs.acme.com"}
     REPLIES = {"/search/?q=": "<title>Search</title><p>There are currently no open positions matching your search.</p>"}
     check(crawl.successfactors(_sf) == [], "successfactors: a search with no results is not an error")
