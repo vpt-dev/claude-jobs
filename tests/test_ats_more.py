@@ -109,6 +109,25 @@ try:
     rows = crawl.successfactors(_sf)
     check(rows[0]["locations"] == ["New York"], "successfactors: the town from the link", str(rows))
 
+    # small systems whose list is one page or one file
+    REPLIES = {"techinsights.applytojob.com/apply": '<li><h4><a href="https://techinsights.applytojob.com/apply/bhcd7JN3Lw/Junior-Data-Analyst-Coop"> Junior Data Analyst Co-op </a></h4><ul><li>Ottawa, ON, Canada</li><li>Co-op Student</li></ul></li>'
+                                                    '<li><h4><a href="https://techinsights.applytojob.com/apply/RO1h57R7Tw/Data-Analyst">Data Analyst</a></h4><ul><li>Remote</li></ul></li><a href="https://techinsights.applytojob.com/apply">All</a>'}
+    rows = crawl.jazzhr({"company": "TechInsights", "ats": "jazzhr", "board": "techinsights"})
+    check([(r["title"], r["locations"]) for r in rows] == [("Junior Data Analyst Co-op", ["Ottawa, ON, Canada"]), ("Data Analyst", ["Remote"])], "jazzhr: rows", str(rows))
+    REPLIES = {"hadean.teamtailor.com/jobs": '<li><a href="https://hadean.teamtailor.com/jobs/8660838-software-engineer-intern"><span>Software Engineer Intern (2027 Start) - London</span></a><div><span>London</span><span>&middot;</span><span>Hybrid</span></div></li>'}
+    rows = crawl.teamtailor({"company": "Hadean", "ats": "teamtailor", "board": "hadean"})
+    check(len(rows) == 1 and rows[0]["locations"] == ["London"] and rows[0]["title"].startswith("Software"), "teamtailor: rows", str(rows))
+    REPLIES = {"search?q=intern": '<td><a href="/mta/job/opRWAfww">Data Analysis Intern</a></td><td>New York, NY</td>', "mta/jobs": '<td><a href="/mta/job/oOvWAfwz">IT Trainee</a></td><td>Brooklyn, NY</td>'}
+    rows = crawl.jobvite({"company": "MTA", "ats": "jobvite", "board": "mta"})
+    check([r["url"][-8:] for r in rows] == ["oOvWAfwz", "opRWAfww"] and rows[1]["locations"] == ["New York, NY"], "jobvite: main page and searches", str(rows))
+    REPLIES = {"beli.breezy.hr/json": [{"id": "7f", "name": "Data Science Intern - Summer 2027", "url": "https://beli.breezy.hr/p/7f-data-science-intern", "published_date": "2026-11-10T01:00:00Z",
+               "location": {"country": {"id": "US", "name": "United States"}, "city": "New York", "name": "New York, NY"}, "locations": [{"name": "New York, NY"}]}]}
+    rows = crawl.breezy({"company": "Beli", "ats": "breezy", "board": "beli"})
+    check(rows[0]["locations"] == ["New York, NY"] and rows[0]["posted"] == "2026-11-10" and crawl.countries(rows[0]["locations"], rows[0]["hints"]) == ["US"], "breezy: rows", str(rows))
+    REPLIES = {"gentrack.pinpointhq.com/postings.json": {"data": [{"id": "1", "title": "Graduate Data Scientist", "url": "https://gentrack.pinpointhq.com/en/postings/4003", "location": {"city": "London", "province": "England", "name": "London"}}]}}
+    rows = crawl.pinpoint({"company": "Gentrack", "ats": "pinpoint", "board": "gentrack"})
+    check(rows[0]["locations"] == ["London, England"] and crawl.countries(rows[0]["locations"]) == ["UK"], "pinpoint: rows", str(rows))
+
     IC = ('<div class="row"><a href="https://careers-gdms.icims.com/jobs/90612/software-engineer-intern/job?in_iframe=1" class="iCIMS_Anchor" title="90612 - Software Engineer Intern">'
           '<h3>Software Engineer Intern</h3></a><div class="col-xs-6 header left"><span>US-AZ-Scottsdale</span></div></div>')
     REPLIES = {"/jobs/search": IC}

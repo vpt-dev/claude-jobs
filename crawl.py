@@ -744,9 +744,66 @@ def recruitee(s):
     return out
 
 
+def _one_page(s, url, base, role_id):
+    """A small system whose whole list is one web page of links with the place beside each title."""
+    h = re.sub(r"<(script|style)\b.*?</\1>", " ", get_html(url), flags=re.S | re.I)
+    out, seen = [], set()
+    for jid, link, title, rest in _linked_roles(h, base, role_id):
+        if jid not in seen:
+            seen.add(jid)
+            frags = _fragments(rest)
+            where = _places(frags, s["company"])[:4] or [f for f in frags if re.match(r"(fully )?remote\b", f, re.I)][:1]
+            out.append(job(s, title, where, re.split(r"[?#]", link)[0]))
+    return out
+
+
+def jazzhr(s):
+    """JazzHR (TechInsights, Evertz, Space Dynamics Laboratory...). board = the name before .applytojob.com."""
+    return _one_page(s, f"https://{s['board']}.applytojob.com/apply", f"https://{s['board']}.applytojob.com/", re.compile(r"/apply/(\w{8,12})(?:/|$|\?)"))
+
+
+def teamtailor(s):
+    """Teamtailor (Hadean...). board = the name before .teamtailor.com."""
+    return _one_page(s, f"https://{s['board']}.teamtailor.com/jobs", f"https://{s['board']}.teamtailor.com/", re.compile(r"/jobs/(\d{5,})(?:-|/|$|\?)"))
+
+
+def jobvite(s):
+    """Jobvite. board = the name after jobs.jobvite.com/. The main page cuts long categories short, so early-career words are searched too."""
+    out, seen, base = [], set(), f"https://jobs.jobvite.com/{s['board']}/"
+    for page in ("jobs", "search?q=intern&p=0", "search?q=graduate&p=0"):
+        for r in _one_page(s, base + page, base, re.compile(rf"jobvite\.com/{re.escape(s['board'])}/job/(\w{{6,12}})", re.I)):
+            if r["url"] not in seen:
+                seen.add(r["url"])
+                out.append(r)
+        time.sleep(PAUSE)
+    return out
+
+
+def breezy(s):
+    """Breezy HR (Beli...). board = the name before .breezy.hr."""
+    d = get(f"https://{s['board']}.breezy.hr/json")
+    out = []
+    for j in d if isinstance(d, list) else []:
+        where = [x for x in [j.get("location")] + list(j.get("locations") or []) if isinstance(x, dict)]
+        names = [x.get("name") or ", ".join(filter(None, [x.get("city"), (x.get("state") or {}).get("name")])) for x in where]
+        codes = ["iso:" + x["country"]["id"] for x in where if isinstance(x.get("country"), dict) and x["country"].get("id")]
+        out.append(job(s, j.get("name", ""), list(dict.fromkeys(names)), j.get("url", ""), j.get("published_date"), hints=codes))
+    return out
+
+
+def pinpoint(s):
+    """Pinpoint (Gentrack...). board = the name before .pinpointhq.com."""
+    out = []
+    for j in get(f"https://{s['board']}.pinpointhq.com/postings.json").get("data") or []:
+        w = j.get("location") or {}
+        out.append(job(s, j.get("title", ""), [", ".join(dict.fromkeys(filter(None, [w.get("city"), w.get("province"), w.get("name")])))], j.get("url", "")))
+    return out
+
+
 FETCH = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "smartrecruiters": smartrecruiters, "workable": workable, "workday": workday,
          "oracle": oracle, "jibe": jibe, "eightfold": eightfold, "bamboohr": bamboohr, "ukg": ukg, "rippling": rippling,
-         "successfactors": successfactors, "avature": avature, "icims": icims, "amazon": amazon, "apple": apple, "google": google, "tiktok": tiktok, "recruitee": recruitee}
+         "successfactors": successfactors, "avature": avature, "icims": icims, "amazon": amazon, "apple": apple, "google": google, "tiktok": tiktok, "recruitee": recruitee,
+         "jazzhr": jazzhr, "teamtailor": teamtailor, "jobvite": jobvite, "breezy": breezy, "pinpoint": pinpoint}
 
 
 def countries(locs, hints=()):

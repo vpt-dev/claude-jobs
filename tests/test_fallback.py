@@ -186,6 +186,8 @@ for _u, _b in [("https://rbc.wd3.myworkdayjobs.com/en-US/RBCEARLYTALENT1/job/TOR
                ("https://boards.greenhouse.io/embed/job_app?for=Stripe&token=1", ("greenhouse", "stripe")),
                ("https://jobs.lever.co/tri/abc", ("lever", "tri")),
                ("https://jobs.ashbyhq.com/openai/123", ("ashby", "openai")),
+               ("https://techinsights.applytojob.com/apply/bhcd7JN3Lw/x", ("jazzhr", "techinsights")),
+               ("https://beli.breezy.hr/p/7faefc00059e-x", ("breezy", "beli")),
                ("https://csjobs.ca/jobs/1/x-at-rbc", None)]:
     check(_co.board_of(_u) == _b, "companies: board of " + _u, str(_co.board_of(_u)))
 check(_co.key("Royal Bank of Canada") == _co.key("RBC") and _co.key("Meta Platforms, Inc.") == _co.key("Meta"), "companies: name aliases")
