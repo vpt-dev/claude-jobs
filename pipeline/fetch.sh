@@ -82,6 +82,18 @@ get iscout_hw.md bpmcginley/internships-every-major/HEAD/fields/hardware-enginee
 get iscout_ee.md bpmcginley/internships-every-major/HEAD/fields/electrical-engineering.md
 get iscout_pm.md bpmcginley/internships-every-major/HEAD/fields/product-management.md
 get iscout_quant.md bpmcginley/internships-every-major/HEAD/fields/quantitative-finance.md
+# Lists the hourly poller already read that were never shown on the site. 24 Dec 2026.
+get zapply_us.md zapplyjobs/Internships-2027/HEAD/README.md
+get zapply_ml.md zapplyjobs/awesome-ml-internships-2027/HEAD/README.md
+get derec4.md DereC4/internships-and-newgrad/HEAD/README.md
+get theoxiong.md TheoXiong7/Summer-2027-SWE-Internships/HEAD/README.md
+get kevin2023.md kevin-2023-code/Summer-2027-Tech-Internships/HEAD/README.md
+get resumax.md resumax/tech-internships/HEAD/README.md
+get applyguy_i.md ApplyGuy/2027-Internships/HEAD/README.md
+get simba.md Simba0315/tech-internships-2027/HEAD/README.md
+get simonesiega.md simonesiega/european-tech-opportunities-2027/HEAD/README.md
+get workopia_uk.md workopia/UK-Graduate-Jobs/HEAD/README.md
+get workopia_us.md workopia/US-New-Grad-Internship-Jobs/HEAD/README.md
 # Roles the career-site watcher (watch.py) found in the last 45 days, on its own branch.
 get watch_new.json vpt-dev/claude-jobs/watch-data/new.json
 # Every wanted role open now on the sites the watcher reads: from GitHub's runner, and Workday from the Mac.
