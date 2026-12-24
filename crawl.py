@@ -54,9 +54,9 @@ EARLY = re.compile(INTERN.pattern + r"|new grad|graduate|early career|entry[- ]l
                    r"\b(engineer|developer|analyst|scientist|researcher|programmer|technologist)\s*,?\s*(I|1)\b(?!\s*[-/]\s*(II|2))", re.I)
 # Seniority words. Not applied to explicit internship titles: "Product Manager Intern" and
 # "Software Engineer Intern - 4 months" are internships.
-SENIOR = re.compile(r"\bsenior\b|\bsr\.?\b|\bstaff\b|principal|director|(?<!product )(?<!program )(?<!project )\bmanager\b|\blead\b|head of|\bvp\b|"
+SENIOR = re.compile(r"\bsenior\b|\bsr\.?\b|(?<!technical )\bstaff\b|principal|director|(?<!product )(?<!program )(?<!project )\bmanager\b|\blead\b|head of|\bvp\b|"
                     r"architect|\b(II|III|IV)\b|\b(engineer|developer|analyst|scientist|designer|associate|level|grade) [2-5]\b|\b[2-9]\+ years", re.I)
-TECH = re.compile(r"software|engineer|developer|data|machine learning|\bml\b|\bai\b|quant|trading|trader|research|statistic|analyst|scientist|hardware|"
+TECH = re.compile(r"software|\bswe\b|\bsde\b|\br ?& ?d\b|reinforcement learning|deployment strategist|engineer|developer|data|machine learning|\bml\b|\bai\b|quant|trading|trader|research|statistic|analyst|scientist|hardware|"
                   r"firmware|fpga|security|cyber|devops|\bsre\b|product (manager|management|owner|analyst|design)|actuar|\bit\b|information technology|"
                   r"technolog|technical|\bqa\b|quality assurance|\btest(ing|er)?\b|\bux\b|\bui\b|cloud|network|systems?\b|infrastructure|\bweb\b|mobile|"
                   r"digital|comput|programm|automation|robot|analytics|business intelligence|platform|solutions (engineer|architect)|electronic|electrical|"
@@ -79,7 +79,7 @@ def field(title):
     t = re.sub(r"(business|corporate|sales|market) develop(er|ment)\w*", " ", t)
     if re.search(r"quant(?!um)|trader|trading|algo(rithm)? dev|strats?\b|actuar", t):
         return "Quant"
-    if re.search(r"machine learning|\bml\b|\bai\b|data scien|data analy|data engineer|analytics|statistic|research scientist|deep learning|\bnlp\b|computer vision|applied scien|\bllm|biostat|\bdata\b|genai|artificial intel", t):
+    if re.search(r"machine learning|reinforcement learning|\bml\b|\bai\b|data scien|data analy|data engineer|analytics|statistic|research scientist|deep learning|\bnlp\b|computer vision|applied scien|\bllm|biostat|\bdata\b|genai|artificial intel", t):
         return "Data, AI & Stats"
     if re.search(r"hardware|fpga|asic|embedded|firmware|electrical|rtl|silicon|\bvlsi|circuit|analog|verification engineer|\bpcb|semiconductor|mechanical|robotics hardware|photonic|\brf\b", t):
         return "Hardware"
@@ -89,7 +89,7 @@ def field(title):
                  r"security|cyber|\bqa\b|\btest|infrastructure|systems?\b|\bit\b|technolog|technical|\bswe\b|\bsde\b|comput|automation|network|digital|"
                  r"d[ée]veloppeu|logiciel", t):
         return "Software"
-    if re.search(r"analyst|business intelligence|econom|\brisk\b|consult|operations research|research", t):
+    if re.search(r"analyst|business intelligence|econom|\brisk\b|consult|operations research|research|\br ?& ?d\b", t):
         return "Analyst"  # analyst and research roles outside software and data (added Dec 2026)
     return "Other"  # not guessed: a title that names no field is left unclassified
 
@@ -445,6 +445,83 @@ def successfactors(s):
     return out
 
 
+_AV_LINK = re.compile(r'<a\b[^>]*?href="([^"]*?/JobDetail(?:/|\?)[^"]*)"[^>]*>(.*?)</a>', re.S | re.I)
+_AV_ID = re.compile(r"/JobDetail/(?:[^?#]*/)?(\d+)/?(?:[?#]|$)|[?&]jobId=(\d+)", re.I)
+_AV_NEXT = re.compile(r'href="([^"]*?/SearchJobs[^"]*?Offset=(\d+)[^"]*)"', re.I)
+_AV_BUTTON = re.compile(r"(apply|view|read|learn|see|share|save|more|details|job|now|online|here|\W)*", re.I)
+_AV_PAGES = 4  # most portals list 6 to 10 roles a page
+
+
+def _fragments(h):
+    """The separate pieces of text in some HTML, in reading order."""
+    return [f for f in (text(x) for x in re.split(r"[\n|•·]", html.unescape(re.sub(r"<[^>]+>", "\n", h)))) if f]
+
+
+def _places(frags, company):
+    """The pieces that name a place. "Tesco UK" beside "Bengaluru" is the brand, so it only counts when nothing else does."""
+    frags = [f.replace("_", ", ") if re.match(r"[A-Z]{2}_", f) else f for f in frags]  # "US_CT_Stamford"
+    found = [f for f in frags if len(f) <= 90 and places.countries([f]) != ["??"]]
+    own = company.lower().split()[0]
+    return [f for f in found if not f.lower().startswith(own)] or found
+
+
+def avature(s):
+    """Avature career sites (Synopsys, Tesco, National Bank of Canada, Deloitte...). board = "host/portal path". HTML search pages.
+    Each site lays its list out differently, so this relies only on the /JobDetail/ links and the text beside them."""
+    out, seen, blank, about = [], set(), True, ""
+    base = f"https://{s['board']}/SearchJobs/"
+    host = urllib.parse.urlsplit(base).netloc
+    for term in SEARCH_TERMS:
+        url, offset = base + _q(term) + "/", 0
+        for _ in range(_AV_PAGES):
+            h = re.sub(r"<(script|style)\b.*?</\1>", " ", get_html(url), flags=re.S | re.I)
+            if "searchjobs" in h.lower():
+                blank = False
+            about = about or text((re.search(r"<title[^>]*>(.*?)</title>", h, re.S | re.I) or [""] * 2)[1])[:60] or f"{len(h)} characters, no title"
+            roles = []  # [id, link, title, start of the text beside it, its end]: a role can have several links (title, "Read more")
+            for m in _AV_LINK.finditer(h):
+                link = urllib.parse.urljoin(base, html.unescape(m.group(1)))
+                jid = _AV_ID.search(link)
+                if not jid or urllib.parse.urlsplit(link).netloc != host:
+                    continue
+                jid, title = jid.group(1) or jid.group(2), text(m.group(2))
+                title = "" if _AV_BUTTON.fullmatch(title) else title
+                if roles and roles[-1][0] == jid:
+                    roles[-1][2] = roles[-1][2] or title
+                    continue
+                if roles:
+                    roles[-1][4] = m.start()
+                roles.append([jid, link, title, m.end(), len(h)])
+            for jid, link, title, start, end in roles:
+                if jid in seen or not title:
+                    continue
+                seen.add(jid)
+                frags = _fragments(h[start:min(end, start + 4000)])
+                posted = re.search(r"posted\W*(?:on\W*)?(\d{1,2}-[a-z]{3}-\d{4})", " ".join(frags), re.I)
+                if posted:
+                    try:
+                        posted = datetime.datetime.strptime(posted.group(1).title(), "%d-%b-%Y").date().isoformat()
+                    except ValueError:
+                        posted = ""
+                link = link.split("#")[0] if "jobId=" in link else re.split(r"[?#]", link)[0]
+                r = job(s, title, _places(frags, s["company"]), link, posted or "")
+                if not r["locations"]:
+                    r["_detail"] = ("avature", link)  # the list names no place (Synopsys, Booz Allen): the posting does
+                out.append(r)
+            later = [(int(n), u) for u, n in _AV_NEXT.findall(h) if int(n) > offset]
+            if not roles or not later:
+                break
+            offset, url = min(later)
+            url = urllib.parse.urljoin(base, html.unescape(url))
+            if urllib.parse.urlsplit(url).netloc != host:
+                break
+            time.sleep(PAUSE)
+        time.sleep(PAUSE)
+    if not out and blank:
+        raise ValueError(f"no job list on the page: {about}")
+    return out
+
+
 _ICIMS_LINK = re.compile(r'href="(https?://[^"]+?/jobs/(\d+)/[^"/?]+/job)[^"]*"', re.I)
 
 
@@ -617,7 +694,7 @@ def recruitee(s):
 
 FETCH = {"greenhouse": greenhouse, "lever": lever, "ashby": ashby, "smartrecruiters": smartrecruiters, "workable": workable, "workday": workday,
          "oracle": oracle, "jibe": jibe, "eightfold": eightfold, "bamboohr": bamboohr, "ukg": ukg, "rippling": rippling,
-         "successfactors": successfactors, "icims": icims, "amazon": amazon, "apple": apple, "google": google, "tiktok": tiktok, "recruitee": recruitee}
+         "successfactors": successfactors, "avature": avature, "icims": icims, "amazon": amazon, "apple": apple, "google": google, "tiktok": tiktok, "recruitee": recruitee}
 
 
 def countries(locs, hints=()):
@@ -627,6 +704,11 @@ def countries(locs, hints=()):
 def detail(r):
     """Fetch the full posting where the list did not carry it: real locations, country and description."""
     kind, url = r["_detail"]
+    if kind == "avature":
+        frags = _fragments(get_html(url))
+        named = [v for k, v in zip(frags, frags[1:]) if re.fullmatch(r"(job |primary |work )?(locations?|country|city)( name)?\W*", k, re.I)]
+        r["locations"] = _places(named, r["company"]) or named[:3]
+        return
     d = get(url)
     if kind == "workday":
         info = d.get("jobPostingInfo", {})
