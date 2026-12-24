@@ -75,27 +75,38 @@ def job_posting(page):
     return None
 
 
+def many(v):
+    """schema.org lets a property be one value or a list of them; always a list here."""
+    return v if isinstance(v, list) else [v] if v else []
+
+
+def named(v, key="name"):
+    """The name of a thing given as an object ({"name": "Canada"}) or as plain text ("Canada")."""
+    if isinstance(v, dict):
+        v = v.get(key)
+        return named(v) if isinstance(v, dict) else str(v or "").strip()
+    return v.strip() if isinstance(v, str) else ""
+
+
 def listing(url, jp):
     """A SimplifyJobs-shaped listing from a JobPosting."""
     locs = []
-    places = jp.get("jobLocation") or []
-    for p in places if isinstance(places, list) else [places]:
-        a = (p or {}).get("address") or {}
-        parts = [a.get("addressLocality"), a.get("addressRegion"), a.get("addressCountry")]
-        s = ", ".join(x for x in parts if x)
+    for p in many(jp.get("jobLocation")):
+        a = p.get("address") if isinstance(p, dict) else p
+        if isinstance(a, dict):
+            s = ", ".join(x for x in (named(a, k) for k in ("addressLocality", "addressRegion", "addressCountry")) if x)
+        else:
+            s = named(a)
         if s:
             locs.append(s)
     if str(jp.get("jobLocationType", "")).upper() == "TELECOMMUTE":
-        for r in jp.get("applicantLocationRequirements") or []:
-            n = (r or {}).get("name")
-            if n:
-                locs.append("Remote, " + n)
+        locs += ["Remote, " + n for n in map(named, many(jp.get("applicantLocationRequirements"))) if n]
     posted = 0
     try:
         posted = int(datetime.datetime.fromisoformat(str(jp.get("datePosted")).replace("Z", "+00:00")).timestamp())
     except Exception:
         posted = int(time.time())  # undated: counts from when it was first seen here
-    return dict(id="interndock:" + page_id(url), company_name=((jp.get("hiringOrganization") or {}).get("name") or "").strip(),
+    return dict(id="interndock:" + page_id(url), company_name=named((many(jp.get("hiringOrganization")) or [""])[0]),
                 title=html.unescape(jp.get("title") or "").strip(), locations=locs, url=url, date_posted=posted,
                 active=True, terms=[], employment=jp.get("employmentType") or "", valid_through=jp.get("validThrough") or "")
 
@@ -113,7 +124,7 @@ def run(state_path, max_pages=MAX_PAGES):
     new = [u for u in urls if page_id(u) not in seen]
     print(f"{len(urls)} internship pages, {len(new)} new{' (first run: recorded only)' if first else ''}")
     keep = state.get("listings", [])
-    read = 0
+    read = odd = 0
     if not first:
         for u in new:
             company, title = slug_title(u)
@@ -130,7 +141,12 @@ def run(state_path, max_pages=MAX_PAGES):
                 continue
             seen.add(page_id(u))
             if jp:
-                keep.append(listing(u, jp))
+                # One page in an unexpected shape must not stop the run: that lost every run from 18 to 24 Dec 2026.
+                try:
+                    keep.append(listing(u, jp))
+                except Exception as e:
+                    odd += 1
+                    print("could not read", u, type(e).__name__, e)
             time.sleep(GAP)
     else:
         seen |= {page_id(u) for u in urls}
@@ -140,7 +156,9 @@ def run(state_path, max_pages=MAX_PAGES):
     out = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "listings": keep,
            "seen": sorted(seen)}
     json.dump(out, open(state_path, "w"), separators=(",", ":"))
-    print(f"read {read} pages, {len(keep)} listings kept")
+    print(f"read {read} pages, {len(keep)} listings kept, {odd} in a shape this does not know")
+    if odd > max(5, read / 2):
+        raise SystemExit("most pages could not be read: InternDock changed its pages")  # state is saved; the run shows as failed
 
 
 def main(argv):

@@ -33,7 +33,7 @@ jobs:
       - name: Read new InternDock internships
         run: python3 -u interndock.py --state state/interndock.json ${{ github.ref != 'refs/heads/main' && '--max 20' || '' }}
       - name: Save the listings
-        if: github.ref == 'refs/heads/main'
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}   # also after a failed read: what was read is kept
         run: |
           cd state
           git config --global user.name "claude-jobs watcher"

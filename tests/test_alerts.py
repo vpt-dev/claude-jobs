@@ -276,3 +276,10 @@ _ag = ("## Software Engineering Internships\n| Company | Role | Location | Seaso
 _r = _lists.table_rows("applyguy", _ag)
 check(len(_r) == 1 and _r[0]["url"] == "https://jobs.lever.co/acme/1" and _r[0]["terms"] == [] and _r[0]["posted"] == _datetime.date.today().isoformat(),
       "lists: Apply Guy table row", str(_r))
+# One value instead of a list, or plain text instead of an object, is allowed by schema.org and stopped every run from 18 Dec 2026.
+_l = _idk.listing(_u, {"title": "SWE Intern", "jobLocationType": "TELECOMMUTE", "hiringOrganization": "Amgen",
+                       "applicantLocationRequirements": {"@type": "Country", "name": "Canada"}, "jobLocation": {"address": "Toronto, ON"}})
+check(_l["company_name"] == "Amgen" and _l["locations"] == ["Toronto, ON", "Remote, Canada"], "interndock: single values and plain text are read", str(_l))
+_l = _idk.listing(_u, {"title": "SWE Intern", "jobLocationType": "TELECOMMUTE", "applicantLocationRequirements": ["US", {"name": "Canada"}, None],
+                       "jobLocation": [{"address": {"addressLocality": "Leeds", "addressCountry": {"name": "United Kingdom"}}}, None]})
+check(_l["locations"] == ["Leeds, United Kingdom", "Remote, US", "Remote, Canada"], "interndock: mixed lists are read", str(_l))
