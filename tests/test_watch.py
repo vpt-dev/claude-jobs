@@ -101,4 +101,17 @@ check(not _order and _get("roles.json")["https://x.com/no-name"]["company_name"]
 _w.SEARCH_MINUTES = 5
 _run("--skip-workday")
 check(sorted(_order) == ["s0.icims.com", "s1.icims.com", "s2.icims.com"], "watch: the sites left over are read next time", str(_order))
+# A site that always answers 429 goes to the back of the line and does not stop the other employers' sites.
+def _icims(s):
+    if s["board"] == "s1.icims.com":
+        raise _w.urllib.error.HTTPError("u", 429, "busy", {}, None)
+    return []
+
+
+_w.FETCH = dict(_w.FETCH, icims=_icims)
+_sn = _get("seen.json"); _sn["last_read"].clear(); _json.dump(_sn, open(_os.path.join(_s2, "seen.json"), "w"))
+_run("--skip-workday")
+_st = _get("status.json")
+check(_st["s0.icims.com"] == _st["s2.icims.com"] == "ok 0" and _st["s1.icims.com"].startswith("error busy") and "s1.icims.com" in _get("seen.json")["last_read"],
+      "watch: one busy site does not stop the others", str(_st))
 _w.DIR, _w.STATE, _w.FETCH, _w.SEARCH_MINUTES = _was
