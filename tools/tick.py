@@ -3,7 +3,7 @@
 
 GitHub starts this repository's scheduled runs only four to six times a day whatever the cron line says (measured 19-24 Dec
 2026: the "30-minute" refresh ran about every six hours). The career-site watcher (watch.yml) is always running, so it
-calls this between passes. A workflow is started when its last run began longer ago than the time below and none is
+runs this every five minutes. A workflow is started when its last run began longer ago than the time below and none is
 queued or running. The cron lines stay as a fallback for when the watcher itself is down.
 
 Usage: python3 tools/tick.py [--dry-run]     (needs GH_TOKEN with actions: write, and GITHUB_REPOSITORY)
