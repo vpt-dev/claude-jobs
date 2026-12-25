@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2026-12-25",
+   "addresses_tried": 32,
+   "boards_found": [
+    {
+     "company": "Optiver",
+     "board": "greenhouse:optiver",
+     "early_career_roles": 0,
+     "uk_or_canada": 0
+    }
+   ]
+  },
+  {
    "date": "2026-12-24",
    "addresses_tried": 204,
    "boards_found": [
@@ -174,18 +186,6 @@
    "date": "2026-12-08",
    "addresses_tried": 0,
    "boards_found": []
-  },
-  {
-   "date": "2026-12-08",
-   "addresses_tried": 17,
-   "boards_found": [
-    {
-     "company": "Relationrx",
-     "board": "ashby:relationrx",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    }
-   ]
   }
  ]
 }
