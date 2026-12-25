@@ -172,11 +172,6 @@
  {
   "company": "Qualcomm",
   "ats": "workday",
-  "board": "qualcomm.wd5/External"
- },
- {
-  "company": "Qualcomm",
-  "ats": "workday",
   "board": "qualcomm.wd12/External"
  },
  {
@@ -9411,5 +9406,70 @@
   "company": "Gauntlet",
   "ats": "lever",
   "board": "gauntlet"
+ },
+ {
+  "company": "G-Research",
+  "ats": "workday",
+  "board": "gresearch.wd103/G-Research"
+ },
+ {
+  "company": "Ambarella",
+  "ats": "workday",
+  "board": "ambarella.wd108/ambarella"
+ },
+ {
+  "company": "Symbotic",
+  "ats": "workday",
+  "board": "symbotic.wd504/Symbotic"
+ },
+ {
+  "company": "TP ICAP",
+  "ats": "workday",
+  "board": "tp.wd107/tp-icap"
+ },
+ {
+  "company": "Ardian",
+  "ats": "workday",
+  "board": "ardian.wd103/ArdianCareers"
+ },
+ {
+  "company": "Live Nation Entertainment",
+  "ats": "workday",
+  "board": "livenation.wd503/LNExternalSite"
+ },
+ {
+  "company": "Revvity",
+  "ats": "workday",
+  "board": "revvity.wd103/External"
+ },
+ {
+  "company": "Sompo International",
+  "ats": "workday",
+  "board": "endurance.wd103/SompoInternational"
+ },
+ {
+  "company": "Trinzic",
+  "ats": "workday",
+  "board": "trinzic.wd115/Trinzic_Careers"
+ },
+ {
+  "company": "Athenago",
+  "ats": "workday",
+  "board": "athenago.wd108/athena"
+ },
+ {
+  "company": "Takeda",
+  "ats": "workday",
+  "board": "takeda.wd502/external"
+ },
+ {
+  "company": "Comcast",
+  "ats": "workday",
+  "board": "comcast.wd115/comcast_careers"
+ },
+ {
+  "company": "Haemonetics",
+  "ats": "workday",
+  "board": "haemonetics.wd5/hae"
  }
 ]

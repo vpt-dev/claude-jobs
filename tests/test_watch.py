@@ -115,3 +115,44 @@ _st = _get("status.json")
 check(_st["s0.icims.com"] == _st["s2.icims.com"] == "ok 0" and _st["s1.icims.com"].startswith("error busy") and "s1.icims.com" in _get("seen.json")["last_read"],
       "watch: one busy site does not stop the others", str(_st))
 _w.DIR, _w.STATE, _w.FETCH, _w.SEARCH_MINUTES = _was
+
+# Workday hosts share the time: the board that has waited longest is read next, whatever the size of its host, and never two of a host at once.
+_d3 = _tempfile.mkdtemp(); _s3 = _os.path.join(_d3, "state"); _os.makedirs(_s3)
+_big = [f"c{n}.wd1/Ext" for n in range(20)]
+_json.dump([_board("workday", b, "Co") for b in _big + ["tiny.wd103/Ext", "late.wd504/Ext"]], open(_os.path.join(_d3, "boards.json"), "w"))
+_json.dump({"boards": {}, "urls": {}, "last_try": dict({b: "2026-01-02" for b in _big}, **{"late.wd504/Ext": "2026-01-03"})}, open(_os.path.join(_s3, "seen_workday.json"), "w"))
+_was = (_w.DIR, _w.STATE, _w.workday, _w.WD_PAUSE, _w.WD_HOSTS)
+_w.DIR, _w.STATE, _w.WD_PAUSE, _w.WD_HOSTS, _state = _d3, _s3, 0, 1, _s3
+_order, _on, _clash = [], [], []
+
+
+def _slow(s, seen_urls=None):
+    import time
+    host = s["board"].split("/")[0].split(".")[-1]
+    _clash.append(host in _on); _on.append(host); _order.append(s["board"]); time.sleep(0.002); _on.remove(host)
+    return []
+
+
+_w.workday = _slow
+_run("--only-workday")
+check(_order[0] == "tiny.wd103/Ext" and _order[-1] == "late.wd504/Ext" and len(_order) == 22, "watch: a small Workday host is not left behind the big ones", str(_order))
+_order.clear(); _w.WD_HOSTS = 3
+_run("--only-workday")
+check(len(set(_order)) == 22 and not any(_clash), "watch: every board once, one at a time on each host", str(_order))
+
+
+def _refuse(s, seen_urls=None):
+    _order.append(s["board"])
+    if ".wd1/" in s["board"]:
+        raise _w.urllib.error.HTTPError("u", 429, "busy", {}, None)
+    return []
+
+
+_order.clear(); _w.workday = _refuse
+_run("--only-workday")
+check(sum(".wd1/" in b for b in _order) == _w.WD_GIVE_UP and len(_order) == _w.WD_GIVE_UP + 2, "watch: a host that refuses is left alone, the others go on", str(_order))
+_order.clear()
+_run("--only-workday", "--workday-minutes", "-1")
+check(not _order, "watch: no Workday board is started after the time is up", str(_order))
+_w.DIR, _w.STATE, _w.workday, _w.WD_PAUSE, _w.WD_HOSTS = _was
+_shutil.rmtree(_d3)
