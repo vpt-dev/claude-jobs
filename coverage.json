@@ -1,8 +1,8 @@
 {
- "built": "2026-12-25T18:51Z",
- "companies": 14653,
- "companies_hiring_last_30_days": 4698,
- "of_those_watched_directly": 3451,
+ "built": "2026-12-25T20:49Z",
+ "companies": 14733,
+ "companies_hiring_last_30_days": 4808,
+ "of_those_watched_directly": 3492,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -12,7 +12,7 @@
   },
   {
    "company": "Meta",
-   "roles_seen": 331,
+   "roles_seen": 332,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
@@ -95,16 +95,16 @@
    "why": "no board found"
   },
   {
+   "company": "Commonwealth of Massachusetts",
+   "roles_seen": 24,
+   "careers_site": "https://massanf.taleo.net",
+   "why": "system not readable yet (taleo)"
+  },
+  {
    "company": "United Airlines",
    "roles_seen": 23,
    "careers_site": "https://careers.united.com",
    "why": "no board found"
-  },
-  {
-   "company": "Commonwealth of Massachusetts",
-   "roles_seen": 22,
-   "careers_site": "https://massanf.taleo.net",
-   "why": "system not readable yet (taleo)"
   },
   {
    "company": "X Development",
@@ -191,6 +191,12 @@
    "why": "no board found"
   },
   {
+   "company": "HII",
+   "roles_seen": 13,
+   "careers_site": "https://career4.successfactors.com",
+   "why": "no board found"
+  },
+  {
    "company": "Ascension",
    "roles_seen": 13,
    "careers_site": "https://jobs.ascension.org",
@@ -218,6 +224,12 @@
    "company": "SambaNova",
    "roles_seen": 12,
    "careers_site": "https://sambanova.ai",
+   "why": "no board found"
+  },
+  {
+   "company": "BMW AG",
+   "roles_seen": 11,
+   "careers_site": "https://career5.successfactors.eu",
    "why": "no board found"
   },
   {
@@ -341,12 +353,6 @@
    "why": "no board found"
   },
   {
-   "company": "HII",
-   "roles_seen": 8,
-   "careers_site": "https://career4.successfactors.com",
-   "why": "no board found"
-  },
-  {
    "company": "Daikin Comfort",
    "roles_seen": 8,
    "careers_site": "https://recruiting2.ultipro.com",
@@ -365,6 +371,12 @@
    "why": "no board found"
   },
   {
+   "company": "Areté Associates",
+   "roles_seen": 8,
+   "careers_site": "https://workforcenow.adp.com",
+   "why": "no board found"
+  },
+  {
    "company": "Hammond Power Solutions",
    "roles_seen": 8,
    "careers_site": "https://recruiting.ultipro.ca",
@@ -374,6 +386,12 @@
    "company": "Precision Drilling",
    "roles_seen": 8,
    "careers_site": "https://career4.successfactors.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Sandia National Laboratories",
+   "roles_seen": 8,
+   "careers_site": "https://sandia.jobs",
    "why": "no board found"
   },
   {
@@ -452,12 +470,6 @@
    "company": "PURIS",
    "roles_seen": 7,
    "careers_site": "https://recruiting.paylocity.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Sandia National Laboratories",
-   "roles_seen": 7,
-   "careers_site": "https://sandia.jobs",
    "why": "no board found"
   },
   {
@@ -545,6 +557,18 @@
    "why": "no board found"
   },
   {
+   "company": "Sparta Global",
+   "roles_seen": 6,
+   "careers_site": "https://workopia.io",
+   "why": "no board found"
+  },
+  {
+   "company": "Stellantis",
+   "roles_seen": 6,
+   "careers_site": "https://myjobs.adp.com",
+   "why": "no board found"
+  },
+  {
    "company": "UBC",
    "roles_seen": 6,
    "careers_site": "",
@@ -560,6 +584,12 @@
    "company": "VAST Data",
    "roles_seen": 6,
    "careers_site": "https://www.comeet.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Gaig",
+   "roles_seen": 5,
+   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -603,6 +633,12 @@
    "roles_seen": 5,
    "careers_site": "https://www.interndock.com",
    "why": "no board found"
+  },
+  {
+   "company": "WoodmenLife",
+   "roles_seen": 5,
+   "careers_site": "https://jobs.dayforcehcm.com",
+   "why": "system not readable yet (dayforce)"
   },
   {
    "company": "Consumers Credit Union",
@@ -653,6 +689,12 @@
    "why": "no board found"
   },
   {
+   "company": "CRH",
+   "roles_seen": 5,
+   "careers_site": "https://career2.successfactors.eu",
+   "why": "no board found"
+  },
+  {
    "company": "ECS Tech Inc",
    "roles_seen": 5,
    "careers_site": "https://www.interndock.com",
@@ -683,6 +725,12 @@
    "why": "no board found"
   },
   {
+   "company": "Landmark Credit Union",
+   "roles_seen": 5,
+   "careers_site": "https://jobs.dayforcehcm.com",
+   "why": "system not readable yet (dayforce)"
+  },
+  {
    "company": "Liberty University",
    "roles_seen": 5,
    "careers_site": "https://liberty.wd5.myworkdayjobs.com",
@@ -692,6 +740,12 @@
    "company": "Los Alamos National Laboratory",
    "roles_seen": 5,
    "careers_site": "https://lanl.jobs",
+   "why": "no board found"
+  },
+  {
+   "company": "Moody's",
+   "roles_seen": 5,
+   "careers_site": "https://career8.successfactors.com",
    "why": "no board found"
   },
   {
@@ -707,15 +761,21 @@
    "why": "no board found"
   },
   {
-   "company": "Sparta Global",
+   "company": "Setpoint Medical Corporation",
    "roles_seen": 5,
-   "careers_site": "",
+   "careers_site": "https://recruiting.paylocity.com",
    "why": "no board found"
   },
   {
    "company": "Whisker",
    "roles_seen": 5,
    "careers_site": "https://recruiting.paylocity.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Addepar1",
+   "roles_seen": 4,
+   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -740,6 +800,12 @@
    "company": "Glacial Lakes Energy",
    "roles_seen": 4,
    "careers_site": "https://www.interndock.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Hidden Level",
+   "roles_seen": 4,
+   "careers_site": "https://workforcenow.adp.com",
    "why": "no board found"
   },
   {
@@ -773,6 +839,12 @@
    "why": "no board found"
   },
   {
+   "company": "BetaNXT",
+   "roles_seen": 4,
+   "careers_site": "https://workforcenow.adp.com",
+   "why": "no board found"
+  },
+  {
    "company": "Canadian National Railway",
    "roles_seen": 4,
    "careers_site": "https://careers.cn.ca",
@@ -782,12 +854,6 @@
    "company": "Compare the Market",
    "roles_seen": 4,
    "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "CRH",
-   "roles_seen": 4,
-   "careers_site": "https://career2.successfactors.eu",
    "why": "no board found"
   },
   {
@@ -845,12 +911,6 @@
    "why": "no board found"
   },
   {
-   "company": "Landmark Credit Union",
-   "roles_seen": 4,
-   "careers_site": "https://jobs.dayforcehcm.com",
-   "why": "system not readable yet (dayforce)"
-  },
-  {
    "company": "Lasting Change",
    "roles_seen": 4,
    "careers_site": "https://recruiting.paylocity.com",
@@ -887,21 +947,9 @@
    "why": "no board found"
   },
   {
-   "company": "Moody's",
-   "roles_seen": 4,
-   "careers_site": "https://career8.successfactors.com",
-   "why": "no board found"
-  },
-  {
    "company": "Motion",
    "roles_seen": 4,
    "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "Setpoint Medical Corporation",
-   "roles_seen": 4,
-   "careers_site": "https://recruiting.paylocity.com",
    "why": "no board found"
   },
   {
@@ -956,6 +1004,12 @@
    "company": "Valley National Bank",
    "roles_seen": 4,
    "careers_site": "https://myjobs.adp.com",
+   "why": "no board found"
+  },
+  {
+   "company": "VSolvit",
+   "roles_seen": 4,
+   "careers_site": "https://workforcenow.adp.com",
    "why": "no board found"
   },
   {
@@ -1031,6 +1085,12 @@
    "why": "no board found"
   },
   {
+   "company": "Sharkninjaoperatingllc",
+   "roles_seen": 3,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Sledgehammer Games",
    "roles_seen": 3,
    "careers_site": "",
@@ -1091,6 +1151,12 @@
    "why": "no board found"
   },
   {
+   "company": "Burns Engineering",
+   "roles_seen": 3,
+   "careers_site": "https://www.burns-group.com",
+   "why": "no board found"
+  },
+  {
    "company": "Cmegroup",
    "roles_seen": 3,
    "careers_site": "https://cmegroup.wd1.myworkdayjobs.com",
@@ -1136,72 +1202,6 @@
    "company": "Airborne Maintenance and Engineering Services",
    "roles_seen": 3,
    "careers_site": "https://recruiting.ultipro.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Alexander Group",
-   "roles_seen": 3,
-   "careers_site": "https://recruiting.paylocity.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Aptima Inc. (All Jobs)",
-   "roles_seen": 3,
-   "careers_site": "https://recruiting.paylocity.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Battelle",
-   "roles_seen": 3,
-   "careers_site": "https://jobs.battelle.org",
-   "why": "no board found"
-  },
-  {
-   "company": "Bessemer Trust",
-   "roles_seen": 3,
-   "careers_site": "https://myjobs.adp.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Boise Cascade",
-   "roles_seen": 3,
-   "careers_site": "https://recruiting2.ultipro.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Carrier",
-   "roles_seen": 3,
-   "careers_site": "https://jobs.carrier.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Chartway Federal Credit Union",
-   "roles_seen": 3,
-   "careers_site": "https://chartway.csod.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Citi Handlowy",
-   "roles_seen": 3,
-   "careers_site": "https://workopia.io",
-   "why": "no board found"
-  },
-  {
-   "company": "Co-operators",
-   "roles_seen": 3,
-   "careers_site": "https://recruiting.ultipro.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Colgate",
-   "roles_seen": 3,
-   "careers_site": "https://career4.successfactors.com",
-   "why": "no board found"
-  },
-  {
-   "company": "DISH Network",
-   "roles_seen": 3,
-   "careers_site": "https://workopia.io",
    "why": "no board found"
   }
  ]
