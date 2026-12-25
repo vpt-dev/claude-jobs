@@ -1,8 +1,8 @@
 {
- "built": "2026-12-24T23:43Z",
- "companies": 14647,
- "companies_hiring_last_30_days": 4091,
- "of_those_watched_directly": 2835,
+ "built": "2026-12-25T06:30Z",
+ "companies": 14660,
+ "companies_hiring_last_30_days": 4050,
+ "of_those_watched_directly": 2793,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -371,12 +371,6 @@
    "why": "no board found"
   },
   {
-   "company": "Indie",
-   "roles_seen": 7,
-   "careers_site": "https://www.indie.inc",
-   "why": "no board found"
-  },
-  {
    "company": "Kaiser Permanente",
    "roles_seen": 7,
    "careers_site": "https://kp.taleo.net",
@@ -488,6 +482,12 @@
    "company": "Magna International",
    "roles_seen": 6,
    "careers_site": "",
+   "why": "no board found"
+  },
+  {
+   "company": "Sparta Global",
+   "roles_seen": 6,
+   "careers_site": "https://workopia.io",
    "why": "no board found"
   },
   {
@@ -653,12 +653,6 @@
    "why": "no board found"
   },
   {
-   "company": "Sparta Global",
-   "roles_seen": 5,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
    "company": "State of Indiana",
    "roles_seen": 5,
    "careers_site": "https://career8.successfactors.com",
@@ -758,6 +752,18 @@
    "company": "Forward",
    "roles_seen": 4,
    "careers_site": "https://grnh.se",
+   "why": "no board found"
+  },
+  {
+   "company": "General Atomics",
+   "roles_seen": 4,
+   "careers_site": "https://sjobs.brassring.com",
+   "why": "no board found"
+  },
+  {
+   "company": "General Atomics Aeronautical Systems",
+   "roles_seen": 4,
+   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -1085,6 +1091,12 @@
    "why": "no board found"
   },
   {
+   "company": "Airborne Maintenance and Engineering Services",
+   "roles_seen": 3,
+   "careers_site": "https://recruiting.ultipro.com",
+   "why": "no board found"
+  },
+  {
    "company": "Alexander Group",
    "roles_seen": 3,
    "careers_site": "https://recruiting.paylocity.com",
@@ -1112,6 +1124,12 @@
    "company": "Bessemer Trust",
    "roles_seen": 3,
    "careers_site": "https://myjobs.adp.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Boise Cascade",
+   "roles_seen": 3,
+   "careers_site": "https://recruiting2.ultipro.com",
    "why": "no board found"
   },
   {
@@ -1169,12 +1187,6 @@
    "why": "no board found"
   },
   {
-   "company": "General Atomics",
-   "roles_seen": 3,
-   "careers_site": "https://sjobs.brassring.com",
-   "why": "no board found"
-  },
-  {
    "company": "Give and Go Prepared Foods",
    "roles_seen": 3,
    "careers_site": "",
@@ -1191,18 +1203,6 @@
    "roles_seen": 3,
    "careers_site": "https://jobs.dayforcehcm.com",
    "why": "system not readable yet (dayforce)"
-  },
-  {
-   "company": "Honda",
-   "roles_seen": 3,
-   "careers_site": "https://careers.honda.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Intact Insurance Specialty Solutions",
-   "roles_seen": 3,
-   "careers_site": "https://recruiting.ultipro.com",
-   "why": "no board found"
   }
  ]
 }
