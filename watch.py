@@ -492,44 +492,53 @@ def main(argv):
     wd_deadline = time.time() + 60 * (int(argv[argv.index("--workday-minutes") + 1]) if "--workday-minutes" in argv else 25)
     lock = threading.Lock()
     tally = {"all_busy": 0, "ok": 0}
+    host_busy, reading, wd_results = collections.Counter(), set(), []
+    waited = lambda host: tried.get(groups[host][0]["board"]) or last.get(groups[host][0]["board"], "")
 
-    def run_host(queue):
-        busy = 0
-        res = []
-        for seed in queue:
-            with lock:
-                stop = tally["all_busy"] >= WD_MAX_BUSY
-            if time.time() > wd_deadline:
-                continue  # out of time for this run: these boards are first in line next time (oldest try first)
-            if busy >= WD_GIVE_UP or stop:
-                print(f"{seed['board']}\tskipped: Workday is busy, next run")
-                continue
+    def next_board():
+        """The board that has waited longest, on a host nobody is reading. Until 25 Dec 2026 the hosts were taken whole,
+        biggest first, so the time ran out before the small ones (wd103, wd115, wd504...) and 108 sites were never read."""
+        with lock:
+            if time.time() > wd_deadline or tally["all_busy"] >= WD_MAX_BUSY:
+                return None, None  # the boards left are first in line next time
+            free = [h for h in groups if groups[h] and h not in reading and host_busy[h] < WD_GIVE_UP]
+            if not free:
+                return None, None  # every host left has its own reader already
+            host = min(free, key=waited)
+            reading.add(host)
+            return host, groups[host].pop(0)
+
+    def read_hosts(_):
+        while True:
+            host, seed = next_board()
+            if not host:
+                return
             known_busy = streak.get(seed["board"], 0) >= 2  # this site turns readers away on its own; it says nothing about the rest
             was_deep = DEEP_DUE.get(seed["board"]) or seed["board"] not in SEEN_BOARDS
             seed, rows, err = read_board(seed, seen_urls)
             was_deep = was_deep and not any(r.get("_partial") for r in rows)
             with lock:
+                reading.discard(host)
                 tried[seed["board"]] = stamp
                 if err.startswith("busy"):
                     streak[seed["board"]] = streak.get(seed["board"], 0) + 1
                     tally["all_busy"] += 1
+                    host_busy[host] += not known_busy
                 else:
                     streak.pop(seed["board"], None)
                     tally["ok"] += 1
+                    host_busy[host] = 0
                 if not err:
-                    seen.setdefault("last_read", {})[seed["board"]] = stamp
+                    last[seed["board"]] = stamp
                     if was_deep:
                         deep[seed["board"]] = stamp
-            if err.startswith("busy"):
-                busy = busy if known_busy else busy + 1
-            else:
-                busy = 0
-            res.append((dict(seed, full=was_deep and FULL_DUE.get(seed["board"], True) and not any(r.get("_cut") for r in rows)), rows, err))
-        return res
+                wd_results.append((dict(seed, full=was_deep and FULL_DUE.get(seed["board"], True) and not any(r.get("_cut") for r in rows)), rows, err))
 
     with cf.ThreadPoolExecutor(WD_HOSTS) as pool:
-        for res in pool.map(run_host, sorted(groups.values(), key=len, reverse=True)):
-            results.extend(res)
+        list(pool.map(read_hosts, range(WD_HOSTS)))
+    results.extend(wd_results)
+    if any(groups.values()):
+        print(f"Workday boards: {len(wd_results)} read, {sum(map(len, groups.values()))} left for the next run")
     wd_ok = tally["ok"]
     if wd_ok:
         seen["workday_pass"] = stamp  # a pass refused outright (429s) does not count, so another reader may try
