@@ -1,18 +1,18 @@
 {
- "built": "2026-12-26T13:28Z",
- "companies": 14814,
+ "built": "2026-12-26T15:51Z",
+ "companies": 14833,
  "companies_hiring_last_30_days": 4894,
- "of_those_watched_directly": 3549,
+ "of_those_watched_directly": 3534,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 440,
+   "roles_seen": 439,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
   {
    "company": "Meta",
-   "roles_seen": 334,
+   "roles_seen": 340,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
@@ -71,6 +71,12 @@
    "why": "no board found"
   },
   {
+   "company": "Mitsubishi Electric Research Laboratories",
+   "roles_seen": 33,
+   "careers_site": "https://merl.clearcompany.com",
+   "why": "no board found"
+  },
+  {
    "company": "Koch Industries",
    "roles_seen": 30,
    "careers_site": "https://koch.avature.net",
@@ -95,16 +101,16 @@
    "why": "no board found"
   },
   {
-   "company": "Commonwealth of Massachusetts",
-   "roles_seen": 24,
-   "careers_site": "https://massanf.taleo.net",
-   "why": "system not readable yet (taleo)"
-  },
-  {
    "company": "United Airlines",
    "roles_seen": 23,
    "careers_site": "https://careers.united.com",
    "why": "no board found"
+  },
+  {
+   "company": "Commonwealth of Massachusetts",
+   "roles_seen": 23,
+   "careers_site": "https://massanf.taleo.net",
+   "why": "system not readable yet (taleo)"
   },
   {
    "company": "X Development",
@@ -194,12 +200,6 @@
    "company": "Valley National Bank",
    "roles_seen": 14,
    "careers_site": "https://myjobs.adp.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Teradyne",
-   "roles_seen": 13,
-   "careers_site": "https://jobs.teradyne.com",
    "why": "no board found"
   },
   {
@@ -302,12 +302,6 @@
    "company": "Shamrock Foods Company",
    "roles_seen": 9,
    "careers_site": "https://recruiting2.ultipro.com",
-   "why": "no board found"
-  },
-  {
-   "company": "SLB",
-   "roles_seen": 9,
-   "careers_site": "https://careers.slb.com",
    "why": "no board found"
   },
   {
@@ -551,6 +545,12 @@
    "why": "no board found"
   },
   {
+   "company": "Rocketdyne",
+   "roles_seen": 6,
+   "careers_site": "https://workforcenow.adp.com",
+   "why": "no board found"
+  },
+  {
    "company": "WoodmenLife",
    "roles_seen": 6,
    "careers_site": "https://jobs.dayforcehcm.com",
@@ -782,6 +782,12 @@
    "company": "Everforth ECS",
    "roles_seen": 5,
    "careers_site": "https://recruiting.adp.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Identity Digital",
+   "roles_seen": 5,
+   "careers_site": "https://identitydigital.clearcompany.com",
    "why": "no board found"
   },
   {
@@ -1061,6 +1067,12 @@
    "why": "no board found"
   },
   {
+   "company": "Raft Company Website",
+   "roles_seen": 4,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Randa Apparel & Accessories",
    "roles_seen": 4,
    "careers_site": "https://workforcenow.adp.com",
@@ -1076,12 +1088,6 @@
    "company": "Shopify",
    "roles_seen": 4,
    "careers_site": "https://www.shopify.com",
-   "why": "no board found"
-  },
-  {
-   "company": "SK Hynix Memory Solution",
-   "roles_seen": 4,
-   "careers_site": "https://swejoblists.com",
    "why": "no board found"
   },
   {
@@ -1194,12 +1200,6 @@
   },
   {
    "company": "Sharkninjaoperatingllc",
-   "roles_seen": 3,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "Sledgehammer Games",
    "roles_seen": 3,
    "careers_site": "",
    "why": "no board found"
