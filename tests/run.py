@@ -31,5 +31,9 @@ for extra in ("test_text.py", "test_identity.py", "test_places.py", "test_crawl.
     if os.path.exists(path):
         ns = {"check": check, "ROOT": ROOT}
         exec(compile(open(path).read(), path, "exec"), ns)
+# jobd (the local engine) keeps its checks on their own line so new tests above never conflict with it.
+_jobd = os.path.join(ROOT, "tests", "test_jobd.py")
+if os.path.exists(_jobd):
+    exec(compile(open(_jobd).read(), _jobd, "exec"), {"check": check, "ROOT": ROOT})
 print("ALL PASSED" if not fails else f"{fails} FAILED")
 sys.exit(1 if fails else 0)

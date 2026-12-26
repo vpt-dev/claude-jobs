@@ -1,0 +1,19 @@
+<!doctype html><html><body><form id="application" onsubmit="event.preventDefault();document.body.innerHTML='<h1>Thank you for applying!</h1>'">
+<label for="first_name">First Name</label><input id="first_name">
+<label for="last_name">Last Name</label><input id="last_name">
+<label for="email">Email</label><input id="email">
+<label for="phone">Phone</label><input id="phone">
+<label for="resume">Resume/CV</label><input id="resume" type="file">
+<label for="question_2">LinkedIn Profile</label><input id="question_2">
+<label for="question_3">Are you legally authorized to work in the United Kingdom?</label>
+<select id="question_3"><option></option><option>Yes</option><option>No</option></select>
+<div class="select"><label for="question_5">How did you hear about Acme?</label>
+<input id="question_5" role="combobox" aria-controls="lb5" oninput="document.getElementById('lb5').hidden=false">
+<div id="lb5" role="listbox" hidden>
+<div role="option" onclick="var i=document.getElementById('question_5');i.value=this.innerText;this.parentNode.hidden=true">LinkedIn</div>
+<div role="option" onclick="var i=document.getElementById('question_5');i.value=this.innerText;this.parentNode.hidden=true">Company Website</div></div></div>
+<label for="question_4">Will you now or in the future require sponsorship to work in the United States?</label>
+<select id="question_4"><option></option><option>Yes</option><option>No</option></select>
+<label for="question_6">Why do you want to work at Acme?</label><textarea id="question_6"></textarea>
+<label for="gender">Gender</label><select id="gender"><option></option><option>Male</option><option>Decline To Self Identify</option></select>
+<button type="submit">Submit application</button></form></body></html>
