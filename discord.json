@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-26T10:01Z",
+"generated": "2026-12-26T10:33Z",
 "errors": [],
 "listings": [
 {
@@ -287,6 +287,25 @@
 "channel": "1583468231031656512",
 "message": "1586310457533141134",
 "from": "Jobbie Alerts",
+"guild": null,
+"origin_channel": null
+}
+},
+{
+"company_name": "Culper Technology",
+"title": "🇺🇸 Software Engineer",
+"url": "https://ats.rippling.com/culpertechnology/jobs/26553180-3df3-4311-af38-b9d5044c95b6",
+"locations": [
+"Annapolis Junction, MD"
+],
+"terms": [],
+"posted": "2026-12-26",
+"source": "Discord: general",
+"active": true,
+"discord": {
+"channel": "1583468231031656512",
+"message": "1586328103771185276",
+"from": "FreeCareerPath.com Bot",
 "guild": null,
 "origin_channel": null
 }
