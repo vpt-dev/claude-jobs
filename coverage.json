@@ -1,12 +1,12 @@
 {
- "built": "2026-12-26T20:20Z",
- "companies": 14876,
- "companies_hiring_last_30_days": 4950,
- "of_those_watched_directly": 3560,
+ "built": "2026-12-26T22:05Z",
+ "companies": 14884,
+ "companies_hiring_last_30_days": 4958,
+ "of_those_watched_directly": 3561,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 439,
+   "roles_seen": 440,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
@@ -413,6 +413,12 @@
    "why": "no board found"
   },
   {
+   "company": "Los Alamos National Laboratory",
+   "roles_seen": 8,
+   "careers_site": "https://lanl.jobs",
+   "why": "no board found"
+  },
+  {
    "company": "Southwest Power Pool",
    "roles_seen": 8,
    "careers_site": "https://recruiting2.ultipro.com",
@@ -620,12 +626,6 @@
    "company": "London Computer Systems",
    "roles_seen": 6,
    "careers_site": "https://workforcenow.adp.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Los Alamos National Laboratory",
-   "roles_seen": 6,
-   "careers_site": "https://lanl.jobs",
    "why": "no board found"
   },
   {
@@ -989,6 +989,12 @@
    "why": "no board found"
   },
   {
+   "company": "Central Arizona Project",
+   "roles_seen": 4,
+   "careers_site": "https://www.governmentjobs.com",
+   "why": "no board found"
+  },
+  {
    "company": "Chartway Federal Credit Union",
    "roles_seen": 4,
    "careers_site": "https://chartway.csod.com",
@@ -1145,6 +1151,12 @@
    "why": "no board found"
   },
   {
+   "company": "Publishers Circulation Fulfillment",
+   "roles_seen": 4,
+   "careers_site": "https://www.paycomonline.net",
+   "why": "no board found"
+  },
+  {
    "company": "Randa Apparel & Accessories",
    "roles_seen": 4,
    "careers_site": "https://workforcenow.adp.com",
@@ -1191,18 +1203,6 @@
    "roles_seen": 4,
    "careers_site": "https://jobs.thermofisher.com",
    "why": "no board found"
-  },
-  {
-   "company": "Thirdlayer",
-   "roles_seen": 4,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "Twenty-Six Defense",
-   "roles_seen": 4,
-   "careers_site": "https://jobs.dayforcehcm.com",
-   "why": "system not readable yet (dayforce)"
   }
  ]
 }
