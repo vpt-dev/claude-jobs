@@ -1,0 +1,22 @@
+{
+ "checked": "2026-12-26T23:56Z",
+ "ok": false,
+ "problems": [
+  {
+   "key": "system:icims",
+   "text": "icims careers sites: 399 of 399 cannot be read (no answer (this system's sites are not answering; left for the next pa)."
+  },
+  {
+   "key": "system:jibe",
+   "text": "jibe careers sites: 131 of 131 cannot be read (URLError <urlopen error timed out>)."
+  },
+  {
+   "key": "source:employer-site",
+   "text": "list employer-site: 3984 roles against the usual 10791, since 2026-12-14."
+  },
+  {
+   "key": "reed",
+   "text": "Reed (UK roles) last ran 11 days ago."
+  }
+ ]
+}
