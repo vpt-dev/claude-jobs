@@ -73,6 +73,11 @@ get jr_pm_intern.md jobright-ai/2026-Product-Management-Internship/HEAD/README.m
 get jr_ba_intern.md jobright-ai/2026-Business-Analyst-Internship/HEAD/README.md
 get jr_swe_ng.md jobright-ai/2026-Software-Engineer-New-Grad/HEAD/README.md
 get jr_data_ng.md jobright-ai/2026-Data-Analysis-New-Grad/HEAD/README.md
+# zapplyjobs new-grad lists (source scout, 26 Dec 2026).
+get zapply_ng.md zapplyjobs/New-Grad-Jobs-2027/HEAD/README.md
+get zapply_ng_swe.md zapplyjobs/New-Grad-Software-Engineering-Jobs-2027/HEAD/README.md
+get zapply_ng_ds.md zapplyjobs/New-Grad-Data-Science-Jobs-2027/HEAD/README.md
+get zapply_ng_hw.md zapplyjobs/New-Grad-Hardware-Engineering-Jobs-2027/HEAD/README.md
 # InternScout per-field lists (source scout, 24 Dec 2026).
 get iscout_swe.md bpmcginley/internships-every-major/HEAD/fields/software-engineering.md
 get iscout_data.md bpmcginley/internships-every-major/HEAD/fields/data-science.md
