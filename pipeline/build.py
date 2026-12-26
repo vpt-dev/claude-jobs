@@ -544,6 +544,11 @@ AUTO_LISTS = [
     ("jr_ba_intern.md", "jobright-ba", "Internship", "US"),
     ("jr_swe_ng.md", "jobright-swe-ng", "New Grad", "US"),
     ("jr_data_ng.md", "jobright-data-ng", "New Grad", "US"),
+    # zapplyjobs new-grad lists (source scout, 26 Dec 2026).
+    ("zapply_ng.md", "zapply-newgrad", "New Grad", "US"),
+    ("zapply_ng_swe.md", "zapply-newgrad-swe", "New Grad", "US"),
+    ("zapply_ng_ds.md", "zapply-newgrad-data", "New Grad", "US"),
+    ("zapply_ng_hw.md", "zapply-newgrad-hw", "New Grad", "US"),
     # InternScout (internscout.org) per-field lists, newest 200 each. 24 Dec 2026.
     ("iscout_swe.md", "internscout-swe", "Internship", "US"),
     ("iscout_data.md", "internscout-data", "Internship", "US"),
