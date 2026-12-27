@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T13:46Z",
+ "generated": "2026-12-27T14:01Z",
  "status": {
   "github": {
    "ok": 27,
@@ -10,7 +10,7 @@
    "ok": 0,
    "failed": 12,
    "oauth": false,
-   "last_error": "rss: HTTP Error 429: Too Many Requests"
+   "last_error": "rss: HTTP Error 404: Not Found"
   },
   "hn": {
    "ok": 4,
@@ -19,145 +19,144 @@
  },
  "github_new": [
   {
-   "repo": "wallentx/jobscout",
-   "url": "https://github.com/wallentx/jobscout",
-   "stars": 44,
-   "created": "2026-04-25",
-   "pushed": "2026-12-26",
-   "description": "A TUI job finder and tracker",
+   "repo": "SawellApp/Daily-H1B-Sponsorship-Positions-2027",
+   "url": "https://github.com/SawellApp/Daily-H1B-Sponsorship-Positions-2027",
+   "stars": 104,
+   "created": "2026-12-27",
+   "pushed": "2026-12-27",
+   "description": "US H-1B jobs · 113 postings mention sponsorship and 285 list employer history only. December 27, 2026 snapshot.",
+   "topics": [],
+   "known": false,
+   "queries": [
+    "2027 jobs"
+   ],
+   "list_like": true,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-27"
+  },
+  {
+   "repo": "Tanishq-789/Portfolio-website",
+   "url": "https://github.com/Tanishq-789/Portfolio-website",
+   "stars": 11,
+   "created": "2025-07-21",
+   "pushed": "2026-12-27",
+   "description": "A sleek, interactive portfolio website showcasing my work in AI/ML, web development, automation, and system design. Built with Vite + React and styled for performance and responsiveness, this portfoli",
    "topics": [
-    "job-search",
-    "tracker",
-    "tui"
+    "framer-motion",
+    "gsap",
+    "gsap-animation",
+    "gsap-library",
+    "javascript",
+    "javascript-library",
+    "js",
+    "npm"
    ],
    "known": false,
    "queries": [
-    "topic:job-search"
+    "ai internships",
+    "ml internships"
    ],
-   "list_like": false,
+   "list_like": true,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-26"
+   "first_seen_by_scout": "2026-12-27"
   },
   {
-   "repo": "hemapriya-kanagala/dev-opportunity-radar",
-   "url": "https://github.com/hemapriya-kanagala/dev-opportunity-radar",
-   "stars": 7,
-   "created": "2026-07-13",
-   "pushed": "2026-12-26",
-   "description": "Helping developers discover opportunities they otherwise might have missed.",
+   "repo": "SyedmaazSaif/career-copilot",
+   "url": "https://github.com/SyedmaazSaif/career-copilot",
+   "stars": 5,
+   "created": "2026-07-07",
+   "pushed": "2026-12-27",
+   "description": "Free AI job search assistant & job application tracker for job seekers — scan job boards, score matches to your resume, generate tailored ATS-friendly CVs, and track applications in a Kanban pipeline.",
    "topics": [
+    "ai-resume",
+    "applicant-tracking",
+    "application-tracking-system",
+    "ats-resume",
     "career",
-    "developers",
-    "fellowships",
-    "grants",
-    "hackathons",
-    "internships",
-    "learning-resources",
-    "opportunities"
-   ],
-   "known": false,
-   "queries": [
-    "topic:internships"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-26"
-  },
-  {
-   "repo": "ThePlator/JobRadar",
-   "url": "https://github.com/ThePlator/JobRadar",
-   "stars": 7,
-   "created": "2026-10-07",
-   "pushed": "2026-12-26",
-   "description": "Self-hosted job radar for Telegram job channels: dedupes every posting, hides channel ads, reads each job page with Gemini, and lays it all out in a Notion inbox. You apply; it does the sorting.",
-   "topics": [
-    "automation",
-    "freshers",
-    "gemini",
-    "india",
-    "job-board",
-    "job-search",
-    "llm",
-    "notion"
+    "cv-generator",
+    "electron",
+    "fastapi"
    ],
    "known": false,
    "queries": [
     "topic:job-board",
     "topic:job-search"
    ],
-   "list_like": false,
+   "list_like": true,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-26"
+   "first_seen_by_scout": "2026-12-27"
   },
   {
-   "repo": "ifzuhdi/Job-Application-Tracker-App",
-   "url": "https://github.com/ifzuhdi/Job-Application-Tracker-App",
-   "stars": 7,
-   "created": "2026-10-21",
-   "pushed": "2026-12-26",
-   "description": "Every job needs a refined resume. So you don't forget which resume you used for which job offer, and when you applied, this app serves as a tool to track that. It's not magic to land a job, and it's n",
-   "topics": [
-    "desktop-app",
-    "job-application-tracker",
-    "job-search",
-    "rust",
-    "tauri",
-    "windows"
-   ],
-   "known": false,
-   "queries": [
-    "topic:job-search"
-   ],
-   "list_like": false,
-   "delta_1d": null,
-   "delta_7d": null,
-   "first_seen_by_scout": "2026-12-26"
-  },
-  {
-   "repo": "AranNomante/is-bul",
-   "url": "https://github.com/AranNomante/is-bul",
+   "repo": "vibhinnaashrivastava/AI-powered-alumni-management-mentorship-platform-Alumni-Connect-",
+   "url": "https://github.com/vibhinnaashrivastava/AI-powered-alumni-management-mentorship-platform-Alumni-Connect-",
    "stars": 4,
-   "created": "2026-12-07",
-   "pushed": "2026-12-26",
-   "description": "Finds jobs that fit your CV, in Turkey or remote from Turkey, and gets your applications ready.",
+   "created": "2026-12-27",
+   "pushed": "2026-12-27",
+   "description": "AlumniConnect is an AI-powered full-stack platform that connects students, alumni, faculty, and administrators. It enables networking, mentorship, job and internship sharing, events, messaging, and AI",
    "topics": [
-    "claude-code",
-    "cli",
-    "cover-letter",
-    "gemini",
-    "job-search",
-    "ollama",
-    "openai",
-    "remote-jobs"
+    "css",
+    "docker",
+    "docker-compose",
+    "fastapi",
+    "gemini-api",
+    "html",
+    "java",
+    "javascript"
    ],
    "known": false,
    "queries": [
-    "topic:job-search"
+    "ai internships"
    ],
-   "list_like": false,
+   "list_like": true,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-26"
+   "first_seen_by_scout": "2026-12-27"
   },
   {
-   "repo": "wuyue808013/company-intel",
-   "url": "https://github.com/wuyue808013/company-intel",
-   "stars": 3,
-   "created": "2026-12-23",
-   "pushed": "2026-12-25",
-   "description": "输入公司名，输出带真实性评级(A/B/C/D)+来源日期的公司情报报告：工商/融资/股权、校招/实习/社招在招岗位与门槛、面试题、待遇、避坑红旗（收费实习/劳务派遣/皮包公司）。支持零代码使用。",
+   "repo": "profullstack/agenticjobs",
+   "url": "https://github.com/profullstack/agenticjobs",
+   "stars": 4,
+   "created": "2026-09-08",
+   "pushed": "2026-12-26",
+   "description": "An agent-friendly job board you self-host. Its own listings, never scraped. Web, API, MCP, CLI, TUI, desktop and PWA on one engine, and instances find each other through an open directory.",
    "topics": [
-    "ai-agents",
-    "ai-skills",
-    "career",
-    "claude-code",
-    "company-research",
-    "due-diligence",
+    "agents",
+    "federation",
+    "hiring",
+    "hono",
+    "job-board",
+    "mcp",
+    "model-context-protocol",
+    "openjob"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-board"
+   ],
+   "list_like": true,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-27"
+  },
+  {
+   "repo": "Molkaat/road-to-kaust",
+   "url": "https://github.com/Molkaat/road-to-kaust",
+   "stars": 18,
+   "created": "2026-12-01",
+   "pushed": "2026-12-27",
+   "description": "Every route into KAUST, with official apply links and verified deadlines.",
+   "topics": [
+    "fully-funded",
     "internship",
-    "job-hunting"
+    "kaust",
+    "machine-learning",
+    "mena",
+    "phd",
+    "research-opportunities",
+    "saudi-arabia"
    ],
    "known": false,
    "queries": [
@@ -166,16 +165,42 @@
    "list_like": false,
    "delta_1d": null,
    "delta_7d": null,
-   "first_seen_by_scout": "2026-12-26"
+   "first_seen_by_scout": "2026-12-27"
+  },
+  {
+   "repo": "getcallback/callback",
+   "url": "https://github.com/getcallback/callback",
+   "stars": 3,
+   "created": "2026-12-24",
+   "pushed": "2026-12-27",
+   "description": "A talent agent for software and AI engineers. It finds real jobs, tells you when not to apply, and gets the good ones ready. You send them.",
+   "topics": [
+    "ai-agent",
+    "ai-job-search",
+    "ats",
+    "career",
+    "claude-code",
+    "cover-letter",
+    "cv",
+    "desktop-app"
+   ],
+   "known": false,
+   "queries": [
+    "topic:job-search"
+   ],
+   "list_like": false,
+   "delta_1d": null,
+   "delta_7d": null,
+   "first_seen_by_scout": "2026-12-27"
   }
  ],
  "github_rising_known": [
   {
    "repo": "SimplifyJobs/Summer2027-Internships",
    "url": "https://github.com/SimplifyJobs/Summer2027-Internships",
-   "stars": 48744,
+   "stars": 48787,
    "created": "2020-05-23",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "Summer 2027 software engineering, data science, AI, quant, product management, and hardware internship postings. Updated daily by Simplify and Pitt CSC.",
    "topics": [
     "data-science",
@@ -199,16 +224,16 @@
     "topic:internship"
    ],
    "list_like": true,
-   "delta_1d": 6,
-   "delta_7d": 63,
+   "delta_1d": 43,
+   "delta_7d": 106,
    "first_seen_by_scout": "2026-12-18"
   },
   {
    "repo": "SimplifyJobs/New-Grad-Positions",
    "url": "https://github.com/SimplifyJobs/New-Grad-Positions",
-   "stars": 18506,
+   "stars": 18510,
    "created": "2021-06-08",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "A collection of full time roles in SWE, Quant, and PM for new grads.",
    "topics": [
     "applications",
@@ -227,15 +252,15 @@
    ],
    "list_like": true,
    "delta_1d": 4,
-   "delta_7d": 52,
+   "delta_7d": 58,
    "first_seen_by_scout": "2026-12-18"
   },
   {
    "repo": "perixtar/Tech-OA-Interview-Questions",
    "url": "https://github.com/perixtar/Tech-OA-Interview-Questions",
-   "stars": 7798,
+   "stars": 7802,
    "created": "2023-09-04",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "Daily updated list of Tech Company OAs and Interview Problems. Save your time from finding them all over the internet.",
    "topics": [
     "amazon",
@@ -252,16 +277,16 @@
     "topic:internship"
    ],
    "list_like": true,
-   "delta_1d": 3,
-   "delta_7d": 40,
+   "delta_1d": 4,
+   "delta_7d": 38,
    "first_seen_by_scout": "2026-12-18"
   },
   {
    "repo": "speedyapply/2027-AI-College-Jobs",
    "url": "https://github.com/speedyapply/2027-AI-College-Jobs",
-   "stars": 6789,
+   "stars": 6801,
    "created": "2024-09-11",
-   "pushed": "2026-12-25",
+   "pushed": "2026-12-26",
    "description": "2027 AI/ML internship & new graduate job list updated daily",
    "topics": [
     "ai",
@@ -284,16 +309,16 @@
     "topic:newgrad"
    ],
    "list_like": true,
-   "delta_1d": 6,
-   "delta_7d": 26,
+   "delta_1d": 12,
+   "delta_7d": 36,
    "first_seen_by_scout": "2026-12-18"
   },
   {
    "repo": "pqthangv/AutoInternshipClaude",
    "url": "https://github.com/pqthangv/AutoInternshipClaude",
-   "stars": 456,
+   "stars": 462,
    "created": "2026-10-30",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "Claude and ChatGPT skills that find internships, tailor your resume, fill applications and track them. 400 applications in 4 days.",
    "topics": [
     "agent-skills",
@@ -309,20 +334,19 @@
    "queries": [
     "internship tracker",
     "topic:internships",
-    "topic:job-search",
     "topic:internship"
    ],
    "list_like": true,
-   "delta_1d": 2,
-   "delta_7d": 26,
+   "delta_1d": 6,
+   "delta_7d": 28,
    "first_seen_by_scout": "2026-12-18"
   },
   {
    "repo": "speedyapply/2027-SWE-College-Jobs",
    "url": "https://github.com/speedyapply/2027-SWE-College-Jobs",
-   "stars": 9761,
+   "stars": 9763,
    "created": "2023-12-30",
-   "pushed": "2026-12-25",
+   "pushed": "2026-12-26",
    "description": "2027 SWE internship & new graduate job list updated daily",
    "topics": [
     "applications",
@@ -342,7 +366,7 @@
     "topic:newgrad"
    ],
    "list_like": true,
-   "delta_1d": 4,
+   "delta_1d": 2,
    "delta_7d": 25,
    "first_seen_by_scout": "2026-12-18"
   },
@@ -351,7 +375,7 @@
    "url": "https://github.com/jobbie-bot/Summer-2027-Tech-Internships",
    "stars": 127,
    "created": "2026-10-09",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "Auto-refreshing list of US tech internships and co-ops (Summer 2027 / Fall 2026), every row applies through Jobbie",
    "topics": [],
    "known": true,
@@ -360,47 +384,41 @@
     "summer 2027 internships"
    ],
    "list_like": true,
-   "delta_1d": 1,
+   "delta_1d": 0,
    "delta_7d": 23,
    "first_seen_by_scout": "2026-12-18"
   },
   {
-   "repo": "negarprh/Canadian-Tech-Internships-2027",
-   "url": "https://github.com/negarprh/Canadian-Tech-Internships-2027",
-   "stars": 1475,
-   "created": "2025-07-15",
-   "pushed": "2026-12-26",
-   "description": "A curated, regularly updated list of Canadian tech internships for Summer, Fall, and Winter 2027. Includes computer science, software engineering, software development, data, and IT internships across",
+   "repo": "lvzaixian/jobflow",
+   "url": "https://github.com/lvzaixian/jobflow",
+   "stars": 25,
+   "created": "2026-11-06",
+   "pushed": "2026-12-20",
+   "description": "Local-first AI-agent job & internship workbench: multi-channel discovery, tailored one-page resumes, side-by-side review, and two-gate delivery.",
    "topics": [
-    "2026",
-    "2027",
-    "canada",
-    "canada-coop",
-    "canada-internships",
-    "canada-software-internship",
-    "canadian-tech-internship-2027",
-    "canadian-tech-internships"
+    "ai-agent",
+    "claude-code",
+    "codex",
+    "internship",
+    "job-search",
+    "local-first",
+    "resume"
    ],
    "known": true,
    "queries": [
-    "internships 2027",
-    "summer 2027 internships",
-    "canada internships",
-    "canadian tech internships",
-    "topic:summer-2027-internships",
-    "topic:internship"
+    "ai internships"
    ],
    "list_like": true,
    "delta_1d": 1,
-   "delta_7d": 11,
-   "first_seen_by_scout": "2026-12-18"
+   "delta_7d": 18,
+   "first_seen_by_scout": "2026-12-20"
   },
   {
    "repo": "vesaias/JobNavigator",
    "url": "https://github.com/vesaias/JobNavigator",
-   "stars": 227,
+   "stars": 228,
    "created": "2026-04-15",
-   "pushed": "2026-12-05",
+   "pushed": "2026-12-27",
    "description": "Self-hosted, multi-account job-hunt automation: scrape career pages and job boards, score jobs against your résumés with AI, tailor résumés and cover letters, auto-fill applications, track every appli",
    "topics": [
     "ai",
@@ -414,6 +432,7 @@
    ],
    "known": true,
    "queries": [
+    "topic:job-search",
     "career page tracker"
    ],
    "list_like": true,
@@ -424,9 +443,9 @@
   {
    "repo": "vanshb03/Summer2027-Internships",
    "url": "https://github.com/vanshb03/Summer2027-Internships",
-   "stars": 9254,
+   "stars": 9256,
    "created": "2024-05-01",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "Collection of Summer, Fall, Spring 2027 tech internships!",
    "topics": [
     "fall-2025",
@@ -449,17 +468,48 @@
     "topic:internship"
    ],
    "list_like": true,
+   "delta_1d": 2,
+   "delta_7d": 9,
+   "first_seen_by_scout": "2026-12-18"
+  },
+  {
+   "repo": "negarprh/Canadian-Tech-Internships-2027",
+   "url": "https://github.com/negarprh/Canadian-Tech-Internships-2027",
+   "stars": 1474,
+   "created": "2025-07-15",
+   "pushed": "2026-12-27",
+   "description": "A curated, regularly updated list of Canadian tech internships for Summer, Fall, and Winter 2027. Includes computer science, software engineering, software development, data, and IT internships across",
+   "topics": [
+    "2026",
+    "2027",
+    "canada",
+    "canada-coop",
+    "canada-internships",
+    "canada-software-internship",
+    "canadian-tech-internship-2027",
+    "canadian-tech-internships"
+   ],
+   "known": true,
+   "queries": [
+    "internships 2027",
+    "summer 2027 internships",
+    "canada internships",
+    "canadian tech internships",
+    "topic:summer-2027-internships",
+    "topic:internship"
+   ],
+   "list_like": true,
    "delta_1d": -1,
-   "delta_7d": 7,
+   "delta_7d": 9,
    "first_seen_by_scout": "2026-12-18"
   },
   {
    "repo": "Sarthzk/internship-tracker",
    "url": "https://github.com/Sarthzk/internship-tracker",
-   "stars": 238,
+   "stars": 240,
    "created": "2026-10-22",
-   "pushed": "2026-12-26",
-   "description": "Auto-updated tech internships in India from 160+ company career pages, with Telegram alerts. Serverless on GitHub Actions.",
+   "pushed": "2026-12-27",
+   "description": "Auto-updated tech internships in India from 240+ company career pages, with Telegram alerts. Serverless on GitHub Actions.",
    "topics": [
     "github-actions",
     "india",
@@ -478,15 +528,15 @@
    ],
    "list_like": true,
    "delta_1d": 2,
-   "delta_7d": 7,
+   "delta_7d": 8,
    "first_seen_by_scout": "2026-12-18"
   },
   {
    "repo": "vanshb03/New-Grad-2027",
    "url": "https://github.com/vanshb03/New-Grad-2027",
-   "stars": 2726,
+   "stars": 2728,
    "created": "2024-07-27",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "2026 & 2027 New grad full-time roles in SWE, Quant, and PM. ",
    "topics": [
     "2027",
@@ -502,20 +552,19 @@
    "queries": [
     "new grad 2027",
     "2027 jobs",
-    "topic:jobs",
     "topic:newgrad"
    ],
    "list_like": true,
-   "delta_1d": 1,
+   "delta_1d": 2,
    "delta_7d": 6,
    "first_seen_by_scout": "2026-12-18"
   },
   {
    "repo": "kevin-2023-code/Tech-OA-Questions",
    "url": "https://github.com/kevin-2023-code/Tech-OA-Questions",
-   "stars": 395,
+   "stars": 398,
    "created": "2026-10-11",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "2026 & 2027 online assessment (OA) questions by company — Amazon, Capital One, Google, ByteDance, OpenAI, Citadel and 100+ more. Every row tagged with format, difficulty, level, role and last-reported",
    "topics": [
     "2027",
@@ -533,50 +582,68 @@
     "topic:internship"
    ],
    "list_like": true,
-   "delta_1d": 1,
-   "delta_7d": 4,
+   "delta_1d": 3,
+   "delta_7d": 5,
    "first_seen_by_scout": "2026-12-18"
   },
   {
-   "repo": "zapplyjobs/Internships-2027",
-   "url": "https://github.com/zapplyjobs/Internships-2027",
-   "stars": 5350,
-   "created": "2018-03-11",
+   "repo": "Riley-Dorrington/job-board-aggregator",
+   "url": "https://github.com/Riley-Dorrington/job-board-aggregator",
+   "stars": 200,
+   "created": "2026-01-05",
    "pushed": "2026-12-26",
-   "description": "2027 tech & software engineering internships for students — new grad US roles, summer & full-year",
+   "description": "Job board aggregator indexing 1,000,000+ active positions from 20,000+ companies across Greenhouse, Lever, Ashby, Workday, and other major ATS platforms. Multithreaded Python ETL pipeline, daily autom",
    "topics": [
-    "2027",
-    "applications",
-    "college",
-    "early-career",
-    "hiring",
-    "internship",
-    "internships",
-    "interviews"
+    "ats",
+    "data-engineering",
+    "data-pipeline",
+    "etl",
+    "github-actions",
+    "gzip",
+    "javascript",
+    "job-board"
    ],
    "known": true,
    "queries": [
-    "internships 2027",
-    "summer 2027 internships",
-    "new grad 2027",
-    "2027 jobs",
-    "topic:internships",
-    "topic:job-search",
-    "topic:jobs",
-    "topic:internship",
-    "topic:newgrad"
+    "topic:job-board"
    ],
    "list_like": true,
    "delta_1d": 0,
-   "delta_7d": 3,
-   "first_seen_by_scout": "2026-12-18"
+   "delta_7d": 5,
+   "first_seen_by_scout": "2026-12-19"
+  },
+  {
+   "repo": "typetheoryforall/FVjobs",
+   "url": "https://github.com/typetheoryforall/FVjobs",
+   "stars": 116,
+   "created": "2026-10-26",
+   "pushed": "2026-12-26",
+   "description": "A Job Board for Formal Verification",
+   "topics": [
+    "coq",
+    "formal-methods",
+    "formal-verification",
+    "hardware-verification",
+    "isabelle",
+    "job-board",
+    "jobs",
+    "lean4"
+   ],
+   "known": true,
+   "queries": [
+    "topic:job-board"
+   ],
+   "list_like": true,
+   "delta_1d": 4,
+   "delta_7d": 4,
+   "first_seen_by_scout": "2026-12-19"
   },
   {
    "repo": "quant-scraper/AI-ML-Internships-New-Grad-2027",
    "url": "https://github.com/quant-scraper/AI-ML-Internships-New-Grad-2027",
    "stars": 13,
    "created": "2026-10-26",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "2027 AI internships and new grad roles at OpenAI, Anthropic, Google DeepMind, xAI, Mistral and 30+ AI companies: research, ML engineering and software roles. Updated every 6 hours.",
    "topics": [
     "ai-internship",
@@ -605,11 +672,45 @@
    "first_seen_by_scout": "2026-12-18"
   },
   {
+   "repo": "zapplyjobs/Internships-2027",
+   "url": "https://github.com/zapplyjobs/Internships-2027",
+   "stars": 5351,
+   "created": "2018-03-11",
+   "pushed": "2026-12-27",
+   "description": "2027 tech & software engineering internships for students — new grad US roles, summer & full-year",
+   "topics": [
+    "2027",
+    "applications",
+    "college",
+    "early-career",
+    "hiring",
+    "internship",
+    "internships",
+    "interviews"
+   ],
+   "known": true,
+   "queries": [
+    "internships 2027",
+    "summer 2027 internships",
+    "new grad 2027",
+    "2027 jobs",
+    "topic:internships",
+    "topic:job-search",
+    "topic:jobs",
+    "topic:internship",
+    "topic:newgrad"
+   ],
+   "list_like": true,
+   "delta_1d": 1,
+   "delta_7d": 2,
+   "first_seen_by_scout": "2026-12-18"
+  },
+  {
    "repo": "eeshsaxena/outreach-emails",
    "url": "https://github.com/eeshsaxena/outreach-emails",
    "stars": 47,
    "created": "2026-06-09",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "Personal database + Python toolkit for paid-internship cold outreach: curated company/HR contacts, mail-merge batch generators, xlsx export, and a scheduled career-page watcher that alerts on new entr",
    "topics": [
     "automation",
@@ -635,7 +736,7 @@
    "url": "https://github.com/ashishtiwari03/work-in-germany",
    "stars": 46,
    "created": "2026-04-17",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "Automated job board for Germany — tech, Werkstudent, Ausbildung, and entry-level roles, updated every 6 hours",
    "topics": [
     "ausbildung",
@@ -663,7 +764,7 @@
    "url": "https://github.com/Emjumaev/FAANG-2027-Internships-Tracker",
    "stars": 43,
    "created": "2026-07-09",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "Auto-updated tracker of open internships at big tech companies (Google, Meta, Apple, NVIDIA, OpenAI and more) ",
    "topics": [],
    "known": true,
@@ -677,37 +778,11 @@
    "first_seen_by_scout": "2026-12-18"
   },
   {
-   "repo": "KSaifStack/SearchTern-Listings",
-   "url": "https://github.com/KSaifStack/SearchTern-Listings",
-   "stars": 34,
-   "created": "2026-07-01",
-   "pushed": "2026-12-26",
-   "description": "A curated, auto-updated feed of internship and new grad roles for college students.",
-   "topics": [
-    "github",
-    "internship",
-    "internview",
-    "jobs",
-    "preparation",
-    "software-engineering",
-    "university"
-   ],
-   "known": true,
-   "queries": [
-    "topic:jobs",
-    "topic:internship"
-   ],
-   "list_like": true,
-   "delta_1d": 0,
-   "delta_7d": 2,
-   "first_seen_by_scout": "2026-12-18"
-  },
-  {
    "repo": "seun-ipaye/frogg-canadian-internships",
    "url": "https://github.com/seun-ipaye/frogg-canadian-internships",
    "stars": 33,
    "created": "2026-10-05",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "🐸 Canadian tech internships & co-ops, updated every 30 minutes. Get new postings in your Discord server with Frogg.",
    "topics": [
     "canada",
@@ -726,7 +801,6 @@
     "topic:internships",
     "topic:new-grad",
     "topic:job-board",
-    "topic:jobs",
     "topic:internship"
    ],
    "list_like": true,
@@ -739,7 +813,7 @@
    "url": "https://github.com/Bobwillrule/Canadian-Internship-List",
    "stars": 31,
    "created": "2026-09-16",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "Canadian tech internships and co-op jobs for 2027 — software engineering, CS, AI, data science, DevOps, and more.",
    "topics": [
     "2027",
@@ -770,7 +844,7 @@
    "url": "https://github.com/quant-scraper/Quant-Internships-New-Grad-2027",
    "stars": 27,
    "created": "2026-10-26",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "2027 quant internships and new grad roles: every open QT/QR/SWE internship/grad with pay and location at Jane Street, Citadel, Optiver, HRT, SIG and 50+ trading firms. Updated every 6 hours.",
    "topics": [
     "career",
@@ -798,11 +872,43 @@
    "first_seen_by_scout": "2026-12-18"
   },
   {
+   "repo": "HackedRico/2027-cyber-jobs",
+   "url": "https://github.com/HackedRico/2027-cyber-jobs",
+   "stars": 27,
+   "created": "2026-07-12",
+   "pushed": "2026-12-27",
+   "description": "Cybersecurity 2027 - Internships, New Grads, and Early Career",
+   "topics": [
+    "2027",
+    "career-platform",
+    "careers",
+    "cybersecurity",
+    "cybersecurity-jobs",
+    "early-career",
+    "entry-level",
+    "infosec"
+   ],
+   "known": true,
+   "queries": [
+    "internships 2027",
+    "new grad 2027",
+    "2027 jobs",
+    "topic:internships",
+    "topic:new-grad",
+    "topic:job-board",
+    "topic:internship"
+   ],
+   "list_like": true,
+   "delta_1d": 1,
+   "delta_7d": 2,
+   "first_seen_by_scout": "2026-12-18"
+  },
+  {
    "repo": "lampzi/New-Grad-Jobs-US",
    "url": "https://github.com/lampzi/New-Grad-Jobs-US",
    "stars": 23,
    "created": "2026-12-04",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "🇺🇸 New grad & entry-level jobs in the United States for 2026 and 2027 grads: software engineering, data science, AI/ML and product. Updated daily.",
    "topics": [
     "2027",
@@ -830,11 +936,42 @@
    "first_seen_by_scout": "2026-12-18"
   },
   {
+   "repo": "Francklin9999/canada-internship",
+   "url": "https://github.com/Francklin9999/canada-internship",
+   "stars": 20,
+   "created": "2026-06-12",
+   "pushed": "2026-12-27",
+   "description": "🍁 Canada internships & new-grad roles - auto-updated, newest first, direct apply links",
+   "topics": [
+    "canada",
+    "canada-internships",
+    "canadian-jobs",
+    "career",
+    "co-op",
+    "computer-science",
+    "early-career",
+    "internship"
+   ],
+   "known": true,
+   "queries": [
+    "canada internships",
+    "canadian tech internships",
+    "topic:internships",
+    "topic:new-grad",
+    "topic:job-board",
+    "topic:internship"
+   ],
+   "list_like": true,
+   "delta_1d": 1,
+   "delta_7d": 2,
+   "first_seen_by_scout": "2026-12-18"
+  },
+  {
    "repo": "iitian-vibes/India-Tech-Internships",
    "url": "https://github.com/iitian-vibes/India-Tech-Internships",
    "stars": 15,
    "created": "2026-10-12",
-   "pushed": "2026-12-25",
+   "pushed": "2026-12-27",
    "description": "Tech internships, new-grad roles and hackathons for students in India. B.Tech, BSc, M.Tech, MSc, PhD: every row says who can apply. Checked daily, free Telegram reminders.",
    "topics": [
     "engineering",
@@ -849,7 +986,9 @@
    "known": true,
    "queries": [
     "phd internships",
-    "topic:new-grad"
+    "topic:internships",
+    "topic:new-grad",
+    "topic:jobs"
    ],
    "list_like": true,
    "delta_1d": 0,
@@ -861,7 +1000,7 @@
    "url": "https://github.com/Tar-ive/ML_Newgrad_2027",
    "stars": 9,
    "created": "2026-09-08",
-   "pushed": "2026-12-26",
+   "pushed": "2026-12-27",
    "description": "2027 ML new graduate job list updated hourly",
    "topics": [
     "applications",
@@ -880,7 +1019,7 @@
     "topic:newgrad"
    ],
    "list_like": true,
-   "delta_1d": 1,
+   "delta_1d": 0,
    "delta_7d": 2,
    "first_seen_by_scout": "2026-12-18"
   },
@@ -909,128 +1048,25 @@
    "delta_1d": 0,
    "delta_7d": 2,
    "first_seen_by_scout": "2026-12-18"
-  },
-  {
-   "repo": "LorenzoLaCorte/european-tech-internships-2026",
-   "url": "https://github.com/LorenzoLaCorte/european-tech-internships-2026",
-   "stars": 922,
-   "created": "2023-10-08",
-   "pushed": "2026-12-06",
-   "description": "A regularly updated collection of European tech internships, new graduate roles, and research opportunities. It also contains the code for EarlyCareersEU, an open-source web platform containing a larg",
-   "topics": [
-    "internships",
-    "internships-2025",
-    "internships-offers",
-    "new-grad",
-    "phd-internships"
-   ],
-   "known": true,
-   "queries": [
-    "europe internships"
-   ],
-   "list_like": true,
-   "delta_1d": 0,
-   "delta_7d": 1,
-   "first_seen_by_scout": "2026-12-18"
-  },
-  {
-   "repo": "DereC4/internships-and-newgrad",
-   "url": "https://github.com/DereC4/internships-and-newgrad",
-   "stars": 146,
-   "created": "2026-07-09",
-   "pushed": "2026-12-26",
-   "description": "I used this during college, to save time, so maybe it will help you too! My own aggregated, deduplicated list of 2027-2028 Tech Internships and New Grad positions. ",
-   "topics": [
-    "college",
-    "computer-science",
-    "cs-internship",
-    "data-science",
-    "hiring",
-    "intern",
-    "internship",
-    "internships"
-   ],
-   "known": true,
-   "queries": [
-    "internships 2027",
-    "new grad 2027",
-    "2027 jobs",
-    "topic:internships",
-    "topic:job-search",
-    "topic:jobs",
-    "topic:internship"
-   ],
-   "list_like": true,
-   "delta_1d": 0,
-   "delta_7d": 1,
-   "first_seen_by_scout": "2026-12-18"
-  },
-  {
-   "repo": "resumax/tech-internships",
-   "url": "https://github.com/resumax/tech-internships",
-   "stars": 126,
-   "created": "2026-06-25",
-   "pushed": "2026-12-25",
-   "description": "Open software, data, AI, ML, security, and hardware internships for Summer 2026 and 2027, updated daily. Tailor your resume to any in one click.",
-   "topics": [
-    "2026",
-    "careers",
-    "hiring",
-    "internships",
-    "job-search",
-    "new-grad",
-    "software-engineering",
-    "summer-internships"
-   ],
-   "known": true,
-   "queries": [
-    "internships 2027",
-    "summer 2027 internships",
-    "ai internships",
-    "ml internships",
-    "topic:new-grad"
-   ],
-   "list_like": true,
-   "delta_1d": 1,
-   "delta_7d": 1,
-   "first_seen_by_scout": "2026-12-18"
-  },
-  {
-   "repo": "SuryaHarikrishnan/2027-internship-tracker",
-   "url": "https://github.com/SuryaHarikrishnan/2027-internship-tracker",
-   "stars": 103,
-   "created": "2026-06-29",
-   "pushed": "2026-12-26",
-   "description": "Daily-updated, deduplicated Summer 2026 & Summer 2027 internships and new grad SWE/AI/Data jobs tracker, aggregated from multiple sources.",
-   "topics": [
-    "ai-internships",
-    "internship-list",
-    "internships",
-    "job-board",
-    "new-grad-jobs",
-    "software-engineering-internships",
-    "summer-2026-internships",
-    "summer-2027-internships"
-   ],
-   "known": true,
-   "queries": [
-    "internships 2027",
-    "summer 2027 internships",
-    "new grad 2027",
-    "2027 jobs",
-    "internship tracker",
-    "ai internships",
-    "topic:internships",
-    "topic:job-board",
-    "topic:summer-2027-internships"
-   ],
-   "list_like": true,
-   "delta_1d": 0,
-   "delta_7d": 1,
-   "first_seen_by_scout": "2026-12-18"
   }
  ],
  "sites_mentioned": [
+  {
+   "site": "forum.obsidian.md",
+   "posts": 1,
+   "known": false,
+   "examples": [
+    "https://news.ycombinator.com/item?id=51073812"
+   ]
+  },
+  {
+   "site": "obsidian.md",
+   "posts": 1,
+   "known": false,
+   "examples": [
+    "https://news.ycombinator.com/item?id=51073812"
+   ]
+  },
   {
    "site": "cal.com",
    "posts": 2,
@@ -1054,22 +1090,6 @@
    "known": true,
    "examples": [
     "https://news.ycombinator.com/item?id=50890060"
-   ]
-  },
-  {
-   "site": "badsoft.co",
-   "posts": 1,
-   "known": true,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50869781"
-   ]
-  },
-  {
-   "site": "linkedin.com",
-   "posts": 1,
-   "known": true,
-   "examples": [
-    "https://news.ycombinator.com/item?id=50866671"
    ]
   },
   {
@@ -1097,7 +1117,7 @@
    ]
   },
   {
-   "site": "nrwa.org",
+   "site": "defconfranklin.com",
    "posts": 1,
    "known": true,
    "examples": [
@@ -1105,7 +1125,7 @@
    ]
   },
   {
-   "site": "defconfranklin.com",
+   "site": "nrwa.org",
    "posts": 1,
    "known": true,
    "examples": [
@@ -1163,6 +1183,24 @@
  ],
  "repos_mentioned": [
   {
+   "repo": "Jobs-Jobs-Jobs/Remote-Entry-Level-Tech-Jobs",
+   "posts": 1,
+   "known": false,
+   "examples": [
+    "https://news.ycombinator.com/item?id=51065256"
+   ],
+   "stars": null
+  },
+  {
+   "repo": "ArminShupuk/compliant-eyeballs",
+   "posts": 1,
+   "known": false,
+   "examples": [
+    "https://news.ycombinator.com/item?id=51059172"
+   ],
+   "stars": null
+  },
+  {
    "repo": "zhyd1997/poros",
    "posts": 1,
    "known": true,
@@ -1214,7 +1252,7 @@
    "examples": [
     "https://news.ycombinator.com/item?id=50905802"
    ],
-   "stars": null
+   "stars": 30
   },
   {
    "repo": "vinayvobbili/jobwatch",
@@ -1228,11 +1266,27 @@
  ],
  "named_counts": {
   "github": 9,
-  "linkedin": 6,
+  "linkedin": 5,
+  "simplify": 2,
   "adzuna": 1,
-  "indeed": 1
+  "dice": 1,
+  "referral": 1
  },
  "posts": [
+  {
+   "title": "The bitter lesson of biology: Compute doesn’t always win",
+   "url": "https://news.ycombinator.com/item?id=51070469",
+   "date": "2026-12-27",
+   "q": "internship",
+   "sub": "HN"
+  },
+  {
+   "title": "Remote entry-level tech jobs and internships (US and Canada)",
+   "url": "https://news.ycombinator.com/item?id=51065256",
+   "date": "2026-12-26",
+   "q": "internship",
+   "sub": "HN"
+  },
   {
    "title": "It's already too late",
    "url": "https://news.ycombinator.com/item?id=50979640",
@@ -1339,36 +1393,43 @@
    "sub": "HN"
   },
   {
-   "title": "Ask HN: What are you optimistic about?",
-   "url": "https://news.ycombinator.com/item?id=50875144",
-   "date": "2026-12-13",
-   "q": "internship",
+   "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+   "url": "https://news.ycombinator.com/item?id=51073122",
+   "date": "2026-12-27",
+   "q": "job board",
    "sub": "HN"
   },
   {
-   "title": "Show HN: Local Git hook for active code review",
-   "url": "https://news.ycombinator.com/item?id=50872399",
-   "date": "2026-12-13",
-   "q": "internship",
+   "title": "Ask HN: Is ignoring the upcoming AI job apocalypse a rational strategy?",
+   "url": "https://news.ycombinator.com/item?id=51067472",
+   "date": "2026-12-26",
+   "q": "job board",
    "sub": "HN"
   },
   {
-   "title": "Notes on the TRACE Act",
-   "url": "https://news.ycombinator.com/item?id=50869781",
-   "date": "2026-12-12",
-   "q": "internship",
+   "title": "Ask HN: How are you hoping to build a business in the AI era?",
+   "url": "https://news.ycombinator.com/item?id=51067465",
+   "date": "2026-12-26",
+   "q": "job board",
    "sub": "HN"
   },
   {
-   "title": "Ask HN: Who wants to be hired? (December 2026)",
-   "url": "https://news.ycombinator.com/item?id=50866671",
-   "date": "2026-12-12",
-   "q": "internship",
+   "title": "Happy Eyeballs v3 in Firefox",
+   "url": "https://news.ycombinator.com/item?id=51059172",
+   "date": "2026-12-26",
+   "q": "job board",
    "sub": "HN"
   },
   {
    "title": "Object shot down by Finland \"highly likely\" a Russian cruise missile",
    "url": "https://news.ycombinator.com/item?id=51053197",
+   "date": "2026-12-25",
+   "q": "job board",
+   "sub": "HN"
+  },
+  {
+   "title": "Open-source AI backers are organizing for a Washington fight",
+   "url": "https://news.ycombinator.com/item?id=51048259",
    "date": "2026-12-25",
    "q": "job board",
    "sub": "HN"
@@ -1628,27 +1689,6 @@
   {
    "title": "Show HN: CV Maker – a local-first job search app that works with Claude (MCP)",
    "url": "https://news.ycombinator.com/item?id=50905802",
-   "date": "2026-12-15",
-   "q": "job board",
-   "sub": "HN"
-  },
-  {
-   "title": "Show HN: Jobwatch – a local job-board watcher and application tracker",
-   "url": "https://news.ycombinator.com/item?id=50904575",
-   "date": "2026-12-15",
-   "q": "job board",
-   "sub": "HN"
-  },
-  {
-   "title": "Ask HN: Getting users from ChatGPT but almost none from Google. Why?",
-   "url": "https://news.ycombinator.com/item?id=50901293",
-   "date": "2026-12-15",
-   "q": "job board",
-   "sub": "HN"
-  },
-  {
-   "title": "What are OnlyFans creators really selling?",
-   "url": "https://news.ycombinator.com/item?id=50900502",
    "date": "2026-12-15",
    "q": "job board",
    "sub": "HN"
