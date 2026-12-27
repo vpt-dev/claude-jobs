@@ -1,8 +1,8 @@
 {
- "built": "2026-12-27T15:27Z",
- "companies": 14897,
- "companies_hiring_last_30_days": 4900,
- "of_those_watched_directly": 3467,
+ "built": "2026-12-27T19:04Z",
+ "companies": 14906,
+ "companies_hiring_last_30_days": 4984,
+ "of_those_watched_directly": 3543,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -12,7 +12,7 @@
   },
   {
    "company": "Meta",
-   "roles_seen": 333,
+   "roles_seen": 332,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
@@ -599,6 +599,12 @@
    "why": "system not readable yet (dayforce)"
   },
   {
+   "company": "5121 S&P GLOBAL ASIAN HOLDINGS PTE LTD",
+   "roles_seen": 6,
+   "careers_site": "https://spgi.wd5.myworkdayjobs.com",
+   "why": "no board found"
+  },
+  {
    "company": "Acuity Insurance",
    "roles_seen": 6,
    "careers_site": "https://recruiting2.ultipro.com",
@@ -824,6 +830,12 @@
    "company": "Bristish Broadcasting Corporation",
    "roles_seen": 5,
    "careers_site": "https://workopia.io",
+   "why": "no board found"
+  },
+  {
+   "company": "C010 (FCRS = CH010) Novartis International AG",
+   "roles_seen": 5,
+   "careers_site": "https://novartis.wd3.myworkdayjobs.com",
    "why": "no board found"
   },
   {
@@ -1190,18 +1202,6 @@
    "company": "Northwestern University",
    "roles_seen": 4,
    "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "PennEngineering",
-   "roles_seen": 4,
-   "careers_site": "https://myjobs.adp.com",
-   "why": "no board found"
-  },
-  {
-   "company": "People, Technology and Processes",
-   "roles_seen": 4,
-   "careers_site": "https://www.paycomonline.net",
    "why": "no board found"
   }
  ]
