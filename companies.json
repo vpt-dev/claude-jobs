@@ -62,10 +62,10 @@
 {
 "company": "NVIDIA",
 "countries": "UK/US/CA",
-"roles_seen": 523,
+"roles_seen": 524,
 "tech_roles_now": 0,
-"roles_2027_28": 146,
-"last_seen": "2026-12-26",
+"roles_2027_28": 147,
+"last_seen": "2026-12-27",
 "careers_site": "https://nvidia.wd5.myworkdayjobs.com",
 "ats": "workday",
 "boards": "workday:nvidia.wd5/NVIDIAExternalCareerSite",
@@ -195,6 +195,21 @@
 "sources": "crawler, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:grind.fyi, feed:intern-engine, feed:internatlas, feed:inte"
 },
 {
+"company": "Bank of Montreal",
+"countries": "US/CA",
+"roles_seen": 231,
+"tech_roles_now": 0,
+"roles_2027_28": 59,
+"last_seen": "2026-12-27",
+"careers_site": "https://bmo.wd3.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:bmo.wd3/Privileged; workday:bmo.wd3/External; workday:bmo.wd3/Campus",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "yes: Workday alert",
+"sources": "crawler, feed:Bobwillrule, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:csjobs, feed:dereC4, feed:grind.fyi, feed:indeed-linkedin, feed:kevin"
+},
+{
 "company": "IBM",
 "countries": "UK/US/CA",
 "roles_seen": 215,
@@ -223,21 +238,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:Discord, feed:LorenzoLaCorte, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:dreamwork, feed:internatlas, feed:nihalmohammed18, feed:theoxiong, feed:workopia-us, simplif"
-},
-{
-"company": "Bank of Montreal",
-"countries": "US/CA",
-"roles_seen": 227,
-"tech_roles_now": 0,
-"roles_2027_28": 55,
-"last_seen": "2026-12-24",
-"careers_site": "https://bmo.wd3.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:bmo.wd3/Privileged; workday:bmo.wd3/External; workday:bmo.wd3/Campus",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "yes: Workday alert",
-"sources": "crawler, feed:Bobwillrule, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:csjobs, feed:dereC4, feed:grind.fyi, feed:indeed-linkedin, feed:kevin"
 },
 {
 "company": "WSP",
@@ -302,9 +302,9 @@
 {
 "company": "Vertiv",
 "countries": "UK/US/CA",
-"roles_seen": 112,
+"roles_seen": 111,
 "tech_roles_now": 0,
-"roles_2027_28": 49,
+"roles_2027_28": 48,
 "last_seen": "2026-12-26",
 "careers_site": "https://egup.fa.us2.oraclecloud.com",
 "ats": "oracle",
@@ -375,6 +375,36 @@
 "sources": "crawler, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dreamwork, feed:kevin2023, feed:nihalmohammed18, feed:speedyapply, feed:vanshb03, feed:zapply-canada-jobs, feed:zapply-newg"
 },
 {
+"company": "Barclays",
+"countries": "UK/US/CA",
+"roles_seen": 104,
+"tech_roles_now": 0,
+"roles_2027_28": 44,
+"last_seen": "2026-12-27",
+"careers_site": "https://barclays.wd3.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:barclays.wd3/External_Career_Site_Barclays",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "yes: talent community",
+"sources": "crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dreamworkhq, feed:european-tech-2027, feed:internatlas, feed:speedyapply, feed:workopia-uk, simplify-"
+},
+{
+"company": "GE Vernova",
+"countries": "UK/US/CA",
+"roles_seen": 204,
+"tech_roles_now": 0,
+"roles_2027_28": 43,
+"last_seen": "2026-12-26",
+"careers_site": "https://gevernova.wd5.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:gevernova.wd5/vernova_externalsite; workday:gevernova.wd5/only_confidential_executive_recruiting",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:interndock, feed:nihalmohammed18, feed:notify-ds-us, feed:speedyapply, feed:zapply-canada-jobs, feed:zapply-n"
+},
+{
 "company": "CACI",
 "countries": "UK/US",
 "roles_seen": 190,
@@ -402,22 +432,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:babblinglabs, feed:career site, feed:cyber-2027, feed:dereC4, feed:employer-site, feed:grind.fyi, feed:speedyapply, feed:vanshb03, feed:workopia-"
-},
-{
-"company": "GE Vernova",
-"countries": "UK/US/CA",
-"roles_seen": 203,
-"tech_roles_now": 0,
-"roles_2027_28": 42,
-"last_seen": "2026-12-26",
-"careers_site": "https://gevernova.wd5.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:gevernova.wd5/vernova_externalsite; workday:gevernova.wd5/only_confidential_executive_recruiting",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:interndock, feed:nihalmohammed18, feed:notify-ds-us, feed:speedyapply, feed:zapply-canada-jobs, feed:zapply-n"
+"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:babblinglabs, feed:career site, feed:cyber-2027, feed:dereC4, feed:employer-site, feed:grind.fyi, feed:internatlas, feed:speedyapply, feed:vanshb"
 },
 {
 "company": "Citi",
@@ -448,36 +463,6 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:dreamworkhq-open, feed:internatlas, feed:vanshb03, feed:workopia-us, simplify-intern, simplify-newgrad, watch"
-},
-{
-"company": "Barclays",
-"countries": "UK/US/CA",
-"roles_seen": 100,
-"tech_roles_now": 0,
-"roles_2027_28": 40,
-"last_seen": "2026-12-24",
-"careers_site": "https://barclays.wd3.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:barclays.wd3/External_Career_Site_Barclays",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "yes: talent community",
-"sources": "crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career-site watcher, feed:dreamworkhq, feed:european-tech-2027, feed:internatlas, feed:speedyapply, feed:workopia-uk, simplify-intern, simplify-n"
-},
-{
-"company": "Booz Allen",
-"countries": "US",
-"roles_seen": 272,
-"tech_roles_now": 0,
-"roles_2027_28": 39,
-"last_seen": "2026-12-25",
-"careers_site": "https://bah.wd1.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:bah.wd1/bah_jobs; workday:bah.wd1/Confidential",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:intern-engine, feed:nihalmohammed18, feed:speedyapply, simplify-intern, simplify-newgrad, watcher"
 },
 {
 "company": "Hyundai Motor Company",
@@ -585,6 +570,21 @@
 "sources": "crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dreamwork, feed:intern-engine, feed:lampzi-newgrad, feed:speedyapply, feed:zapply-canada-jobs, feed:zshah101,"
 },
 {
+"company": "Booz Allen",
+"countries": "US",
+"roles_seen": 267,
+"tech_roles_now": 0,
+"roles_2027_28": 34,
+"last_seen": "2026-12-25",
+"careers_site": "https://bah.wd1.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:bah.wd1/bah_jobs; workday:bah.wd1/Confidential",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:intern-engine, feed:nihalmohammed18, feed:speedyapply, simplify-intern, simplify-newgrad, watcher"
+},
+{
 "company": "Roche",
 "countries": "UK/US/CA",
 "roles_seen": 71,
@@ -672,7 +672,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:employer-site, feed:internatlas, feed:jobright-data, feed:speedyapply, feed:theoxiong, feed:vanshb03, si"
+"sources": "census, crawler, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:employer-site, feed:internatlas, feed:jobright-data, feed:speedyapply, feed:theoxiong, simplify-intern, "
 },
 {
 "company": "Zipline",
@@ -692,10 +692,10 @@
 {
 "company": "Scotiabank",
 "countries": "US/CA",
-"roles_seen": 50,
+"roles_seen": 49,
 "tech_roles_now": 0,
 "roles_2027_28": 27,
-"last_seen": "2026-12-26",
+"last_seen": "2026-12-24",
 "careers_site": "https://jobs.scotiabank.com",
 "ats": "successfactors",
 "boards": "successfactors:jobs.scotiabank.com",
@@ -752,7 +752,7 @@
 {
 "company": "The Aerospace Corporation",
 "countries": "US/CA",
-"roles_seen": 114,
+"roles_seen": 110,
 "tech_roles_now": 0,
 "roles_2027_28": 26,
 "last_seen": "2026-12-24",
@@ -777,7 +777,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "feed:Bobwillrule, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:babblinglabs, feed:csjobs, feed:dereC4, feed:kevin2023, feed:theoxiong, feed:vanshb03, simplify-intern"
+"sources": "feed:Bobwillrule, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:babblinglabs, feed:csjobs, feed:dereC4, feed:internatlas, feed:kevin2023, feed:theoxiong, simplify-intern"
 },
 {
 "company": "Qualcomm",
@@ -857,17 +857,17 @@
 {
 "company": "Siemens",
 "countries": "UK/US",
-"roles_seen": 102,
+"roles_seen": 103,
 "tech_roles_now": 0,
 "roles_2027_28": 22,
-"last_seen": "2026-12-26",
+"last_seen": "2026-12-27",
 "careers_site": "https://jobs.siemens.com",
 "ats": "avature",
 "boards": "avature:siemens.avature.net; avature:jobs.siemens.com/en_US/externaljobs",
 "watch": "watched (15-30 min)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:Discord, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:cavlero-europe, feed:dereC4, feed:internatlas, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "feed:Discord, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:cavlero-europe, feed:dereC4, feed:internatlas, feed:jobright-eng, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Susquehanna International Group",
@@ -1097,7 +1097,7 @@
 {
 "company": "Johns Hopkins Applied Physics Laboratory",
 "countries": "US",
-"roles_seen": 208,
+"roles_seen": 207,
 "tech_roles_now": 0,
 "roles_2027_28": 18,
 "last_seen": "2026-12-22",
@@ -1122,7 +1122,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "account",
 "veer_signed_up": "no: company switched alerts off (watched instead)",
-"sources": "crawler, feed:SimplifyJobs, feed:aprameyak, feed:dereC4, feed:dreamworkhq-open, feed:intern-engine, feed:internatlas, feed:kevin2023, feed:notify-ds-us, feed:vanshb03, feed:workopia-us, simplify-inter"
+"sources": "crawler, feed:SimplifyJobs, feed:aprameyak, feed:dereC4, feed:dreamworkhq-open, feed:intern-engine, feed:internatlas, feed:kevin2023, feed:notify-ds-us, feed:workopia-us, feed:zapply, simplify-intern,"
 },
 {
 "company": "Motorola",
@@ -1157,7 +1157,7 @@
 {
 "company": "Honeywell Aerospace",
 "countries": "UK/US/CA",
-"roles_seen": 78,
+"roles_seen": 76,
 "tech_roles_now": 2,
 "roles_2027_28": 18,
 "last_seen": "2026-12-26",
@@ -1212,7 +1212,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:employer-site, feed:speedyapply, feed:vanshb03, simplify-intern, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:employer-site, feed:internatlas, feed:speedyapply, feed:vanshb03, simplify-intern, watch"
 },
 {
 "company": "Pinterest",
@@ -1287,7 +1287,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:Bobwillrule, feed:Discord, feed:SimplifyJobs, feed:applyguy-newgrad, feed:cyber-2027, feed:dereC4, feed:dreamwork, feed:dreamworkhq, feed:grind.fyi, feed:speedyapply, feed:vanshb"
+"sources": "census, crawler, feed:Bobwillrule, feed:Discord, feed:SimplifyJobs, feed:applyguy-newgrad, feed:cyber-2027, feed:dereC4, feed:dreamwork, feed:dreamworkhq, feed:grind.fyi, feed:internatlas, feed:speedy"
 },
 {
 "company": "BAE Systems",
@@ -1347,7 +1347,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:grind.fyi, feed:internatlas, feed:quantscraper, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "census, crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:grind.fyi, feed:internatlas, feed:quantscraper, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Sierra Space",
@@ -1407,7 +1407,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "yes: talent community",
-"sources": "crawler, feed:Bobwillrule, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dereC4, feed:internatlas, feed:notify-intl, feed:speedyapply, feed:vanshb03, feed:zapply-newgrad-data, si"
+"sources": "crawler, feed:Bobwillrule, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dereC4, feed:internatlas, feed:notify-intl, feed:speedyapply, feed:zapply-newgrad-data, simplify-intern, "
 },
 {
 "company": "Salesforce",
@@ -1497,7 +1497,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:zapply-newgrad, feed:zapply-newgrad-hw, simplify-intern, watcher"
+"sources": "crawler, feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:searchtern, feed:zapply-newgrad, feed:zapply-newgrad-hw, simplify-intern, watcher"
 },
 {
 "company": "Kepler Communications",
@@ -1513,6 +1513,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:Bobwillrule, feed:Indeed/LinkedIn, feed:babblinglabs, feed:career site, feed:csjobs, feed:dreamworkhq, simplify-intern, watch, watcher"
+},
+{
+"company": "Brevan Howard",
+"countries": "UK/US",
+"roles_seen": 26,
+"tech_roles_now": 0,
+"roles_2027_28": 15,
+"last_seen": "2026-11-13",
+"careers_site": "https://wd3.myworkdaysite.com",
+"ats": "workday",
+"boards": "workday:brevanhoward.wd3/bh_externalcareers",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "crawler, feed:SimplifyJobs, feed:employer-site, simplify-intern, watcher"
 },
 {
 "company": "JP Morgan Chase",
@@ -1617,7 +1632,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "email",
 "veer_signed_up": "no",
-"sources": "feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:internatlas, feed:kevin2023, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+"sources": "feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:internatlas, feed:kevin2023, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Sargent & Lundy",
@@ -1632,7 +1647,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:career-site watcher, feed:interndock, feed:searchtern, feed:vanshb03, simplify-intern, simplify-newgrad"
+"sources": "feed:career-site watcher, feed:internatlas, feed:interndock, feed:searchtern, simplify-intern, simplify-newgrad"
 },
 {
 "company": "GSK",
@@ -1727,7 +1742,7 @@
 {
 "company": "Lyft",
 "countries": "US/CA",
-"roles_seen": 48,
+"roles_seen": 47,
 "tech_roles_now": 75,
 "roles_2027_28": 13,
 "last_seen": "2026-12-23",
@@ -1842,7 +1857,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:career site, feed:career-site watcher, feed:dereC4, feed:searchtern, simplify-intern, simplify-newgrad, watcher"
+"sources": "feed:career site, feed:career-site watcher, feed:dereC4, simplify-intern, simplify-newgrad, watcher"
 },
 {
 "company": "Solar Turbines",
@@ -1887,7 +1902,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:cyber-2027, feed:dereC4, feed:internatlas, feed:interndock, feed:jobright-swe, feed:jobright-swe"
+"sources": "feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:cyber-2027, feed:dereC4, feed:indeed-linkedin, feed:internatlas, feed:interndock, feed:jobright-"
 },
 {
 "company": "GE Aerospace",
@@ -2007,7 +2022,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:internatlas, feed:theoxiong, feed:vanshb03, simplify-intern, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:internatlas, feed:theoxiong, simplify-intern, watch"
 },
 {
 "company": "WTW",
@@ -2397,7 +2412,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "account",
 "veer_signed_up": "no: company switched alerts off (watched instead)",
-"sources": "crawler, feed:SimplifyJobs, feed:career-site watcher, feed:intern-engine, feed:speedyapply, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "crawler, feed:SimplifyJobs, feed:career-site watcher, feed:intern-engine, feed:internatlas, feed:speedyapply, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Schonfeld",
@@ -2412,7 +2427,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:nihalmohammed18, feed:quantscraper, feed:theoxiong, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watc"
+"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:internatlas, feed:nihalmohammed18, feed:quantscraper, feed:theoxiong, simplify-intern, simplify-newgrad, watch, w"
 },
 {
 "company": "Stanley Black & Decker",
@@ -2442,7 +2457,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:grind.fyi, feed:internatlas, feed:speedyapply, feed:theoxiong, feed:vanshb03, feed:zapply-canada-jobs, simplify-intern,"
+"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:grind.fyi, feed:internatlas, feed:speedyapply, feed:theoxiong, feed:zapply-canada-jobs, simplify-intern, simplify-newgr"
 },
 {
 "company": "SAS",
@@ -2787,7 +2802,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:career site, feed:theoxiong, feed:vanshb03, simplify-intern, watch, watcher"
+"sources": "census, crawler, feed:SimplifyJobs, feed:career site, feed:internatlas, feed:theoxiong, simplify-intern, watch, watcher"
 },
 {
 "company": "Archer",
@@ -2937,7 +2952,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dreamwork, feed:theoxiong, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dreamwork, feed:internatlas, feed:theoxiong, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Snap",
@@ -2982,7 +2997,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:dereC4, feed:internatlas, feed:speedyapply, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:dereC4, feed:internatlas, feed:speedyapply, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Tapestry",
@@ -3028,21 +3043,6 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:SimplifyJobs, feed:intern-engine, feed:speedyapply, feed:zapply-newgrad-data, simplify-intern, simplify-newgrad"
-},
-{
-"company": "Brevan Howard",
-"countries": "UK/US",
-"roles_seen": 19,
-"tech_roles_now": 0,
-"roles_2027_28": 8,
-"last_seen": "2026-11-13",
-"careers_site": "https://wd3.myworkdaysite.com",
-"ats": "workday",
-"boards": "workday:brevanhoward.wd3/bh_externalcareers",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:employer-site, simplify-intern"
 },
 {
 "company": "Firefly Aerospace",
@@ -3387,7 +3387,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:internatlas, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Lam Research",
@@ -3777,7 +3777,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:babblinglabs, feed:employer-site, feed:grind.fyi, feed:theoxiong, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:babblinglabs, feed:employer-site, feed:grind.fyi, feed:internatlas, feed:theoxiong, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Stryker",
@@ -3807,7 +3807,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "account",
 "veer_signed_up": "no: company switched alerts off (watched instead)",
-"sources": "crawler, feed:SimplifyJobs, feed:career-site watcher, feed:cavlero-europe, feed:dereC4, feed:phd-cookllm, feed:vanshb03, feed:zapply-newgrad, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "crawler, feed:SimplifyJobs, feed:career-site watcher, feed:cavlero-europe, feed:dereC4, feed:internatlas, feed:phd-cookllm, feed:zapply-newgrad, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Constellation Energy",
@@ -3852,7 +3852,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "email",
 "veer_signed_up": "pending: needs Veer to sign in",
-"sources": "feed:Bobwillrule, feed:career site, feed:csjobs, feed:kevin2023, feed:speedyapply, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "feed:Bobwillrule, feed:career site, feed:csjobs, feed:internatlas, feed:kevin2023, feed:speedyapply, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Ryan",
@@ -3867,7 +3867,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "account",
 "veer_signed_up": "no: company switched alerts off (watched instead)",
-"sources": "crawler, feed:Bobwillrule, feed:SimplifyJobs, feed:career-site watcher, feed:intern-engine, feed:nihalmohammed18, feed:ottawa-radar, feed:speedyapply, feed:vanshb03, simplify-intern, simplify-newgrad,"
+"sources": "crawler, feed:Bobwillrule, feed:SimplifyJobs, feed:career-site watcher, feed:intern-engine, feed:internatlas, feed:nihalmohammed18, feed:ottawa-radar, feed:speedyapply, feed:vanshb03, simplify-intern,"
 },
 {
 "company": "UL Solutions",
@@ -3898,6 +3898,36 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:ambicuity-newgrad, feed:jobright-swe, simplify-intern, simplify-newgrad, watch, watcher"
+},
+{
+"company": "McKesson",
+"countries": "US/CA",
+"roles_seen": 28,
+"tech_roles_now": 0,
+"roles_2027_28": 6,
+"last_seen": "2026-12-23",
+"careers_site": "https://mckesson.wd3.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:mckesson.wd3/External_Careers; workday:mckesson.wd3/sourcer_on_req",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "feed:SimplifyJobs, feed:career site, feed:intern-engine, simplify-intern, simplify-newgrad, watcher"
+},
+{
+"company": "QinetiQ",
+"countries": "UK/US",
+"roles_seen": 28,
+"tech_roles_now": 0,
+"roles_2027_28": 6,
+"last_seen": "2026-12-26",
+"careers_site": "https://careers.qinetiq.com",
+"ats": "successfactors",
+"boards": "successfactors:careers.qinetiq.com; icims:careers-qinetiqus.icims.com",
+"watch": "watched (15-30 min)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:ambicuity-newgrad, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Two Sigma",
@@ -4272,7 +4302,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:Bobwillrule, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:dreamworkhq-open, feed:internatlas, feed:internscout-ml, feed:kevin2023, feed:searchtern, simp"
+"sources": "crawler, feed:Bobwillrule, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:dreamworkhq-open, feed:internatlas, feed:internscout-ml, feed:kevin2023, feed:searchtern, feed"
 },
 {
 "company": "Eaton",
@@ -4455,21 +4485,6 @@
 "sources": "crawler, feed:career site, feed:career-site watcher, feed:cyber-2027, feed:dreamwork, feed:nihalmohammed18, feed:speedyapply, feed:zapply-newgrad, feed:zapply-newgrad-data, feed:zapply-newgrad-swe, wa"
 },
 {
-"company": "QinetiQ",
-"countries": "UK/US",
-"roles_seen": 27,
-"tech_roles_now": 0,
-"roles_2027_28": 5,
-"last_seen": "2026-12-26",
-"careers_site": "https://careers.qinetiq.com",
-"ats": "successfactors",
-"boards": "successfactors:careers.qinetiq.com; icims:careers-qinetiqus.icims.com",
-"watch": "watched (15-30 min)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:ambicuity-newgrad, simplify-intern, simplify-newgrad, watch, watcher"
-},
-{
 "company": "Field AI",
 "countries": "UK/US/CA",
 "roles_seen": 26,
@@ -4483,21 +4498,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, simplify-intern, simplify-newgrad, watch"
-},
-{
-"company": "McKesson",
-"countries": "US/CA",
-"roles_seen": 26,
-"tech_roles_now": 0,
-"roles_2027_28": 5,
-"last_seen": "2026-12-23",
-"careers_site": "https://mckesson.wd3.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:mckesson.wd3/External_Careers; workday:mckesson.wd3/sourcer_on_req",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, feed:career-site watcher, feed:intern-engine, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Montenson",
@@ -4590,21 +4590,6 @@
 "sources": "feed:intern-engine, simplify-intern, simplify-newgrad"
 },
 {
-"company": "Notion",
-"countries": "UK/US",
-"roles_seen": 18,
-"tech_roles_now": 43,
-"roles_2027_28": 5,
-"last_seen": "2026-12-24",
-"careers_site": "https://jobs.ashbyhq.com",
-"ats": "ashby",
-"boards": "ashby:notion",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:dereC4, feed:jobright-swe-ng, feed:theoxiong, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
-},
-{
 "company": "Freddie Mac",
 "countries": "US",
 "roles_seen": 18,
@@ -4618,6 +4603,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:SimplifyJobs, feed:dreamwork, simplify-intern, simplify-newgrad"
+},
+{
+"company": "Notion",
+"countries": "UK/US",
+"roles_seen": 17,
+"tech_roles_now": 43,
+"roles_2027_28": 5,
+"last_seen": "2026-12-24",
+"careers_site": "https://jobs.ashbyhq.com",
+"ats": "ashby",
+"boards": "ashby:notion",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:dereC4, feed:internatlas, feed:jobright-swe-ng, feed:theoxiong, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "First Solar",
@@ -4995,21 +4995,6 @@
 "sources": "simplify-intern"
 },
 {
-"company": "Charles River Associates",
-"countries": "UK/US/CA",
-"roles_seen": 5,
-"tech_roles_now": 29,
-"roles_2027_28": 5,
-"last_seen": "2026-11-29",
-"careers_site": "https://job-boards.greenhouse.io",
-"ats": "greenhouse",
-"boards": "greenhouse:charlesriverassociates",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, feed:career-site watcher, feed:employer-site, watch"
-},
-{
 "company": "Agencywithin",
 "countries": "US",
 "roles_seen": 5,
@@ -5217,7 +5202,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:applyguy-newgrad, feed:career site, feed:employer-site, feed:francklin, feed:speedyapply, feed:vanshb03, simplify-intern, simplify-newgrad, watcher"
+"sources": "crawler, feed:SimplifyJobs, feed:applyguy-newgrad, feed:career site, feed:employer-site, feed:francklin, feed:internatlas, feed:speedyapply, simplify-intern, simplify-newgrad, watcher"
 },
 {
 "company": "Centene",
@@ -6582,7 +6567,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:csjobs, feed:employer-site, feed:jobright-swe-ng, feed:kevin2023, feed:notify-intl, feed:speedyapply, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:csjobs, feed:employer-site, feed:internatlas, feed:jobright-swe-ng, feed:kevin2023, feed:notify-intl, feed:speedyapply, feed:vanshb03, simplify-intern, simplif"
 },
 {
 "company": "Ryan Companies",
@@ -6717,7 +6702,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:babblinglabs, feed:lampzi-newgrad, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+"sources": "crawler, feed:SimplifyJobs, feed:babblinglabs, feed:internatlas, feed:lampzi-newgrad, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Granite Construction",
@@ -6912,7 +6897,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:employer-site, feed:internscout-ee, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "census, crawler, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:employer-site, feed:internatlas, feed:internscout-ee, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Bandwidth",
@@ -7062,7 +7047,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:dereC4, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:dereC4, feed:internatlas, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "BMW Group",
@@ -7215,19 +7200,19 @@
 "sources": "feed:SimplifyJobs, feed:career-site watcher, simplify-intern, simplify-newgrad, watcher"
 },
 {
-"company": "Varda Space",
+"company": "PG&E",
 "countries": "US",
 "roles_seen": 9,
 "tech_roles_now": 0,
 "roles_2027_28": 3,
-"last_seen": "2026-10-01",
-"careers_site": "https://job-boards.greenhouse.io",
-"ats": "greenhouse",
-"boards": "greenhouse:vardaspace",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
+"last_seen": "2026-12-23",
+"careers_site": "https://careers.pge.com",
+"ats": "successfactors",
+"boards": "successfactors:careers.pge.com",
+"watch": "watched (added)",
+"site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, simplify-intern, simplify-newgrad"
+"sources": "feed:career site, simplify-intern, simplify-newgrad, watcher"
 },
 {
 "company": "MongoDB",
@@ -7378,6 +7363,21 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:career-site watcher, simplify-intern, simplify-newgrad"
+},
+{
+"company": "Varda Space",
+"countries": "US",
+"roles_seen": 8,
+"tech_roles_now": 0,
+"roles_2027_28": 3,
+"last_seen": "2026-10-01",
+"careers_site": "https://job-boards.greenhouse.io",
+"ats": "greenhouse",
+"boards": "greenhouse:vardaspace",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "feed:SimplifyJobs, simplify-intern"
 },
 {
 "company": "TMEIC Corporation Americas",
@@ -7978,6 +7978,21 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census, feed:career-site watcher"
+},
+{
+"company": "Charles River Associates",
+"countries": "UK/US/CA",
+"roles_seen": 3,
+"tech_roles_now": 29,
+"roles_2027_28": 3,
+"last_seen": "2026-11-29",
+"careers_site": "https://job-boards.greenhouse.io",
+"ats": "greenhouse",
+"boards": "greenhouse:charlesriverassociates",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, crawler, feed:career-site watcher, feed:employer-site, watch"
 },
 {
 "company": "Nexuse Group",
@@ -9012,7 +9027,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "census, crawler, feed:SimplifyJobs, feed:internatlas, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Assurant",
@@ -9765,21 +9780,6 @@
 "sources": "feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:dreamworkhq, feed:workopia-us, simplify-intern, simplify-newgrad, watch"
 },
 {
-"company": "PG&E",
-"countries": "US",
-"roles_seen": 8,
-"tech_roles_now": 0,
-"roles_2027_28": 2,
-"last_seen": "2026-12-23",
-"careers_site": "https://careers.pge.com",
-"ats": "successfactors",
-"boards": "successfactors:careers.pge.com",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:career site, simplify-intern, simplify-newgrad, watcher"
-},
-{
 "company": "Toll Brothers",
 "countries": "US",
 "roles_seen": 8,
@@ -9867,7 +9867,7 @@
 "watch": "watched (3 h)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career-site watcher, feed:jobright-data, feed:vanshb03, simplify-intern, simplify-newgrad"
+"sources": "census, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career-site watcher, feed:internatlas, feed:jobright-data, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Clean Harbors",
@@ -12062,7 +12062,7 @@
 {
 "company": "Hewlett Packard Enterprise",
 "countries": "UK/US/CA",
-"roles_seen": 331,
+"roles_seen": 325,
 "tech_roles_now": 0,
 "roles_2027_28": 1,
 "last_seen": "2026-12-25",
@@ -12087,7 +12087,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "account",
 "veer_signed_up": "no: company switched alerts off (watched instead)",
-"sources": "crawler, feed:Discord, feed:applyguy-newgrad, feed:career site, feed:career-site watcher, feed:jobright-swe-ng, feed:lampzi-newgrad, feed:speedyapply, feed:zapply-canada-jobs, feed:zapply-newgrad, fee"
+"sources": "crawler, feed:Discord, feed:applyguy-newgrad, feed:career site, feed:career-site watcher, feed:cyber-2027, feed:jobright-swe-ng, feed:lampzi-newgrad, feed:speedyapply, feed:zapply-canada-jobs, feed:za"
 },
 {
 "company": "Analog Devices",
@@ -12107,7 +12107,7 @@
 {
 "company": "Cadence Design Systems",
 "countries": "UK/US/CA",
-"roles_seen": 121,
+"roles_seen": 120,
 "tech_roles_now": 0,
 "roles_2027_28": 1,
 "last_seen": "2026-12-25",
@@ -12197,10 +12197,10 @@
 {
 "company": "Caterpillar Inc.",
 "countries": "UK/US/CA",
-"roles_seen": 70,
+"roles_seen": 72,
 "tech_roles_now": 0,
 "roles_2027_28": 1,
-"last_seen": "2026-12-26",
+"last_seen": "2026-12-27",
 "careers_site": "https://cat.wd5.myworkdayjobs.com",
 "ats": "workday",
 "boards": "workday:cat.wd5/CaterpillarCareers",
@@ -12317,7 +12317,7 @@
 {
 "company": "National Grid",
 "countries": "UK/US",
-"roles_seen": 49,
+"roles_seen": 50,
 "tech_roles_now": 0,
 "roles_2027_28": 1,
 "last_seen": "2026-12-24",
@@ -12432,7 +12432,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:aprameyak, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:intern-engine, feed:vanshb03, feed:workopia-us, feed:zapply, simplify-intern, simplify-newgrad"
+"sources": "crawler, feed:SimplifyJobs, feed:aprameyak, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:intern-engine, feed:vanshb03, feed:workopia-us, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Geotab",
@@ -12732,7 +12732,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:career site, feed:csjobs, feed:dereC4, feed:dreamworkhq-open, feed:jobright-data-ng, feed:nihalmohammed18, feed:speedyapply, simplify-intern, simplify-newgrad, watcher"
+"sources": "crawler, feed:SimplifyJobs, feed:career site, feed:csjobs, feed:dreamworkhq-open, feed:jobright-data-ng, feed:nihalmohammed18, feed:speedyapply, feed:zshah101, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Uber",
@@ -13245,21 +13245,6 @@
 "sources": "crawler, feed:career-site watcher, feed:intern-engine, simplify-intern, simplify-newgrad"
 },
 {
-"company": "Newrez",
-"countries": "US",
-"roles_seen": 12,
-"tech_roles_now": 0,
-"roles_2027_28": 1,
-"last_seen": "2026-12-24",
-"careers_site": "https://newrez.wd1.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:newrez.wd1/NRZ",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:career-site watcher, feed:intern-engine, feed:jobright-swe-ng, feed:vanshb03, simplify-intern, simplify-newgrad"
-},
-{
 "company": "Ultra",
 "countries": "UK/US",
 "roles_seen": 12,
@@ -13408,6 +13393,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "feed:career site, feed:career-site watcher, feed:lampzi-newgrad, simplify-intern, simplify-newgrad, watcher"
+},
+{
+"company": "Newrez",
+"countries": "US",
+"roles_seen": 11,
+"tech_roles_now": 0,
+"roles_2027_28": 1,
+"last_seen": "2026-12-24",
+"careers_site": "https://newrez.wd1.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:newrez.wd1/NRZ",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "crawler, feed:SimplifyJobs, feed:career-site watcher, feed:intern-engine, feed:jobright-swe-ng, feed:vanshb03, simplify-intern, simplify-newgrad"
 },
 {
 "company": "SLB",
@@ -13678,21 +13678,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:SimplifyJobs, feed:employer-site, feed:speedyapply, simplify-intern, simplify-newgrad, watch"
-},
-{
-"company": "Lendable",
-"countries": "UK/US",
-"roles_seen": 8,
-"tech_roles_now": 27,
-"roles_2027_28": 1,
-"last_seen": "2026-10-09",
-"careers_site": "https://jobs.ashbyhq.com",
-"ats": "ashby",
-"boards": "ashby:lendable; ashby:Zable",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, feed:employer-site, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Southern States, LLC",
@@ -14367,7 +14352,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:vanshb03, simplify-intern, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:internatlas, simplify-intern, watch"
 },
 {
 "company": "4AG Robotics",
@@ -14562,7 +14547,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:internatlas, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Magnet Forensics",
@@ -15492,7 +15477,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:vanshb03, simplify-intern, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:internatlas, simplify-intern, watch"
 },
 {
 "company": "CloudFit Software",
@@ -15837,7 +15822,7 @@
 "watch": "no board found",
 "site_alerts": "unknown",
 "veer_signed_up": "no",
-"sources": "feed:Indeed/LinkedIn, feed:vanshb03, simplify-intern"
+"sources": "feed:Indeed/LinkedIn, feed:internatlas, simplify-intern"
 },
 {
 "company": "Finastra",
@@ -17323,6 +17308,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, feed:career-site watcher"
+},
+{
+"company": "Cresilon, Inc.",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 6,
+"roles_2027_28": 1,
+"last_seen": "2026-12-27",
+"careers_site": "https://apply.workable.com",
+"ats": "workable",
+"boards": "workable:cresilon",
+"watch": "watched (added)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census, feed:Discord"
 },
 {
 "company": "Flint",
@@ -20102,7 +20102,7 @@
 {
 "company": "Microsoft",
 "countries": "UK/US/CA",
-"roles_seen": 388,
+"roles_seen": 389,
 "tech_roles_now": 58,
 "roles_2027_28": 0,
 "last_seen": "2026-12-26",
@@ -20565,21 +20565,6 @@
 "sources": "census, crawler, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:emjumaev, feed:quantscraper, feed:theoxiong, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
-"company": "HP Inc.",
-"countries": "UK/US/CA",
-"roles_seen": 69,
-"tech_roles_now": 26,
-"roles_2027_28": 0,
-"last_seen": "2026-12-26",
-"careers_site": "https://hp.wd5.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:hp.wd5/externalcareersite; workday:hp.wd5/EXTEU-AC-CareerSite; greenhouse:hp",
-"watch": "watched (15-30 min)",
-"site_alerts": "account",
-"veer_signed_up": "no: company switched alerts off (watched instead)",
-"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:cavlero-europe, feed:dreamwork, feed:dreamworkhq, feed:dreamworkhq-open, feed:interndock, feed:searchtern, feed:speedyapply, fe"
-},
-{
 "company": "Navy Federal",
 "countries": "US",
 "roles_seen": 69,
@@ -20593,6 +20578,21 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, simplify-intern, simplify-newgrad, watch"
+},
+{
+"company": "HP Inc.",
+"countries": "UK/US/CA",
+"roles_seen": 68,
+"tech_roles_now": 26,
+"roles_2027_28": 0,
+"last_seen": "2026-12-26",
+"careers_site": "https://hp.wd5.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:hp.wd5/externalcareersite; workday:hp.wd5/EXTEU-AC-CareerSite; greenhouse:hp",
+"watch": "watched (15-30 min)",
+"site_alerts": "account",
+"veer_signed_up": "no: company switched alerts off (watched instead)",
+"sources": "census, crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:cavlero-europe, feed:dreamwork, feed:dreamworkhq, feed:dreamworkhq-open, feed:interndock, feed:searchtern, feed:speedyapply, fe"
 },
 {
 "company": "Renesas Electronics",
@@ -20892,7 +20892,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "email",
 "veer_signed_up": "no",
-"sources": "feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:dreamwork, feed:kevin2023, feed:vanshb03, feed:workopia-us, feed:zapply-newgrad-swe, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:dreamwork, feed:internatlas, feed:kevin2023, feed:workopia-us, feed:zapply-newgrad-swe, simplify-intern, simplify-newgrad, watch, watche"
 },
 {
 "company": "Thermo Fisher Scientific",
@@ -21132,7 +21132,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:internatlas, feed:interndock, feed:internscout-data, feed:vanshb03, simplify-intern, simplify-newgrad"
+"sources": "feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:internatlas, feed:interndock, feed:vanshb03, simplify-intern, simplify-newgrad, watcher"
 },
 {
 "company": "Intuitive Surgical",
@@ -21270,21 +21270,6 @@
 "sources": "feed:Discord, feed:SimplifyJobs, feed:vanshb03, simplify-intern, simplify-newgrad"
 },
 {
-"company": "Intuit",
-"countries": "UK/US/CA",
-"roles_seen": 41,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-23",
-"careers_site": "https://jobs.intuit.com",
-"ats": "",
-"boards": "",
-"watch": "no board found",
-"site_alerts": "unknown",
-"veer_signed_up": "yes: talent community",
-"sources": "feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:dereC4, feed:francklin, feed:jobright-swe-ng, simplify-intern, simplify-newgrad"
-},
-{
 "company": "Shure",
 "countries": "US",
 "roles_seen": 41,
@@ -21328,6 +21313,21 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:SimplifyJobs, feed:internatlas, feed:workopia-us, simplify-intern, simplify-newgrad"
+},
+{
+"company": "Intuit",
+"countries": "UK/US/CA",
+"roles_seen": 40,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-23",
+"careers_site": "https://jobs.intuit.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "yes: talent community",
+"sources": "feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:dereC4, feed:francklin, feed:jobright-swe-ng, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Lloyds Bank",
@@ -21417,7 +21417,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:Discord, feed:SimplifyJobs, feed:career site, feed:internatlas, feed:jobright-swe, feed:vanshb03, simplify-intern, simplify-newgrad, watcher"
+"sources": "feed:Discord, feed:SimplifyJobs, feed:career site, feed:internatlas, feed:jobright-swe, simplify-intern, simplify-newgrad, watcher"
 },
 {
 "company": "Worldwide TechServices",
@@ -21510,21 +21510,6 @@
 "sources": "crawler, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dreamwork, feed:zapply-newgrad-hw, simplify-intern, simplify-newgrad, watcher"
 },
 {
-"company": "Fab2",
-"countries": "US",
-"roles_seen": 37,
-"tech_roles_now": 38,
-"roles_2027_28": 0,
-"last_seen": "2026-12-21",
-"careers_site": "https://jobs.ashbyhq.com",
-"ats": "ashby",
-"boards": "ashby:fab2",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:theoxiong, simplify-intern, simplify-newgrad, watch"
-},
-{
 "company": "Brunswick",
 "countries": "UK/US",
 "roles_seen": 37,
@@ -21585,21 +21570,6 @@
 "sources": "crawler, feed:SimplifyJobs, feed:applyguy-newgrad, feed:dereC4, feed:employer-site, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
 },
 {
-"company": "Viavi Solutions",
-"countries": "UK/US/CA",
-"roles_seen": 37,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-24",
-"careers_site": "https://viavisolutions.wd1.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:viavisolutions.wd1/careers",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dereC4, feed:kevin2023, feed:theoxiong, simplify-intern, simplify-newgrad, watcher"
-},
-{
 "company": "KBR",
 "countries": "US",
 "roles_seen": 36,
@@ -21628,6 +21598,21 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:Discord, feed:Indeed/LinkedIn, feed:dereC4, simplify-intern, simplify-newgrad"
+},
+{
+"company": "Viavi Solutions",
+"countries": "UK/US/CA",
+"roles_seen": 36,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-24",
+"careers_site": "https://viavisolutions.wd1.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:viavisolutions.wd1/careers",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dereC4, feed:kevin2023, feed:theoxiong, simplify-intern, simplify-newgrad, watcher"
 },
 {
 "company": "Xcel Energy",
@@ -21747,7 +21732,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:intern-engine, feed:zapply-newgrad-hw, feed:zapply-newgrad-swe, simplify-intern, simplify-newgrad"
+"sources": "crawler, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:intern-engine, feed:zapply-newgrad-swe, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Welo Global",
@@ -21765,19 +21750,19 @@
 "sources": "census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
 },
 {
-"company": "IXL Learning",
-"countries": "US/CA",
+"company": "Fab2",
+"countries": "US",
 "roles_seen": 33,
 "tech_roles_now": 38,
 "roles_2027_28": 0,
-"last_seen": "2026-12-18",
-"careers_site": "https://www.ixl.com",
-"ats": "greenhouse",
-"boards": "greenhouse:ixllearning",
+"last_seen": "2026-12-21",
+"careers_site": "https://jobs.ashbyhq.com",
+"ats": "ashby",
+"boards": "ashby:fab2",
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, feed:career site, feed:dereC4, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
+"sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:theoxiong, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Canadian National Railway",
@@ -21912,7 +21897,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:career site, feed:intern-engine, feed:speedyapply, feed:workopia-us, feed:zapply-newgrad-swe, simplify-intern, simplify-newgrad, watcher"
+"sources": "crawler, feed:career site, feed:intern-engine, feed:speedyapply, feed:workopia-us, feed:zapply-newgrad-swe, feed:zshah101, simplify-intern, simplify-newgrad, watcher"
 },
 {
 "company": "University of Arkansas",
@@ -21928,6 +21913,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:SimplifyJobs, feed:career-site watcher, feed:internatlas, simplify-intern, simplify-newgrad, watcher"
+},
+{
+"company": "IXL Learning",
+"countries": "US/CA",
+"roles_seen": 31,
+"tech_roles_now": 38,
+"roles_2027_28": 0,
+"last_seen": "2026-12-18",
+"careers_site": "https://www.ixl.com",
+"ats": "greenhouse",
+"boards": "greenhouse:ixllearning",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, feed:career site, feed:dereC4, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
 "company": "Dana-Farber Cancer Institute",
@@ -22242,7 +22242,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:intern-engine, feed:workopia-us, simplify-intern, watcher"
+"sources": "crawler, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dreamwork, feed:workopia-us, feed:zshah101, simplify-intern, watcher"
 },
 {
 "company": "Louisiana State University (LSU)",
@@ -23445,21 +23445,6 @@
 "sources": "simplify-intern, simplify-newgrad"
 },
 {
-"company": "SRI International",
-"countries": "US",
-"roles_seen": 21,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-11-17",
-"careers_site": "https://careers-sri.icims.com",
-"ats": "icims",
-"boards": "icims:careers-sri.icims.com",
-"watch": "watched (15-30 min)",
-"site_alerts": "email",
-"veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch"
-},
-{
 "company": "Wellington Management",
 "countries": "UK/US",
 "roles_seen": 21,
@@ -23698,6 +23683,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "feed:career-site watcher, feed:dereC4, feed:indeed-linkedin, feed:internatlas, feed:kevin2023, feed:theoxiong"
+},
+{
+"company": "SRI International",
+"countries": "US",
+"roles_seen": 20,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-11-17",
+"careers_site": "https://careers-sri.icims.com",
+"ats": "icims",
+"boards": "icims:careers-sri.icims.com",
+"watch": "watched (15-30 min)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Systems Planning and Analysis",
@@ -24027,7 +24027,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:Discord, feed:career-site watcher, feed:interndock, feed:workopia-us, simplify-intern"
+"sources": "feed:Discord, feed:career-site watcher, feed:interndock, feed:jobright-data, feed:workopia-us, simplify-intern"
 },
 {
 "company": "Nike",
@@ -25257,7 +25257,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+"sources": "census, crawler, feed:internatlas, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Datalab USA",
@@ -25710,21 +25710,6 @@
 "sources": "feed:career site, feed:career-site watcher, feed:dreamworkhq-open, feed:workopia-us, simplify-intern, simplify-newgrad, watch, watcher"
 },
 {
-"company": "Toyota",
-"countries": "US",
-"roles_seen": 15,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-26",
-"careers_site": "https://toyota.wd503.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:toyota.wd503/tmna; workday:toyota.wd503/TMNA_College",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "crawler, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
-},
-{
 "company": "Universal Health Services",
 "countries": "US",
 "roles_seen": 15,
@@ -26172,7 +26157,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:Discord, feed:career-site watcher, feed:dereC4, feed:internatlas, feed:vanshb03, simplify-intern, simplify-newgrad"
+"sources": "crawler, feed:Discord, feed:career-site watcher, feed:dereC4, feed:internatlas, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Gilead Sciences",
@@ -26337,7 +26322,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:Bobwillrule, feed:Discord, feed:csjobs, feed:dereC4, feed:internatlas, feed:interndock, feed:vanshb03, simplify-intern"
+"sources": "feed:Bobwillrule, feed:Discord, feed:csjobs, feed:dereC4, feed:internatlas, feed:interndock, simplify-intern"
 },
 {
 "company": "Primetals Technologies",
@@ -26443,6 +26428,21 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:SimplifyJobs, feed:career-site watcher, simplify-intern, watch, watcher"
+},
+{
+"company": "Toyota",
+"countries": "US",
+"roles_seen": 14,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-26",
+"careers_site": "https://toyota.wd503.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:toyota.wd503/tmna; workday:toyota.wd503/TMNA_College",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "crawler, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Uhaul",
@@ -27375,6 +27375,21 @@
 "sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:theoxiong, simplify-intern, watch"
 },
 {
+"company": "CLEAR",
+"countries": "US",
+"roles_seen": 12,
+"tech_roles_now": 27,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://job-boards.greenhouse.io",
+"ats": "greenhouse",
+"boards": "greenhouse:clear",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, crawler, feed:Discord, feed:career site, simplify-intern, simplify-newgrad, watch, watcher"
+},
+{
 "company": "NewsBreak",
 "countries": "US",
 "roles_seen": 12,
@@ -28050,6 +28065,21 @@
 "sources": "feed:career site, simplify-newgrad, watcher"
 },
 {
+"company": "Stats Perform",
+"countries": "UK",
+"roles_seen": 12,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://statsperformacademy.csod.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
+},
+{
 "company": "thyssenkrupp",
 "countries": "US/CA",
 "roles_seen": 12,
@@ -28378,6 +28408,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:Discord, feed:Indeed/LinkedIn, feed:workopia-uk, simplify-intern, watch, watcher"
+},
+{
+"company": "Domino's",
+"countries": "US",
+"roles_seen": 11,
+"tech_roles_now": 2,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://jobs.smartrecruiters.com",
+"ats": "smartrecruiters",
+"boards": "smartrecruiters:Dominos",
+"watch": "watched (15-30 min)",
+"site_alerts": "email",
+"veer_signed_up": "no",
+"sources": "census, crawler, simplify-newgrad, watch"
 },
 {
 "company": "Andersen Corporation",
@@ -28797,7 +28842,7 @@
 "watch": "watched (added)",
 "site_alerts": "email",
 "veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, feed:vanshb03, simplify-intern"
+"sources": "feed:SimplifyJobs, feed:internatlas, simplify-intern"
 },
 {
 "company": "Shirley Ryan AbilityLab",
@@ -28887,7 +28932,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:career site, feed:intern-engine, feed:speedyapply, simplify-intern, simplify-newgrad, watcher"
+"sources": "crawler, feed:career site, feed:speedyapply, feed:zshah101, simplify-intern, simplify-newgrad, watcher"
 },
 {
 "company": "University of Wyoming",
@@ -29130,6 +29175,21 @@
 "sources": "census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:employer-site, simplify-intern, watch"
 },
 {
+"company": "Instacart",
+"countries": "US/CA",
+"roles_seen": 10,
+"tech_roles_now": 37,
+"roles_2027_28": 0,
+"last_seen": "2026-12-23",
+"careers_site": "https://instacart.careers",
+"ats": "greenhouse",
+"boards": "greenhouse:instacart",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, crawler, feed:SimplifyJobs, feed:phd-cookllm, simplify-intern, simplify-newgrad, watch, watcher"
+},
+{
 "company": "Keenfinity",
 "countries": "US/CA",
 "roles_seen": 10,
@@ -29338,21 +29398,6 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:Discord, feed:speedyapply, simplify-intern, watch, watcher"
-},
-{
-"company": "Domino's",
-"countries": "US",
-"roles_seen": 10,
-"tech_roles_now": 2,
-"roles_2027_28": 0,
-"last_seen": "2026-09-06",
-"careers_site": "https://jobs.smartrecruiters.com",
-"ats": "smartrecruiters",
-"boards": "smartrecruiters:Dominos",
-"watch": "watched (15-30 min)",
-"site_alerts": "email",
-"veer_signed_up": "no",
-"sources": "census, crawler, simplify-newgrad, watch"
 },
 {
 "company": "Orennia",
@@ -30390,21 +30435,6 @@
 "sources": "census, feed:career-site watcher, feed:jobright-swe-ng, simplify-newgrad"
 },
 {
-"company": "Instacart",
-"countries": "US/CA",
-"roles_seen": 9,
-"tech_roles_now": 37,
-"roles_2027_28": 0,
-"last_seen": "2026-12-16",
-"careers_site": "https://instacart.careers",
-"ats": "greenhouse",
-"boards": "greenhouse:instacart",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch, watcher"
-},
-{
 "company": "LG Electronics",
 "countries": "US",
 "roles_seen": 9,
@@ -30747,7 +30777,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "crawler, feed:career site, feed:career-site watcher, feed:vanshb03, simplify-newgrad, watcher"
+"sources": "crawler, feed:career site, feed:vanshb03, feed:zshah101, simplify-newgrad, watcher"
 },
 {
 "company": "Austin Community College District",
@@ -31377,7 +31407,7 @@
 "watch": "no board found",
 "site_alerts": "unknown",
 "veer_signed_up": "no",
-"sources": "feed:Discord, feed:Indeed/LinkedIn, feed:vanshb03, simplify-intern"
+"sources": "feed:Discord, feed:Indeed/LinkedIn, feed:internatlas, simplify-intern"
 },
 {
 "company": "TruStage",
@@ -31482,7 +31512,7 @@
 "watch": "no board found",
 "site_alerts": "unknown",
 "veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, feed:jobright-pm, feed:vanshb03, feed:workopia-us, simplify-intern, simplify-newgrad"
+"sources": "feed:SimplifyJobs, feed:internatlas, feed:jobright-pm, feed:workopia-us, simplify-intern, simplify-newgrad"
 },
 {
 "company": "WellSky",
@@ -31632,7 +31662,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:speedyapply, feed:vanshb03, simplify-intern, watch"
+"sources": "census, crawler, feed:SimplifyJobs, feed:internatlas, feed:speedyapply, simplify-intern, watch"
 },
 {
 "company": "Rainmaker",
@@ -31887,7 +31917,7 @@
 "watch": "watched (3 h)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, feed:dreamwork, feed:internscout-swe, simplify-intern, watcher"
+"sources": "census, feed:dreamwork, feed:internatlas, simplify-intern, watcher"
 },
 {
 "company": "USAFacts",
@@ -32925,21 +32955,6 @@
 "sources": "crawler, feed:career site, watcher"
 },
 {
-"company": "Tempus",
-"countries": "US",
-"roles_seen": 8,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-24",
-"careers_site": "https://tempus.wd5.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:tempus.wd5/Tempus_Careers",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:career site, simplify-intern, simplify-newgrad, watcher"
-},
-{
 "company": "The Clearing House",
 "countries": "US",
 "roles_seen": 8,
@@ -33360,21 +33375,6 @@
 "sources": "census, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 },
 {
-"company": "CLEAR",
-"countries": "US",
-"roles_seen": 7,
-"tech_roles_now": 27,
-"roles_2027_28": 0,
-"last_seen": "2026-12-18",
-"careers_site": "https://job-boards.greenhouse.io",
-"ats": "greenhouse",
-"boards": "greenhouse:clear",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, feed:career site, simplify-newgrad, watch, watcher"
-},
-{
 "company": "Generalist",
 "countries": "US",
 "roles_seen": 7,
@@ -33688,21 +33688,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:career site, simplify-intern, simplify-newgrad, watch, watcher"
-},
-{
-"company": "Verne Robotics",
-"countries": "US",
-"roles_seen": 7,
-"tech_roles_now": 8,
-"roles_2027_28": 0,
-"last_seen": "2026-12-24",
-"careers_site": "https://jobs.ashbyhq.com",
-"ats": "ashby",
-"boards": "ashby:Verne%20Robotics; ashby:verne; ashby:Verne Robotics",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, feed:SimplifyJobs, feed:career-site watcher, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "D2L",
@@ -34033,6 +34018,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:speedyapply, simplify-intern, simplify-newgrad"
+},
+{
+"company": "Babcock International Group",
+"countries": "UK",
+"roles_seen": 7,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-26",
+"careers_site": "https://jobs.babcockinternational.com",
+"ats": "successfactors",
+"boards": "successfactors:jobs.babcockinternational.com",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "feed:SimplifyJobs, feed:workopia-uk, simplify-intern, watcher"
 },
 {
 "company": "Beth Israel Lahey Health",
@@ -34557,7 +34557,7 @@
 "watch": "watched (3 h)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, feed:dereC4, feed:vanshb03, simplify-intern, simplify-newgrad"
+"sources": "feed:SimplifyJobs, feed:dereC4, feed:internatlas, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Klein Tools",
@@ -34783,21 +34783,6 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, feed:career site, simplify-newgrad, watcher"
-},
-{
-"company": "Paramount Global",
-"countries": "US",
-"roles_seen": 7,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-09-01",
-"careers_site": "https://careers.paramount.com",
-"ats": "successfactors",
-"boards": "successfactors:careers.paramount.com",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "simplify-newgrad"
 },
 {
 "company": "Patriot Advertising for Energy Transfer Partners (hosted jobs)",
@@ -35790,6 +35775,21 @@
 "sources": "census, feed:career-site watcher, simplify-newgrad"
 },
 {
+"company": "Lendable",
+"countries": "UK/US",
+"roles_seen": 6,
+"tech_roles_now": 27,
+"roles_2027_28": 0,
+"last_seen": "2026-10-09",
+"careers_site": "https://jobs.ashbyhq.com",
+"ats": "ashby",
+"boards": "ashby:lendable; ashby:Zable",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, crawler, simplify-intern, simplify-newgrad, watch"
+},
+{
 "company": "Cogent Security",
 "countries": "US",
 "roles_seen": 6,
@@ -36360,6 +36360,21 @@
 "sources": "census, feed:Discord, feed:vanshb03, simplify-newgrad"
 },
 {
+"company": "Verne Robotics",
+"countries": "US",
+"roles_seen": 6,
+"tech_roles_now": 8,
+"roles_2027_28": 0,
+"last_seen": "2026-12-24",
+"careers_site": "https://jobs.ashbyhq.com",
+"ats": "ashby",
+"boards": "ashby:Verne%20Robotics; ashby:Verne Robotics; ashby:verne",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, crawler, feed:career-site watcher, simplify-intern, simplify-newgrad, watch"
+},
+{
 "company": "Cheiron",
 "countries": "US",
 "roles_seen": 6,
@@ -36403,21 +36418,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, feed:speedyapply, simplify-newgrad"
-},
-{
-"company": "Xaira Therapeutics",
-"countries": "US",
-"roles_seen": 6,
-"tech_roles_now": 7,
-"roles_2027_28": 0,
-"last_seen": "2026-10-21",
-"careers_site": "https://job-boards.greenhouse.io",
-"ats": "greenhouse",
-"boards": "greenhouse:xairatherapeutics",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, feed:babblinglabs, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Atalanta",
@@ -36973,21 +36973,6 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:SimplifyJobs, feed:internatlas, simplify-intern, simplify-newgrad, watch"
-},
-{
-"company": "Babcock International Group",
-"countries": "UK",
-"roles_seen": 6,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-26",
-"careers_site": "https://jobs.babcockinternational.com",
-"ats": "successfactors",
-"boards": "successfactors:jobs.babcockinternational.com",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, feed:workopia-uk, simplify-intern"
 },
 {
 "company": "Bank of China USA",
@@ -37785,6 +37770,21 @@
 "sources": "simplify-intern, simplify-newgrad"
 },
 {
+"company": "Kentucky Personnel Cabinet",
+"countries": "US",
+"roles_seen": 6,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://kypersonnelcabinet.csod.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:Discord, simplify-intern"
+},
+{
 "company": "Kraft Heinz",
 "countries": "US",
 "roles_seen": 6,
@@ -38100,6 +38100,21 @@
 "sources": "feed:Discord, simplify-newgrad"
 },
 {
+"company": "Paramount Global",
+"countries": "US",
+"roles_seen": 6,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-09-01",
+"careers_site": "https://careers.paramount.com",
+"ats": "successfactors",
+"boards": "successfactors:careers.paramount.com",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
+},
+{
 "company": "Pathward",
 "countries": "US",
 "roles_seen": 6,
@@ -38308,6 +38323,21 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:SimplifyJobs, feed:speedyapply, simplify-newgrad, watch"
+},
+{
+"company": "Tempus",
+"countries": "US",
+"roles_seen": 6,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-24",
+"careers_site": "https://tempus.wd5.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:tempus.wd5/Tempus_Careers",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "feed:career site, simplify-newgrad, watcher"
 },
 {
 "company": "TowneBank",
@@ -39207,7 +39237,7 @@
 "watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, feed:SimplifyJobs, feed:vanshb03, simplify-intern, simplify-newgrad"
+"sources": "census, feed:SimplifyJobs, feed:internatlas, simplify-intern, simplify-newgrad"
 },
 {
 "company": "Warp Sciences",
@@ -39320,14 +39350,14 @@
 "roles_seen": 5,
 "tech_roles_now": 11,
 "roles_2027_28": 0,
-"last_seen": "2026-12-26",
+"last_seen": "2026-12-27",
 "careers_site": "https://taec.applytojob.com",
 "ats": "jazzhr",
 "boards": "jazzhr:taec",
 "watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, feed:Indeed/LinkedIn, feed:SimplifyJobs, simplify-intern"
+"sources": "census, feed:SimplifyJobs, feed:jobright-swe, simplify-intern"
 },
 {
 "company": "GuidePoint Security",
@@ -39628,6 +39658,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
+},
+{
+"company": "Xaira Therapeutics",
+"countries": "US",
+"roles_seen": 5,
+"tech_roles_now": 7,
+"roles_2027_28": 0,
+"last_seen": "2026-10-21",
+"careers_site": "https://job-boards.greenhouse.io",
+"ats": "greenhouse",
+"boards": "greenhouse:xairatherapeutics",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, crawler, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "Elutions",
@@ -44745,21 +44790,6 @@
 "sources": "census, simplify-intern, simplify-newgrad"
 },
 {
-"company": "Aircapture",
-"countries": "US",
-"roles_seen": 4,
-"tech_roles_now": 5,
-"roles_2027_28": 0,
-"last_seen": "2026-12-22",
-"careers_site": "https://job-boards.greenhouse.io",
-"ats": "greenhouse",
-"boards": "greenhouse:aircapture",
-"watch": "watched (3 h)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, feed:career site, simplify-intern, watcher"
-},
-{
 "company": "Aries Global",
 "countries": "UK",
 "roles_seen": 4,
@@ -45507,7 +45537,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+"sources": "census, crawler, feed:internatlas, simplify-intern, simplify-newgrad, watch"
 },
 {
 "company": "BinSentry",
@@ -45567,7 +45597,7 @@
 "watch": "watched (added)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, feed:Discord, feed:interndock, feed:vanshb03, simplify-intern"
+"sources": "census, feed:Discord, feed:internatlas, feed:interndock, simplify-intern"
 },
 {
 "company": "Elwood Technologies",
@@ -46032,7 +46062,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:career-site watcher, feed:vanshb03, simplify-intern, simplify-newgrad"
+"sources": "feed:career-site watcher, feed:internatlas, simplify-intern, simplify-newgrad"
 },
 {
 "company": "AVI-SPL",
@@ -46693,6 +46723,21 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "feed:speedyapply, simplify-newgrad, watch"
+},
+{
+"company": "Data Device Corporation",
+"countries": "US",
+"roles_seen": 4,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://ddc.clearcompany.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:Discord, feed:interndock, simplify-intern"
 },
 {
 "company": "David Yurman",
@@ -47907,7 +47952,7 @@
 "watch": "no board found",
 "site_alerts": "unknown",
 "veer_signed_up": "no",
-"sources": "feed:dereC4, feed:dreamworkhq-open, feed:interndock"
+"sources": "feed:dreamworkhq-open, feed:interndock"
 },
 {
 "company": "Mission Technologies, a division of HII",
@@ -48312,7 +48357,7 @@
 "watch": "no board found",
 "site_alerts": "unknown",
 "veer_signed_up": "no",
-"sources": "feed:Indeed/LinkedIn, feed:vanshb03, simplify-intern"
+"sources": "feed:Indeed/LinkedIn, feed:internatlas, simplify-intern"
 },
 {
 "company": "Quest Global",
@@ -51913,6 +51958,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census, simplify-intern, simplify-newgrad"
+},
+{
+"company": "Aircapture",
+"countries": "US",
+"roles_seen": 3,
+"tech_roles_now": 5,
+"roles_2027_28": 0,
+"last_seen": "2026-12-22",
+"careers_site": "https://job-boards.greenhouse.io",
+"ats": "greenhouse",
+"boards": "greenhouse:aircapture",
+"watch": "watched (3 h)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, feed:career site, simplify-intern, watcher"
 },
 {
 "company": "Allica Bank",
@@ -55932,7 +55992,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:Discord, feed:searchtern, simplify-intern"
+"sources": "feed:Discord, feed:career-site watcher, simplify-intern"
 },
 {
 "company": "Kimball International",
@@ -56787,7 +56847,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:SimplifyJobs, feed:vanshb03, simplify-intern"
+"sources": "feed:SimplifyJobs, feed:internatlas, simplify-intern"
 },
 {
 "company": "NRDC",
@@ -64092,7 +64152,7 @@
 "watch": "watched (15-30 min)",
 "site_alerts": "none",
 "veer_signed_up": "no",
-"sources": "census, crawler, feed:jobright-swe, simplify-intern, watch"
+"sources": "census, crawler, feed:Indeed/LinkedIn, simplify-intern, watch"
 },
 {
 "company": "D3",
@@ -66840,6 +66900,21 @@
 "sources": "census, feed:Discord, simplify-newgrad"
 },
 {
+"company": "Liquid",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 1,
+"roles_2027_28": 0,
+"last_seen": "2026-12-26",
+"careers_site": "https://liquid8.clearcompany.com",
+"ats": "ashby",
+"boards": "ashby:liquid",
+"watch": "watched (15-30 min)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "census, crawler, simplify-newgrad, watch"
+},
+{
 "company": "Lumbermen's",
 "countries": "US",
 "roles_seen": 2,
@@ -67440,6 +67515,21 @@
 "sources": "simplify-newgrad"
 },
 {
+"company": "ACS Technologies",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://recruitingbypaycor.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:Discord, simplify-intern"
+},
+{
 "company": "Actfore",
 "countries": "US",
 "roles_seen": 2,
@@ -67528,6 +67618,21 @@
 "site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "simplify-intern, simplify-newgrad"
+},
+{
+"company": "Advanced Assembly Products",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://recruitingbypaycor.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:Discord, simplify-intern"
 },
 {
 "company": "Aerocloud",
@@ -75795,6 +75900,21 @@
 "sources": "simplify-intern, simplify-newgrad"
 },
 {
+"company": "OpenBots",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://recruitingbypaycor.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:Discord, simplify-newgrad"
+},
+{
 "company": "Orange County Transportation Authority",
 "countries": "US",
 "roles_seen": 2,
@@ -76035,6 +76155,21 @@
 "sources": "feed:Bobwillrule, simplify-intern"
 },
 {
+"company": "Paylocity",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:Indeed/LinkedIn"
+},
+{
 "company": "Pencor Services",
 "countries": "US",
 "roles_seen": 2,
@@ -76155,21 +76290,6 @@
 "sources": "crawler, simplify-intern"
 },
 {
-"company": "Pierre Fabre",
-"countries": "US",
-"roles_seen": 2,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-11-18",
-"careers_site": "https://pierrefabre.wd3.myworkdayjobs.com",
-"ats": "workday",
-"boards": "workday:pierrefabre.wd3/External_Career_Site",
-"watch": "watched (added)",
-"site_alerts": "account",
-"veer_signed_up": "no",
-"sources": "feed:speedyapply, simplify-newgrad"
-},
-{
 "company": "Pine Rest",
 "countries": "US",
 "roles_seen": 2,
@@ -76242,7 +76362,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:nihalmohammed18, feed:vanshb03"
+"sources": "feed:career-site watcher, feed:nihalmohammed18"
 },
 {
 "company": "PlayStation Global",
@@ -77640,6 +77760,21 @@
 "sources": "feed:SimplifyJobs, simplify-newgrad"
 },
 {
+"company": "Spotlight",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-18",
+"careers_site": "https://careers.spotlightar.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:SimplifyJobs, simplify-intern"
+},
+{
 "company": "Spring Venture Group",
 "countries": "US",
 "roles_seen": 2,
@@ -78375,6 +78510,21 @@
 "sources": "simplify-newgrad"
 },
 {
+"company": "Trackman",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://trackman.recruitee.com",
+"ats": "recruitee",
+"boards": "recruitee:trackman",
+"watch": "watched (added)",
+"site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "feed:SimplifyJobs, simplify-intern"
+},
+{
 "company": "Tranter",
 "countries": "US",
 "roles_seen": 2,
@@ -79063,6 +79213,21 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "simplify-intern"
+},
+{
+"company": "Village of Hoffman Estates",
+"countries": "US",
+"roles_seen": 2,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://www.governmentjobs.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:SimplifyJobs, simplify-intern"
 },
 {
 "company": "Vinik Sports Group",
@@ -97395,21 +97560,6 @@
 "sources": "simplify-newgrad"
 },
 {
-"company": "Advanced Assembly Products",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-26",
-"careers_site": "https://recruitingbypaycor.com",
-"ats": "",
-"boards": "",
-"watch": "no board found",
-"site_alerts": "unknown",
-"veer_signed_up": "no",
-"sources": "simplify-intern"
-},
-{
 "company": "AdvancedMD",
 "countries": "US",
 "roles_seen": 1,
@@ -97745,7 +97895,7 @@
 "roles_seen": 1,
 "tech_roles_now": 0,
 "roles_2027_28": 0,
-"last_seen": "2026-12-26",
+"last_seen": "2026-12-27",
 "careers_site": "https://eofd.fa.us6.oraclecloud.com",
 "ats": "oracle",
 "boards": "oracle:eofd.fa.us6.oraclecloud.com/CX_1001",
@@ -97858,6 +98008,21 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:workopia-uk"
+},
+{
+"company": "Allianz Malaysia",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "feed:jobright-data"
 },
 {
 "company": "Allina Health",
@@ -99615,6 +99780,21 @@
 "sources": "simplify-newgrad"
 },
 {
+"company": "Baldwin County",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-10",
+"careers_site": "https://www.governmentjobs.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
+},
+{
 "company": "Baldwin Group",
 "countries": "US",
 "roles_seen": 1,
@@ -100616,6 +100796,21 @@
 "boards": "workday:bonterra.wd1/bonterratech",
 "watch": "watched (added)",
 "site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
+},
+{
+"company": "BOOST LLC",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://boostllc.clearcompany.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "simplify-newgrad"
 },
@@ -102675,6 +102870,21 @@
 "sources": "simplify-intern"
 },
 {
+"company": "City of Columbia",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-08",
+"careers_site": "https://www.governmentjobs.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
+},
+{
 "company": "City of Eagan",
 "countries": "US",
 "roles_seen": 1,
@@ -104340,6 +104550,21 @@
 "sources": "simplify-intern"
 },
 {
+"company": "Cuyahoga Community College",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-26",
+"careers_site": "https://tri-c.csod.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "simplify-intern"
+},
+{
 "company": "CVector",
 "countries": "US",
 "roles_seen": 1,
@@ -104608,21 +104833,6 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:kevin2023"
-},
-{
-"company": "Data Device Corporation",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-24",
-"careers_site": "https://www.interndock.com",
-"ats": "",
-"boards": "",
-"watch": "no board found",
-"site_alerts": "unknown",
-"veer_signed_up": "no",
-"sources": "feed:interndock"
 },
 {
 "company": "Data Theorem",
@@ -113385,6 +113595,21 @@
 "sources": "feed:career site"
 },
 {
+"company": "MarginEdge",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-02",
+"careers_site": "https://careers.marginedge.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
+},
+{
 "company": "Marigold",
 "countries": "US",
 "roles_seen": 1,
@@ -114583,6 +114808,21 @@
 "site_alerts": "account",
 "veer_signed_up": "no",
 "sources": "crawler, simplify-newgrad"
+},
+{
+"company": "Mobility Ideal Health",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-26",
+"careers_site": "https://recruitingbypaycor.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
 },
 {
 "company": "Mobius Renewables",
@@ -116040,6 +116280,21 @@
 "sources": "simplify-newgrad"
 },
 {
+"company": "Numberly",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-08-17",
+"careers_site": "https://joinus.numberly.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
+},
+{
 "company": "NumerixS Technologies (NumerixS Quant)",
 "countries": "CA",
 "roles_seen": 1,
@@ -117210,21 +117465,6 @@
 "sources": "feed:interndock"
 },
 {
-"company": "Paylocity",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-23",
-"careers_site": "",
-"ats": "",
-"boards": "",
-"watch": "no board found",
-"site_alerts": "unknown",
-"veer_signed_up": "no",
-"sources": "feed:Indeed/LinkedIn"
-},
-{
 "company": "PCC Talent Acquisition Portal",
 "countries": "US",
 "roles_seen": 1,
@@ -117748,6 +117988,21 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:jobright-swe-ng"
+},
+{
+"company": "Pierre Fabre",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-11-18",
+"careers_site": "https://pierrefabre.wd3.myworkdayjobs.com",
+"ats": "workday",
+"boards": "workday:pierrefabre.wd3/external_career_site",
+"watch": "watched (added)",
+"site_alerts": "account",
+"veer_signed_up": "no",
+"sources": "feed:speedyapply"
 },
 {
 "company": "Pillar Innovations",
@@ -119235,6 +119490,21 @@
 "sources": "simplify-newgrad"
 },
 {
+"company": "RealCold",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-11-02",
+"careers_site": "https://realcold.clearcompany.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
+},
+{
 "company": "RealPage",
 "countries": "US",
 "roles_seen": 1,
@@ -119263,21 +119533,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "simplify-newgrad"
-},
-{
-"company": "Reckitt Benckiser",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-26",
-"careers_site": "https://workopia.io",
-"ats": "",
-"boards": "",
-"watch": "no board found",
-"site_alerts": "unknown",
-"veer_signed_up": "no",
-"sources": "feed:workopia-us"
 },
 {
 "company": "Red Cat Holdings",
@@ -119878,6 +120133,21 @@
 "site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "feed:Indeed/LinkedIn"
+},
+{
+"company": "Rochester Electronics",
+"countries": "US",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-26",
+"careers_site": "https://workatrochester.csod.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
 },
 {
 "company": "Rocket Lab Corpor...",
@@ -121935,21 +122205,6 @@
 "sources": "simplify-newgrad"
 },
 {
-"company": "Spotlight",
-"countries": "US",
-"roles_seen": 1,
-"tech_roles_now": 0,
-"roles_2027_28": 0,
-"last_seen": "2026-12-18",
-"careers_site": "https://careers.spotlightar.com",
-"ats": "",
-"boards": "",
-"watch": "no board found",
-"site_alerts": "unknown",
-"veer_signed_up": "no",
-"sources": "feed:kevin2023"
-},
-{
 "company": "Sprinklr",
 "countries": "US",
 "roles_seen": 1,
@@ -122277,7 +122532,7 @@
 "watch": "watched (added)",
 "site_alerts": "account",
 "veer_signed_up": "no",
-"sources": "feed:searchtern"
+"sources": "feed:career-site watcher"
 },
 {
 "company": "State of Ohio",
@@ -124376,6 +124631,21 @@
 "boards": "greenhouse:transcendinc",
 "watch": "watched (3 h)",
 "site_alerts": "none",
+"veer_signed_up": "no",
+"sources": "simplify-newgrad"
+},
+{
+"company": "Transdev",
+"countries": "UK",
+"roles_seen": 1,
+"tech_roles_now": 0,
+"roles_2027_28": 0,
+"last_seen": "2026-12-27",
+"careers_site": "https://transdev.csod.com",
+"ats": "",
+"boards": "",
+"watch": "no board found",
+"site_alerts": "unknown",
 "veer_signed_up": "no",
 "sources": "simplify-newgrad"
 },
@@ -151061,21 +151331,6 @@
 "boards": "greenhouse:credible",
 "watch": "watched (3 h)",
 "site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census"
-},
-{
-"company": "Cresilon, Inc.",
-"countries": "US",
-"roles_seen": 0,
-"tech_roles_now": 6,
-"roles_2027_28": 0,
-"last_seen": "",
-"careers_site": "",
-"ats": "workable",
-"boards": "workable:cresilon",
-"watch": "watched (added)",
-"site_alerts": "email",
 "veer_signed_up": "no",
 "sources": "census"
 },
@@ -208978,21 +209233,6 @@
 "site_alerts": "none",
 "veer_signed_up": "no",
 "sources": "census"
-},
-{
-"company": "Liquid",
-"countries": "US",
-"roles_seen": 0,
-"tech_roles_now": 1,
-"roles_2027_28": 0,
-"last_seen": "",
-"careers_site": "",
-"ats": "ashby",
-"boards": "ashby:liquid",
-"watch": "watched (15-30 min)",
-"site_alerts": "none",
-"veer_signed_up": "no",
-"sources": "census, crawler, watch"
 },
 {
 "company": "Lively43",
