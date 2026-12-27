@@ -2265,6 +2265,7 @@ ID Plans,US,7,4,0,2026-11-23,https://idplans1.bamboohr.com,bamboohr,bamboohr:idp
 Oceanx,US,7,3,0,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:oceanx,watched (3 h),none,no,"census, feed:SimplifyJobs, simplify-intern, watcher"
 Meshy,US,7,2,0,2026-11-15,https://jobs.ashbyhq.com,ashby,ashby:meshy,watched (15-30 min),none,no,"census, crawler, feed:employer-site, simplify-intern, watch"
 OneImaging,US,7,2,0,2026-11-07,https://job-boards.greenhouse.io,greenhouse,greenhouse:oneimaging,watched (15-30 min),none,no,"census, crawler, feed:speedyapply, simplify-newgrad, watch"
+United Educators,US,7,2,0,2026-12-23,https://www.ue.org,greenhouse,greenhouse:unitededucators,watched (added),none,no,"census, feed:Discord, feed:dereC4, feed:dreamworkhq-open, feed:internatlas, simplify-intern"
 ProCogia,CA,7,1,0,2026-12-15,https://procogia.com,greenhouse,greenhouse:procogia,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-intern, watch, watcher"
 ACI Worldwide,US,7,0,0,2026-12-21,https://ebwg.fa.us2.oraclecloud.com,oracle,oracle:ebwg.fa.us2.oraclecloud.com/CX,watched (added),email,no,"feed:career-site watcher, simplify-intern, simplify-newgrad, watcher"
 ActioNet,US,7,0,0,2026-12-24,https://jobs.jobvite.com,jobvite,jobvite:actionet-review,watched (added),email,no,"feed:SimplifyJobs, feed:career-site watcher, feed:speedyapply, simplify-newgrad"
@@ -2353,7 +2354,6 @@ Toshiba Global Commerce,US,7,0,0,2026-09-23,https://job-boards.greenhouse.io,gre
 Trend Micro,US/CA,7,0,0,2026-11-21,https://trendmicro.wd3.myworkdayjobs.com,workday,workday:trendmicro.wd3/External,watched (added),account,no,"feed:vanshb03, simplify-intern, simplify-newgrad"
 UBC,CA,7,0,0,2026-12-25,,,,no board found,unknown,no,feed:nihalmohammed18
 UCSF,US,7,0,0,2026-12-18,https://iazuqy.fa.ocs.oraclecloud.com,oracle,oracle:iazuqy.fa.ocs.oraclecloud.com/CX_1,watched (15-30 min),email,no,"feed:SimplifyJobs, simplify-newgrad, watch"
-United Educators,US,7,0,0,2026-12-23,https://www.ue.org,greenhouse,greenhouse:unitededucators,watched (added),none,no,"feed:Discord, feed:dereC4, feed:dreamworkhq-open, feed:internatlas, simplify-intern"
 University of British Columbia,CA,7,0,0,2026-07-20,https://ubc.wd10.myworkdayjobs.com,,,no board found,unknown,no,"simplify-intern, simplify-newgrad"
 University of Ottawa,CA,7,0,0,2026-12-18,https://uottawa.wd3.myworkdayjobs.com,workday,workday:uottawa.wd3/uOttawa_External_Career_Site,watched (added),account,no,"crawler, feed:nihalmohammed18, simplify-intern, simplify-newgrad"
 University of South Florida,US,7,0,0,2026-12-25,https://fa-ewkd-saasfaprod1.fa.ocs.oraclecloud.com,oracle,oracle:fa-ewkd-saasfaprod1.fa.ocs.oraclecloud.com/USF,watched (added),email,no,"feed:career-site watcher, feed:vanshb03"
@@ -3350,6 +3350,7 @@ Auberge Collection,UK/US,3,31,0,2026-12-21,https://jobs.smartrecruiters.com,smar
 Abnormal AI,UK/US,3,29,0,2026-12-22,https://jobs.ashbyhq.com,ashby,ashby:Abnormal.ai,watched (added),none,no,"census, feed:cyber-2027"
 Pace,UK/US,3,29,0,2026-09-14,https://jobs.ashbyhq.com,ashby,ashby:withpace; rippling:pace,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-intern, watch"
 Wundermanthompson,UK/US/CA,3,29,0,2026-12-22,https://www.vml.com,greenhouse,greenhouse:wundermanthompson,watched (3 h),none,no,"census, feed:career site, simplify-newgrad, watcher"
+FedWriters,US,3,28,0,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:fedwritersinc; icims:careers-fedwriters.icims.com,watched (15-30 min),none,no,"census, feed:Discord, simplify-newgrad, watch"
 Hippocratic AI,US,3,28,0,2026-12-24,https://jobs.ashbyhq.com,ashby,ashby:Hippocratic AI,watched (added),none,no,"census, feed:career-site watcher, simplify-intern, simplify-newgrad"
 Upscale AI,US,3,28,0,2026-10-23,https://jobs.lever.co,lever,lever:upscale-ai,watched (15-30 min),none,no,"census, crawler, simplify-intern, simplify-newgrad, watch, watcher"
 Zeeco,US,3,28,0,2026-12-22,https://jobs.lever.co,lever,lever:zeeco,watched (3 h),none,no,"census, feed:Discord, watcher"
@@ -3694,7 +3695,6 @@ Exelon,US,3,0,0,2026-12-24,https://careers.comed.com,jibe,jibe:careers.comed.com
 Expleo,UK,3,0,0,2026-09-18,https://expleo-jobs-gb-en.icims.com,icims,icims:expleo-jobs-gb-en.icims.com,watched (added),email,no,simplify-newgrad
 Extant Aerospace,US,3,0,0,2026-12-18,https://extantaero.bamboohr.com,bamboohr,bamboohr:extantaero,watched (added),none,no,"feed:SimplifyJobs, feed:vanshb03, simplify-intern"
 FedEx Freight,US,3,0,0,2026-12-03,https://freight.wd108.myworkdayjobs.com,workday,workday:freight.wd108/FXF_External_Career_Site,watched (added),account,no,"crawler, simplify-intern, simplify-newgrad"
-FedWriters,US,3,0,0,2026-12-24,https://job-boards.greenhouse.io,icims,icims:careers-fedwriters.icims.com; greenhouse:fedwritersinc,watched (15-30 min),email,no,"feed:Discord, simplify-newgrad, watch"
 FHLBank Topeka,US,3,0,0,2026-07-22,https://fhlbtopeka.wd1.myworkdayjobs.com,workday,workday:fhlbtopeka.wd1/FHLBT,watched (added),account,no,"simplify-intern, simplify-newgrad"
 Florida Gulf Coast University,US,3,0,0,2026-12-24,https://fgcu.wd5.myworkdayjobs.com,workday,workday:fgcu.wd5/eaglejobs,watched (added),account,no,"feed:career site, simplify-newgrad, watcher"
 FLSmidth,US,3,0,0,2026-12-09,https://flsmidth.wd3.myworkdayjobs.com,workday,workday:flsmidth.wd3/FLS_Global,watched (added),account,no,"simplify-newgrad, watcher"
@@ -8682,6 +8682,7 @@ Assured,US,0,29,0,,,ashby,ashby:assured,watched (3 h),none,no,census
 Cagents,US/CA,0,29,0,,,lever,lever:cagents,watched (3 h),none,no,census
 Machinifyinc,US,0,29,0,,,greenhouse,greenhouse:machinifyinc,watched (3 h),none,no,census
 Terabase Energy,US,0,29,0,,,workable,workable:terabase-energy,watched (added),email,no,census
+Waremalcomb,US,0,29,0,,,lever,lever:waremalcomb,watched (added),none,no,"census, crawler"
 Alpha Technologies Inc USA,US,0,28,0,,,smartrecruiters,smartrecruiters:AlphaTechnologiesIncUSA1,watched (3 h),email,no,census
 Beaconholdings,US/CA,0,28,0,,,ashby,ashby:beaconholdings,watched (added),none,no,census
 Crypto,UK/US,0,28,0,,,lever,lever:crypto,watched (3 h),none,no,census
