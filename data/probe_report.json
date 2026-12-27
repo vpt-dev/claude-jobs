@@ -2,6 +2,11 @@
  "runs": [
   {
    "date": "2026-12-27",
+   "addresses_tried": 0,
+   "boards_found": []
+  },
+  {
+   "date": "2026-12-27",
    "addresses_tried": 20,
    "boards_found": [
     {
@@ -160,18 +165,6 @@
      "board": "greenhouse:gitlab",
      "early_career_roles": 0,
      "uk_or_canada": 0
-    }
-   ]
-  },
-  {
-   "date": "2026-12-10",
-   "addresses_tried": 38,
-   "boards_found": [
-    {
-     "company": "StepStone",
-     "board": "greenhouse:stepstone",
-     "early_career_roles": 7,
-     "uk_or_canada": 1
     }
    ]
   }
