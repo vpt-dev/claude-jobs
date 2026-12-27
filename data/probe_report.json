@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2026-12-27",
+   "addresses_tried": 20,
+   "boards_found": [
+    {
+     "company": "Waremalcomb",
+     "board": "lever:waremalcomb",
+     "early_career_roles": 0,
+     "uk_or_canada": 0
+    }
+   ]
+  },
+  {
    "date": "2026-12-26",
    "addresses_tried": 12,
    "boards_found": []
@@ -160,30 +172,6 @@
      "board": "greenhouse:stepstone",
      "early_career_roles": 7,
      "uk_or_canada": 1
-    }
-   ]
-  },
-  {
-   "date": "2026-12-09",
-   "addresses_tried": 315,
-   "boards_found": [
-    {
-     "company": "Sony Pictures Imageworks",
-     "board": "greenhouse:sonypicturesimageworks",
-     "early_career_roles": 2,
-     "uk_or_canada": 2
-    },
-    {
-     "company": "Archera",
-     "board": "greenhouse:archera",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    },
-    {
-     "company": "Decoda Health",
-     "board": "ashby:decodahealth",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
     }
    ]
   }
