@@ -1,6 +1,11 @@
 {
  "runs": [
   {
+   "date": "2026-12-28",
+   "addresses_tried": 10,
+   "boards_found": []
+  },
+  {
    "date": "2026-12-27",
    "addresses_tried": 0,
    "boards_found": []
@@ -155,18 +160,6 @@
    "date": "2026-12-12",
    "addresses_tried": 34,
    "boards_found": []
-  },
-  {
-   "date": "2026-12-11",
-   "addresses_tried": 29,
-   "boards_found": [
-    {
-     "company": "GitLab",
-     "board": "greenhouse:gitlab",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    }
-   ]
   }
  ]
 }
