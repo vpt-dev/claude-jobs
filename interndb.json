@@ -1,10 +1,10 @@
 {
-"updated": "2026-12-21",
+"updated": "2026-12-28",
 "companies": 1309,
-"probed_this_run": 1063,
+"probed_this_run": 0,
 "boards_found": 9,
-"new_this_run": 9,
-"not_covered": 527,
+"new_this_run": 0,
+"not_covered": 507,
 "unmatched": [
 {
 "company": "Dayforce",
@@ -30,11 +30,6 @@
 "company": "CPP Investments",
 "reviews": 2,
 "reviewed_in": "Canada"
-},
-{
-"company": "Ford",
-"reviews": 2,
-"reviewed_in": "Canada/US"
 },
 {
 "company": "Tetra Tech",
@@ -63,11 +58,6 @@
 },
 {
 "company": "BC Childrens Hospital",
-"reviews": 1,
-"reviewed_in": "Canada"
-},
-{
-"company": "Bell",
 "reviews": 1,
 "reviewed_in": "Canada"
 },
@@ -163,11 +153,6 @@
 },
 {
 "company": "NAVBLUE",
-"reviews": 1,
-"reviewed_in": "Canada"
-},
-{
-"company": "Ontario Power Generation",
 "reviews": 1,
 "reviewed_in": "Canada"
 },
@@ -422,11 +407,6 @@
 "reviewed_in": ""
 },
 {
-"company": "Bayer",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "BC Cancer",
 "reviews": 0,
 "reviewed_in": ""
@@ -448,6 +428,11 @@
 },
 {
 "company": "Bell Flight",
+"reviews": 0,
+"reviewed_in": ""
+},
+{
+"company": "Bentley Systems",
 "reviews": 0,
 "reviewed_in": ""
 },
@@ -512,6 +497,11 @@
 "reviewed_in": ""
 },
 {
+"company": "Box",
+"reviews": 0,
+"reviewed_in": ""
+},
+{
 "company": "BrandEQ Group",
 "reviews": 0,
 "reviewed_in": ""
@@ -572,11 +562,6 @@
 "reviewed_in": ""
 },
 {
-"company": "Cargill",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "Caribou Contests",
 "reviews": 0,
 "reviewed_in": ""
@@ -588,11 +573,6 @@
 },
 {
 "company": "cartd",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
-"company": "Cbre",
 "reviews": 0,
 "reviewed_in": ""
 },
@@ -633,11 +613,6 @@
 },
 {
 "company": "Chess.com",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
-"company": "Chobani",
 "reviews": 0,
 "reviewed_in": ""
 },
@@ -807,11 +782,6 @@
 "reviewed_in": ""
 },
 {
-"company": "DarkVision",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "DataAnnotation",
 "reviews": 0,
 "reviewed_in": ""
@@ -838,11 +808,6 @@
 },
 {
 "company": "Designer Brands",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
-"company": "DHL",
 "reviews": 0,
 "reviewed_in": ""
 },
@@ -982,11 +947,6 @@
 "reviewed_in": ""
 },
 {
-"company": "EY",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "ezycook",
 "reviews": 0,
 "reviewed_in": ""
@@ -1027,11 +987,6 @@
 "reviewed_in": ""
 },
 {
-"company": "First United Bank",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "Fivestars",
 "reviews": 0,
 "reviewed_in": ""
@@ -1047,11 +1002,6 @@
 "reviewed_in": ""
 },
 {
-"company": "Florida Blue",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "Flynn Group of Companies",
 "reviews": 0,
 "reviewed_in": ""
@@ -1063,11 +1013,6 @@
 },
 {
 "company": "FreshBooks",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
-"company": "Fujitsu",
 "reviews": 0,
 "reviewed_in": ""
 },
@@ -1157,11 +1102,6 @@
 "reviewed_in": ""
 },
 {
-"company": "Hamming AI",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "Handoffs",
 "reviews": 0,
 "reviewed_in": ""
@@ -1203,11 +1143,6 @@
 },
 {
 "company": "Helbiz",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
-"company": "Henkel",
 "reviews": 0,
 "reviewed_in": ""
 },
@@ -1327,11 +1262,6 @@
 "reviewed_in": ""
 },
 {
-"company": "Itw",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "JA Worldwide",
 "reviews": 0,
 "reviewed_in": ""
@@ -1422,11 +1352,6 @@
 "reviewed_in": ""
 },
 {
-"company": "Lacework",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "Lark Health",
 "reviews": 0,
 "reviewed_in": ""
@@ -1452,11 +1377,6 @@
 "reviewed_in": ""
 },
 {
-"company": "Lenovo",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "Liberty Mutual Insurance",
 "reviews": 0,
 "reviewed_in": ""
@@ -1472,22 +1392,12 @@
 "reviewed_in": ""
 },
 {
-"company": "Linde",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "Liquidnet",
 "reviews": 0,
 "reviewed_in": ""
 },
 {
 "company": "Lockton",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
-"company": "Lumen Technologies",
 "reviews": 0,
 "reviewed_in": ""
 },
@@ -1852,17 +1762,7 @@
 "reviewed_in": ""
 },
 {
-"company": "Paylocity",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "Pega",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
-"company": "Pegasystems",
 "reviews": 0,
 "reviewed_in": ""
 },
@@ -2117,11 +2017,6 @@
 "reviewed_in": ""
 },
 {
-"company": "SLB",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "Sleep Number",
 "reviews": 0,
 "reviewed_in": ""
@@ -2192,11 +2087,6 @@
 "reviewed_in": ""
 },
 {
-"company": "Summit Credit Union",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
 "company": "Surescripts",
 "reviews": 0,
 "reviewed_in": ""
@@ -2252,17 +2142,17 @@
 "reviewed_in": ""
 },
 {
+"company": "Teradata",
+"reviews": 0,
+"reviewed_in": ""
+},
+{
 "company": "Terra Dygital",
 "reviews": 0,
 "reviewed_in": ""
 },
 {
 "company": "Text IQ",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
-"company": "Tgs",
 "reviews": 0,
 "reviewed_in": ""
 },
@@ -2402,12 +2292,22 @@
 "reviewed_in": ""
 },
 {
+"company": "University of Waterloo",
+"reviews": 0,
+"reviewed_in": ""
+},
+{
 "company": "Untether AI",
 "reviews": 0,
 "reviewed_in": ""
 },
 {
 "company": "Uplift",
+"reviews": 0,
+"reviewed_in": ""
+},
+{
+"company": "Ups",
 "reviews": 0,
 "reviewed_in": ""
 },
@@ -2532,6 +2432,11 @@
 "reviewed_in": ""
 },
 {
+"company": "Wayfair",
+"reviews": 0,
+"reviewed_in": ""
+},
+{
 "company": "WelTel Incorporated",
 "reviews": 0,
 "reviewed_in": ""
@@ -2613,11 +2518,6 @@
 },
 {
 "company": "Zapata Computing",
-"reviews": 0,
-"reviewed_in": ""
-},
-{
-"company": "Zendesk",
 "reviews": 0,
 "reviewed_in": ""
 },
