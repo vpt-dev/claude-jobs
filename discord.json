@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-28T03:09Z",
+"generated": "2026-12-28T03:39Z",
 "errors": [],
 "listings": [
 {
@@ -583,6 +583,25 @@
 "channel": "1583468231031656512",
 "message": "1586937102392889467",
 "from": "Jobbie Alerts",
+"guild": null,
+"origin_channel": null
+}
+},
+{
+"company_name": "Oceaneering",
+"title": "🇺🇸 Electrical Engineer 1",
+"url": "https://ebfr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobs/job/12218",
+"locations": [
+"Houston, TX"
+],
+"terms": [],
+"posted": "2026-12-28",
+"source": "Discord: general",
+"active": true,
+"discord": {
+"channel": "1583468231031656512",
+"message": "1586951103382290575",
+"from": "FreeCareerPath.com Bot",
 "guild": null,
 "origin_channel": null
 }
