@@ -248,15 +248,16 @@ function alertRows(ss) {
 
 /* ---------------- Updates from your inbox (the Updates tab, written by fallback/Inbox.gs) ---------------- */
 const UPD_TAB = 'Updates';
-const UPD_SEND = 300;   // newest rows sent to the site
-// Columns: Date, Company, Status, Needs action, Done, Subject, What it says, Open email, From, ID
+const UPD_SEND = 300;   // newest rows sent to the site, plus older ones that still need action
+// Columns: Date, Company, Status, Needs action, Done, Subject, What it says, Open email, From, ID, Due, Checked
 
 function updateRows(ss) {
   const sh = ss.getSheetByName(UPD_TAB);
   if (!sh || sh.getLastRow() < 2) return [];
-  const n = Math.min(sh.getLastRow() - 1, UPD_SEND);
-  return sh.getRange(2, 1, n, 10).getDisplayValues().filter(function (r) { return r[9]; }).map(function (r) {
-    return {d: r[0], c: r[1], s: r[2], a: r[3] === 'yes' ? 1 : 0, done: String(r[4]).toUpperCase() === 'TRUE' ? 1 : 0,
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 12).getDisplayValues().filter(function (r, i) {
+    return r[9] && (i < UPD_SEND || (r[3] === 'yes' && r[11] && String(r[4]).toUpperCase() !== 'TRUE')); // older ones only while they still need you
+  }).map(function (r) {
+    return {d: r[0], c: r[1], s: r[2], a: r[3] === 'yes' && r[11] ? 1 : 0, k: r[11] ? 1 : 0, due: r[10], done: String(r[4]).toUpperCase() === 'TRUE' ? 1 : 0,
             sub: r[5], g: r[6], u: /^https:\/\/mail\.google\.com\//.test(r[7]) ? r[7] : '', id: r[9]};
   });
 }

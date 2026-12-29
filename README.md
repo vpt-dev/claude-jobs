@@ -109,7 +109,7 @@ next to `Code.gs` and the web app redeployed as a new version (Deploy > Manage d
 | `data/first_seen.json` | The day each role first appeared here ("new" on the site means this). |
 | `data/sources.json` | The usual number of listings per source, for spotting a source that has broken. |
 | `data/manual.json` | Roles added by hand. |
-| `apps_script/Code.gs` | The Google Sheet backend for the tracker. Deployed by hand; holds no secrets in this repo. It also sends the sheet's Updates tab (company emails, from `fallback/Inbox.gs`) to the Tracker tab. |
+| `apps_script/Code.gs` | The Google Sheet backend for the tracker. Deployed by hand; holds no secrets in this repo. It also sends the sheet's Updates tab (company emails, from `fallback/Inbox.gs`; statuses from Claude reading each one, `fallback/CHECKING.md`) to the Tracker tab. |
 | `apps_script/Push.gs` | Phone alerts for the home-screen app (Web Push from the sheet). |
 | `site/app.js`, `site/app.css`, `site/sw.js`, `site/manifest.webmanifest`, `site/icons/` | The home-screen app layer; `pipeline/assemble.py` leaves them as they are. |
 | `data/login.json` | Sign-in seen on particular application sites, where it differs from the usual for that system. |

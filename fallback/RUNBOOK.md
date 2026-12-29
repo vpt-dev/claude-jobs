@@ -64,7 +64,8 @@ at the top to the Claude Jobs sheet's id (`1PeE7a4Wo3h4Q1Z5hGmpa_GoSuP5Pf_lbSB6C
   `auto-apply/answers.tsv` / `written_answers.pdf` in the project files; copy them into Simplify's profile once.
 - Roles from alert emails show "email: <sender>" under Sources. Their links go to the board that sent them
   (LinkedIn, Glassdoor…); the posting itself has not been read, so Fit says Unknown.
-- **Updates**: Needs action = yes for online tests, interviews, offers and unfinished applications. Tick **Done** once
+- **Updates**: a status appears only after Claude has read that email ([`CHECKING.md`](CHECKING.md)); until then the row says
+  "Not checked yet". Needs action = yes only when the email asks you for something you can still do. Tick **Done** once
   handled and it leaves the digest. Any company in Updates counts as applied in the Job Feed.
 - To change the digest time, edit `DIGEST_HOUR` at the top of Inbox.gs and run **setupInbox** again.
 

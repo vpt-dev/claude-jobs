@@ -117,8 +117,9 @@ function pushNewRoles(seen) {
 function pushNewUpdates(seen) {
   const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Updates');
   if (!sh || sh.getLastRow() < 2) return [];
-  return sh.getRange(2, 1, Math.min(sh.getLastRow() - 1, 300), 10).getDisplayValues()
-    .filter(function (r) { return r[9] && !seen['u:' + r[9]]; })
+  return sh.getRange(2, 1, Math.min(sh.getLastRow() - 1, 300), 12).getDisplayValues()
+    // Only emails Claude has read, and only news: a received note or an unread email never buzzes the phone.
+    .filter(function (r) { return r[9] && r[11] && ['Offer', 'Interview', 'Online test', 'Info needed', 'Rejected'].indexOf(r[2]) >= 0 && !seen['u:' + r[9]]; })
     .map(function (r) { return {id: 'u:' + r[9], company: r[1], status: r[2], action: r[3], gist: r[6]}; });
 }
 
@@ -141,7 +142,7 @@ function pushCheck(seedOnly) {
       const act = ups.filter(function (u) { return u.action; });
       const first = act[0] || ups[0];
       pushSend({title: ups.length === 1 ? first.company + ': ' + first.status : ups.length + ' application updates',
-        body: ups.length === 1 ? (first.action || first.gist || '') : ups.slice(0, 4).map(function (u) { return u.company + ': ' + u.status; }).join(' · '),
+        body: ups.length === 1 ? (first.gist || '') : ups.slice(0, 4).map(function (u) { return u.company + ': ' + u.status; }).join(' · '),
         url: '/#tracker', tag: 'cj-updates', badge: badge});
     }
     if (roles.length) {
