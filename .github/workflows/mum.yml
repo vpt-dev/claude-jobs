@@ -10,8 +10,6 @@ on:
       minutes:
         description: Minutes for employers' boards
         default: "50"
-  push:
-    branches: [mum-tab]
 permissions:
   contents: write
 concurrency:
