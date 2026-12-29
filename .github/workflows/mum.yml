@@ -1,0 +1,46 @@
+name: Mum tab
+# Every six hours (started on time by tools/tick.py): collect the Mum tab's accounting roles from every source
+# (mum/collect.py) and save them on the "mum-data" branch, which the site serves at /fresh/mum.json. Kept off main so a
+# refresh does not rebuild the website.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Minutes for employers' boards
+        default: "50"
+permissions:
+  contents: write
+concurrency:
+  group: mum
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q python-jobspy==1.5.0
+      - name: Get the saved state and the boards found so far
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          if git fetch -q --depth=1 origin mum-data; then
+            for f in mum.json state.json; do git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/out/$f"; done
+          fi
+          git fetch -q --depth=1 origin watch-data && git show FETCH_HEAD:discovered.json > "$RUNNER_TEMP/discovered.json"
+      - name: Collect
+        env:
+          MINUTES: ${{ inputs.minutes || '50' }}
+        run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --minutes "$MINUTES"
+      - name: Save
+        run: |
+          git init -q "$RUNNER_TEMP/push" && cd "$RUNNER_TEMP/push"
+          cp "$RUNNER_TEMP/out/mum.json" "$RUNNER_TEMP/out/state.json" .
+          git config user.name "claude-jobs watcher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Mum tab listings $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/mum-data

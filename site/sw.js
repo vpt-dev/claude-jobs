@@ -1,10 +1,10 @@
 /* Service worker for the home-screen app: keeps the last good copy of the site for offline use,
    and shows push alerts. Same-origin files are fetched fresh first (the server answers 304 when
    nothing changed) and the stored copy is used only when the network fails or is too slow. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'cj-' + VERSION;
 const FONT_CACHE = 'cj-fonts';
-const CORE = ['./', 'index.html', 'data.js', 'elig.js', 'app.js', 'app.css', 'manifest.webmanifest',
+const CORE = ['./', 'index.html', 'data.js', 'elig.js', 'app.js', 'mum.js', 'app.css', 'manifest.webmanifest',
   'icons/apple-touch-icon.png', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {
