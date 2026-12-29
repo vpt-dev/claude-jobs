@@ -36,8 +36,8 @@ def from_advert(r):
     return r
 
 
-APPLY = re.compile(r"^\W*(apply( now| here| online| today| for (this|the) (job|position|role|opening).*| to (this|the) (job|position).*| manually| without .*| as (a )?guest| with(out)? account)?|start (your )?application|begin application|i'?m interested|continue as (a )?guest|continue without .*|guest application|quick apply|apply (on|at) .*site)\W*$", re.I)
-FIRST = re.compile(r"manually|guest|without", re.I)
+APPLY = re.compile(r"^\W*(apply( now| here| online| today| for (this|the) (job|position|role|opening).*| to (this|the) (job|position).*| manually| without .*| as (a )?guest| with(out)? account)?|start (your )?application|begin application|i'?m interested|continue as (a )?guest|continue without .*|guest application|quick apply|apply (on|at) .*site|(type|enter|fill) (it|out|in) .*(myself|manually)|enter manually|type it in my ?self)\W*$", re.I)
+FIRST = re.compile(r"manually|guest|without|my ?self", re.I)
 AVOID = re.compile(r"linkedin|indeed|google|facebook|seek|monster|resume|cv\b|sms|text|whatsapp", re.I)
 
 
@@ -100,6 +100,7 @@ async def browse(ctx, url):
         resp = await page.goto(url, wait_until="domcontentloaded", timeout=35000)
         try:
             await page.wait_for_load_state("networkidle", timeout=9000)
+            await page.wait_for_timeout(1500)
         except Exception:
             pass
         first = await words(page)
@@ -144,7 +145,18 @@ async def browse(ctx, url):
                                 spot = (e, t)
                     except Exception:
                         pass
-            if not spot:
+            if not spot:  # some sites draw the button out of plain elements
+                for fr in page.frames:
+                    try:
+                        for e in await fr.get_by_text(re.compile(r"^\s*apply( now| online| to position| for (this )?job)?\s*$", re.I)).all():
+                            if await e.is_visible():
+                                spot = (e, "Apply (text)")
+                                break
+                    except Exception:
+                        pass
+                    if spot:
+                        break
+            if not spot or sum(h.startswith("clicked") for h in r["hops"]) >= 2 and r["hops"][-1] == r["hops"][-3]:
                 break
             before, n = page.url, len(ctx.pages)
             try:
@@ -163,6 +175,8 @@ async def browse(ctx, url):
                 pass
         text = await words(page)
         if r["status"] == "not read":
+            if len(r["hops"]) > 1 and re.search(r"sign in|log ?in", text, re.I) and re.search(r"create (an |a new |your )?(account|profile|one)|don.t have an account|new user|register|first time", text, re.I):
+                r["status"] = "sign-in"
             if re.search(r"captcha|verify you are (a )?human|are you a robot|access denied|just a moment|forbidden|unusual traffic", text[:2500], re.I):
                 r["status"] = "refused"
         r["last_text"] = re.sub(r"\s+", " ", text)[:500]
