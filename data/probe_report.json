@@ -1,6 +1,11 @@
 {
  "runs": [
   {
+   "date": "2026-12-29",
+   "addresses_tried": 30,
+   "boards_found": []
+  },
+  {
    "date": "2026-12-28",
    "addresses_tried": 0,
    "boards_found": []
@@ -155,11 +160,6 @@
      "uk_or_canada": 0
     }
    ]
-  },
-  {
-   "date": "2026-12-12",
-   "addresses_tried": 0,
-   "boards_found": []
   }
  ]
 }
