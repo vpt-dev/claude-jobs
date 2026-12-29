@@ -6,7 +6,7 @@
 DIR holds mum.json (what the tab shows) and state.json (what each source last gave), kept on the `mum-data` branch by
 .github/workflows/mum.yml. Sources:
 
-  indeed, linkedin, ziprecruiter, google   job boards, through JobSpy
+  indeed, linkedin   job boards, through JobSpy (ZipRecruiter and Google Jobs were tried on 29 Dec 2026 and refuse GitHub's machines)
   boards      every employer board this repository knows on a system that lists all its jobs in one go (about 15,000)
   searched    Workday, Oracle, iCIMS and the other systems that must be searched, longest-unread first, for the time left
   state       State of Florida jobs
@@ -22,7 +22,9 @@ import concurrent.futures as cf
 import datetime
 import html
 import json
+import logging
 import os
+import random
 import re
 import socket
 import sys
@@ -89,10 +91,15 @@ def jobspy(site, name):
         from jobspy import scrape_jobs
         out, bad = [], []
         near = S["near"]
-        for term, remote in [(t, False) for t in S["local_searches"]] + [(t, True) for t in S["remote_searches"]]:
+        said = []  # JobSpy only logs a refusal and returns what it has, so its log is listened to
+        ear = logging.Handler(logging.ERROR)
+        ear.emit = lambda rec: said.append(rec.getMessage()) if site in rec.name.lower() else None
+        logging.getLogger("jobspy").addHandler(ear)
+        searches = [(t, False) for t in S["local_searches"]] + [(t, True) for t in S["remote_searches"]]
+        if site == "linkedin":
+            random.shuffle(searches)  # it stops answering part-way, so each run starts somewhere else
+        for term, remote in searches:
             kw = dict(location="United States", is_remote=True) if remote else dict(location=near["place"], distance=near["miles"])
-            words = term.strip('"')
-            kw["google_search_term"] = f"{words} jobs " + ("remote United States" if remote else f"near {near['place']}")
             try:
                 df = scrape_jobs(site_name=[site], search_term=term, country_indeed="usa", results_wanted=300 if site == "indeed" else 60, verbose=0, **kw)
                 out += [from_jobspy(r, name, remote) for r in df.to_dict("records")]
@@ -100,22 +107,18 @@ def jobspy(site, name):
                 bad.append(f"{term}: {type(e).__name__} {str(e)[:100]}")
                 if len(bad) >= 3 and not out:
                     break  # the site is refusing this connection
-            time.sleep(4)
+            if len(said) >= 2:
+                bad.append(f"stopped at search {searches.index((term, remote)) + 1} of {len(searches)}: {said[-1][:80]}")
+                break
+            time.sleep(10 if site == "linkedin" else 3)
         return out, bad
-    return read
-
-
-def feed(name, url, pick):
-    def read():
-        d = crawl.get(url)
-        return [pick(j) for j in d.get("jobs") or []], []
     return read
 
 
 def himalayas():
     out, bad = {}, []
     for term in S["remote_searches"]:
-        for page in range(1, 6):
+        for page in range(1, 5):
             try:
                 d = crawl.get("https://himalayas.app/jobs/api/search?" + urllib.parse.urlencode({"q": term.strip('"'), "country": "US", "sort": "recent", "page": page}), tries=1)
             except Exception as e:
@@ -144,7 +147,7 @@ def remotive():
 
 def jobicy():
     out = []
-    for tag in S["board_searches"] + ["accountant"]:
+    for tag in S["board_searches"]:
         d = crawl.get("https://jobicy.com/api/jobs?" + urllib.parse.urlencode({"count": 100, "geo": "usa", "tag": tag}))
         for j in d.get("jobs") or []:
             hours = j.get("jobType") or ""
@@ -206,7 +209,7 @@ def boards(discovered):
     files = [os.path.join(ROOT, *f) for f in (("data", "watch", "boards.json"), ("data", "watch", "wide_boards.json"), ("seeds.json",))]
     for f in files + ([discovered] if discovered else []):
         for s in json.load(open(f, encoding="utf-8")):
-            out.setdefault(s["ats"] + ":" + s["board"], {k: s[k] for k in ("company", "ats", "board")})
+            out.setdefault(s["ats"] + ":" + s["board"], dict(ats=s["ats"], board=s["board"], company=s.get("company") or re.split(r"[./|]", s["board"])[0].title()))
     for s in S["extra_boards"]:
         out[s["ats"] + ":" + s["board"]] = s
     return {k: s for k, s in out.items() if s["ats"] in crawl.FETCH and s["ats"] not in SKIP}
@@ -316,6 +319,8 @@ def merge(state, today=TODAY):
         for j in rows.values():
             if not j["posted"] or j["posted"] >= cut:
                 found[same(j)].append(j)
+    # Kinds are worked out again here, so a change of rules also reaches roles saved before it.
+    found = {k: [dict(j, kind=rules.kind(j["title"]), senior=rules.senior(j["title"])) for j in js] for k, js in found.items() if rules.kind(js[0]["title"])}
     out, first = [], state.setdefault("first", {})
     for k, js in found.items():
         js.sort(key=rank)
@@ -346,10 +351,11 @@ def main(argv):
     path = os.path.join(a.out, "state.json")
     state_ = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     st = {"boards": state_.get("boards", {}), "sources": state_.get("sources", {}), "first": state_.get("first", {}), "report": state_.get("report", {})}
-    report = st["report"]
+    report = {k: v for k, v in st["report"].items() if k not in ("ziprecruiter", "google")}
+    st["report"] = report
     began = time.time()
 
-    readers = {"indeed": jobspy("indeed", "Indeed"), "linkedin": jobspy("linkedin", "LinkedIn"), "ziprecruiter": jobspy("zip_recruiter", "ZipRecruiter"), "google": jobspy("google", "Google Jobs"),
+    readers = {"indeed": jobspy("indeed", "Indeed"), "linkedin": jobspy("linkedin", "LinkedIn"),
                "himalayas": himalayas, "remotive": remotive, "jobicy": jobicy, "government": government, "state": state}
 
     def run(name):

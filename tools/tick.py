@@ -22,7 +22,7 @@ EVERY = {  # minutes between starts
     "health.yml": 120,
     "jobspy.yml": 120,     # Indeed and LinkedIn searches: often enough for a 26-hour window, without pressing them
     "startups.yml": 240,   # reads every hiring YC company's page, about 15 minutes a run
-    "mum.yml": 360,        # the Mum tab: about 45 minutes a run
+    "mum.yml": 360,        # the Mum tab: about an hour a run
     "companies.yml": 480,
     "crawl.yml": 24 * 60,  # the daily refresh
 }

@@ -1,7 +1,7 @@
-"""Which postings the Mum tab lists: accounts payable, accounts receivable and staff accountant work, in the towns in
+"""Which postings the Mum tab lists: accounts payable, accounts receivable, billing, bookkeeping, clerk and staff accountant work, in the towns in
 settings.json or remote in the US. Pay, hours and contract type never leave a role out.
 
-  kind(title)               "Accounts payable", "Accounts receivable", "Staff accountant" or ""
+  kind(title)               one of the kinds below, or "" for other work
   where(places, title, s)   (group, label, note): group is "town", "near" or "remote", or None when it is somewhere else
 """
 import os
@@ -11,28 +11,40 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import places as P  # noqa: E402
 
-AP = re.compile(r"\baccounts?[\s/-]*payables?\b|\bpayables?\b|\bpurchase ledger\b|\ba/p\b|\bap[/ &]+(ar\b|(\w+ )?(specialist|clerk|analyst|associate|coordinator|processor|accountant|administrator|assistant|representative|lead|supervisor))|^ap\b(?=.*\b(invoice|account))|\binvoice (processor|processing|specialist|clerk|coordinator)|\binvoicing (specialist|clerk)", re.I)
-AR = re.compile(r"\baccounts?[\s/-]*(payable (and|&|/) )?receivables?\b|\breceivables?\b|\ba/r\b|\bar[/ &]+(ap\b|(\w+ )?(specialist|clerk|analyst|associate|coordinator|accountant|administrator|assistant|representative|lead|supervisor|collector|collections?))|\bcredit (and|&) collections?\b|\bcash application", re.I)
-ACC = re.compile(r"\baccountants?\b|\b(accounting|accounts|bookkeeping (and|&) accounting) (and \w+ |& \w+ |/ ?\w+ )?(clerk|assistant|specialist|associate|technician|coordinator|administrator|representative|support|analyst|staff)\b|\bstaff accounting\b|\bfiscal (assistant|clerk|specialist)\b", re.I)
-# Management posts, and work that only shares a word. "Senior" posts are kept and marked.
-BOSS = re.compile(r"\b(manager|mgr|director|head|vp|vice president|controller|comptroller|chief|cfo|partner|principal|supervisor|president)\b", re.I)
-SENIOR = re.compile(r"\b(senior|sr\.?|lead|IV|V|expert)\b", re.I)
+W = r"(clerk|specialist|coordinator|associate|analyst|processor|administrator|assistant|representative|rep|technician|support|staff|accountant|agent)"
+AP = re.compile(rf"\baccounts?[\s/-]*payables?\b|\bpayables?\b|\bpurchase ledger\b|\ba/p\b|\bap[/ &]+(ar\b|(\w+ )?{W})|^ap\b(?=.*\b(invoice|account))|\binvoice (processor|processing|specialist|clerk|coordinator)"
+                rf"|\b(vendor|supplier) payments? {W}|\bdisbursements? {W}|\btravel (and|&) expenses? {W}|\bT&E {W}|\bfreight audit(or)?\b|\bfreight (bill )?audit", re.I)
+AR = re.compile(rf"\baccounts?[\s/-]*(payable (and|&|/) )?receivables?\b|\breceivables?\b|\ba/r\b|\bar[/ &]+(ap\b|(\w+ )?({W[1:-1]}|collector|collections?))|\bcash (application|posting|poster)|\bpayment (posting|poster)|\bremittance (processor|processing|{W[1:-1]})", re.I)
+BILL = re.compile(rf"\bbilling\b(.*\b{W})|\b{W}\b.*\bbilling\b|\bbillers?\b|\bcollections?\b (and \w+ |& \w+ )?{W}|\bcollections?\b\s*$|\bcredit (and|&) collections?\b|\bpatient (accounts?|account services) {W}", re.I)
+OFFICE = re.compile(rf"\b(accounting|accounts|bookkeeping (and|&) accounting) (and \w+ |& \w+ |/ ?\w+ )?{W}\b|\b{W}\b.{{0,12}}\b(accounting|bookkeeping)\b|\bbookkeepers?\b|\bfinance (assistant|clerk)\b|\b(account|bank)? ?reconciliations? {W}|\baccounting data entry\b", re.I)
+ACC = re.compile(r"\baccountants?\b|\bstaff accounting\b", re.I)
+# Management posts, and work that only shares a word. "Senior" posts are kept and marked. Titles left blank on the form are
+# out for now: leads, invoicing, full charge, fiscal, intercompany, and bookkeepers for associations, schools and churches.
+BOSS = re.compile(r"\b(manager|mgr|director|head|vp|vice president|controller|comptroller|chief|cfo|partner|principal|supervisor|president|lead)\b", re.I)
+BLANK = re.compile(r"\bfull[- ]charge\b|\bfiscal\b|\bintercompany\b|\binvoicing\b|\b(hoa|community association|school|church|non-?profit)\b.*\bbookkeep|\bbookkeep.*\b(hoa|community association|school|church|non-?profit)\b", re.I)
+SENIOR = re.compile(r"\b(senior|sr\.?|IV|V|expert)\b", re.I)
 NOT = re.compile(r"\bintern(ship)?s?\b|\bco-?op\b|software|\bdeveloper\b|\bengineer(ing)?\b|architect|\bsap\b|\boracle\b|\bimplementation\b|\bprofessor\b|instructor|\btutor|\bteacher|\bfaculty\b|\bsales (rep|exec|dev)\w*|account (executive|manager)|recruit(er|ing|ment)|"
-                 r"\btax\b|\bpayroll\b|\baudit(or)?\b|forensic|\bai\b|\btrainer\b|\bproduct (manager|owner)|consultant|talent (pool|community|network)|"
-                 r"\b(customer|client|core|key|patient|national|strategic|major|named|house) accounts?\b(?! (payable|receivable|and|&))", re.I)
+                 r"\btax\b|\bpayroll\b|\baudit(or)?\b|forensic|\bai\b|\btrainer\b|\bproduct (manager|owner)|consultant|\b(customer|tech(nical)?) support\b|\b(customer|tech(nical)?) support\b|talent (pool|community|network)|"
+                 r"\b(specimen|blood|plasma|sample|museum|library|archives?|waste|trash|data|toll|stool|dna|urine) collections?\b|"
+                 r"\b(customer|client|core|key|national|strategic|major|named|house) accounts?\b(?! (payable|receivable|and|&))", re.I)
 
 
 def kind(title):
+    """What sort of work a title is, or "" to leave it out. The titles wanted are the ones ticked on the form of 29 Dec 2026."""
+    title = re.sub(r"\bT & E\b", "T&E", title, flags=re.I)
     ap, ar = AP.search(title), AR.search(title)
-    if re.sub(r"\bpayroll\b", "", title, flags=re.I) != title and (ap or ar):
-        title = re.sub(r"\bpayroll\b", "", title, flags=re.I)  # "Payroll and Accounts Payable Clerk" is still payables work
-    if NOT.search(title) or BOSS.search(title):
+    t = title
+    if ap or ar:
+        t = re.sub(r"\bpayroll\b", "", t, flags=re.I)  # "Payroll and Accounts Payable Clerk" is still payables work
+    if re.search(r"\bfreight\b", t, re.I):
+        t = re.sub(r"\baudit(or)?\b", "", t, flags=re.I)
+    if NOT.search(t) or BOSS.search(t) or BLANK.search(t):
         return ""
     if ap and ar:
         return "Payable and receivable"
     if ap or ar:
         return "Accounts payable" if ap else "Accounts receivable"
-    return "Staff accountant" if ACC.search(title) else ""
+    return "Billing and collections" if BILL.search(t) else "Staff accountant" if ACC.search(t) else "Clerk and bookkeeper" if OFFICE.search(t) else ""
 
 
 def senior(title):

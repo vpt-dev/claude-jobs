@@ -5,8 +5,8 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const safe = u => /^https?:\/\//i.test(u || '') ? u : '';
   const GROUPS = [['town', 'In town'], ['near', 'Nearby'], ['remote', 'Remote']];
-  const KINDS = ['Accounts payable', 'Accounts receivable', 'Payable and receivable', 'Staff accountant'];
-  const NAMES = {indeed: 'Indeed', linkedin: 'LinkedIn', ziprecruiter: 'ZipRecruiter', google: 'Google Jobs', himalayas: 'Himalayas', remotive: 'Remotive', jobicy: 'Jobicy',
+  const KINDS = ['Accounts payable', 'Accounts receivable', 'Billing and collections', 'Clerk and bookkeeper', 'Staff accountant'];
+  const NAMES = {indeed: 'Indeed', linkedin: 'LinkedIn', himalayas: 'Himalayas', remotive: 'Remotive', jobicy: 'Jobicy',
     government: 'City and county jobs', state: 'State of Florida', boards: "Employers' own job pages", searched: "Employers' own sites that have to be searched"};
   const PAGE = 100;
   const st = {q: '', group: '', kind: '', senior: true, shown: PAGE};
@@ -42,7 +42,7 @@
     const chips = (k, opts) => { const all = data.jobs.filter(j => match(j, k)), was = st[k];
       const h = opts.map(([v, label]) => { st[k] = v; const n = all.filter(j => match(j)).length; st[k] = was; return chip(k, v, label, n); }).join(''); return h; };
     document.getElementById('mum-where').innerHTML = chips('group', [['', 'Everywhere'], ...GROUPS]);
-    document.getElementById('mum-kind').innerHTML = chips('kind', [['', 'All kinds'], ...KINDS.slice(0, 2).concat('Staff accountant').map(k => [k, k])]);
+    document.getElementById('mum-kind').innerHTML = chips('kind', [['', 'All kinds'], ...KINDS.map(k => [k, k])]);
     let left = st.shown, h = '';
     for (const [g, label] of GROUPS) { const js = rows.filter(j => j.group === g), some = js.slice(0, left); left -= some.length;
       if (some.length) h += `<h2 style="margin-top:16px">${label} <small class="hint">${js.length}</small></h2><ul class="list">${some.map(j => row(j, start)).join('')}</ul>`; }
@@ -60,7 +60,7 @@
     box.innerHTML = `<div class="bar"><p id="mum-n" role="status"></p><span class="hint">Updated ${esc(when(data.built))}, every six hours</span></div>
       <div class="fbody"><input type="search" id="mum-q" placeholder="Search title, company or town" aria-label="Search these roles">
       <div class="chips" id="mum-where" role="group" aria-label="Where"></div><div class="chips" id="mum-kind" role="group" aria-label="Kind of work"></div>
-      <label class="check"><input type="checkbox" id="mum-senior" checked> Include senior and lead roles</label>
+      <label class="check"><input type="checkbox" id="mum-senior" checked> Include senior roles</label>
       <p class="hint">In town means ${esc(data.towns.join(', '))}. Nearby is within about 20 miles. Remote is anywhere in the USA.</p></div>
       <div id="mum-list"></div>
       <details style="margin-top:18px"><summary>Where these come from</summary><ul class="hint">${Object.entries(data.report).map(source).join('')}</ul></details>`;
