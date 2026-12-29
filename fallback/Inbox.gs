@@ -256,7 +256,7 @@ function readUpdates() {
       const from = msg.getFrom(), subject = msg.getSubject() || '';
       if (NOT_JOB_MAIL.test(inAddress(from) + ' ' + subject)) return;
       const body = inMailText(msg);
-      if (!inStatus(subject, body.slice(0, 4000))) return;
+      if (!inStatus(subject, body.slice(0, 4000)) && !ABOUT_MINE.test(subject + ' ' + body.slice(0, 1500))) return;
       seen[id] = true; text[id] = body;
       fresh.push([Utilities.formatDate(msg.getDate(), SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'yyyy-MM-dd HH:mm'),
         inPlain(inUpdateCompany(from, subject, body), 80), UNCHECKED, '', false, inPlain(subject, 200), inPlain(body, 200),
@@ -275,11 +275,14 @@ function readUpdates() {
   return fresh.length;
 }
 
+/** Collected even when no status word is in it, such as "you have not yet submitted your OnDemand interview". Claude decides what it is. */
+const ABOUT_MINE = /\b(?:your|start your|submit(?:ted)? your|you to(?: an?)?) (?:[\w-]+ ){0,2}(?:application|interview|assessment)\b/i;
 const UNCHECKED = 'Not checked yet';
 const CHECK_STATUS = ['Offer', 'Interview', 'Online test', 'Test done', 'Info needed', 'Not submitted', 'Received', 'Rejected', 'Other'];
 
 function inMailText(msg) {
-  return inUntag(msg.getPlainBody() || msg.getBody()).replace(/https?:\/\/\S{60,}/g, '[link]').replace(/\s+/g, ' ').trim();
+  return inUntag(msg.getPlainBody() || msg.getBody()).replace(/[\w.#@:,>*\-\s\[\]="()]{1,80}\{[^{}]*:[^{}]*\}/g, ' ') // style rules some senders leave in the text
+    .replace(/https?:\/\/\S{60,}/g, '[link]').replace(/\s+/g, ' ').trim();
 }
 
 /** Copy Claude's readings into the Updates rows. A row nobody has read says so and never asks for action. */

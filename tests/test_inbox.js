@@ -44,4 +44,7 @@ add('19e1000000000003', 'Acme', 'SWE', 'Interview maybe', 'yes', '', '', '2026-1
 ctx.readUpdates(); r = rows();
 check(r[2][2] === 'Test done' && r[2][3] === '', 'a later line corrects an earlier one');
 check(r[3][2] === 'Not checked yet' && r[3][3] === '', 'a status that is not on the list is ignored');
+mails.push(msg('19e1000000000005', 'Reminder: Acme graduate opportunity', 'You have not yet submitted your OnDemand interview for the graduate role.', '2026-12-28'),
+  msg('19e1000000000006', 'Winter sale', 'Our biggest sale of the year.', '2026-12-28'));
+check(ctx.readUpdates() === 1 && rows()[5], 'a reminder with no status word in it is still collected, a newsletter is not');
 process.exit(fails ? 1 : 0);
