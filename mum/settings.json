@@ -1,0 +1,15 @@
+{
+  "about": "What the Mum tab lists. This repository is public: search settings only, no names, contact details or CV facts.",
+  "towns": ["Lady Lake", "The Villages", "Ocala", "Leesburg"],
+  "nearby": ["Fruitland Park", "Wildwood", "Oxford", "Summerfield", "Belleview", "Weirsdale", "Ocklawaha", "Silver Springs", "Candler", "Anthony", "Reddick", "Citra", "Dunnellon", "Coleman", "Sumterville",
+    "Lake Panasoffkee", "Bushnell", "Center Hill", "Okahumpka", "Yalaha", "Howey-in-the-Hills", "Howey in the Hills", "Tavares", "Eustis", "Mount Dora", "Grand Island", "Umatilla", "Altoona", "Astatula", "Middleton",
+    "Marion County", "Sumter County"],
+  "near": {"place": "Lady Lake, FL", "miles": 35},
+  "local_searches": ["accounts payable", "accounts receivable", "accountant", "accounting clerk", "accounting assistant", "accounting specialist"],
+  "remote_searches": ["\"accounts payable\"", "\"accounts receivable\"", "\"staff accountant\"", "\"accounting clerk\"", "\"accounting assistant\"", "\"accounting specialist\""],
+  "board_searches": ["accounts payable", "accounts receivable", "staff accountant"],
+  "state_site": {"company": "State of Florida", "ats": "successfactors", "board": "jobs.myflorida.com"},
+  "government": {"City of Ocala": "cityofocala", "City of Leesburg": "leesburgflorida", "Marion County": "marion"},
+  "extra_boards": [],
+  "max_age_days": 120
+}

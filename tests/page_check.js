@@ -223,10 +223,12 @@ if (process.env.NO_APPS) { t.paintRole(t.D[5][18]); check(/<h3>The listing<\/h3>
 console.log(`my status: ${process.env.NO_APPS ? 'no applications loaded' : 'checked with three test applications'}`);
 t.st.country = ['??']; const unk = t.filtered().length; t.st.country = [];
 console.log(`roles ${t.D.length} | board rows with country not stated: ${unk}`);
-// The page has only the Board and the Tracker; the For you, OA and Insights tabs were removed (18 Dec 2026).
-check(!/id="v-(for-you|tests|insights)"|data-v="(for-you|tests|insights)"/.test(html), 'only the Board and Tracker tabs are in the page');
+// The page has the Board, the Tracker and the Mum tab (its own script, tests/test_mum.mjs); the For you, OA and Insights tabs were removed (18 Dec 2026).
+check(!/id="v-(for-you|tests|insights)"|data-v="(for-you|tests|insights)"/.test(html), 'none of the removed tabs is in the page');
 for (const h of ['#for-you', '#tests', '#insights', '#board', '']) { ctx.location.hash = h; t.route(); check(!els['v-board'].hidden && els['v-tracker'].hidden, 'an old or empty link opens the Board', h); }
 ctx.location.hash = '#tracker'; t.route(); check(els['v-board'].hidden && !els['v-tracker'].hidden, 'the Tracker link opens the Tracker');
+ctx.location.hash = '#mum'; t.route(); check(!els['v-mum'].hidden && els['v-board'].hidden && els['v-tracker'].hidden, 'the Mum link opens the Mum tab');
+ctx.location.hash = '#tracker'; t.route(); check(els['v-mum'].hidden, 'and it closes again');
 t.paintTracker();
 check(!/undefined|NaN|\[object/.test(els['apps'].innerHTML), 'no broken values in the Tracker', broken(els['apps'].innerHTML));
 // the pipeline is drawn as a flow (Sankey), not bars

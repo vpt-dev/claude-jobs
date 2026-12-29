@@ -6,10 +6,11 @@ const {onRequest} = await import('../functions/fresh/[[path]].js');
 const ORIGIN = 'https://claude-jobs.pages.dev';
 let upstream = 0, mode = 'ok';
 globalThis.fetch = async url => {
-  assert.equal(String(url), 'https://raw.githubusercontent.com/vpt-dev/claude-jobs/site-data/data.js');
+  assert.ok(['site-data/data.js', 'mum-data/mum.json'].some(f => String(url) === 'https://raw.githubusercontent.com/vpt-dev/claude-jobs/' + f), String(url));
   upstream++;
   if (mode === 'down') throw new Error('network');
   if (mode === '404') return new Response('Not found', {status: 404});
+  if (String(url).endsWith('mum.json')) return new Response('{"jobs":[]}', {headers: {ETag: '"m"'}});
   return new Response('window.JOBS=["fresh"];', {headers: {ETag: 'W/"abc"', 'Content-Type': 'text/plain'}});
 };
 const store = new Map();
@@ -37,8 +38,14 @@ await ok('when GitHub cannot be reached, the copy published with the site is sen
     assert.equal(r.headers.get('X-Listings'), 'deploy'); assert.equal(r.headers.get('Cache-Control'), 'no-cache'); assert.equal(store.size, 0); }
   mode = 'ok';
 });
+await ok("the Mum tab's list comes from its own branch, and says so when it cannot be read", async () => {
+  store.clear(); const r = await call('/fresh/mum.json'); await Promise.all(waits);
+  assert.equal(r.status, 200); assert.equal(await r.text(), '{"jobs":[]}'); assert.match(r.headers.get('Content-Type'), /^application\/json/);
+  assert.equal(await (await call('/fresh/data.js')).text(), 'window.JOBS=["fresh"];');
+  store.clear(); mode = 'down'; assert.equal((await call('/fresh/mum.json')).status, 503); mode = 'ok';
+});
 await ok('nothing else is served from here', async () => {
-  assert.equal((await call('/fresh/first_seen.json')).status, 404); assert.equal((await call('/fresh/../api/me')).status, 404);
+  assert.equal((await call('/fresh/first_seen.json')).status, 404); assert.equal((await call('/fresh/constructor')).status, 404); assert.equal((await call('/fresh/../api/me')).status, 404);
   assert.equal((await call('/fresh/data.js', {}, 'POST')).status, 405);
 });
 console.log(`${n} checks passed`);

@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#0d1320" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="app.css">
 <script src="app.js" defer></script>
+<script src="mum.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -220,6 +221,7 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
   <nav class="tabs" aria-label="Views">
     <a href="#board" data-v="board">Board</a>
     <a href="#tracker" data-v="tracker">Tracker<small id="ntrack"></small></a>
+    <a href="#mum" data-v="mum">Mum</a>
   </nav>
 
   <section class="view" id="v-board">
@@ -268,6 +270,8 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
   </section>
 
   <section class="view" id="v-role" hidden><div class="role" id="role"></div></section>
+
+  <section class="view" id="v-mum" hidden><div id="mum"><p class="hint">Loading…</p></div></section> <!-- drawn by mum.js, from its own list -->
 
   <section class="view" id="v-tracker" hidden>
     <p class="sync" id="sync"></p>
@@ -1047,7 +1051,7 @@ $('copy').addEventListener('click', async () => {
 });
 
 /* ---------- views ---------- */
-function route(){ const VS = ['board','tracker'], h = location.hash.slice(1), role = /^role\/(~?[\w-]{1,40})$/.exec(h), v = role ? 'role' : VS.includes(h) ? h : 'board';
+function route(){ const VS = ['board','tracker','mum'], h = location.hash.slice(1), role = /^role\/(~?[\w-]{1,40})$/.exec(h), v = role ? 'role' : VS.includes(h) ? h : 'board';
   for (const k of VS.concat('role')) $('v-'+k).hidden = k !== v;
   if (role) { paintRole(role[1]); if (window.scrollTo) scrollTo(0, 0); }
   document.querySelectorAll('nav.tabs a').forEach(a => a.dataset.v===v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current')); }
