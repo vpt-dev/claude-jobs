@@ -434,9 +434,11 @@ def rank(j):  # the employer's own link is the one to apply through
 def merge(state, today=TODAY):
     """One line per role, the best link first, with when it was first seen."""
     found = collections.defaultdict(list)
+    year = (datetime.date.fromisoformat(today) - datetime.timedelta(days=365)).isoformat()  # a post left up for longer is not a real opening
     for b in state["boards"].values():
         for j in b.get("jobs") or []:
-            found[same(j)].append(j)
+            if (not j["posted"] or j["posted"] >= year) and "demo" not in j["company"].lower():
+                found[same(j)].append(j)
     cut = (datetime.date.fromisoformat(today) - datetime.timedelta(days=S["max_age_days"])).isoformat()
     for rows in state["sources"].values():
         for j in rows.values():

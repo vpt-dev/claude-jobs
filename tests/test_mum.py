@@ -61,3 +61,6 @@ _s = {"company": "Acme", "ats": "paylocity", "board": "job/1"}
 _g = _c.read_board(_s)
 check(len(_g) == 1 and _g[0]["town"] == "Leesburg" and _g[0]["url"].endswith("/Details/5") and _s["guid"].startswith("270f"), "mum: a Paylocity board is read from one of its postings", _g)
 _c.crawl.get, _c.crawl.get_html = _get, _html
+
+for _p, _note in [(["Eagan, Minnesota; or Remote within the U.S."], False), (["Berkeley Office", "Remote (US)"], False), (["Austin, TX or Remote"], True), (["Remote, New York, United States"], True)]:
+    check(bool(_r.where(_p, "Accountant", _c.S, True)[2]) == _note, f"mum: state warning for {_p}", _r.where(_p, "Accountant", _c.S, True))
