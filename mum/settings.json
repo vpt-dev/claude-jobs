@@ -10,6 +10,10 @@
   "board_searches": ["accounts payable", "accounts receivable", "accountant", "billing", "bookkeeper", "accounting clerk"],
   "state_site": {"company": "State of Florida", "ats": "successfactors", "board": "jobs.myflorida.com"},
   "government": {"City of Ocala": "cityofocala", "City of Leesburg": "leesburgflorida", "Marion County": "marion"},
-  "extra_boards": [],
+  "extra_boards": [
+    {"company": "SECO Energy", "ats": "jobvite", "board": "seco-energy"},
+    {"company": "AdventHealth", "ats": "workday", "board": "adventhealth.wd12/AH_External_Career_Site"},
+    {"company": "UF Health", "ats": "jibe", "board": "jobs.ufhealth.org"}
+  ],
   "max_age_days": 120
 }
