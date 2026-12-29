@@ -44,3 +44,7 @@ _old = _c.judge(_c.posting("Accountant", "Old", ["Ocala, FL"], "https://indeed.c
 _m = _c.merge({"boards": {"x": {"jobs": [_b]}}, "sources": {"indeed": {"1": dict(_a, last="2026-12-29"), "2": dict(_old, last="2026-12-29")}}}, "2026-12-29")
 check(len(_m) == 1 and _m[0]["url"] == "https://acme.com/1" and _m[0]["pay"] and _m[0]["via"] == ["Employer's own site", "Indeed"], "mum: one line per role, the employer's link first", _m)
 check(not any(w in open(_os.path.join(ROOT, "mum", "settings.json")).read().lower() for w in ("@", "phone")), "mum: no contact details in the public settings")
+
+_f = {}
+_c.note_boards([dict(url="https://acme.wd5.myworkdayjobs.com/en-US/Ext/job/x", company="Acme"), dict(url="https://jobs.lever.co/known/1", company="K"), dict(url="https://www.indeed.com/viewjob?jk=1", company="I")], _f, {"lever:Known": {}})
+check(list(_f) == ["workday:acme.wd5/Ext"], "mum: new employers' boards are picked up from links", _f)

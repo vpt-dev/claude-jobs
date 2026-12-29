@@ -11,7 +11,9 @@ DIR holds mum.json (what the tab shows) and state.json (what each source last ga
   searched    Workday, Oracle, iCIMS and the other systems that must be searched, longest-unread first, for the time left
   state       State of Florida jobs
   government  city and county jobs on governmentjobs.com
-  himalayas, remotive, jobicy   free feeds of remote jobs
+  himalayas, remotive, jobicy, muse, remoteok, workingnomads, weworkremotely   free feeds of remote jobs
+
+Every link read is also looked at for the employer's own board: one not known yet is added to the boards read from then on.
 
 A role leaves the list when its own source is read again without it. A job-board role also leaves once no search has shown it
 for two weeks. A site that refuses is reported in mum.json and skipped: no proxies, no disguises.
@@ -32,9 +34,11 @@ import threading
 import time
 import urllib.error
 import urllib.parse
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [ROOT, os.path.join(ROOT, "mum")]
+sys.path[:0] = [ROOT, os.path.join(ROOT, "mum"), os.path.join(ROOT, "tools")]
+import companies  # noqa: E402
 import crawl  # noqa: E402
 import rules  # noqa: E402
 import watch  # noqa: E402
@@ -157,6 +161,52 @@ def jobicy():
     return out, []
 
 
+def muse():
+    """The Muse's public API: its accounting roles in the towns and remote."""
+    out, bad = [], []
+    for place in ["Flexible / Remote"] + [t + ", FL" for t in S["towns"]]:
+        for page in range(1, 41):
+            try:
+                d = crawl.get("https://www.themuse.com/api/public/jobs?" + urllib.parse.urlencode({"category": "Accounting and Finance", "location": place, "page": page}), tries=1)
+            except Exception as e:
+                bad.append(f"{place}, page {page}: {type(e).__name__} {str(e)[:80]}")
+                break
+            for j in d.get("results") or []:
+                at = [x.get("name", "") for x in j.get("locations") or []]
+                out.append(posting(j.get("name"), (j.get("company") or {}).get("name"), at, (j.get("refs") or {}).get("landing_page"), j.get("publication_date"), remote=any("Remote" in x for x in at), via="The Muse"))
+            if page >= (d.get("page_count") or 0):
+                break
+            time.sleep(1)
+    return out, bad
+
+
+def remoteok():
+    d = crawl.get("https://remoteok.com/api")
+    return [posting(html.unescape(j["position"]), html.unescape(j.get("company") or ""), [j.get("location") or "Remote"], j.get("url"), j.get("date"), money(j.get("salary_min"), j.get("salary_max"), "year"), remote=True, via="Remote OK")
+            for j in d if j.get("position")], []
+
+
+def workingnomads():
+    return [posting(j.get("title"), j.get("company_name"), ["Remote"], j.get("url"), j.get("pub_date"), remote=True, via="Working Nomads")
+            for j in crawl.get("https://www.workingnomads.com/api/exposed_jobs/") if us_ok(j.get("location"))], []
+
+
+def weworkremotely():
+    out = {}
+    for feed in ("categories/remote-management-and-finance-jobs.rss", "categories/all-other-remote-jobs.rss", "remote-jobs.rss"):
+        for i in ET.fromstring(crawl.get_html("https://weworkremotely.com/" + feed)).iter("item"):
+            v = lambda n: (i.findtext(n) or "").strip()
+            company, _, title = v("title").partition(": ")
+            try:
+                day = datetime.datetime.strptime(v("pubDate")[5:16], "%d %b %Y").date().isoformat()
+            except ValueError:
+                day = ""
+            if us_ok(v("region")):
+                out[v("link")] = posting(title, company, ["Remote"], v("link"), day, hours=v("type"), remote=True, via="We Work Remotely")
+        time.sleep(2)
+    return list(out.values()), []
+
+
 # ---------------------------------------------------------------- government
 
 _GOV = re.compile(r'<a\b[^>]*href="(/careers/[^"/]+/jobs/(\d+)/[^"]*)"[^>]*>(.*?)</a>', re.S | re.I)
@@ -203,16 +253,26 @@ def state():
 
 # ---------------------------------------------------------------- employers' own boards
 
-def boards(discovered):
+def boards(discovered, found=None):
     """Every employer board the repository knows: {key: seed}."""
     out = {}
     files = [os.path.join(ROOT, *f) for f in (("data", "watch", "boards.json"), ("data", "watch", "wide_boards.json"), ("seeds.json",))]
     for f in files + ([discovered] if discovered else []):
         for s in json.load(open(f, encoding="utf-8")):
             out.setdefault(s["ats"] + ":" + s["board"], dict(ats=s["ats"], board=s["board"], company=s.get("company") or re.split(r"[./|]", s["board"])[0].title()))
-    for s in S["extra_boards"]:
-        out[s["ats"] + ":" + s["board"]] = s
+    for s in S["extra_boards"] + list((found or {}).values()):
+        out.setdefault(s["ats"] + ":" + s["board"], s)
     return {k: s for k, s in out.items() if s["ats"] in crawl.FETCH and s["ats"] not in SKIP}
+
+
+def note_boards(rows, found, known):
+    """Remember the employers' own boards that job-board links lead to."""
+    low = {k.lower() for k in known}
+    for p in rows:
+        b = companies.board_of(p["url"])
+        if b and b[0] in crawl.FETCH and b[0] not in SKIP and ":".join(b).lower() not in low:
+            found.setdefault(":".join(b), dict(ats=b[0], board=b[1], company=p["company"]))
+            low.add(":".join(b).lower())
 
 
 def read_board(seed):
@@ -350,13 +410,13 @@ def main(argv):
     on = lambda n: not only or n in only
     path = os.path.join(a.out, "state.json")
     state_ = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-    st = {"boards": state_.get("boards", {}), "sources": state_.get("sources", {}), "first": state_.get("first", {}), "report": state_.get("report", {})}
+    st = {"boards": state_.get("boards", {}), "sources": state_.get("sources", {}), "first": state_.get("first", {}), "report": state_.get("report", {}), "found": state_.get("found", {})}
     report = {k: v for k, v in st["report"].items() if k not in ("ziprecruiter", "google")}
     st["report"] = report
     began = time.time()
 
     readers = {"indeed": jobspy("indeed", "Indeed"), "linkedin": jobspy("linkedin", "LinkedIn"),
-               "himalayas": himalayas, "remotive": remotive, "jobicy": jobicy, "government": government, "state": state}
+               "himalayas": himalayas, "remotive": remotive, "jobicy": jobicy, "muse": muse, "remoteok": remoteok, "workingnomads": workingnomads, "weworkremotely": weworkremotely, "government": government, "state": state}
 
     def run(name):
         try:
@@ -364,8 +424,10 @@ def main(argv):
         except Exception as e:
             return name, [], [f"{type(e).__name__} {str(e)[:120]}"]
 
+    known = boards(a.discovered, st["found"])
     with cf.ThreadPoolExecutor(len(readers)) as pool:
         for name, rows, bad in pool.map(run, [n for n in readers if on(n)]):
+            note_boards(rows, st["found"], known)
             kept = {}
             for p in rows:
                 j = judge(p)
@@ -379,7 +441,8 @@ def main(argv):
             report[name] = dict(read=len(rows), kept=len(kept), problems=bad[:3], at=NOW.isoformat(timespec="minutes"))
             print(name, report[name], flush=True)
 
-    every = boards(a.discovered)
+    every = boards(a.discovered, st["found"])
+    print(len(st["found"]), "employers' boards found through job-board links")
     st["boards"] = {k: v for k, v in st["boards"].items() if k in every}
     order = sorted(every.items(), key=lambda kv: (st["boards"].get(kv[0], {}).get("read", 0), kv[0]))
     if on("boards"):
