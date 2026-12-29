@@ -26,6 +26,7 @@ hour; Claude reads them once a day (scheduled task "Check application emails"). 
 - **Needs action** is `yes` only for Offer, Interview, Online test and Info needed, when Veer can still do it and has not. Look
   for a later email that settles it (completed, rejected, withdrawn). For several reminders about one test, only the newest is
   `yes`; append a corrected line for the older ones. Not submitted is never `yes`.
+  Nor is anything whose row in the Applications tab says Not interested: Veer has chosen to pass on it.
 - **Due** is `YYYY-MM-DD` in UK time, only if the email gives a deadline. After that day the site stops asking.
 - **What it says**: one plain sentence in your own words, with the fact that decided the status.
 
