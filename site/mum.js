@@ -7,7 +7,7 @@
   const GROUPS = [['town', 'In town'], ['near', 'Nearby'], ['remote', 'Remote']];
   const KINDS = ['Accounts payable', 'Accounts receivable', 'Billing and collections', 'Clerk and bookkeeper', 'Staff accountant'];
   const NAMES = {indeed: 'Indeed', linkedin: 'LinkedIn', himalayas: 'Himalayas', remotive: 'Remotive', jobicy: 'Jobicy', muse: 'The Muse', remoteok: 'Remote OK', workingnomads: 'Working Nomads', weworkremotely: 'We Work Remotely',
-    government: 'City and county jobs', state: 'State of Florida', boards: "Employers' own job pages", searched: "Employers' own sites that have to be searched"};
+    government: 'City and county jobs', state: 'State of Florida', boards: "Employers' own job pages", searched: "Employers' own sites that have to be searched", small: "Smaller employers' job pages (ADP, Paylocity)"};
   const PAGE = 100;
   const st = {q: '', group: '', kind: '', senior: true, shown: PAGE};
   let data = null, asked = false;

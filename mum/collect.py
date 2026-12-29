@@ -262,15 +262,75 @@ def boards(discovered, found=None):
             out.setdefault(s["ats"] + ":" + s["board"], dict(ats=s["ats"], board=s["board"], company=s.get("company") or re.split(r"[./|]", s["board"])[0].title()))
     for s in S["extra_boards"] + list((found or {}).values()):
         out.setdefault(s["ats"] + ":" + s["board"], s)
-    return {k: s for k, s in out.items() if s["ats"] in crawl.FETCH and s["ats"] not in SKIP}
+    return {k: s for k, s in out.items() if (s["ats"] in crawl.FETCH or s["ats"] in OWN) and s["ats"] not in SKIP}
+
+
+def adp(s):
+    """ADP Workforce Now career centres. board = "cid/ccId". The list comes about 20 at a time whatever is asked for."""
+    cid, cc = s["board"].split("/")
+    out, n = [], 0
+    for _ in range(60):
+        d = crawl.get("https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?" + urllib.parse.urlencode({"cid": cid, "ccId": cc, "lang": "en_US", "$top": 20, "$skip": n}))
+        jobs = d.get("jobRequisitions") or []
+        for j in jobs:
+            jid = next((f.get("stringValue") for f in (j.get("customFieldGroup") or {}).get("stringFields") or [] if (f.get("nameCode") or {}).get("codeValue") == "ExternalJobID"), None)
+            at = [((x.get("nameCode") or {}).get("shortName") or "").strip() for x in j.get("requisitionLocations") or []]
+            link = "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?" + urllib.parse.urlencode({"cid": cid, "ccId": cc, "lang": "en_US", **({"jobId": jid} if jid else {})})
+            out.append(crawl.job(s, j.get("requisitionTitle", ""), at, link, j.get("postDate") or ""))
+        n += len(jobs)
+        if not jobs or n >= ((d.get("meta") or {}).get("totalNumber") or 10 ** 6):
+            break
+        time.sleep(crawl.PAUSE)
+    return out
+
+
+_GUID = re.compile(r"/recruiting/jobs/All/([0-9a-f-]{36})", re.I)
+
+
+def paylocity(s):
+    """Paylocity job pages. board = "job/ID", any one posting: it leads to the employer's full list, whose id is kept in the seed."""
+    base = "https://recruiting.paylocity.com/recruiting/jobs/"
+    if not s.get("guid"):
+        s["guid"] = _GUID.search(crawl.get_html(base + "Details/" + s["board"].split("/")[1])).group(1)
+        time.sleep(crawl.PAUSE)
+    d = json.loads(re.search(r"window\.pageData\s*=\s*(\{.*?\});?\s*</script>", crawl.get_html(base + "All/" + s["guid"]), re.S).group(1))
+    out = []
+    for j in d.get("Jobs") or []:
+        if not j.get("IsInternal"):
+            a = j.get("JobLocation") or {}
+            at = [", ".join(x for x in (a.get("City"), a.get("State")) if x), j.get("LocationName") or "", "Remote" if j.get("IsRemote") else ""]
+            out.append(crawl.job(s, j.get("JobTitle", ""), at, f"{base}Details/{j['JobId']}" if j.get("JobId") else base + "All/" + s["guid"], j.get("PublishedDate") or ""))
+    return out
+
+
+OWN = {"adp": adp, "paylocity": paylocity}
+
+
+def board_of(url):
+    """companies.board_of, plus the systems small employers use."""
+    p = urllib.parse.urlparse(url or "")
+    host, seg, q = p.netloc.lower().split(":")[0], [x for x in p.path.split("/") if x], urllib.parse.parse_qs(p.query)
+    if host.startswith("workforcenow.") and q.get("cid"):
+        return "adp", q["cid"][0] + "/" + q.get("ccId", ["19000101_000001"])[0]
+    if host == "recruiting.paylocity.com":
+        m = re.search(r"/(?:Details|Apply)/(\d+)", p.path, re.I)
+        return ("paylocity", "job/" + m.group(1)) if m else None
+    if host.endswith("ultipro.com") and "JobBoard" in seg[1:2] and len(seg) > 2:
+        return "ukg", f"{host}/{seg[0]}/{seg[2]}"
+    return companies.board_of(url)
 
 
 def note_boards(rows, found, known):
     """Remember the employers' own boards that job-board links lead to."""
     low = {k.lower() for k in known}
+    paid = {b["company"].lower() for b in found.values() if b["ats"] == "paylocity"}  # its links do not name the employer's list
     for p in rows:
-        b = companies.board_of(p["url"])
-        if b and b[0] in crawl.FETCH and b[0] not in SKIP and ":".join(b).lower() not in low:
+        b = board_of(p["url"])
+        if b and b[0] == "paylocity":
+            if p["company"].lower() in paid:
+                continue
+            paid.add(p["company"].lower())
+        if b and (b[0] in crawl.FETCH or b[0] in OWN) and b[0] not in SKIP and ":".join(b).lower() not in low:
             found.setdefault(":".join(b), dict(ats=b[0], board=b[1], company=p["company"]))
             low.add(":".join(b).lower())
 
@@ -279,7 +339,7 @@ def read_board(seed):
     if seed["ats"] == "workday":
         rows = watch.workday(dict(seed, terms=S["board_searches"], pages=1))
     else:
-        rows = watch.FETCH[seed["ats"]](seed)
+        rows = (OWN.get(seed["ats"]) or watch.FETCH[seed["ats"]])(seed)
     got = []
     for r in rows:
         if not rules.kind(r["title"]):
@@ -306,12 +366,12 @@ class Pace:
     def of(self, seed):
         with self.guard:
             m = re.search(r"\.(wd\d+)/", seed["board"]) if seed["ats"] == "workday" else None
-            return self.locks[m.group(1) if m else seed["ats"] + seed["board"]]
+            return self.locks[m.group(1) if m else seed["ats"] if seed["ats"] in OWN else seed["ats"] + seed["board"]]
 
 
 def read_boards(todo, state, until, threads, report, name):
     """Read boards in the order given until the time is up. Each board that answers replaces what it gave before."""
-    pace, done, errs, busy = Pace(), 0, collections.Counter(), [0]
+    pace, done, errs, busy, by = Pace(), 0, collections.Counter(), [0], collections.defaultdict(collections.Counter)
     lock = threading.Lock()
 
     def one(item):
@@ -339,6 +399,7 @@ def read_boards(todo, state, until, threads, report, name):
     with cf.ThreadPoolExecutor(threads) as pool:
         for key, got, err in pool.map(one, todo):
             b = state["boards"].setdefault(key, {})
+            by[key.split(":")[0]][err or "read"] += 1
             if err:
                 errs[err] += 1
                 if err not in ("waiting", "busy"):
@@ -355,6 +416,8 @@ def read_boards(todo, state, until, threads, report, name):
                 b.pop("jobs", None)
     report[name] = dict(boards=len(todo), read=done, not_read=dict(errs.most_common(6)))
     print(name, report[name], flush=True)
+    for ats, n in by.items():
+        print("  ", ats, dict(n.most_common(5)), flush=True)
 
 
 # ---------------------------------------------------------------- one list
@@ -424,6 +487,8 @@ def main(argv):
         except Exception as e:
             return name, [], [f"{type(e).__name__} {str(e)[:120]}"]
 
+    for s in json.load(open(os.path.join(ROOT, "mum", "local_boards.json"), encoding="utf-8")):  # employers hiring around the towns
+        st["found"].setdefault(s["ats"] + ":" + s["board"], s)
     known = boards(a.discovered, st["found"])
     with cf.ThreadPoolExecutor(len(readers)) as pool:
         for name, rows, bad in pool.map(run, [n for n in readers if on(n)]):
@@ -444,11 +509,13 @@ def main(argv):
     every = boards(a.discovered, st["found"])
     print(len(st["found"]), "employers' boards found through job-board links")
     st["boards"] = {k: v for k, v in st["boards"].items() if k in every}
-    order = sorted(every.items(), key=lambda kv: (st["boards"].get(kv[0], {}).get("read", 0), kv[0]))
-    if on("boards"):
-        read_boards([i for i in order if i[1]["ats"] not in SEARCHED], st, began + a.minutes * 60, 16, report, "boards")
-    if on("searched"):
-        read_boards([i for i in order if i[1]["ats"] in SEARCHED], st, began + a.minutes * 60, 12, report, "searched")
+    order = sorted(every.items(), key=lambda kv: (kv[0] not in st["found"], st["boards"].get(kv[0], {}).get("read", 0), kv[0]))  # local and hiring employers first
+    # Three queues side by side: systems with one address for everybody go one request at a time and must not hold up the rest.
+    group = lambda ats: "small" if ats in OWN else "searched" if ats in SEARCHED else "boards"
+    with cf.ThreadPoolExecutor(3) as pool:
+        for f in [pool.submit(read_boards, [i for i in order if group(i[1]["ats"]) == n], st, began + a.minutes * 60, threads, report, n)
+                  for n, threads in (("boards", 16), ("searched", 12), ("small", 4)) if on(n)]:
+            f.result()
 
     jobs = merge(st)
     old = os.path.join(a.out, "mum.json")

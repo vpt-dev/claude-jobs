@@ -48,3 +48,16 @@ check(not any(w in open(_os.path.join(ROOT, "mum", "settings.json")).read().lowe
 _f = {}
 _c.note_boards([dict(url="https://acme.wd5.myworkdayjobs.com/en-US/Ext/job/x", company="Acme"), dict(url="https://jobs.lever.co/known/1", company="K"), dict(url="https://www.indeed.com/viewjob?jk=1", company="I")], _f, {"lever:Known": {}})
 check(list(_f) == ["workday:acme.wd5/Ext"], "mum: new employers' boards are picked up from links", _f)
+
+check(_c.board_of("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ab-1&ccId=9_2&jobId=5") == ("adp", "ab-1/9_2"), "mum: an ADP link names its board")
+check(_c.board_of("https://recruiting2.ultipro.com/SPI1/JobBoard/79b2/OpportunityDetail?opportunityId=1") == ("ukg", "recruiting2.ultipro.com/SPI1/79b2"), "mum: so does a UKG one")
+_get, _html = _c.crawl.get, _c.crawl.get_html
+_pages = [{"jobRequisitions": [{"requisitionTitle": "Accounting Clerk", "postDate": "2026-12-01T00:34:00", "requisitionLocations": [{"nameCode": {"shortName": " Ocala, FL, US"}}], "customFieldGroup": {"stringFields": [{"nameCode": {"codeValue": "ExternalJobID"}, "stringValue": "77"}]}}]}, {}]
+_c.crawl.get = lambda u, *a, **k: _pages.pop(0)
+_g = _c.read_board({"company": "Acme", "ats": "adp", "board": "ab-1/9_2"})
+check(len(_g) == 1 and _g[0]["town"] == "Ocala" and "jobId=77" in _g[0]["url"], "mum: an ADP board is read", _g)
+_c.crawl.get_html = lambda u, *a, **k: '<a href="/recruiting/jobs/All/270fd127-d1bd-4498-80ec-17aa995003e7/X">all</a>' if "Details" in u else '<script>window.pageData = {"Jobs":[{"JobId":5,"JobTitle":"Billing Clerk","LocationName":"Main","JobLocation":{"City":"Leesburg","State":"FL"},"IsInternal":false}]};</script>'
+_s = {"company": "Acme", "ats": "paylocity", "board": "job/1"}
+_g = _c.read_board(_s)
+check(len(_g) == 1 and _g[0]["town"] == "Leesburg" and _g[0]["url"].endswith("/Details/5") and _s["guid"].startswith("270f"), "mum: a Paylocity board is read from one of its postings", _g)
+_c.crawl.get, _c.crawl.get_html = _get, _html
