@@ -247,10 +247,14 @@ check(E.every(([, e]) => e[0] !== 'X' || (e[2] && e[2].length > 10)), 'every rul
 check(E.every(([, e]) => e[0] !== 'M' || e[3] || /title|list/.test(e[2])), 'every match shows the sentence it rests on');
 check(E.every(([, e]) => !e[6] || /^\d{4}-\d{2}-\d{2}$/.test(e[6])), 'closing dates are dates');
 // updates from the inbox
-t.up.rows = [{d: '2026-12-16 09:00', c: 'Acme', s: 'Online test', a: 1, done: 0, sub: 'Your HackerRank invite', g: 'Please complete the assessment.', u: 'https://mail.google.com/mail/u/0/#all/abc', id: 'abc123'},
-  {d: '2026-12-15 09:00', c: 'Beta', s: 'Rejected', a: 0, done: 1, sub: 'Update', g: '', u: 'javascript:alert(1)', id: 'def456'}];
+t.up.rows = [{d: '2026-12-16 09:00', c: 'Acme', s: 'Online test', a: 1, k: 1, due: '2099-01-03', done: 0, sub: 'Your HackerRank invite', g: 'Please complete the assessment.', u: 'https://mail.google.com/mail/u/0/#all/abc', id: 'abc123'},
+  {d: '2026-12-15 09:00', c: 'Beta', s: 'Rejected', a: 0, done: 1, sub: 'Update', g: '', u: 'javascript:alert(1)', id: 'def456'},
+  {d: '2026-12-14 09:00', c: 'Gamma', s: 'Interview', a: 1, done: 0, sub: 'We got your application', g: '', u: '', id: 'aaa111'},
+  {d: '2026-12-13 09:00', c: 'Delta', s: 'Online test', a: 1, k: 1, due: '2026-12-14', done: 0, sub: 'Test', g: '', u: '', id: 'bbb222'}];
 t.paintUpdates(); const uh = els['up-list'].innerHTML;
 check(!els['upcard'].hidden && /needs action/.test(uh) && /Open email/.test(uh) && !/javascript:/.test(uh) && !/Beta/.test(uh) && !/undefined/.test(uh), 'inbox updates are drawn', uh.slice(0, 300));
+check((uh.match(/needs action/g) || []).length === 1 && /due .*Jan/.test(uh), 'only a read email with time left asks for action', uh.slice(0, 900));
+check(/Gamma<\/b><span class="up-s">Not checked yet/.test(uh) && !/Interview/.test(uh), 'an unread email never shows a guessed status');
 if (process.env.EXPECT_REHOMED) { const ids = Object.keys(t.store.apps);
   check(ids.every(id => t.BYID.has(id)) === (process.env.EXPECT_REHOMED === 'all'), 'tracked roles follow their role to its new id', ids.filter(id => !t.BYID.has(id)).join(',')); }
 if (fails.length) { console.log('FAILED:\n  ' + fails.join('\n  ')); process.exit(1); }

@@ -285,7 +285,7 @@ footer h2{font-size:16px;color:var(--ink);margin:18px 0 4px}
     </div>
     <div class="card" id="upcard" hidden>
       <h2>Updates from your inbox <small id="up-n" class="sync"></small></h2>
-      <p>What companies have emailed about your applications, read from the Updates tab of your Google Sheet (filled in by its inbox script). Ones that need you come first. “Done” ticks the row in the sheet too.</p>
+      <p>What companies have emailed about your applications. Claude reads each email once a day and writes down what it really says; an email it has not read yet says “Not checked yet” and is never marked as needing you. Ones that need you come first.</p>
       <label class="check"><input type="checkbox" id="up-done" checked> Hide updates marked done</label>
       <ul class="updates" id="up-list"></ul>
       <button class="btn more" id="up-more" type="button" hidden>Show more</button>
@@ -701,9 +701,9 @@ function paintRole(key){
     const k = coKey(co), seen = (up.rows || []).filter(u => k.length > 1 && coKey(u.c) === k).sort((x, y) => String(y.d).localeCompare(String(x.d)));
     const mail = (hd, sub, body, link) => `<div class="mail"><div class="mh">${hd}</div>${sub ? `<div class="ms">${esc(sub)}</div>` : ''}${body ? `<p class="mb">${esc(body)}</p>` : ''}${link}</div>`;
     const saved = sn.mails.map(x => mail(['Rejection email', x.day ? esc(fmtDay(x.day, true)) : '', x.from ? 'from ' + esc(x.from) : ''].filter(Boolean).join(' · '), x.sub, x.body, '')).join('');
-    const inbox = seen.map(u => mail([esc(u.s), esc(u.d)].filter(Boolean).join(' · '), u.sub, u.g, /^https:\/\/mail\.google\.com\//.test(u.u) ? `<p class="sync" style="margin:8px 0 0"><a href="${esc(u.u)}" target="_blank" rel="noopener">Open this email in Gmail</a></p>` : '')).join('');
+    const inbox = seen.map(u => mail([esc(upS(u)), esc(u.d)].filter(Boolean).join(' · '), u.sub, u.g, /^https:\/\/mail\.google\.com\//.test(u.u) ? `<p class="sync" style="margin:8px 0 0"><a href="${esc(u.u)}" target="_blank" rel="noopener">Open this email in Gmail</a></p>` : '')).join('');
     if (a.s === 'Rejected') h += `<div class="card"><h3>Why it was rejected</h3>${saved || '<p class="sync" style="margin:0">The rejection email has not been copied here yet.' + (sn.note ? ' The note above is what is recorded so far.' : '') + '</p>'}</div>`;
-    if (inbox) h += `<div class="card"><h3>${a.s === 'Rejected' ? 'Other emails' : 'Emails'} from ${esc(co)}</h3><p class="hint">Picked up by the inbox reader, with the line it found most telling.</p>${inbox}</div>`;
+    if (inbox) h += `<div class="card"><h3>${a.s === 'Rejected' ? 'Other emails' : 'Emails'} from ${esc(co)}</h3><p class="hint">What each email says, read by Claude. “Not checked yet” means nobody has read it.</p>${inbox}</div>`;
   } else if (!mine.n) h += '<p class="sync">Your applications are not loaded on this device. <a href="#tracker">Sign in on the Tracker tab</a> to see your application and its emails here.</p>';
   $('role').innerHTML = h;
 }
@@ -821,24 +821,25 @@ if (STANDALONE) { $('sheetlink').href = 'https://docs.google.com/spreadsheets/';
 
 /* ---------- updates from the inbox (the sheet's Updates tab, written by fallback/Inbox.gs; sent with each sync) ---------- */
 const UPK = 'ecj-updates-v1', UP_ACT = {'Offer':'Offer', 'Interview':'Interview', 'Online test':'Online test', 'Rejected':'Rejected', 'Received':'Applied', 'Test done':'Online test'};
+const upS = u => u.k ? u.s : 'Not checked yet', upA = u => u.k && u.a && !(u.due && u.due < new Date().toLocaleDateString('en-CA')); // k: the email itself was read
 const up = {rows: [], pending: {}, hideDone: true, shown: 25,
   saveLocal(){ try { localStorage.setItem(UPK, JSON.stringify({rows: this.rows, pending: this.pending})); } catch (e) {} }};
 try { const j = JSON.parse(localStorage.getItem(UPK) || 'null'); if (j) { up.rows = Array.isArray(j.rows) ? j.rows : []; up.pending = j.pending || {}; } } catch (e) {}
 const coKey = s => String(s || '').toLowerCase().replace(/\b(inc|llc|ltd|limited|plc|corp|corporation|group|the)\b/g, '').replace(/[^a-z0-9]/g, '');
 /* A tracked role at the same company whose status is behind what the email says. */
-function upTracked(u){ const want = UP_ACT[u.s]; if (!want) return null; const k = coKey(u.c); if (k.length < 2) return null;
+function upTracked(u){ const want = u.k && UP_ACT[u.s]; if (!want) return null; const k = coKey(u.c); if (k.length < 2) return null;
   for (const id in store.apps) { const a = store.apps[id]; if (coKey(a.c) === k && STATUS.indexOf(a.s) < STATUS.indexOf(want) && a.s !== 'Not interested') return {id, a, want}; }
   return null; }
 function paintUpdates(){
   const rows = up.rows || [], isDone = u => u.done || up.pending[u.id];
   $('upcard').hidden = !rows.length;
   if (!rows.length) return;
-  const act = rows.filter(u => u.a && !isDone(u)).length;
+  const act = rows.filter(u => upA(u) && !isDone(u)).length;
   $('up-n').textContent = act ? `${act} need${act === 1 ? 's' : ''} you` : 'nothing needs you';
   $('up-done').checked = up.hideDone;
-  const list = rows.filter(u => !(up.hideDone && isDone(u))).sort((x, y) => (!!(y.a && !isDone(y)) - !!(x.a && !isDone(x))) || String(y.d).localeCompare(String(x.d)));
+  const list = rows.filter(u => !(up.hideDone && isDone(u))).sort((x, y) => (!!(upA(y) && !isDone(y)) - !!(upA(x) && !isDone(x))) || String(y.d).localeCompare(String(x.d)));
   $('up-list').innerHTML = list.length ? list.slice(0, up.shown).map(u => { const t = upTracked(u);
-    return `<li class="${isDone(u) ? 'done' : ''}"><div class="up-h"><span class="sync">${esc(u.d)}</span><b>${esc(u.c || 'Unknown company')}</b><span class="up-s${u.a && !isDone(u) ? ' act' : ''}">${esc(u.s)}${u.a ? ' · needs action' : ''}</span></div>
+    return `<li class="${isDone(u) ? 'done' : ''}"><div class="up-h"><span class="sync">${esc(u.d)}</span><b>${esc(u.c || 'Unknown company')}</b><span class="up-s${upA(u) && !isDone(u) ? ' act' : ''}">${esc(upS(u))}${upA(u) ? ' · needs action' + (u.due ? ', due ' + esc(fmtDay(u.due, true)) : '') : ''}</span></div>
       <div>${esc(u.sub)}</div>${u.g ? `<div class="up-g">${esc(u.g)}</div>` : ''}
       <div class="up-h">${/^https:\/\/mail\.google\.com\//.test(u.u) ? `<a href="${esc(u.u)}" target="_blank" rel="noopener">Open email</a>` : ''}
         ${isDone(u) || READ_ONLY ? '' : `<button class="link" type="button" data-updone="${esc(u.id)}">Done</button>`}

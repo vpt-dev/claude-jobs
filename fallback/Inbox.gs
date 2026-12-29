@@ -5,8 +5,8 @@
  *   readJobEmails   every job-alert email in your "Job Alerts" Gmail label (LinkedIn, Glassdoor, Indeed, Bright Network,
  *                   Handshake, Gradcracker, Wellfound, company alerts such as Apple, KLA, Intuit...) → the roles in them,
  *                   filtered by the same rules as the feed, shown in the Job Feed tab with source "email: <sender>".
- *   readUpdates     emails from companies about your applications (received, online test, interview, rejected, offer,
- *                   finish your application) → the Updates tab, newest first, with a link to each email.
+ *   readUpdates     emails from companies about your applications → the Updates tab, newest first, with a
+ *                   link to each email. Their status comes from Claude reading them, never from keywords (CHECKING.md).
  *   sendDigest      one email a day to you: what needs action, what changed, and the new roles to apply to.
  * It only reads mail. It never labels, archives, deletes or replies to anything.
  */
@@ -16,11 +16,15 @@ const IN = {
     '{application applying applied interest interview assessment unfortunately offer candidacy position challenge hackerrank codesignal hirevue "next steps" "next step" shortlisted}',
   EMAIL_TAB: 'Email jobs',     // hidden store for roles read from alert emails
   UPDATES_TAB: 'Updates',
+  CHECK_TAB: 'Email checks',   // Claude's reading of each email, one line each (add lines only)
+  READ_TAB: 'Emails to read',  // hidden: the text of the emails not read yet
   KEEP_DAYS: 45,               // email roles older than this leave the feed
   DIGEST_HOUR: 7,              // daily digest at about this hour (the spreadsheet's time zone)
   SITE: 'https://claude-jobs.pages.dev',
   EMAIL_HEAD: ['Key', 'First seen', 'Company', 'Role', 'Location', 'Country', 'Category', 'Link', 'Source', 'Kept'],
-  UPD_HEAD: ['Date', 'Company', 'Status', 'Needs action', 'Done', 'Subject', 'What it says', 'Open email', 'From', 'ID']
+  UPD_HEAD: ['Date', 'Company', 'Status', 'Needs action', 'Done', 'Subject', 'What it says', 'Open email', 'From', 'ID', 'Due', 'Checked'],
+  CHECK_HEAD: ['ID', 'Company', 'Role', 'Status', 'Needs action', 'Due', 'What it says', 'Checked'],
+  READ_HEAD: ['ID', 'Date', 'From', 'Subject', 'Text']
 };
 
 /* ---------------- shared helpers ---------------- */
@@ -201,7 +205,7 @@ function inEmailRoles() {
 }
 
 /* ---------------- 2. company emails → Updates ---------------- */
-const NOT_JOB_MAIL = /\.edu\b|\.ac\.uk\b|admission|graduate school|gradapp|credential|transcript|wes\.org|\bets\.org|tutor|vidyalearning|parentsquare|nextdoor|bbb\.org|okta|password|verification code|verify your|one-time|security alert|sign-in|signed in/i;
+const NOT_JOB_MAIL = /\.edu\b|\.ac\.uk\b|admission|graduate school|gradapp|credential|transcript|wes\.org|\bets\.org|tutor|vidyalearning|parentsquare|nextdoor|bbb\.org|okta|password|verification code|security code|verify your|one-time|security alert|sign-in|signed in/i;
 const IN_STATUS = [
   ['Offer', /pleased to (extend|offer)|offer (letter|of employment)|we('d| would) like to offer you|congratulations[^.]{0,80}offer/i],
   ['Rejected', /unfortunately|not (to )?(be )?(moving|move|proceed|progress)(ing)? forward|not (to )?proceed|other candidates|regret to|not been successful|were not successful|decided not to|no longer (under consideration|being considered)|position has been filled|not (be )?(selected|progressing)|unable to (offer|move|find a good match)|move in a different direction|pursue other|not a match|does not meet/i],
@@ -211,7 +215,6 @@ const IN_STATUS = [
   ['Finish application', /complete your application|finish your application|create (an |your )?account|one more step|additional steps to complete|complete the next steps|incomplete application/i],
   ['Received', /thank(s| you) for (applying|your application|your interest|submitting|considering)|application (received|submitted|confirmation|is on its way)|received your application|successfully submitted|applying (to|for)/i]
 ];
-const ACTION = {'Offer': 'yes', 'Online test': 'yes', 'Interview': 'yes', 'Finish application': 'yes'};
 
 function inStatus(subject, text) {
   const s = subject + '\n' + text;
@@ -234,35 +237,88 @@ function inUpdateCompany(from, subject, text) {
   return inCompanyFromSender(from);
 }
 
+/**
+ * New company emails go into the Updates tab as "Not checked yet". The keyword list above only decides whether an email is
+ * about an application at all; it never sets a status, because "if you are shortlisted for an interview" and "we
+ * unfortunately cannot reply to everyone" fooled it. Claude reads the emails (the "Emails to read" tab holds their text) and
+ * writes one line per email in the "Email checks" tab; foldChecks() copies those lines in here. Only this script writes to the
+ * Updates tab and only Claude writes to Email checks, so the two can never overwrite each other. See CHECKING.md.
+ */
 function readUpdates() {
   const sh = inSheet(IN.UPDATES_TAB, IN.UPD_HEAD, false), n = IN.UPD_HEAD.length;
-  const have = inRows(sh, n), seen = {};
+  const have = inRows(sh, n), seen = {}, text = {};
   have.forEach(function (r) { seen[r[9]] = true; });
   const fresh = [];
-  GmailApp.search(IN.UPDATE_QUERY, 0, 60).forEach(function (thread) {
+  GmailApp.search(IN.UPDATE_QUERY, 0, 150).forEach(function (thread) {
     thread.getMessages().forEach(function (msg) {
       const id = msg.getId();
       if (seen[id]) return;
       const from = msg.getFrom(), subject = msg.getSubject() || '';
       if (NOT_JOB_MAIL.test(inAddress(from) + ' ' + subject)) return;
-      const text = inUntag(msg.getPlainBody() || msg.getBody()).replace(/\s+/g, ' ').slice(0, 4000);
-      const status = inStatus(subject, text);
-      if (!status) return;
-      seen[id] = true;
-      const gist = (text.match(/[^.!?]*(unfortunately|invite|assessment|interview|offer|received|next step|deadline|complete|expire)[^.!?]*[.!?]/i) || [text.slice(0, 200)])[0];
+      const body = inMailText(msg);
+      if (!inStatus(subject, body.slice(0, 4000))) return;
+      seen[id] = true; text[id] = body;
       fresh.push([Utilities.formatDate(msg.getDate(), SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'yyyy-MM-dd HH:mm'),
-        inPlain(inUpdateCompany(from, subject, text), 80), status, ACTION[status] || '', false, inPlain(subject, 200), inPlain(gist, 300),
-        'https://mail.google.com/mail/u/0/#all/' + thread.getId(), inPlain(inDisplayName(from) || inAddress(from), 80), id]);
+        inPlain(inUpdateCompany(from, subject, body), 80), UNCHECKED, '', false, inPlain(subject, 200), inPlain(body, 200),
+        'https://mail.google.com/mail/u/0/#all/' + thread.getId(), inPlain(inDisplayName(from) || inAddress(from), 80), id, '', '']);
     });
   });
-  if (!fresh.length) return 0;
-  const all = fresh.concat(have).sort(function (a, b) { return String(b[0]).localeCompare(String(a[0])); }).slice(0, 3000);
-  const rng = sh.getRange(2, 1, all.length, n);
-  rng.setNumberFormat('@');
-  sh.getRange(2, 5, all.length, 1).setNumberFormat('General').insertCheckboxes();
-  rng.setValues(all);
-  inStyleUpdates(sh, all.length);
+  const all = foldChecks(fresh.concat(have)).sort(function (a, b) { return String(b[0]).localeCompare(String(a[0])); }).slice(0, 3000);
+  if (all.length) {
+    const rng = sh.getRange(2, 1, all.length, n);
+    rng.setNumberFormat('@');
+    sh.getRange(2, 5, all.length, 1).setNumberFormat('General').insertCheckboxes();
+    rng.setValues(all);
+    inStyleUpdates(sh, all.length);
+  }
+  listEmailsToRead(all, text);
   return fresh.length;
+}
+
+const UNCHECKED = 'Not checked yet';
+const CHECK_STATUS = ['Offer', 'Interview', 'Online test', 'Test done', 'Info needed', 'Not submitted', 'Received', 'Rejected', 'Other'];
+
+function inMailText(msg) {
+  return inUntag(msg.getPlainBody() || msg.getBody()).replace(/https?:\/\/\S{60,}/g, '[link]').replace(/\s+/g, ' ').trim();
+}
+
+/** Copy Claude's readings into the Updates rows. A row nobody has read says so and never asks for action. */
+function foldChecks(rows) {
+  const by = {}, today = inDay();
+  let sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(IN.CHECK_TAB);
+  if (!sh) { // all plain text: an ID such as 19e1234567890123 must not turn into a number
+    sh = inSheet(IN.CHECK_TAB, IN.CHECK_HEAD, true);
+    sh.getRange(1, 1, sh.getMaxRows(), IN.CHECK_HEAD.length).setNumberFormat('@');
+  }
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, IN.CHECK_HEAD.length).getDisplayValues().forEach(function (c) {
+    if (c[0] && CHECK_STATUS.indexOf(c[3]) >= 0) by[c[0]] = c; // a later line for the same email wins
+  });
+  return rows.map(function (r) {
+    const c = by[r[9]], out = r.slice();
+    if (!c) { out[2] = UNCHECKED; out[3] = ''; out[10] = ''; out[11] = ''; return out; }
+    const due = /^\d{4}-\d{2}-\d{2}$/.test(c[5]) ? c[5] : '';
+    out[1] = inPlain(c[1], 80) || out[1];
+    out[2] = c[3];
+    out[3] = c[4] === 'yes' && !(due && due < today) ? 'yes' : ''; // past its deadline, nothing can be done any more
+    out[6] = inPlain(c[6], 300);
+    out[10] = due; out[11] = inPlain(c[7], 20) || today;
+    return out;
+  });
+}
+
+/** The full text of every email still to be read, so one look at this tab is enough to check them all. */
+function listEmailsToRead(rows, text) {
+  const sh = inSheet(IN.READ_TAB, IN.READ_HEAD, true), n = IN.READ_HEAD.length, start = Date.now();
+  const old = inRows(sh, n);
+  old.forEach(function (r) { if (r[4]) text[r[0]] = text[r[0]] || r[4]; });
+  const out = rows.filter(function (r) { return r[2] === UNCHECKED; }).slice(0, 1500).map(function (r) {
+    let t = text[r[9]] || '';
+    if (!t && Date.now() - start < 200000) { try { t = inMailText(GmailApp.getMessageById(r[9])); } catch (err) { t = '(this email could not be opened)'; } }
+    return [r[9], r[0], r[8], r[5], inPlain(t, 6000)];
+  });
+  if (old.length) sh.getRange(2, 1, old.length, n).clearContent();
+  if (out.length) { const rng = sh.getRange(2, 1, out.length, n); rng.setNumberFormat('@'); rng.setValues(out); }
+  return out.filter(function (r) { return !r[4]; }).length;
 }
 
 function inStyleUpdates(sh, rows) {
@@ -272,11 +328,13 @@ function inStyleUpdates(sh, rows) {
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Offer').setBackground('#86efac').setBold(true).setRanges([col(3)]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Interview').setBackground('#bbf7d0').setBold(true).setRanges([col(3)]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Online test').setBackground('#fde68a').setBold(true).setRanges([col(3)]).build(),
-    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Finish application').setBackground('#fed7aa').setRanges([col(3)]).build(),
-    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Rejected').setFontColor('#b91c1c').setRanges([col(3)]).build()
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Info needed').setBackground('#fed7aa').setRanges([col(3)]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Rejected').setFontColor('#b91c1c').setRanges([col(3)]).build(),
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(UNCHECKED).setFontColor('#9ca3af').setRanges([col(3)]).build()
   ]);
   [140, 160, 110, 80, 50, 300, 380, 120, 160, 10].forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
-  sh.hideColumns(n);
+  sh.setColumnWidth(11, 90); sh.setColumnWidth(12, 90);
+  sh.hideColumns(10);
   if (!sh.getFilter()) sh.getRange(1, 1, Math.max(sh.getLastRow(), 2), n).createFilter();
 }
 
@@ -296,9 +354,10 @@ function sendDigest() {
   const since = props.getProperty('digestSince') || Utilities.formatDate(new Date(Date.now() - 864e5), tz, 'yyyy-MM-dd HH:mm');
   const now = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm');
   // Updates
+  try { readUpdates(); } catch (err) { Logger.log('readUpdates: ' + err); }
   const up = ss.getSheetByName(IN.UPDATES_TAB) ? inRows(ss.getSheetByName(IN.UPDATES_TAB), IN.UPD_HEAD.length) : [];
-  const twoWeeks = Utilities.formatDate(new Date(Date.now() - 14 * 864e5), tz, 'yyyy-MM-dd');
-  const todo = up.filter(function (r) { return r[3] === 'yes' && r[4] !== true && String(r[0]) >= twoWeeks; });
+  const lately = Utilities.formatDate(new Date(Date.now() - 30 * 864e5), tz, 'yyyy-MM-dd');
+  const todo = up.filter(function (r) { return r[3] === 'yes' && r[4] !== true && String(r[0]) >= lately; });
   const newUp = up.filter(function (r) { return String(r[0]) > since && r[3] !== 'yes'; });
   // New roles: ★ picks first seen since the last digest, not applied, UK/Canada first.
   const jf = ss.getSheetByName(JF.TAB), roles = [];
@@ -319,7 +378,7 @@ function sendDigest() {
   let h = '<div style="font-family:Arial,sans-serif;font-size:14px;color:#111">';
   if (todo.length) {
     h += '<h3 style="margin:16px 0 6px">Needs action (' + todo.length + ')</h3><ul>';
-    todo.forEach(function (r) { h += '<li><b>' + inEsc(r[2]) + '</b> · ' + inEsc(r[1]) + ' · ' + link(r[7], r[5]) + '<br><span style="color:#555">' + inEsc(r[6]) + '</span></li>'; });
+    todo.forEach(function (r) { h += '<li><b>' + inEsc(r[2]) + '</b> · ' + inEsc(r[1]) + (r[10] ? ' · due ' + inEsc(r[10]) : '') + ' · ' + link(r[7], r[5]) + '<br><span style="color:#555">' + inEsc(r[6]) + '</span></li>'; });
     h += '</ul>';
   }
   if (newUp.length) {
