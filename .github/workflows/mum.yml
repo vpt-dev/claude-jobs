@@ -25,8 +25,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q python-jobspy==1.5.0
-      - run: python3 mum/try.py
-        if: github.ref != 'refs/heads/main'
       - name: Get the saved state and the boards found so far
         run: |
           mkdir -p "$RUNNER_TEMP/out"
@@ -34,13 +32,15 @@ jobs:
             for f in mum.json state.json; do git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/out/$f"; done
           fi
           git fetch -q --depth=1 origin watch-data && git show FETCH_HEAD:discovered.json > "$RUNNER_TEMP/discovered.json"
+          git show FETCH_HEAD:cc_boards.json > "$RUNNER_TEMP/cc_boards.json"
+          if git fetch -q --depth=1 origin mum-boards; then git show FETCH_HEAD:mum_boards.json > "$RUNNER_TEMP/mum_boards.json"; else echo "[]" > "$RUNNER_TEMP/mum_boards.json"; fi
       - name: Collect
-        if: github.ref == 'refs/heads/main'
         env:
           MINUTES: ${{ inputs.minutes || '50' }}
-        run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --minutes "$MINUTES"
+        run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --wide "$RUNNER_TEMP/cc_boards.json" --wide "$RUNNER_TEMP/mum_boards.json" --minutes "$MINUTES" --only "workable,roberthalf,randstad,insidehighered,highered,nearby,realwork,isolved,hireology"
+          python3 -c "import json,os;d=json.load(open(os.environ['RUNNER_TEMP']+'/out/state.json'));[print('KEPT',n,j['title'],'|',j['company'],'|',j['places'],j['group'],j['pay'],j['posted'],j['note'],j['url'][:90]) for n in ('workable','roberthalf','randstad','insidehighered','highered','nearby','realwork') for j in d['sources'][n].values()];[print('BOARD',k,j['title'],j['company'],j['places']) for k,b in d['boards'].items() if k[:4] in ('isol','hire') for j in b.get('jobs',[])]"
       - name: Save
-        if: github.ref == 'refs/heads/main'
+        if: false
         run: |
           git init -q "$RUNNER_TEMP/push" && cd "$RUNNER_TEMP/push"
           cp "$RUNNER_TEMP"/out/{mum,state}.json .

@@ -50,7 +50,18 @@ _c.note_boards([dict(url="https://acme.wd5.myworkdayjobs.com/en-US/Ext/job/x", c
 check(list(_f) == ["workday:acme.wd5/Ext"], "mum: new employers' boards are picked up from links", _f)
 
 check(_c.board_of("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ab-1&ccId=9_2&jobId=5") == ("adp", "ab-1/9_2"), "mum: an ADP link names its board")
-check(_c.board_of("https://recruiting2.ultipro.com/SPI1/JobBoard/79b2/OpportunityDetail?opportunityId=1") == ("ukg", "recruiting2.ultipro.com/SPI1/79b2"), "mum: so does a UKG one")
+check([_c.board_of(u) for u in ("https://sun.isolvedhire.com/jobs/1-2.html", "https://www.applicantpro.com/openings/mavistire/jobs/43", "https://careers.hireology.com/acme-ocala/29/description", "https://recruiting.paylocity.com/recruiting/jobs/All/270fd127-d1bd-4498-80ec-17aa995003e7/Acme-Co")]
+      == [("isolved", "sun.isolvedhire.com"), ("isolved", "mavistire.applicantpro.com"), ("hireology", "acme-ocala"), ("paylocity", "all/270fd127-d1bd-4498-80ec-17aa995003e7")], "mum: isolved, Hireology and Paylocity links name their boards")
+_g = [_c.judge(p) for p in _c.rh_page('<a href="https://www.roberthalf.com/us/en/job/woodbridge-nj/ap-clerk/1-usen" slot="headline"> Accounts Payable Clerk </a><ul><li data-subslot="location">Woodbridge, NJ</li><li data-subslot="worksite">remote</li><li data-subslot="salary"><span data-subslot="salary-min">20.5</span> - <span data-subslot="salary-max">23</span> / <span data-subslot="salary-period">Hourly</span></li><li data-subslot="date">2026-12-28T00:00:00Z</li></ul>'
+      '<a href="https://www.roberthalf.com/us/en/job/ocala-fl/bookkeeper/2-usen" slot="headline">Bookkeeper</a><li data-subslot="location">Ocala, FL</li><li data-subslot="worksite">onsite</li>')]
+check(_g[0]["group"] == "remote" and _g[0]["pay"] == "$20.50 to $23 an hour" and _g[0]["posted"] == "2026-12-28" and _g[1]["town"] == "Ocala", "mum: Robert Half's cards are read", _g)
+_g = _c.gov_search('<li class="job-item" data-job-id="5-0" data-job-title="Staff Accountant" data-job-employer="City of Leesburg" data-job-location="Leesburg, FL" data-job-type="Full Time" data-salary-min="51341" data-salary-max="84713" role="x"><a class="job-details-link" href="/jobs/5-0/staff-accountant">x</a>')
+check(_c.judge(_g[0])["town"] == "Leesburg" and _g[0]["pay"] == "$51,341 to $84,713 a year", "mum: the government search is read", _g)
+_g = _c.rss_jobs('<rss><channel><item><title>Acme College: Accountant</title><description>Acme College: Ledger work Ocala, Florida </description><link>https://careers.insidehighered.com/job/1/accountant/?x=1</link><pubDate>Wed, 16 Dec 2026 05:00:00 -0500</pubDate></item></channel></rss>', "Inside Higher Ed")
+check(_c.judge(_g[0])["town"] == "Ocala" and _g[0]["company"] == "Acme College" and _g[0]["posted"] == "2026-12-16", "mum: a university feed is read", _g)
+_c._ROBOTS["https://no.example"] = _p = _c.urllib.robotparser.RobotFileParser()
+_p.parse(["User-agent: *", "Disallow: /private"])
+check(not _c.allowed("https://no.example/private/x") and _c.allowed("https://no.example/jobs"), "mum: robots.txt is kept to")
 _get, _html = _c.crawl.get, _c.crawl.get_html
 _pages = [{"jobRequisitions": [{"requisitionTitle": "Accounting Clerk", "postDate": "2026-12-01T00:34:00", "requisitionLocations": [{"nameCode": {"shortName": " Ocala, FL, US"}}], "customFieldGroup": {"stringFields": [{"nameCode": {"codeValue": "ExternalJobID"}, "stringValue": "77"}]}}]}, {}]
 _c.crawl.get = lambda u, *a, **k: _pages.pop(0)

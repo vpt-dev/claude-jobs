@@ -10,13 +10,15 @@ DIR holds mum.json (what the tab shows) and state.json (what each source last ga
   boards      every employer board this repository knows on a system that lists all its jobs in one go (about 15,000)
   searched    Workday, Oracle, iCIMS and the other systems that must be searched, longest-unread first, for the time left
   state       State of Florida jobs
-  government  city and county jobs on governmentjobs.com
-  himalayas, remotive, jobicy, muse, remoteok, workingnomads, weworkremotely   free feeds of remote jobs
+  government  city and county jobs on governmentjobs.com: named agencies, and a search of 50 miles around the towns
+  himalayas, remotive, jobicy, remoteok, workingnomads, weworkremotely, realwork   free feeds of remote jobs
+  workable, roberthalf, randstad, highered, insidehighered   public job searches and feeds of a job system, two staffing agencies and two university job boards
 
 Every link read is also looked at for the employer's own board: one not known yet is added to the boards read from then on.
 
 A role leaves the list when its own source is read again without it. A job-board role also leaves once no search has shown it
-for two weeks. A site that refuses is reported in mum.json and skipped: no proxies, no disguises.
+for two weeks. A site that refuses is reported in mum.json and skipped: no proxies, no disguises. Pages without a documented
+feed are read only where the site's robots.txt allows it (allowed()); UKG and Paycor do not, so they are left out.
 """
 import argparse
 import collections
@@ -34,6 +36,7 @@ import threading
 import time
 import urllib.error
 import urllib.parse
+import urllib.robotparser
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,7 +51,8 @@ NOW = datetime.datetime.now(datetime.timezone.utc)
 TODAY = NOW.date().isoformat()
 FORGET = 14          # days a job-board role stays after the last search that showed it
 SEARCHED = set(watch.SEARCHED) | {"workday"}
-SKIP = {"amazon", "apple", "google", "tiktok"}  # their readers ask only for early-career technology roles
+SKIP = {"amazon", "apple", "google", "tiktok",  # their readers ask only for early-career technology roles
+        "ukg"}  # its robots.txt does not allow its job search to be read
 crawl.SEARCH_TERMS = tuple(S["board_searches"])
 crawl.SEARCH_PAGES = 1
 
@@ -161,31 +165,6 @@ def jobicy():
     return out, []
 
 
-def muse():
-    """The Muse's public API: its accounting roles in the towns and remote."""
-    out, bad, cats = [], [], ["Accounting and Finance", "Accounting", "Finance"]
-    for place in ["Flexible / Remote"] + [t + ", FL" for t in S["towns"]]:
-        for page in range(1, 41):
-            d = None
-            while cats and d is None:
-                try:
-                    d = crawl.get("https://www.themuse.com/api/public/jobs?" + urllib.parse.urlencode({"category": cats[0], "location": place, "page": page}), tries=1)
-                except Exception as e:
-                    bad.append(f"{cats[0]}, {place}, page {page}: {type(e).__name__} {str(e)[:60]}")
-                    if out or "404" not in str(e):
-                        break
-                    cats.pop(0)  # the name of the category has changed before
-            if d is None:
-                break
-            for j in d.get("results") or []:
-                at = [x.get("name", "") for x in j.get("locations") or []]
-                out.append(posting(j.get("name"), (j.get("company") or {}).get("name"), at, (j.get("refs") or {}).get("landing_page"), j.get("publication_date"), remote=any("Remote" in x for x in at), via="The Muse"))
-            if page >= (d.get("page_count") or 0):
-                break
-            time.sleep(1)
-    return out, bad
-
-
 def remoteok():
     d = crawl.get("https://remoteok.com/api")
     return [posting(html.unescape(j["position"]), html.unescape(j.get("company") or ""), [j.get("location") or "Remote"], j.get("url"), j.get("date"), money(j.get("salary_min"), j.get("salary_max"), "year"), remote=True, via="Remote OK")
@@ -213,6 +192,175 @@ def weworkremotely():
     return list(out.values()), []
 
 
+def realwork():
+    out = []
+    for i in ET.fromstring(crawl.get_html("https://www.realworkfromanywhere.com/rss.xml")).iter("item"):
+        v = lambda n: (i.findtext(n) or "").strip()
+        title, _, company = v("title").rpartition(" at ")
+        out.append(posting(re.sub(r"\(remote\)", "", title, flags=re.I), company, ["Remote"], v("link"), rss_day(v("pubDate")), remote=True, via="Real Work From Anywhere"))
+    return out, []
+
+
+def rss_day(v):
+    m = re.search(r"(\d{1,2}) (\w{3})\w* (\d{4})", v or "")
+    try:
+        return datetime.datetime.strptime(" ".join(m.groups()), "%d %b %Y").date().isoformat() if m else ""
+    except ValueError:
+        return ""
+
+
+# ---------------------------------------------------------------- job searches and feeds that are not only for remote work
+
+_ROBOTS, _ROBOTS_LOCK = {}, threading.Lock()
+
+
+def allowed(url):
+    """Does the site's robots.txt let us read this page? A site without one does not object."""
+    host = "https://" + urllib.parse.urlparse(url).netloc
+    with _ROBOTS_LOCK:
+        p = _ROBOTS.get(host)
+    if p is None:
+        p = urllib.robotparser.RobotFileParser()
+        try:
+            p.parse(crawl.get_html(host + "/robots.txt").splitlines())
+        except urllib.error.HTTPError as e:
+            if e.code >= 500 or e.code == 429:
+                raise
+            p.parse([])
+        with _ROBOTS_LOCK:
+            _ROBOTS[host] = p
+    return p.can_fetch(crawl.UA, url)
+
+
+def page(url):
+    if not allowed(url):
+        raise PermissionError("robots.txt does not allow it")
+    return crawl.get_html(url)
+
+
+def paged(searches, read, pause=2):
+    """Read each search page by page: read(search, n) gives (postings, more). One failure ends that search, three in a row the source."""
+    out, bad, row = {}, [], 0
+    for q in searches:
+        for n in range(1, 11):
+            try:
+                rows, more = read(q, n)
+                row = 0
+            except Exception as e:
+                bad.append(f"{q}, page {n}: {type(e).__name__} {str(e)[:80]}")
+                row += 1
+                break
+            new = [r for r in rows if r["url"] not in out]
+            out.update((r["url"], r) for r in new)
+            time.sleep(pause)
+            if not more or not new:
+                break
+        if row >= 3:
+            break
+    return list(out.values()), bad
+
+
+def workable():
+    """jobs.workable.com, Workable's own search over every employer on it."""
+    token = {}
+
+    def read(q, n):
+        words, where = q
+        ask = {"query": words, **where, **({"pageToken": token[words, str(where)]} if n > 1 else {})}
+        url = "https://jobs.workable.com/api/v1/jobs?" + urllib.parse.urlencode(ask)
+        if not allowed(url):
+            raise PermissionError("robots.txt does not allow it")
+        d = crawl.get(url)
+        token[words, str(where)] = d.get("nextPageToken")
+        rows = []
+        for j in d.get("jobs") or []:
+            remote = j.get("workplace") == "remote"
+            at = [re.sub("TELECOMMUTE", "Remote", x) for x in j.get("locations") or []]
+            if j.get("workplace") == "hybrid":
+                at = [x + " (Hybrid)" for x in at if x != "Remote"]
+            rows.append(posting(j.get("title"), (j.get("company") or {}).get("title"), at, j.get("url"), j.get("created"), hours=j.get("employmentType") or "", remote=remote, via="Workable"))
+        return rows, bool(d.get("nextPageToken"))
+    terms = [t.strip('"') for t in S["remote_searches"]]
+    return paged([(t, {"location": "United States", "workplace": "remote"}) for t in terms] + [("accounting", {"location": t + ", Florida, United States"}) for t in S["towns"]], read)
+
+
+_RH = re.compile(r'<a href="(https://www\.roberthalf\.com/us/en/job/[^"]+)"[^>]*>(.*?)</a>(.*?)(?=<a href="https://www\.roberthalf\.com/us/en/job/|\Z)', re.S)
+
+
+def rh_page(h):
+    out = []
+    for url, title, rest in _RH.findall(h):
+        v = lambda n: crawl.text((re.search(rf'data-subslot="{n}">(.*?)</', rest, re.S) or [0, ""])[1])
+        num = lambda n: float(re.sub(r"[^\d.]", "", v(n)) or 0)
+        site = v("worksite").lower()
+        out.append(posting(crawl.text(title), "Robert Half", [v("location") + (" (Hybrid)" if site == "hybrid" else "")], url, v("date"), money(num("salary-min"), num("salary-max"), v("salary-period")), v("type").replace(" / ", ", "), site == "remote", "Robert Half"))
+    return out
+
+
+def roberthalf():
+    def read(q, n):
+        rows = rh_page(page(f"https://www.roberthalf.com/us/en/jobs/{q}" + (f"?pagenumber={n}" if n > 1 else "")))
+        return rows, len(rows) >= 25
+    return paged(["florida/all"] + ["all/remote-" + t.replace(" ", "-") for t in S["agency_searches"]], read)
+
+
+_RAND = re.compile(r'\{"application_id":.*?"reference_number":"[^"]*"\}')
+
+
+def randstad_page(h):
+    out = []
+    for m in _RAND.findall(h):
+        j = json.loads(m)
+        # The page's data does not say whether a job is remote, so only a title that says so counts as remote.
+        lo = j.get("minimum_salary") or 0
+        out.append(posting(j.get("job_title"), "Randstad", [f"{j.get('city')}, {j.get('region')}"], j.get("url"), j.get("launch_date"), money(lo, j.get("maximum_salary"), "year" if lo > 1000 else "hour") if lo else "", via="Randstad"))
+    return out
+
+
+def randstad():
+    def read(q, n):
+        rows = randstad_page(page(f"https://www.randstadusa.com/jobs/{q}/" + (f"page-{n}/" if n > 1 else "")))
+        return rows, len(rows) >= 30
+    return paged(["q-remote-" + t.replace(" ", "-") for t in S["agency_searches"]] + [f"q-accounting/florida/{t.lower().replace(' ', '-')}" for t in S["towns"]], read)
+
+
+def rss_jobs(xml, via):
+    """A feed whose titles read "Employer: Job" or whose descriptions hold the place."""
+    out = []
+    for i in ET.fromstring(xml.lstrip("\ufeff \r\n")).iter("item"):
+        v = lambda n: (i.findtext(n) or "").strip()
+        company, _, title = v("title").partition(": ")
+        about = crawl.text(html.unescape(v("description")))
+        at = re.search(r"([A-Z][\w.'-]+(?: [A-Z][\w.'-]+)*, (?:Florida|FL))\b", about)
+        said = re.search(r"\bremote\b", v("title") + " " + about, re.I)
+        out.append(posting(title or company, company if title else "", [at.group(1) if at else "Remote" if said else about[-60:]], v("link").split("?")[0] if "/job/" in v("link") else v("link"), rss_day(v("pubDate")), via=via))
+    return out
+
+
+def insidehighered():
+    out, bad = {}, []
+    for term in S["agency_searches"]:
+        for more in ("", "&LocationId=5828454"):  # the whole country's newest, then Florida's
+            url = f"https://careers.insidehighered.com/jobsrss/?keywords={urllib.parse.quote(term)}{more}&countrycode=US"
+            try:
+                out.update((r["url"], r) for r in rss_jobs(page(url), "Inside Higher Ed"))
+            except Exception as e:
+                bad.append(f"{term}: {type(e).__name__} {str(e)[:80]}")
+            time.sleep(1)
+    return list(out.values()), bad
+
+
+def highered():
+    out, bad = {}, []
+    for cat in (18, 213):  # Business and Financial Services; Bursar and Student Accounts
+        try:
+            out.update((r["url"], r) for r in rss_jobs(page(f"https://www.higheredjobs.com/rss/categoryFeed.cfm?catID={cat}"), "HigherEdJobs"))
+        except Exception as e:
+            bad.append(f"category {cat}: {type(e).__name__} {str(e)[:80]}")
+        time.sleep(2)
+    return list(out.values()), bad
+
+
 # ---------------------------------------------------------------- government
 
 _GOV = re.compile(r'<a\b[^>]*href="(/careers/[^"/]+/jobs/(\d+)/[^"]*)"[^>]*>(.*?)</a>', re.S | re.I)
@@ -225,6 +373,26 @@ def gov_page(h, company):
         if title and m.group(2) not in out:
             out[m.group(2)] = posting(title, company[0], [company[1]], "https://www.governmentjobs.com" + html.unescape(m.group(1)).split("?")[0], via="Government jobs")
     return list(out.values())
+
+
+_NEAR = re.compile(r'<li class="job-item"([^>]*)>(.*?)href="(/jobs/[^"]+)"', re.S)
+
+
+def gov_search(h):
+    out = []
+    for tag, _, link in _NEAR.findall(h):
+        v = lambda n: html.unescape((re.search(rf'data-{n}="([^"]*)"', tag) or [0, ""])[1])
+        lo, hi = (float(v("salary-" + n) or 0) if re.fullmatch(r"[\d.]*", v("salary-" + n)) else 0 for n in ("min", "max"))
+        out.append(posting(v("job-title"), v("job-employer"), [v("job-location")], "https://www.governmentjobs.com" + link.split("?")[0], pay=money(lo, hi, "year" if hi > 1000 else "hour"), hours=v("job-type"), via="Government jobs"))
+    return out
+
+
+def nearby():
+    """governmentjobs.com's own search: every agency within 50 miles, not only the ones named in settings.json."""
+    def read(q, n):
+        rows = gov_search(page("https://www.governmentjobs.com/jobs?" + urllib.parse.urlencode({"keyword": q, "location": S["near"]["place"], "distance": 50, **({"page": n} if n > 1 else {})})))
+        return rows, len(rows) >= 10
+    return paged(S["agency_searches"], read)
 
 
 def government():
@@ -259,13 +427,17 @@ def state():
 
 # ---------------------------------------------------------------- employers' own boards
 
-def boards(discovered, found=None):
+def boards(discovered, found=None, wide=()):
     """Every employer board the repository knows: {key: seed}."""
     out = {}
     files = [os.path.join(ROOT, *f) for f in (("data", "watch", "boards.json"), ("data", "watch", "wide_boards.json"), ("seeds.json",))]
     for f in files + ([discovered] if discovered else []):
         for s in json.load(open(f, encoding="utf-8")):
             out.setdefault(s["ats"] + ":" + s["board"], dict(ats=s["ats"], board=s["board"], company=s.get("company") or re.split(r"[./|]", s["board"])[0].title()))
+    for f in wide:  # boards seen on the open web, most of them employers with no technology roles; the slow systems are full already
+        for s in json.load(open(f, encoding="utf-8")):
+            if s["ats"] not in SEARCHED:
+                out.setdefault(s["ats"] + ":" + s["board"], dict(ats=s["ats"], board=s["board"], company=s["company"]))
     for s in S["extra_boards"] + list((found or {}).values()):
         out.setdefault(s["ats"] + ":" + s["board"], s)
     return {k: s for k, s in out.items() if (s["ats"] in crawl.FETCH or s["ats"] in OWN) and s["ats"] not in SKIP}
@@ -296,6 +468,8 @@ _GUID = re.compile(r"/recruiting/jobs/All/([0-9a-f-]{36})", re.I)
 def paylocity(s):
     """Paylocity job pages. board = "job/ID", any one posting: it leads to the employer's full list, whose id is kept in the seed."""
     base = "https://recruiting.paylocity.com/recruiting/jobs/"
+    if s["board"].startswith("all/"):
+        s["guid"] = s["board"][4:]
     if not s.get("guid"):
         s["guid"] = _GUID.search(crawl.get_html(base + "Details/" + s["board"].split("/")[1])).group(1)
         time.sleep(crawl.PAUSE)
@@ -309,7 +483,38 @@ def paylocity(s):
     return out
 
 
-OWN = {"adp": adp, "paylocity": paylocity}
+def isolved(s):
+    """isolved and ApplicantPro career sites. board = the site's host."""
+    base = "https://" + s["board"]
+    if not s.get("site"):
+        h = page(base + "/jobs/")
+        s["site"] = re.search(r'"domain_id":\s*"?(\d+)', h).group(1)
+        name = re.search(r'"organization_name":\s*"((?:[^"\\]|\\.)+)"', h)
+        s["company"] = json.loads('"' + name.group(1) + '"') if name else s["company"]
+        time.sleep(crawl.PAUSE)
+    url = f"{base}/core/jobs/{s['site']}?getParams=%7B%7D"
+    if not allowed(url):
+        raise PermissionError("robots.txt does not allow it")
+    return [crawl.job(s, j.get("title", ""), [", ".join(x for x in (j.get("city"), j.get("abbreviation")) if x), "Remote" if "remote" in str(j.get("workplaceType")).lower() else ""], j.get("jobUrl"), month_day(j.get("startDateRef")))
+            for j in (crawl.get(url).get("data") or {}).get("jobs") or [] if (j.get("iso3") or "USA") == "USA"]
+
+
+def month_day(v):
+    try:
+        return datetime.datetime.strptime(v or "", "%b %d, %Y").date().isoformat()
+    except ValueError:
+        return ""
+
+
+def hireology(s):
+    """Hireology career sites (car dealers, care homes, franchises). board = the site's name."""
+    d = crawl.get(f"https://api.hireology.com/v2/public/careers/{s['board']}?page_size=500")
+    return [crawl.job(dict(s, company=(j.get("organization") or {}).get("name") or s["company"]), j.get("name", ""),
+                      [f"{x.get('city')}, {x.get('state')}" + (" (Hybrid)" if j.get("hybrid") else "") for x in j.get("locations") or []] + (["Remote"] if j.get("remote") else []), j.get("career_site_url"), (j.get("created_at") or "")[:10])
+            for j in d.get("data") or [] if j.get("status") == "Open"]
+
+
+OWN = {"adp": adp, "paylocity": paylocity, "isolved": isolved, "hireology": hireology}
 
 
 def board_of(url):
@@ -319,10 +524,17 @@ def board_of(url):
     if host.startswith("workforcenow.") and q.get("cid"):
         return "adp", q["cid"][0] + "/" + q.get("ccId", ["19000101_000001"])[0]
     if host == "recruiting.paylocity.com":
+        g = _GUID.search(p.path)
+        if g:
+            return "paylocity", "all/" + g.group(1).lower()
         m = re.search(r"/(?:Details|Apply)/(\d+)", p.path, re.I)
         return ("paylocity", "job/" + m.group(1)) if m else None
-    if host.endswith("ultipro.com") and "JobBoard" in seg[1:2] and len(seg) > 2:
-        return "ukg", f"{host}/{seg[0]}/{seg[2]}"
+    if host == "www.applicantpro.com" and seg[:1] == ["openings"] and len(seg) > 1:
+        return "isolved", seg[1].lower() + ".applicantpro.com"
+    if re.fullmatch(r"[\w-]+\.(applicantpro|isolvedhire)\.com", host) and host.split(".")[0] not in ("www", "admin", "feeds", "app", "api"):
+        return "isolved", host
+    if host == "careers.hireology.com" and seg:
+        return "hireology", seg[0].lower()
     return companies.board_of(url)
 
 
@@ -377,18 +589,22 @@ class Pace:
 
 def read_boards(todo, state, until, threads, report, name):
     """Read boards in the order given until the time is up. Each board that answers replaces what it gave before."""
-    pace, done, errs, busy, by = Pace(), 0, collections.Counter(), [0], collections.defaultdict(collections.Counter)
-    lock = threading.Lock()
+    pace, busy, last = Pace(), [0], {}
+    lock, down = threading.Lock(), collections.Counter()
 
     def one(item):
         key, seed = item
+        if down[seed["ats"]] >= 40:  # 40 connection failures in a row: the whole system is offline
+            return key, None, "offline"
         if time.time() > until or (seed["ats"] == "workday" and busy[0] >= watch.WD_MAX_BUSY):
             return key, None, "waiting"
         with pace.of(seed):
             if time.time() > until:
                 return key, None, "waiting"
             try:
-                return key, read_board(seed), ""
+                got = read_board(seed)
+                down[seed["ats"]] = 0
+                return key, got, ""
             except watch.Busy:
                 with lock:
                     busy[0] += 1
@@ -400,27 +616,46 @@ def read_boards(todo, state, until, threads, report, name):
                     return key, None, "busy"
                 return key, None, f"HTTP {e.code}"
             except Exception as e:
+                down[seed["ats"]] = down[seed["ats"]] + 1 if isinstance(e, (urllib.error.URLError, TimeoutError)) else 0
                 return key, None, type(e).__name__
 
+    def again(first):
+        """The answers, then a second and later try, two minutes apart, for boards of systems that were only busy."""
+        yield from first
+        while waiting and time.time() + 150 < until:
+            ask, n = [i for i in todo if i[0] in waiting and i[1]["ats"] != "workday"], len(waiting)
+            waiting.clear()
+            if not ask:
+                break
+            time.sleep(120)
+            yield from pool.map(one, ask)
+            if len(waiting) >= n:
+                break
+
+    waiting = set()
     with cf.ThreadPoolExecutor(threads) as pool:
-        for key, got, err in pool.map(one, todo):
+        for key, got, err in again(pool.map(one, todo)):
+            if err == "busy":
+                waiting.add(key)
             b = state["boards"].setdefault(key, {})
-            by[key.split(":")[0]][err or "read"] += 1
+            last[key] = err or "read"
             if err:
-                errs[err] += 1
-                if err not in ("waiting", "busy"):
+                if err not in ("waiting", "busy", "offline"):
                     b["read"] = NOW.timestamp()  # its turn is used, so a dead board does not stay first in the queue
                     b["fails"] = b.get("fails", 0) + 1
                     if b["fails"] >= 4 or err == "HTTP 404":
                         b.pop("jobs", None)
                 continue
-            done += 1
             b.update(read=NOW.timestamp(), fails=0)
             if got:
                 b["jobs"] = got
             else:
                 b.pop("jobs", None)
-    report[name] = dict(boards=len(todo), read=done, not_read=dict(errs.most_common(6)))
+    by = collections.defaultdict(collections.Counter)
+    for key, how in last.items():
+        by[key.split(":")[0]][how] += 1
+    errs = collections.Counter(last.values())
+    report[name] = dict(boards=len(todo), read=errs.pop("read", 0), not_read=dict(errs.most_common(6)))
     print(name, report[name], flush=True)
     for ats, n in by.items():
         print("  ", ats, dict(n.most_common(5)), flush=True)
@@ -473,6 +708,7 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--discovered")
+    ap.add_argument("--wide", action="append", default=[], help="more boards, as cc_boards.json lists them")
     ap.add_argument("--minutes", type=float, default=40, help="time for employers' boards")
     ap.add_argument("--only", default="")
     a = ap.parse_args(argv)
@@ -482,12 +718,14 @@ def main(argv):
     path = os.path.join(a.out, "state.json")
     state_ = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     st = {"boards": state_.get("boards", {}), "sources": state_.get("sources", {}), "first": state_.get("first", {}), "report": state_.get("report", {}), "found": state_.get("found", {})}
-    report = {k: v for k, v in st["report"].items() if k not in ("ziprecruiter", "google")}
-    st["report"] = report
     began = time.time()
 
     readers = {"indeed": jobspy("indeed", "Indeed"), "linkedin": jobspy("linkedin", "LinkedIn"),
-               "himalayas": himalayas, "remotive": remotive, "jobicy": jobicy, "muse": muse, "remoteok": remoteok, "workingnomads": workingnomads, "weworkremotely": weworkremotely, "government": government, "state": state}
+               "himalayas": himalayas, "remotive": remotive, "jobicy": jobicy, "remoteok": remoteok, "workingnomads": workingnomads, "weworkremotely": weworkremotely, "realwork": realwork,
+               "workable": workable, "roberthalf": roberthalf, "randstad": randstad, "insidehighered": insidehighered, "highered": highered, "nearby": nearby, "government": government, "state": state}
+
+    report = {k: v for k, v in st["report"].items() if k in readers or k in ("boards", "searched") or k in OWN}
+    st["report"] = report
 
     def run(name):
         try:
@@ -497,7 +735,7 @@ def main(argv):
 
     for s in json.load(open(os.path.join(ROOT, "mum", "local_boards.json"), encoding="utf-8")):  # employers hiring around the towns
         st["found"].setdefault(s["ats"] + ":" + s["board"], s)
-    known = boards(a.discovered, st["found"])
+    known = boards(a.discovered, st["found"], a.wide)
     with cf.ThreadPoolExecutor(len(readers)) as pool:
         for name, rows, bad in pool.map(run, [n for n in readers if on(n)]):
             note_boards(rows, st["found"], known)
@@ -514,16 +752,17 @@ def main(argv):
             report[name] = dict(read=len(rows), kept=len(kept), problems=bad[:3], at=NOW.isoformat(timespec="minutes"))
             print(name, report[name], flush=True)
 
-    every = boards(a.discovered, st["found"])
+    every = boards(a.discovered, st["found"], a.wide)
     print(len(st["found"]), "employers' boards found through job-board links")
     st["boards"] = {k: v for k, v in st["boards"].items() if k in every}
     order = sorted(every.items(), key=lambda kv: (kv[0] not in st["found"], st["boards"].get(kv[0], {}).get("read", 0), kv[0]))  # local and hiring employers first
     report.pop("mac", None)
-    # Three queues side by side: systems with one address for everybody go one request at a time and must not hold up the rest.
-    group = lambda ats: "small" if ats in OWN else "searched" if ats in SEARCHED else "boards"
-    with cf.ThreadPoolExecutor(3) as pool:
+  
+    # Queues side by side: systems with one address for everybody go one request at a time and must not hold up the rest.
+    group = lambda ats: ats if ats in OWN else "searched" if ats in SEARCHED else "boards"
+    with cf.ThreadPoolExecutor(2 + len(OWN)) as pool:
         for f in [pool.submit(read_boards, [i for i in order if group(i[1]["ats"]) == n], st, began + a.minutes * 60, threads, report, n)
-                  for n, threads in (("boards", 16), ("searched", 12), ("small", 4)) if on(n)]:
+                  for n, threads in (("boards", 16), ("searched", 12), *((n, 1) for n in OWN)) if on(n)]:
             f.result()
 
     jobs = merge(st)
