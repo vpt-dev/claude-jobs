@@ -473,7 +473,6 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--discovered")
-    ap.add_argument("--mac", help="mum_workday.json from the watch-data branch: Workday boards read on the Mac")
     ap.add_argument("--minutes", type=float, default=40, help="time for employers' boards")
     ap.add_argument("--only", default="")
     a = ap.parse_args(argv)
@@ -519,12 +518,7 @@ def main(argv):
     print(len(st["found"]), "employers' boards found through job-board links")
     st["boards"] = {k: v for k, v in st["boards"].items() if k in every}
     order = sorted(every.items(), key=lambda kv: (kv[0] not in st["found"], st["boards"].get(kv[0], {}).get("read", 0), kv[0]))  # local and hiring employers first
-    mac = json.load(open(a.mac, encoding="utf-8")) if a.mac and os.path.exists(a.mac) else {}
-    for k, b in mac.items():
-        if k in every and b["read"] > st["boards"].get(k, {}).get("read", 0):
-            st["boards"][k] = {"read": b["read"], "fails": 0, **({"jobs": b["jobs"]} if b["jobs"] else {})}
-    report["mac"] = dict(boards=sum(s["ats"] == "workday" for s in every.values()), read=len(mac))
-    order = [i for i in order if i[0] not in mac or mac[i[0]]["read"] < time.time() - 3 * 86400]
+    report.pop("mac", None)
     # Three queues side by side: systems with one address for everybody go one request at a time and must not hold up the rest.
     group = lambda ats: "small" if ats in OWN else "searched" if ats in SEARCHED else "boards"
     with cf.ThreadPoolExecutor(3) as pool:
@@ -542,7 +536,6 @@ def main(argv):
     keep = ("title", "company", "kind", "group", "town", "note", "senior", "places", "url", "posted", "pay", "hours", "via", "seen")
     json.dump({"built": NOW.isoformat(timespec="minutes").replace("+00:00", "Z"), "towns": S["towns"], "report": report, "jobs": [{k: j[k] for k in keep} for j in jobs]},
               open(old, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    json.dump([s for s in st["found"].values() if s["ats"] == "workday"], open(os.path.join(a.out, "found.json"), "w", encoding="utf-8"), separators=(",", ":"))
     print(len(jobs), "roles:", dict(collections.Counter(j["group"] for j in jobs)), dict(collections.Counter(j["kind"] for j in jobs)))
 
 

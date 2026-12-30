@@ -596,12 +596,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    code = main(sys.argv[1:])
-    if code == 0 and "--only-workday" in sys.argv and "--dry-run" not in sys.argv:  # the Mac also reads the Mum tab's Workday boards
-        try:
-            sys.path.insert(0, os.path.join(HERE, "mum"))
-            import workday as mum_workday
-            mum_workday.run(STATE)
-        except Exception as e:  # never at the cost of the watcher itself
-            print(f"Mum tab: {type(e).__name__} {e}")
-    sys.exit(code)
+    sys.exit(main(sys.argv[1:]))
