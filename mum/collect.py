@@ -194,7 +194,13 @@ def weworkremotely():
 
 def realwork():
     out = []
-    for i in ET.fromstring(crawl.get_html("https://www.realworkfromanywhere.com/rss.xml")).iter("item"):
+    xml = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", page("https://www.realworkfromanywhere.com/rss.xml"))
+    items = re.findall(r"<item>.*?</item>", xml, re.S)  # item by item: one badly written posting must not lose the rest
+    for item in items:
+        try:
+            i = ET.fromstring(re.sub(r"&(?!#?\w+;)", "&amp;", re.sub(r"<(description|content:encoded)>.*?</\1>", "", item, flags=re.S)))
+        except ET.ParseError:
+            continue
         v = lambda n: (i.findtext(n) or "").strip()
         title, _, company = v("title").rpartition(" at ")
         out.append(posting(re.sub(r"\(remote\)", "", title, flags=re.I), company, ["Remote"], v("link"), rss_day(v("pubDate")), remote=True, via="Real Work From Anywhere"))
@@ -244,7 +250,13 @@ def paged(searches, read, pause=2):
     for q in searches:
         for n in range(1, 11):
             try:
-                rows, more = read(q, n)
+                try:
+                    rows, more = read(q, n)
+                except (TimeoutError, urllib.error.URLError) as e:
+                    if isinstance(e, urllib.error.HTTPError):
+                        raise
+                    time.sleep(10)  # slow, not refusing: once more
+                    rows, more = read(q, n)
                 row = 0
             except Exception as e:
                 bad.append(f"{q}, page {n}: {type(e).__name__} {str(e)[:80]}")
@@ -280,8 +292,10 @@ def workable():
                 at = [x + " (Hybrid)" for x in at if x != "Remote"]
             rows.append(posting(j.get("title"), (j.get("company") or {}).get("title"), at, j.get("url"), j.get("created"), hours=j.get("employmentType") or "", remote=remote, via="Workable"))
         return rows, bool(d.get("nextPageToken"))
-    terms = [t.strip('"') for t in S["remote_searches"]]
-    return paged([(t, {"location": "United States", "workplace": "remote"}) for t in terms] + [("accounting", {"location": t + ", Florida, United States"}) for t in S["towns"]], read)
+    terms = [t.replace('"', "") for t in S["remote_searches"]]
+    asks = [(t, {"location": "United States", "workplace": "remote"}) for t in terms] + [("accounting", {"location": t + ", Florida, United States"}) for t in S["towns"]]
+    random.shuffle(asks)  # it says "too many requests" after a while, so each run starts somewhere else
+    return paged(asks, read, 8)
 
 
 _RH = re.compile(r'<a href="(https://www\.roberthalf\.com/us/en/job/[^"]+)"[^>]*>(.*?)</a>(.*?)(?=<a href="https://www\.roberthalf\.com/us/en/job/|\Z)', re.S)
@@ -663,9 +677,13 @@ def read_boards(todo, state, until, threads, report, name):
 
 # ---------------------------------------------------------------- one list
 
+AGENCY = re.compile(r"^(robert half|randstad|kforce|aston carter|adecco|kelly|insight global|lhh|vaco|beacon hill|express employment|accountemps|creative financial staffing)\b", re.I)
+
+
 def same(j):
     norm = lambda x: re.sub(r"[^a-z0-9]", "", re.sub(r"\b(inc|llc|corp|co|the|company|remote|fl)\b", "", x.lower()))
-    return norm(j["company"]) + "|" + norm(re.sub(r"\([^)]*\)|\b[rR]?-?\d{4,}\b", "", j["title"])) + "|" + j["town"]
+    return norm(j["company"]) + "|" + norm(re.sub(r"\([^)]*\)|\b[rR]?-?\d{4,}\b", "", j["title"])) + "|" + j["town"] + (
+        "|" + norm(j["places"][0].split(",")[0]) if AGENCY.search(j["company"]) and j["places"] else "")  # an agency has the same title open for many employers
 
 
 def rank(j):  # the employer's own link is the one to apply through

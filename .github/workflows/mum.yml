@@ -37,11 +37,8 @@ jobs:
       - name: Collect
         env:
           MINUTES: ${{ inputs.minutes || '50' }}
-        run: |
-          python3 mum/collect.py --out "$RUNNER_TEMP/out" --minutes "$MINUTES" --only "workable,roberthalf,randstad,insidehighered,highered,nearby,realwork,isolved,hireology"
-          python3 mum/show.py
+        run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --wide "$RUNNER_TEMP/cc_boards.json" --wide "$RUNNER_TEMP/mum_boards.json" --minutes "$MINUTES"
       - name: Save
-        if: false
         run: |
           git init -q "$RUNNER_TEMP/push" && cd "$RUNNER_TEMP/push"
           cp "$RUNNER_TEMP"/out/{mum,state}.json .
