@@ -604,12 +604,14 @@ class Pace:
 def read_boards(todo, state, until, threads, report, name):
     """Read boards in the order given until the time is up. Each board that answers replaces what it gave before."""
     pace, busy, last = Pace(), [0], {}
-    lock, down = threading.Lock(), collections.Counter()
+    lock, down, full = threading.Lock(), collections.Counter(), collections.Counter()
 
     def one(item):
         key, seed = item
         if down[seed["ats"]] >= 40:  # 40 connection failures in a row: the whole system is offline
             return key, None, "offline"
+        if full[seed["ats"]] >= 30:  # it keeps saying "too many requests": leave it alone until the next try
+            return key, None, "busy"
         if time.time() > until or (seed["ats"] == "workday" and busy[0] >= watch.WD_MAX_BUSY):
             return key, None, "waiting"
         with pace.of(seed):
@@ -617,7 +619,7 @@ def read_boards(todo, state, until, threads, report, name):
                 return key, None, "waiting"
             try:
                 got = read_board(seed)
-                down[seed["ats"]] = 0
+                down[seed["ats"]] = full[seed["ats"]] = 0
                 return key, got, ""
             except watch.Busy:
                 with lock:
@@ -627,6 +629,7 @@ def read_boards(todo, state, until, threads, report, name):
                 if e.code == 429:
                     with lock:
                         busy[0] += 1
+                        full[seed["ats"]] += 1
                     return key, None, "busy"
                 return key, None, f"HTTP {e.code}"
             except Exception as e:
@@ -642,6 +645,7 @@ def read_boards(todo, state, until, threads, report, name):
             if not ask:
                 break
             time.sleep(120)
+            full.clear()
             yield from pool.map(one, ask)
             if len(waiting) >= n:
                 break
@@ -742,7 +746,7 @@ def main(argv):
                "himalayas": himalayas, "remotive": remotive, "jobicy": jobicy, "remoteok": remoteok, "workingnomads": workingnomads, "weworkremotely": weworkremotely, "realwork": realwork,
                "workable": workable, "roberthalf": roberthalf, "randstad": randstad, "insidehighered": insidehighered, "highered": highered, "nearby": nearby, "government": government, "state": state}
 
-    report = {k: v for k, v in st["report"].items() if k in readers or k in ("boards", "searched") or k in OWN}
+    report = {k: v for k, v in st["report"].items() if k in readers or k in ("boards", "searched", "workableboards") or k in OWN}
     st["report"] = report
 
     def run(name):
@@ -777,10 +781,10 @@ def main(argv):
     report.pop("mac", None)
   
     # Queues side by side: systems with one address for everybody go one request at a time and must not hold up the rest.
-    group = lambda ats: ats if ats in OWN else "searched" if ats in SEARCHED else "boards"
-    with cf.ThreadPoolExecutor(2 + len(OWN)) as pool:
+    group = lambda ats: ats if ats in OWN else "workableboards" if ats == "workable" else "searched" if ats in SEARCHED else "boards"
+    with cf.ThreadPoolExecutor(3 + len(OWN)) as pool:
         for f in [pool.submit(read_boards, [i for i in order if group(i[1]["ats"]) == n], st, began + a.minutes * 60, threads, report, n)
-                  for n, threads in (("boards", 16), ("searched", 12), *((n, 1) for n in OWN)) if on(n)]:
+                  for n, threads in (("boards", 16), ("searched", 12), ("workableboards", 2), *((n, 1) for n in OWN)) if on(n)]:
             f.result()
 
     jobs = merge(st)
