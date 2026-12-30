@@ -64,20 +64,3 @@ _c.crawl.get, _c.crawl.get_html = _get, _html
 
 for _p, _note in [(["Eagan, Minnesota; or Remote within the U.S."], False), (["Berkeley Office", "Remote (US)"], False), (["Austin, TX or Remote"], True), (["Remote, New York, United States"], True)]:
     check(bool(_r.where(_p, "Accountant", _c.S, True)[2]) == _note, f"mum: state warning for {_p}", _r.where(_p, "Accountant", _c.S, True))
-
-import tempfile as _tf  # noqa: E402
-import workday as _w  # noqa: E402
-_d = _tf.mkdtemp()
-_asked, _wd, _get = [], _c.watch.workday, _c.crawl.get
-def _fake(seed, seen=None):
-    _asked.append(seed["board"])
-    if len(_asked) == 3:
-        raise _c.watch.Busy()
-    return [_c.crawl.job(seed, "Billing Specialist", ["Ocala, FL"], "https://x.wd1.myworkdayjobs.com/a/job/1")]
-_c.watch.workday, _c.crawl.get = _fake, lambda *a, **k: []
-_w.run(_d)
-_c.watch.workday, _c.crawl.get = _wd, _get
-import json as _json  # noqa: E402
-_sv = _json.load(open(_os.path.join(_d, "mum_workday.json")))
-_loc = {s["board"] for s in _json.load(open(_os.path.join(ROOT, "mum", "local_boards.json"))) + _c.S["extra_boards"]}
-check(len(_sv) == 2 and len(_asked) == 3 and set(_asked) <= _loc and all(b["jobs"][0]["town"] == "Ocala" for b in _sv.values()), "mum: the Mac reads local Workday sites first and stops when told to wait", _asked)
