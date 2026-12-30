@@ -42,6 +42,7 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT, os.path.join(ROOT, "mum"), os.path.join(ROOT, "tools")]
 import companies  # noqa: E402
+import places as P  # noqa: E402
 import crawl  # noqa: E402
 import rules  # noqa: E402
 import watch  # noqa: E402
@@ -576,6 +577,10 @@ def read_board(seed):
     for r in rows:
         if not rules.kind(r["title"]):
             continue
+        # The country the employer's system gives settles it: a list may show a post in Manila as only "Remote".
+        said = P.countries([], r["hints"]) if r.get("hints") else ["??"]
+        if "US" not in said and "??" not in said:
+            continue
         # A list view may say only "3 Locations": the posting itself names them.
         if seed["ats"] == "workday" and r.get("_detail") and re.search(r"\d+ locations", " ".join(r["locations"]), re.I):
             try:
@@ -709,6 +714,7 @@ def merge(state, today=TODAY):
                 found[same(j)].append(j)
     # Kinds are worked out again here, so a change of rules also reaches roles saved before it.
     found = {k: [dict(j, kind=rules.kind(j["title"]), senior=rules.senior(j["title"])) for j in js] for k, js in found.items() if rules.kind(js[0]["title"])}
+    found = {k: js for k, js in found.items() if js[0]["group"] != "remote" or rules.where(js[0]["places"], js[0]["title"], S, True)}
     out, first = [], state.setdefault("first", {})
     for k, js in found.items():
         js.sort(key=rank)

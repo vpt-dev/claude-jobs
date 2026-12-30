@@ -59,6 +59,12 @@ _OWN_NAME = {"Lady Lake", "The Villages", "Ocala"}  # towns whose name alone is 
 _US = re.compile(r"[\s,;()/|_\-–—.:\d+]|\b(united states( of america)?|u\.?s\.?a?|remote|work from home|home ?office|home[- ]based|virtual|anywhere|nationwide|national|fully|100%|in|the|office|location|locations|multiple|more|full time|eligible|based|position)\b", re.I)
 
 
+# A remote post that says in its title it is for people somewhere else, or for another country's books.
+_ABROAD = re.compile(r"\b(philippines|india|china|malaysia|singapore|hong kong|indonesia|vietnam|pakistan|sri lanka|bangladesh|uk|united kingdom|ireland|nz|new zealand|australian?|canada|canadian|"
+                     r"mexico|colombia|brazil|argentina|peru|chile|latam|latin america|south africa|kenya|nigeria|ghana|egypt|dubai|uae|europe|emea|apac|spain|portugal|poland|germany|france|romania|serbia|turkey)\b", re.I)
+_US_TOO = re.compile(r"\b(remote|hiring|based|only)?\W*\b(in )?(the )?(united states|usa?|u\.s\.a?\.?) (or|and|&|/) |\b(or|and|&|/) ?(the )?(united states|usa?|u\.s\.)(?!\w)", re.I)
+
+
 def where(places, title, s, remote=False):
     places = [re.sub(r"_", " ", p) for p in places if p]
     for group in ("towns", "nearby"):
@@ -68,6 +74,8 @@ def where(places, title, s, remote=False):
                     return ("town" if group == "towns" else "near"), t, ""
     said = remote or any(_REMOTE.search(p) for p in places) or _REMOTE.search(title)
     if not said or any(_HYBRID.search(p) for p in places) or _HYBRID.search(title):
+        return None
+    if _ABROAD.search(title) and not _US_TOO.search(title + " " + " ".join(places if places != ["Remote"] else [])):
         return None
     named = [p for p in places if _US.sub("", p)]
     if named:
