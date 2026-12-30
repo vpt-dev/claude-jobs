@@ -31,6 +31,9 @@ for _p, _t, _rem, _want in [
 ]:
     _g = _r.where(_p, _t, _c.S, _rem)
     check((_g and _g[0]) == _want, f"mum: where {_p} {_t}", _g)
+for _t, _p, _want in [("Accountant - Hong Kong Clients - Remote - India", [], False), ("Medical Biller (Contract - Remote, Philippines)", [], False), ("AR Assistant (Remote - Philippines)", ["Hicksville, NY, USA"], False), ("Staff Accountant / LATAM", ["Miami, FL, USA"], False),
+                       ("Senior Accountant - US SMB Clients (Remote - LATAM)", [], False), ("Senior Accountant (Remote, US or Canada)", [], True), ("Senior Accountant", ["Remote (US or Canada)"], True), ("Accountant (US Market)", ["Remote"], True)]:
+    check(bool(_r.where(_p, _t, _c.S, True)) == _want, "mum: remote abroad: " + _t, _r.where(_p, _t, _c.S, True))
 check("Florida" in _r.where(["Austin, TX"], "Accountant", _c.S, True)[2] and not _r.where(["Remote, FL"], "Accountant", _c.S)[2], "mum: a remote role tied to another state says so")
 
 check(_c.money(20, 25.5, "hourly") == "$20 to $25.50 an hour" and _c.money(None, 60000, "yearly") == "$60,000 a year" and _c.money(None, None, "") == "", "mum: pay in words")
@@ -52,6 +55,11 @@ check(list(_f) == ["workday:acme.wd5/Ext"], "mum: new employers' boards are pick
 check(_c.board_of("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ab-1&ccId=9_2&jobId=5") == ("adp", "ab-1/9_2"), "mum: an ADP link names its board")
 check([_c.board_of(u) for u in ("https://sun.isolvedhire.com/jobs/1-2.html", "https://www.applicantpro.com/openings/mavistire/jobs/43", "https://careers.hireology.com/acme-ocala/29/description", "https://recruiting.paylocity.com/recruiting/jobs/All/270fd127-d1bd-4498-80ec-17aa995003e7/Acme-Co")]
       == [("isolved", "sun.isolvedhire.com"), ("isolved", "mavistire.applicantpro.com"), ("hireology", "acme-ocala"), ("paylocity", "all/270fd127-d1bd-4498-80ec-17aa995003e7")], "mum: isolved, Hireology and Paylocity links name their boards")
+_was = _c.OWN["hireology"]
+_c.OWN["hireology"] = lambda s: [_c.crawl.job(s, "Accountant (Remote)", [], "https://a.example/1", hints=["Philippines"]), _c.crawl.job(s, "Accountant (Remote)", [], "https://a.example/2", hints=["United States"]), _c.crawl.job(s, "Accountant (Remote)", [], "https://a.example/3")]
+_g = _c.read_board({"company": "A", "ats": "hireology", "board": "a"})
+_c.OWN["hireology"] = _was
+check([j["url"][-1] for j in _g] == ["2", "3"], "mum: the country a board gives is kept to", _g)
 _g = [_c.judge(p) for p in _c.rh_page('<a href="https://www.roberthalf.com/us/en/job/woodbridge-nj/ap-clerk/1-usen" slot="headline"> Accounts Payable Clerk </a><ul><li data-subslot="location">Woodbridge, NJ</li><li data-subslot="worksite">remote</li><li data-subslot="salary"><span data-subslot="salary-min">20.5</span> - <span data-subslot="salary-max">23</span> / <span data-subslot="salary-period">Hourly</span></li><li data-subslot="date">2026-12-28T00:00:00Z</li></ul>'
       '<a href="https://www.roberthalf.com/us/en/job/ocala-fl/bookkeeper/2-usen" slot="headline">Bookkeeper</a><li data-subslot="location">Ocala, FL</li><li data-subslot="worksite">onsite</li>')]
 check(_g[0]["group"] == "remote" and _g[0]["pay"] == "$20.50 to $23 an hour" and _g[0]["posted"] == "2026-12-28" and _g[1]["town"] == "Ocala", "mum: Robert Half's cards are read", _g)
