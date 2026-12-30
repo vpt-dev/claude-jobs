@@ -591,16 +591,17 @@ def main(argv):
         save_state(f"status{mine}.json", status)
         save_state(f"new{mine}.json", new)
         save_roles(f"roles{mine}.json", roles)
-        if mac and not (wd and not wd_ok):  # the Mum tab's Workday boards, unless Workday is refusing this connection
-            try:
-                sys.path.insert(0, os.path.join(HERE, "mum"))
-                import workday as mum_workday
-                mum_workday.run(STATE)
-            except Exception as e:  # never at the cost of the watcher itself
-                print(f"Mum tab: {type(e).__name__} {e}")
     # Exit 3: Workday read nothing on this connection. The GitHub workflow then moves to a fresh runner (another address).
     return 3 if wd and not wd_ok else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    code = main(sys.argv[1:])
+    if code == 0 and "--only-workday" in sys.argv and "--dry-run" not in sys.argv:  # the Mac also reads the Mum tab's Workday boards
+        try:
+            sys.path.insert(0, os.path.join(HERE, "mum"))
+            import workday as mum_workday
+            mum_workday.run(STATE)
+        except Exception as e:  # never at the cost of the watcher itself
+            print(f"Mum tab: {type(e).__name__} {e}")
+    sys.exit(code)
