@@ -37,8 +37,9 @@ jobs:
       - name: Collect
         env:
           MINUTES: ${{ inputs.minutes || '50' }}
-        run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --wide "$RUNNER_TEMP/cc_boards.json" --wide "$RUNNER_TEMP/mum_boards.json" --minutes "$MINUTES" --only "workable,roberthalf,randstad,insidehighered,highered,nearby,realwork,isolved,hireology"
-          python3 -c "import json,os;d=json.load(open(os.environ['RUNNER_TEMP']+'/out/state.json'));[print('KEPT',n,j['title'],'|',j['company'],'|',j['places'],j['group'],j['pay'],j['posted'],j['note'],j['url'][:90]) for n in ('workable','roberthalf','randstad','insidehighered','highered','nearby','realwork') for j in d['sources'][n].values()];[print('BOARD',k,j['title'],j['company'],j['places']) for k,b in d['boards'].items() if k[:4] in ('isol','hire') for j in b.get('jobs',[])]"
+        run: |
+          python3 mum/collect.py --out "$RUNNER_TEMP/out" --minutes "$MINUTES" --only "workable,roberthalf,randstad,insidehighered,highered,nearby,realwork,isolved,hireology"
+          python3 mum/show.py
       - name: Save
         if: false
         run: |
