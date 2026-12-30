@@ -25,6 +25,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q python-jobspy==1.5.0
+      - run: python3 mum/try.py
+        if: github.ref != 'refs/heads/main'
       - name: Get the saved state and the boards found so far
         run: |
           mkdir -p "$RUNNER_TEMP/out"
@@ -33,10 +35,12 @@ jobs:
           fi
           git fetch -q --depth=1 origin watch-data && git show FETCH_HEAD:discovered.json > "$RUNNER_TEMP/discovered.json"
       - name: Collect
+        if: github.ref == 'refs/heads/main'
         env:
           MINUTES: ${{ inputs.minutes || '50' }}
         run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --minutes "$MINUTES"
       - name: Save
+        if: github.ref == 'refs/heads/main'
         run: |
           git init -q "$RUNNER_TEMP/push" && cd "$RUNNER_TEMP/push"
           cp "$RUNNER_TEMP"/out/{mum,state}.json .
