@@ -32,14 +32,15 @@ jobs:
             for f in mum.json state.json; do git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/out/$f"; done
           fi
           git fetch -q --depth=1 origin watch-data && git show FETCH_HEAD:discovered.json > "$RUNNER_TEMP/discovered.json"
+          git show FETCH_HEAD:mum_workday.json > "$RUNNER_TEMP/mac.json" 2>/dev/null || rm -f "$RUNNER_TEMP/mac.json"
       - name: Collect
         env:
           MINUTES: ${{ inputs.minutes || '50' }}
-        run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --minutes "$MINUTES"
+        run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --mac "$RUNNER_TEMP/mac.json" --minutes "$MINUTES"
       - name: Save
         run: |
           git init -q "$RUNNER_TEMP/push" && cd "$RUNNER_TEMP/push"
-          cp "$RUNNER_TEMP/out/mum.json" "$RUNNER_TEMP/out/state.json" .
+          cp "$RUNNER_TEMP"/out/{mum,state,found}.json .
           git config user.name "claude-jobs watcher"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Mum tab listings $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
