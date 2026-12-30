@@ -25,7 +25,7 @@ BLANK = re.compile(r"\bfull[- ]charge\b|\bfiscal\b|\bintercompany\b|\binvoicing\
 SENIOR = re.compile(r"\b(senior|sr\.?|IV|V|expert)\b", re.I)
 NOT = re.compile(r"\bintern(ship)?s?\b|\bco-?op\b|software|\bdeveloper\b|\bengineer(ing)?\b|architect|\bsap\b|\boracle\b|\bimplementation\b|\bprofessor\b|instructor|\btutor|\bteacher|\bfaculty\b|\bsales (rep|exec|dev)\w*|account (executive|manager)|recruit(er|ing|ment)|"
                  r"\btax\b|\bpayroll\b|\baudit(or)?\b|forensic|\bai\b|\btrainer\b|\bproduct (manager|owner)|consultant|\b(customer|tech(nical)?) support\b|\b(customer|tech(nical)?) support\b|talent (pool|community|network)|"
-                 r"\b(specimen|blood|plasma|sample|museum|library|archives?|waste|trash|data|toll|stool|dna|urine) collections?\b|"
+                 r"\b(specimen|blood|plasma|sample|museum|library|archives?|waste|trash|data|toll|waste ?water|sewer|storm ?water|solid waste|stool|dna|urine) collections?\b|"
                  r"\b(customer|client|core|key|national|strategic|major|named|house) accounts?\b(?! (payable|receivable|and|&))", re.I)
 
 

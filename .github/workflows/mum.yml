@@ -32,10 +32,12 @@ jobs:
             for f in mum.json state.json; do git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/out/$f"; done
           fi
           git fetch -q --depth=1 origin watch-data && git show FETCH_HEAD:discovered.json > "$RUNNER_TEMP/discovered.json"
+          git show FETCH_HEAD:cc_boards.json > "$RUNNER_TEMP/cc_boards.json"
+          if git fetch -q --depth=1 origin mum-boards; then git show FETCH_HEAD:mum_boards.json > "$RUNNER_TEMP/mum_boards.json"; else echo "[]" > "$RUNNER_TEMP/mum_boards.json"; fi
       - name: Collect
         env:
           MINUTES: ${{ inputs.minutes || '50' }}
-        run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --minutes "$MINUTES"
+        run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --wide "$RUNNER_TEMP/cc_boards.json" --wide "$RUNNER_TEMP/mum_boards.json" --minutes "$MINUTES"
       - name: Save
         run: |
           git init -q "$RUNNER_TEMP/push" && cd "$RUNNER_TEMP/push"

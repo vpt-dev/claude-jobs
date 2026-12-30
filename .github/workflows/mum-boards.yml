@@ -1,0 +1,33 @@
+name: Mum tab, find employers
+# Weekly: ask the Common Crawl index for employers' job pages on Paylocity, isolved, ApplicantPro, Hireology and similar
+# systems (mum/find_boards.py). Saved on the "mum-boards" branch, which mum.yml reads.
+on:
+  schedule:
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mum-boards
+  cancel-in-progress: false
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find
+        run: |
+          mkdir -p "$RUNNER_TEMP/push"
+          if git fetch -q --depth=1 origin mum-boards; then git show FETCH_HEAD:mum_boards.json > "$RUNNER_TEMP/push/mum_boards.json"; fi
+          python3 -u mum/find_boards.py --out "$RUNNER_TEMP/push/mum_boards.json" --minutes 200
+      - name: Save
+        run: |
+          cd "$RUNNER_TEMP/push" && git init -q .
+          git config user.name "claude-jobs watcher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Employers' job pages $(date -u +%Y-%m-%dT%H:%MZ) [CF-Pages-Skip]"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/mum-boards
