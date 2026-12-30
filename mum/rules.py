@@ -54,6 +54,7 @@ def senior(title):
 _REMOTE = re.compile(r"\bremote\b|\bwork[- ]from[- ]home\b|\bwfh\b|\bhome[- ]?(office|based)\b|\bvirtual\b|\btelecommut|\banywhere\b", re.I)
 _HYBRID = re.compile(r"\bhybrid\b|\bnot remote\b|\bon-?site\b", re.I)
 _FL = re.compile(r"\bFL\b|\bFlorida\b", re.I)
+_ANYWHERE = re.compile(r"\bremote\W{0,3}((with)?in |across |anywhere in |throughout )?(the )?(u\.?s\.?a?|united states)\b|\b(anywhere|nationwide)\b|\b(u\.?s\.?a?|united states)\W{0,3}remote\b", re.I)
 _OWN_NAME = {"Lady Lake", "The Villages", "Ocala"}  # towns whose name alone is enough; "Leesburg" is also in Virginia and Georgia
 _US = re.compile(r"[\s,;()/|_\-–—.:\d+]|\b(united states( of america)?|u\.?s\.?a?|remote|work from home|home ?office|home[- ]based|virtual|anywhere|nationwide|national|fully|100%|in|the|office|location|locations|multiple|more|full time|eligible|based|position)\b", re.I)
 
@@ -73,6 +74,8 @@ def where(places, title, s, remote=False):
         c = P.countries(named)
         if "US" not in c:
             return None
+    if any(_ANYWHERE.search(p) for p in places):
+        return "remote", "Remote, US", ""
     tied = [re.sub(r"\s+", " ", re.sub(r"\(remote\)|\bremote\b( in| -|,|:)?|, (USA|United States)$", "", p, flags=re.I)).strip(" -,;:()") for p in named]
     tied = [p for p in tied if p and not _FL.search(p)]
     return "remote", "Remote, US", ("Employer lists " + "; ".join(tied[:2]) + ". Check it takes people in Florida.") if tied and len(tied) == len(named) else ""

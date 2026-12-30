@@ -379,7 +379,7 @@ def ukg(s):
     base = f"https://{host}/{tenant}/JobBoard/{bid}"
     out, seen = [], set()
     for term in SEARCH_TERMS[:4]:
-        d = get(f"{base}/JobBoard/LoadSearchResults", {"opportunitySearch": {"Top": 100, "Skip": 0, "QueryString": term, "Filters": [],
+        d = get(f"{base}/JobBoardView/LoadSearchResults", {"opportunitySearch": {"Top": 100, "Skip": 0, "QueryString": term, "Filters": [],
                 "OrderBy": [{"Value": "postedDateDesc", "PropertyName": "PostedDate", "Ascending": False}]}})
         for j in d.get("opportunities") or []:
             jid = j.get("Id")
