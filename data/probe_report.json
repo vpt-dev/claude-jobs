@@ -1,6 +1,11 @@
 {
  "runs": [
   {
+   "date": "2026-12-30",
+   "addresses_tried": 32,
+   "boards_found": []
+  },
+  {
    "date": "2026-12-29",
    "addresses_tried": 30,
    "boards_found": []
@@ -146,18 +151,6 @@
      "board": "greenhouse:wehrtyou",
      "early_career_roles": 11,
      "uk_or_canada": 8
-    }
-   ]
-  },
-  {
-   "date": "2026-12-13",
-   "addresses_tried": 11,
-   "boards_found": [
-    {
-     "company": "Golf Canada",
-     "board": "greenhouse:golf",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
     }
    ]
   }
