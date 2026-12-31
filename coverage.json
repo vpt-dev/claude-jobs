@@ -1,8 +1,8 @@
 {
- "built": "2026-12-31T15:40Z",
- "companies": 15205,
- "companies_hiring_last_30_days": 5262,
- "of_those_watched_directly": 3687,
+ "built": "2026-12-31T20:00Z",
+ "companies": 15209,
+ "companies_hiring_last_30_days": 5269,
+ "of_those_watched_directly": 3693,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -12,7 +12,7 @@
   },
   {
    "company": "Meta",
-   "roles_seen": 335,
+   "roles_seen": 333,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
@@ -66,7 +66,7 @@
   },
   {
    "company": "Intuit",
-   "roles_seen": 39,
+   "roles_seen": 38,
    "careers_site": "https://jobs.intuit.com",
    "why": "no board found"
   },
@@ -305,6 +305,12 @@
    "why": "no board found"
   },
   {
+   "company": "IG Wealth Management",
+   "roles_seen": 10,
+   "careers_site": "https://career17.sapsf.com",
+   "why": "no board found"
+  },
+  {
    "company": "HDR",
    "roles_seen": 10,
    "careers_site": "https://www.interndock.com",
@@ -419,6 +425,12 @@
    "why": "no board found"
   },
   {
+   "company": "UBS",
+   "roles_seen": 9,
+   "careers_site": "https://jobs.ubs.com",
+   "why": "no board found"
+  },
+  {
    "company": "VSolvit",
    "roles_seen": 9,
    "careers_site": "https://workforcenow.adp.com",
@@ -428,12 +440,6 @@
    "company": "Welltower",
    "roles_seen": 9,
    "careers_site": "https://recruiting.ultipro.com",
-   "why": "no board found"
-  },
-  {
-   "company": "IG Wealth Management",
-   "roles_seen": 8,
-   "careers_site": "https://career17.sapsf.com",
    "why": "no board found"
   },
   {
@@ -476,12 +482,6 @@
    "company": "Ayar Labs",
    "roles_seen": 8,
    "careers_site": "https://recruitingbypaycor.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Genmab",
-   "roles_seen": 8,
-   "careers_site": "https://careers.genmab.com",
    "why": "no board found"
   },
   {
@@ -593,6 +593,12 @@
    "why": "no board found"
   },
   {
+   "company": "Genmab",
+   "roles_seen": 7,
+   "careers_site": "https://careers.genmab.com",
+   "why": "no board found"
+  },
+  {
    "company": "Kaiser Permanente",
    "roles_seen": 7,
    "careers_site": "https://kp.taleo.net",
@@ -608,6 +614,12 @@
    "company": "Little Caesars Enterprises",
    "roles_seen": 7,
    "careers_site": "https://ilitch.wd5.myworkdayjobs.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Magna International",
+   "roles_seen": 7,
+   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -659,12 +671,6 @@
    "why": "no board found"
   },
   {
-   "company": "UBS",
-   "roles_seen": 7,
-   "careers_site": "https://jobs.ubs.com",
-   "why": "no board found"
-  },
-  {
    "company": "Valley Bank",
    "roles_seen": 7,
    "careers_site": "https://www.interndock.com",
@@ -698,6 +704,12 @@
    "company": "MKS Inc.",
    "roles_seen": 6,
    "careers_site": "",
+   "why": "no board found"
+  },
+  {
+   "company": "Direct Rcm",
+   "roles_seen": 6,
+   "careers_site": "https://career4.successfactors.com",
    "why": "no board found"
   },
   {
@@ -776,12 +788,6 @@
    "company": "Los Angeles Capital",
    "roles_seen": 6,
    "careers_site": "https://workforcenow.adp.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Magna International",
-   "roles_seen": 6,
-   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -1121,21 +1127,21 @@
    "why": "no board found"
   },
   {
+   "company": "Samsung Research America (SRA)",
+   "roles_seen": 4,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "Sealaska/Woocheen Family of Businesses",
    "roles_seen": 4,
    "careers_site": "https://www.interndock.com",
    "why": "no board found"
   },
   {
-   "company": "TikTok USDS Joint Venture",
+   "company": "Amazon Web Services (AWS)",
    "roles_seen": 4,
    "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "Direct Rcm",
-   "roles_seen": 4,
-   "careers_site": "https://career4.successfactors.com",
    "why": "no board found"
   },
   {
@@ -1196,12 +1202,6 @@
    "company": "Applied Technical Services",
    "roles_seen": 4,
    "careers_site": "https://www.paycomonline.net",
-   "why": "no board found"
-  },
-  {
-   "company": "Archer Daniels Midland",
-   "roles_seen": 4,
-   "careers_site": "https://sjobs.brassring.com",
    "why": "no board found"
   }
  ]
