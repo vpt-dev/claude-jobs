@@ -12,7 +12,8 @@
  */
 const IN = {
   ALERT_QUERY: '{label:"Job Alerts" label:"Job Alerts/Done"} newer_than:3d',
-  UPDATE_QUERY: 'in:inbox newer_than:3d -label:"Job Alerts" -from:me ' +
+  // Job Updates mail skips the inbox (Veer, 31 Dec), so look under the job labels as well as in the inbox.
+  UPDATE_QUERY: '{in:inbox label:"Job Updates" label:"Job Important"} newer_than:3d -label:"Job Alerts" -from:me ' +
     '{application applying applied interest interview assessment unfortunately offer candidacy position challenge hackerrank codesignal hirevue "next steps" "next step" shortlisted}',
   EMAIL_TAB: 'Email jobs',     // hidden store for roles read from alert emails
   UPDATES_TAB: 'Updates',
