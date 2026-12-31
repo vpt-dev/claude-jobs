@@ -1,7 +1,7 @@
 company,countries,roles_seen,tech_roles_now,roles_2027_28,last_seen,careers_site,ats,boards,watch,site_alerts,veer_signed_up,sources
 MBDA,UK/US,285,0,230,2026-12-25,https://mbda.wd3.myworkdayjobs.com,workday,workday:mbda.wd3/virtual-posting; workday:mbda.wd3/MBDA-UK,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career site, feed:workopia-uk, simplify-intern, simplify-newgrad, watcher"
 Royal Bank of Canada,UK/US/CA,568,0,219,2026-12-30,https://rbc.wd3.myworkdayjobs.com,workday,workday:rbc.wd3/RBCEARLYTALENT1; workday:rbc.wd3/rbcglobal1; workday:rbc.wd3/ExternalPrivatePostingStudents; workday:rbc.wd3/ExternalPrivatePosting,watched (15-30 min),account,yes: talent community,"crawler, feed:Bobwillrule, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:csjobs, feed:frogg, feed:grind.fyi, feed:indeed-linkedin, feed:jobrig"
-Bank of Montreal,US/CA,403,0,209,2026-12-30,https://bmo.wd3.myworkdayjobs.com,workday,workday:bmo.wd3/External; workday:bmo.wd3/Campus; workday:bmo.wd3/Privileged,watched (added),account,yes: Workday alert,"crawler, feed:Bobwillrule, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:aprameyak, feed:career site, feed:career-site watcher, feed:csjobs, feed:dereC4, feed:grind.fyi, feed:interndock,"
+Bank of Montreal,US/CA,402,0,208,2026-12-30,https://bmo.wd3.myworkdayjobs.com,workday,workday:bmo.wd3/External; workday:bmo.wd3/Campus; workday:bmo.wd3/Privileged,watched (added),account,yes: Workday alert,"crawler, feed:Bobwillrule, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:aprameyak, feed:career site, feed:career-site watcher, feed:csjobs, feed:dereC4, feed:grind.fyi, feed:interndock,"
 NVIDIA,UK/US/CA,527,0,153,2026-12-31,https://nvidia.wd5.myworkdayjobs.com,workday,workday:nvidia.wd5/NVIDIAExternalCareerSite; eightfold:nvidia.eightfold.ai|nvidia.com,watched (15-30 min),account,no: company switched alerts off (watched instead),"crawler, feed:Bobwillrule, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:csjobs, feed:cyber-2027, feed:dereC4, feed:dreamwork, feed:dreamworkh"
 HNTB,US,211,0,149,2026-12-28,https://hntb.wd5.myworkdayjobs.com,workday,workday:hntb.wd5/hntb_careers; workday:hntb.wd5/hntb_university_careers,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:intern-engine, simplify-intern, simplify-newgrad, watcher"
 TikTok,UK/US/CA,763,0,146,2026-12-29,https://lifeattiktok.com,tiktok,tiktok:tiktok,watched (15-30 min),account,no,"feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dereC4, feed:indeed-linkedin, feed:internatlas, feed:jobright-data-ng, feed:phd-cookllm, feed:sp"
@@ -98,7 +98,7 @@ Hudson River Trading,UK/US,45,75,16,2026-12-22,https://www.hudsonrivertrading.co
 TTM Technologies,US/CA,33,0,16,2026-12-28,https://ttmtech.wd5.myworkdayjobs.com,workday,workday:ttmtech.wd5/jobs,watched (added),account,no,"crawler, feed:Indeed/LinkedIn, feed:career site, feed:career-site watcher, feed:searchtern, feed:vanshb03, feed:zapply-newgrad-swe, simplify-intern, simplify-newgrad, watcher"
 Sierra Space,US,31,0,16,2026-12-24,https://sierraspace.wd1.myworkdayjobs.com,workday,workday:sierraspace.wd1/Sierra_Space_External_Career_Site,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:internatlas, feed:speedyapply, simplify-intern, simplify-newgrad, watcher"
 B. Braun Group,US,30,0,16,2026-12-24,https://jobs.bbraun.com,successfactors,successfactors:jobs.bbraun.com,watched (added),account,no,"feed:career site, feed:lampzi-newgrad, feed:vanshb03, watcher"
-STV,US,25,0,16,2026-12-30,https://stvinc.wd5.myworkdayjobs.com,workday,workday:stvinc.wd5/stv,watched (added),account,no,"feed:career site, feed:career-site watcher, feed:dereC4, feed:searchtern, simplify-intern, simplify-newgrad, watcher"
+STV,US,25,0,16,2026-12-30,https://stvinc.wd5.myworkdayjobs.com,workday,workday:stvinc.wd5/stv,watched (added),account,no,"feed:career site, feed:career-site watcher, feed:dereC4, simplify-intern, simplify-newgrad, watcher"
 General Dynamics Information Technology,US,121,0,15,2026-12-26,https://gdit.wd5.myworkdayjobs.com,workday,workday:gdit.wd5/external_career_site; workday:gdit.wd5/gdit_earlytalent,watched (added),account,no,"crawler, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:aprameyak, feed:career site, feed:career-site watcher, feed:dereC4, feed:intern-engine, feed:internatlas, feed:jobright-swe-ng, sim"
 Seagate Technology,UK/US,109,0,15,2026-12-28,https://seagatecareers.com,successfactors,successfactors:seagatecareers.com,watched (added),account,no,"feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:cyber-2027, feed:dereC4, feed:dreamwork, feed:dreamworkhq, feed:dreamworkhq-open, feed:internatlas, feed:theoxiong, simplify-intern,"
 Deloitte,UK/US/CA,107,0,15,2026-12-28,https://apply.deloitte.com,successfactors,successfactors:careers.deloitte.ca; avature:apply.deloitte.com/en_US/careers,watched (15-30 min),account,no,"feed:Bobwillrule, feed:Discord, feed:Indeed/LinkedIn, feed:career site, feed:career-site watcher, feed:csjobs, feed:dereC4, feed:francklin, feed:internatlas, feed:jobright-data-ng, feed:jobright-swe-n"
@@ -120,7 +120,7 @@ Motional,US,25,55,14,2026-12-22,https://motional.com,greenhouse,greenhouse:motio
 Kepler Communications,UK/US/CA,25,24,14,2026-12-29,https://jobs.lever.co,lever,lever:kepler,watched (15-30 min),none,no,"census, crawler, feed:Indeed/LinkedIn, feed:babblinglabs, feed:career site, feed:csjobs, simplify-intern, watch, watcher"
 Aflac,US,20,0,14,2026-12-24,https://careers.aflac.com,successfactors,successfactors:careers.aflac.com,watched (added),account,no,"feed:Discord, feed:career site, simplify-intern, simplify-newgrad, watcher"
 Houlihan Lokey,UK/US,19,0,14,2026-12-23,https://hl.wd1.myworkdayjobs.com,workday,workday:hl.wd1/Campus,watched (added),account,no,"feed:SimplifyJobs, feed:career-site watcher, simplify-intern, simplify-newgrad"
-T-Mobile,US,98,0,13,2026-12-29,https://tmobile.wd1.myworkdayjobs.com,workday,workday:tmobile.wd1/External; workday:tmobile.wd1/contractorconversion; workday:tmobile.wd1/alumni,watched (15-30 min),account,no: company switched alerts off (watched instead),"crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:intern-engine, feed:internatlas, feed:kevin2023, feed:workopia-us, simplify-intern, simplify-newgrad, watc"
+T-Mobile,US,98,0,13,2026-12-29,https://tmobile.wd1.myworkdayjobs.com,workday,workday:tmobile.wd1/External; workday:tmobile.wd1/contractorconversion; workday:tmobile.wd1/alumni,watched (15-30 min),account,no: company switched alerts off (watched instead),"crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:intern-engine, feed:internatlas, feed:kevin2023, feed:workopia-us, feed:zapply, simplify-intern, simplify-"
 Capital One,UK/US/CA,86,0,13,2026-12-21,https://capitalone.wd12.myworkdayjobs.com,workday,workday:capitalone.wd12/Capital_One,watched (added),account,yes: talent community,"crawler, feed:Bobwillrule, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dereC4, feed:internatlas, simplify-intern, simplify-newgrad, watcher"
 Cox,US,39,0,13,2026-12-18,https://cox.wd1.myworkdayjobs.com,workday,workday:cox.wd1/Cox_External_Career_Site_1,watched (added),account,no,"feed:career site, feed:intern-engine, simplify-intern, simplify-newgrad, watcher"
 Uline,US,38,0,13,2026-12-30,https://uline.wd1.myworkdayjobs.com,workday,workday:uline.wd1/Uline_Careers,watched (added),account,no,"crawler, feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:zapply-newgrad, simplify-intern, simplify-newgrad, watcher"
@@ -133,7 +133,6 @@ Ramboll3,UK/US,19,0,13,2026-12-21,https://jobs.smartrecruiters.com,smartrecruite
 GE Aerospace,UK/US/CA,63,0,12,2026-12-29,https://geaerospace.wd5.myworkdayjobs.com,workday,workday:geaerospace.wd5/ge_externalsite,watched (15-30 min),account,no: company switched alerts off (watched instead),"crawler, feed:SimplifyJobs, feed:career site, feed:lampzi-newgrad, feed:searchtern, feed:vanshb03, feed:zapply-newgrad-swe, simplify-intern, simplify-newgrad, watch, watcher"
 Formlabs,UK/US,53,133,12,2026-12-24,https://careers.formlabs.com,greenhouse,greenhouse:formlabsinternships; greenhouse:formlabs,watched (15-30 min),none,no,"census, crawler, feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:employer-site, feed:internatlas, feed:theoxiong, simplify-intern, simplify-newgrad, watch, watcher"
 Lyft,US/CA,47,75,12,2026-12-30,,greenhouse,greenhouse:lyft,watched (15-30 min),none,no,"census, crawler, feed:Bobwillrule, feed:Discord, feed:ambicuity-newgrad, feed:babblinglabs, feed:dereC4, feed:emjumaev, feed:grind.fyi, feed:internatlas, feed:jobright-data, feed:michelleokolie, feed:"
-Teradyne,US,45,0,12,2026-12-30,https://jobs.teradyne.com,successfactors,successfactors:jobs.teradyne.com,watched (added),account,no,"feed:Discord, feed:Indeed/LinkedIn, feed:ambicuity-newgrad, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:dreamworkhq-open, feed:internatlas, feed:interndock, feed:jobbie, feed:jobright-"
 Lightmatter,US/CA,40,62,12,2026-12-09,https://boards.greenhouse.io,greenhouse,greenhouse:lightmatter,watched (15-30 min),none,no,"census, crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:kevin2023, simplify-intern, simplify-newgrad, watch, watcher"
 Auto-Owners Insurance,US,35,0,12,2026-12-23,https://aoins.wd5.myworkdayjobs.com,workday,workday:aoins.wd5/AutoOwners; workday:aoins.wd5/concord,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:intern-engine, feed:internatlas, feed:vanshb03, simplify-intern, simplify-newgrad, watcher"
 United Airlines,US,34,0,12,2026-12-30,https://careers.united.com,workday,workday:united.wd108/Direct_Apply; workday:united.wd108/United_Airlines,watched (added),account,no,"feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:lampzi-newgrad, simplify-intern, simplify-newgrad, watcher"
@@ -141,7 +140,7 @@ Keurig Dr Pepper,US,27,0,12,2026-12-28,https://kdrp.eightfold.ai,eightfold,eight
 United Parcel Service (UPS),US,26,0,12,2026-12-24,https://hcmportal.wd5.myworkdayjobs.com,workday,workday:hcmportal.wd5/Search,watched (added),account,no,"feed:career site, feed:vanshb03, simplify-intern, simplify-newgrad, watcher"
 FOX,US,25,0,12,2026-11-24,https://fox.wd1.myworkdayjobs.com,workday,workday:fox.wd1/Domestic,watched (added),account,no,"crawler, feed:career site, feed:career-site watcher, feed:vanshb03, simplify-intern, simplify-newgrad, watcher"
 Santander,US,24,0,12,2026-12-30,https://santander.wd3.myworkdayjobs.com,workday,workday:santander.wd3/SantanderCareers,watched (added),account,no,"feed:Discord, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:zapply-newgrad, simplify-intern, simplify-newgrad, watcher"
-Mach Industries,US,23,152,12,2026-12-28,https://job-boards.greenhouse.io,greenhouse,greenhouse:machindustries; ashby:mach,watched (15-30 min),none,no,"census, crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:babblinglabs, feed:career-site watcher, feed:cyber-2027, feed:employer-site, feed:internatlas, feed:vanshb03, simplify-intern, simplify-n"
+Mach Industries,US,23,152,12,2026-12-28,https://job-boards.greenhouse.io,greenhouse,greenhouse:machindustries; ashby:mach,watched (15-30 min),none,no,"census, crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:babblinglabs, feed:cyber-2027, feed:employer-site, feed:internatlas, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
 Lazard,US,20,0,12,2026-12-25,https://icbpjb.fa.ocs.oraclecloud.com,oracle,oracle:icbpjb.fa.ocs.oraclecloud.com/LazardProfessionalCareers,watched (15-30 min),email,no,"feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career-site watcher, simplify-intern, watch"
 Ramboll,UK/US/CA,16,148,12,2026-12-22,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Ramboll3; smartrecruiters:ramboll2,watched (3 h),email,no,"census, feed:career site, feed:career-site watcher, feed:notify-intl, simplify-newgrad"
 Forj Medical,US,16,0,12,2026-12-30,https://jobs.dayforcehcm.com,dayforce,dayforce:en-US/minnetronix,system not readable yet (dayforce),account,no,"feed:Discord, feed:SimplifyJobs, feed:interndock, feed:jobright-swe, simplify-intern, simplify-newgrad"
@@ -153,6 +152,7 @@ Illinois Tool Works,US,59,0,11,2026-12-25,https://itw.wd5.myworkdayjobs.com,work
 Marsh,UK/US/CA,51,0,11,2026-12-28,https://mmc.wd1.myworkdayjobs.com,workday,workday:mmc.wd1/mmc,watched (added),account,no,"feed:SimplifyJobs, feed:career site, feed:nihalmohammed18, simplify-intern, simplify-newgrad, watcher"
 NXP Semiconductors,UK/US/CA,47,0,11,2026-12-11,https://nxp.wd3.myworkdayjobs.com,workday,workday:nxp.wd3/careers,watched (added),account,no,"crawler, feed:LorenzoLaCorte, feed:notify-ds-us, feed:vanshb03, simplify-intern, simplify-newgrad"
 Booz Allen Hamilton,US,44,0,11,2026-12-30,https://careers.boozallen.com,workday,workday:bah.wd1/BAH_Jobs; avature:careers.boozallen.com/careers,watched (15-30 min),account,no,"feed:Indeed/LinkedIn, feed:career site, feed:career-site watcher, feed:cyber-2027, feed:dereC4, feed:jobright-data-ng, feed:vanshb03, feed:zapply, feed:zapply-newgrad, watch, watcher"
+Teradyne,US,44,0,11,2026-12-30,https://jobs.teradyne.com,successfactors,successfactors:jobs.teradyne.com,watched (added),account,no,"feed:Discord, feed:Indeed/LinkedIn, feed:ambicuity-newgrad, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:dreamworkhq-open, feed:internatlas, feed:interndock, feed:jobright-swe, feed:job"
 Bedrock Robotics,US,30,49,11,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:bedrock-robotics,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:internatlas, feed:theoxiong, simplify-intern, watch"
 Eversource Energy,UK/US,30,0,11,2026-12-24,https://eversource.wd1.myworkdayjobs.com,workday,workday:eversource.wd1/ExternalSite,watched (added),account,no,"crawler, feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:internatlas, feed:interndock, feed:lampzi-newgrad, feed:speedyapply, simplify-intern, simplify-newgrad"
 DoorDash,US/CA,29,158,11,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:doordashusa; greenhouse:doordashcanada,watched (15-30 min),none,no,"census, crawler, feed:Bobwillrule, feed:Discord, feed:SimplifyJobs, feed:csjobs, feed:dereC4, feed:grind.fyi, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
@@ -227,10 +227,10 @@ Manulife Financial,UK/US/CA,103,0,7,2026-12-24,https://manulife.wd3.myworkdayjob
 Lawrence Livermore National Laboratory (LLNL),US,63,0,7,2026-12-22,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:LLNL,watched (15-30 min),email,no,"feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:vanshb03, simplify-intern, simplify-newgrad"
 Medpace,UK/US,55,0,7,2026-12-22,https://careers.medpace.com,jibe,jibe:careers.medpace.com; icims:uscareers-medpace.icims.com; icims:international-medpace.icims.com,watched (15-30 min),email,no,"feed:SimplifyJobs, feed:dereC4, feed:eu-lorenzo, feed:internatlas, feed:notify-intl, feed:speedyapply, simplify-intern, simplify-newgrad, watch"
 Western Digital,UK/US,53,69,7,2026-12-23,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:WesternDigital,watched (15-30 min),email,no,"census, crawler, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:employer-site, feed:internatlas, feed:resumax, feed:speedyapply, simplify-intern, simplify-newgrad, watch, watcher"
-Relativity Space,US,37,237,7,2026-12-29,https://boards.greenhouse.io,greenhouse,greenhouse:relativity,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:cyber-2027, feed:employer-site, feed:lampzi-newgrad, feed:zapply-newgrad-hw, simplify-newgrad, watch, watcher"
+Relativity Space,US,37,237,7,2026-12-29,https://boards.greenhouse.io,greenhouse,greenhouse:relativity,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:career site, feed:cyber-2027, feed:employer-site, feed:lampzi-newgrad, feed:zapply-newgrad-hw, simplify-newgrad, watch, watcher"
 CrowdStrike,UK/US/CA,37,0,7,2026-12-30,https://crowdstrike.wd5.myworkdayjobs.com,workday,workday:crowdstrike.wd5/crowdstrikecareers,watched (added),account,yes: Workday alert,"crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:cyber-2027, feed:speedyapply, simplify-intern, simplify-newgrad, watcher"
 Infleqtion,UK/US,35,74,7,2026-12-22,https://apply.workable.com,workable,workable:coldquanta; workable:infleqtion,watched (15-30 min),email,no,"census, crawler, feed:Discord, feed:SimplifyJobs, feed:applyguy-newgrad, feed:career-site watcher, feed:employer-site, simplify-intern, simplify-newgrad, watch, watcher"
-IMC Trading,UK/US,33,59,7,2026-12-26,https://job-boards.eu.greenhouse.io,greenhouse,greenhouse:imc,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:dereC4, feed:employer-site, feed:jobbie, feed:zapply-newgrad, simplify-intern, simplify-newgrad, watch"
+IMC Trading,UK/US,33,59,7,2026-12-26,https://job-boards.eu.greenhouse.io,greenhouse,greenhouse:imc,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:dereC4, feed:employer-site, feed:speedyapply, feed:zapply-newgrad, simplify-intern, simplify-newgrad, watch"
 Optiver,UK/US,33,0,7,2026-12-25,https://www.optiver.com,greenhouse,greenhouse:optiverprivate; greenhouse:optiver,watched (3 h),none,no,"crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:quantscraper, simplify-intern, simplify-newgrad"
 iCapital Network,UK/US/CA,30,91,7,2026-12-29,https://job-boards.greenhouse.io,greenhouse,greenhouse:icapitalnetwork,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:internatlas, feed:zapply-canada-jobs, simplify-intern, simplify-newgrad, watch"
 Lam Research,US,27,0,7,2026-12-26,https://lamresearch.eightfold.ai,eightfold,eightfold:lamresearch.eightfold.ai|lamresearch.com; successfactors:opportunities.lamresearch.com,watched (added),account,no,"feed:Discord, feed:career-site watcher, feed:dreamworkhq-open, feed:lampzi-newgrad, feed:phd-cookllm, feed:searchtern, feed:theoxiong, simplify-intern, simplify-newgrad, watcher"
@@ -241,7 +241,7 @@ Epiroc,US/CA,18,0,7,2026-12-28,https://www.careerprofile.epiroc.com,successfacto
 TTP,UK,17,41,7,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:TTP1,watched (15-30 min),email,no,"census, crawler, feed:SimplifyJobs, feed:employer-site, feed:speedyapply, simplify-intern, simplify-newgrad, watch"
 Charter Manufacturing,US,17,0,7,2026-12-24,https://chartermfg.wd5.myworkdayjobs.com,workday,workday:chartermfg.wd5/Charter_Careers,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career-site watcher, simplify-intern, simplify-newgrad"
 Mars,UK/US/CA,16,0,7,2026-12-24,https://mars.wd3.myworkdayjobs.com,workday,workday:mars.wd3/external,watched (added),account,no,"feed:career site, feed:career-site watcher, simplify-intern, simplify-newgrad, watcher"
-Impulse Space,US,15,168,7,2026-12-29,https://impulsespace.pinpointhq.com,pinpoint,pinpoint:impulsespace,watched (added),none,no,"census, feed:SimplifyJobs, feed:career-site watcher, feed:speedyapply, feed:zapply-newgrad, simplify-intern, simplify-newgrad"
+Impulse Space,US,15,167,7,2026-12-29,https://impulsespace.pinpointhq.com,pinpoint,pinpoint:impulsespace,watched (added),none,no,"census, feed:SimplifyJobs, feed:career-site watcher, feed:speedyapply, feed:zapply-newgrad, simplify-intern, simplify-newgrad"
 Peripheral,CA,15,0,7,2026-12-02,https://jobs.dover.com,,,no board found,unknown,no,"feed:speedyapply, feed:vanshb03"
 Lunar Outpost,US,13,0,7,2026-12-24,https://lunaroutpost.bamboohr.com,bamboohr,bamboohr:lunaroutpost,watched (15-30 min),none,no,"feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:kevin2023, simplify-intern, watch"
 Lincoln Electric,US/CA,12,0,7,2026-12-28,https://jobs.lincolnelectric.com,successfactors,successfactors:jobs.lincolnelectric.com,watched (added),account,no,"feed:career-site watcher, feed:dereC4, feed:internatlas, simplify-intern, watcher"
@@ -257,7 +257,7 @@ Intel,US/CA,248,0,6,2026-12-30,https://intel.wd1.myworkdayjobs.com,workday,workd
 SpaceX,UK/US/CA,209,2286,6,2026-12-31,https://boards.greenhouse.io,greenhouse,greenhouse:spacex; greenhouse:spacexglobal,watched (15-30 min),none,no,"census, crawler, feed:Discord, feed:SimplifyJobs, feed:babblinglabs, feed:career-site watcher, feed:cyber-2027, feed:dereC4, feed:employer-site, feed:jobright-swe-ng, feed:lampzi-newgrad, feed:nihalmo"
 CVS Health,US,85,0,6,2026-12-30,https://cvshealth.wd1.myworkdayjobs.com,workday,workday:cvshealth.wd1/CVS_Health_Careers; workday:cvshealth.wd1/Private_Postings_Intern_Conversion_ONLY,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:dereC4, feed:dreamwork, feed:dreamworkhq-open, feed:intern-engine, feed:speedyapply, feed:zapply-newgrad, feed:zapply-newgrad-data, simplify-intern, simplify-newgrad"
 Zebra Technologies,UK/US/CA,56,0,6,2026-12-27,https://zebra.wd501.myworkdayjobs.com,workday,workday:zebra.wd501/Zebra_careers,watched (added),account,no,"crawler, feed:intern-engine, feed:internatlas, feed:internscout-pm, feed:vanshb03, feed:workopia-us, feed:zapply-canada-jobs, simplify-intern, simplify-newgrad"
-Affirm,UK/US/CA,50,129,6,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:affirm,watched (15-30 min),none,no,"census, crawler, feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:grind.fyi, feed:internatlas, feed:jobright-swe-ng, feed:kevin2023, feed:theoxiong, simplify-intern, simplify-newgrad, w"
+Affirm,UK/US/CA,50,129,6,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:affirm,watched (15-30 min),none,no,"census, crawler, feed:Discord, feed:SimplifyJobs, feed:employer-site, feed:grind.fyi, feed:internatlas, feed:jobright-swe-ng, feed:kevin2023, feed:theoxiong, simplify-intern, simplify-newgrad, watch, "
 Centene,US,48,0,6,2026-12-29,https://centene.wd5.myworkdayjobs.com,workday,workday:centene.wd5/Centene_External,watched (added),account,no,"crawler, feed:career site, feed:dereC4, feed:intern-engine, feed:internatlas, feed:vanshb03, simplify-intern, simplify-newgrad, watcher"
 Stryker,UK/US/CA,47,0,6,2026-12-30,https://stryker.wd1.myworkdayjobs.com,workday,workday:stryker.wd1/StrykerCareers,watched (added),account,no,"crawler, feed:career site, feed:intern-engine, feed:jobright-swe-ng, feed:kevin2023, feed:vanshb03, simplify-intern, simplify-newgrad, watcher"
 Expedia Group,UK/US/CA,43,0,6,2026-12-22,https://expedia.wd108.myworkdayjobs.com,workday,workday:expedia.wd108/private; workday:expedia.wd108/search,watched (15-30 min),account,no: company switched alerts off (watched instead),"crawler, feed:SimplifyJobs, feed:career-site watcher, feed:cavlero-europe, feed:dereC4, feed:employer-site, feed:internatlas, feed:phd-cookllm, simplify-intern, simplify-newgrad, watch, watcher"
@@ -405,7 +405,7 @@ Jomboy Media,US,6,4,4,2026-11-03,https://job-boards.greenhouse.io,greenhouse,gre
 Pella,US,6,0,4,2026-12-16,https://ebgj.fa.us2.oraclecloud.com,oracle,oracle:ebgj.fa.us2.oraclecloud.com/CX_1,watched (15-30 min),email,no,"feed:career-site watcher, simplify-intern, watch"
 Woodardcurran,US,5,23,4,2026-12-18,https://jobs.lever.co,lever,lever:woodardcurran,watched (3 h),none,no,"census, feed:career-site watcher"
 HR&A Advisors,US,5,11,4,2026-12-25,https://hraadvisors.applytojob.com,jazzhr,jazzhr:hraadvisors,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
-Lilac Solutions,US,5,1,4,2026-12-30,https://ats.rippling.com,rippling,rippling:lilac-solutions,watched (added),none,no,"census, feed:career site, simplify-newgrad, watcher"
+Lilac Solutions,US,5,3,4,2026-12-30,https://ats.rippling.com,rippling,rippling:lilac-solutions,watched (added),none,no,"census, feed:career site, simplify-newgrad, watcher"
 Activision,CA,5,0,4,2026-12-28,https://careers.activision.com,,,no board found,unknown,no,"feed:Indeed/LinkedIn, feed:michelleokolie, feed:nihalmohammed18"
 Alliaxis,US/CA,5,0,4,2026-12-23,https://aliaxis.wd3.myworkdayjobs.com,workday,workday:aliaxis.wd3/aliaxis,watched (added),account,no,"feed:career site, simplify-intern, watcher"
 BNP Paribas,UK/US/CA,5,0,4,2026-12-27,https://group.bnpparibas,,,no board found,unknown,no,"feed:Indeed/LinkedIn, feed:cavlero-europe, feed:dereC4"
@@ -442,7 +442,7 @@ KION Group,UK/US,47,0,3,2026-12-30,https://kiongroup.wd3.myworkdayjobs.com,workd
 Atoms,US,45,192,3,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:cssmerge; greenhouse:atoms,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:dereC4, feed:employer-site, feed:internatlas, feed:theoxiong, simplify-intern, simplify-newgrad, watch, watcher"
 Trane Technologies,US/CA,44,0,3,2026-12-22,https://careers.tranetechnologies.com,workday,workday:tranetechnologies.wd12/trane_technologies_careers,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career site, feed:employer-site, feed:francklin, feed:internatlas, feed:interndock, feed:jobbie, feed:speedyapply, simplify-intern, simplify-newgrad, watcher"
 BlackRock,UK/US,40,0,3,2026-12-23,https://blackrock.wd1.myworkdayjobs.com,workday,workday:blackrock.wd1/BlackRock_Professional; workday:blackrock.wd1/BlackRock_Early_Careers_Program,watched (added),account,yes: talent community,"crawler, feed:SimplifyJobs, feed:applyguy-newgrad, feed:career-site watcher, feed:speedyapply, simplify-intern, simplify-newgrad"
-PayPal,US,38,0,3,2026-12-30,https://paypal.eightfold.ai,eightfold,eightfold:paypal.eightfold.ai|paypal.com; workday:paypal.wd1/jobs,watched (15-30 min),account,pending: needs Veer to sign in,"crawler, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:dreamwork, feed:jobright-swe-ng, feed:lampzi-newgrad, feed:phd-cookllm, feed:quantscraper-ai, feed:searchtern, feed:speedyapply, feed:va"
+PayPal,US,38,0,3,2026-12-30,https://paypal.eightfold.ai,eightfold,eightfold:paypal.eightfold.ai|paypal.com; workday:paypal.wd1/jobs,watched (15-30 min),account,pending: needs Veer to sign in,"crawler, feed:SimplifyJobs, feed:dereC4, feed:dreamwork, feed:jobright-swe-ng, feed:lampzi-newgrad, feed:phd-cookllm, feed:searchtern, feed:speedyapply, feed:vanshb03, simplify-intern, simplify-newgra"
 PricewaterhouseCoopers (PwC),UK/US/CA,38,0,3,2026-12-16,https://pwc.wd3.myworkdayjobs.com,workday,workday:pwc.wd3/Global_Campus_Careers; workday:pwc.wd3/US_Entry_Level_Careers,watched (15-30 min),account,no,"feed:Bobwillrule, feed:internatlas, simplify-intern, simplify-newgrad"
 American Family Insurance Group,US,35,0,3,2026-12-21,https://amfam.wd1.myworkdayjobs.com,workday,workday:amfam.wd1/AmFamGroupInternCareers; workday:amfam.wd1/Careers,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:vanshb03, simplify-intern"
 Oceaneering,US,33,0,3,2026-12-28,https://ebfr.fa.us2.oraclecloud.com,oracle,oracle:ebfr.fa.us2.oraclecloud.com/jobs; oracle:ebfr.fa.us2.oraclecloud.com/CX_3001,watched (added),email,no,"feed:Discord, feed:career-site watcher, feed:cyber-2027, feed:dereC4, feed:dreamwork, feed:internatlas, feed:vanshb03, simplify-intern, simplify-newgrad, watcher"
@@ -466,7 +466,6 @@ Insulet,UK/US,19,0,3,2026-12-26,https://insulet.wd5.myworkdayjobs.com,workday,wo
 Deutsche Bank,UK/US,18,0,3,2026-12-27,https://db.recsolu.com,workday,workday:db.wd3/DBWebsite,watched (15-30 min),account,no: company switched alerts off (watched instead),"feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:jobright-swe-ng, simplify-intern, simplify-newgrad, watch, watcher"
 Mondelez Internat...,UK/US,18,0,3,2026-12-29,https://mdlz.wd3.myworkdayjobs.com,workday,workday:mdlz.wd3/external,watched (added),account,no,"feed:career site, watcher"
 Scale AI,UK/US/CA,17,88,3,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:scaleai,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:employer-site, feed:speedyapply, simplify-intern, simplify-newgrad, watch, watcher"
-Appian,UK/US/CA,17,55,3,2026-12-30,https://job-boards.greenhouse.io,greenhouse,greenhouse:appian,watched (15-30 min),none,no,"census, crawler, feed:career site, feed:cyber-2027, feed:jobbie, feed:speedyapply, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
 Netflix,US,17,0,3,2026-12-24,https://explore.jobs.netflix.net,eightfold,eightfold:explore.jobs.netflix.net|netflix.com,watched (15-30 min),account,no,"feed:Discord, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:dereC4, simplify-intern, simplify-newgrad, watch, watcher"
 NBCUniversal,UK/US/CA,16,153,3,2026-12-22,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:NBCUniversal3,watched (15-30 min),email,no,"census, crawler, feed:career-site watcher, feed:employer-site, feed:speedyapply, simplify-intern, simplify-newgrad, watch, watcher"
 Nelnet,US/CA,16,0,3,2026-12-19,https://nelnet.wd1.myworkdayjobs.com,workday,workday:nelnet.wd1/MyNelnet,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:dreamwork, feed:intern-engine, feed:speedyapply, simplify-intern"
@@ -546,6 +545,7 @@ Slack,US,5,0,3,2026-12-29,https://salesforce.wd12.myworkdayjobs.com,workday,work
 Westfield,US,5,0,3,2026-12-22,https://fa-exdv-saasfaprod1.fa.ocs.oraclecloud.com,oracle,oracle:fa-exdv-saasfaprod1.fa.ocs.oraclecloud.com/CX_1,watched (added),email,no,"feed:career-site watcher, feed:dreamwork"
 Momentum,US,4,7,3,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:momentumcompany3,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Astro Malaysia Holdings Berhad,US,4,0,3,2026-12-23,https://astro.wd3.myworkdayjobs.com,workday,workday:astro.wd3/astro_careers,watched (added),account,no,"feed:career-site watcher, feed:speedyapply"
+Bank of Montreal (BMO),US/CA,4,0,3,2026-12-31,https://bmo.wd3.myworkdayjobs.com,workday,workday:bmo.wd3/campus; workday:bmo.wd3/External,watched (added),account,no,"feed:Discord, feed:career site"
 Parkland,CA,4,0,3,2026-12-19,,greenhouse,greenhouse:parkland,watched (15-30 min),none,no,"crawler, feed:Indeed/LinkedIn, feed:ambicuity-newgrad, feed:csjobs, watch"
 Sunoco LP,CA,4,0,3,2026-12-24,https://energytransfer.wd503.myworkdayjobs.com,workday,workday:energytransfer.wd503/Sunoco,watched (added),account,no,"feed:Indeed/LinkedIn, feed:francklin"
 Antares,US,3,81,3,2026-12-17,https://jobs.ashbyhq.com,ashby,ashby:Antares,watched (15-30 min),none,no,"census, crawler, feed:Discord, feed:babblinglabs, watch, watcher"
@@ -575,7 +575,6 @@ Astera Labs,US/CA,116,145,2,2026-12-30,https://job-boards.greenhouse.io,greenhou
 Robert Bosch Venture Capital,UK/US,115,0,2,2026-12-24,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:BoschGroup,watched (15-30 min),email,no,"crawler, feed:SimplifyJobs, feed:career site, feed:employer-site, feed:theoxiong, simplify-intern, simplify-newgrad, watch, watcher"
 Toyota Research Institute,UK/US,92,50,2,2026-12-24,https://jobs.lever.co,lever,lever:tri,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:career site, feed:grind.fyi, feed:theoxiong, simplify-intern, simplify-newgrad, watch, watcher"
 Samsung,UK/US,67,46,2,2026-12-22,https://sec.wd3.myworkdayjobs.com,greenhouse,greenhouse:samsungsemiconductor; workday:sec.wd3/Samsung_Careers,watched (15-30 min),none,no,"census, crawler, feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, feed:dreamwork, simplify-intern, simplify-newgrad, watch"
-MITRE,US,60,0,2,2026-12-31,https://careers.mitre.org,bamboohr,bamboohr:convverge; workday:mitre.wd5/MITRE,watched (15-30 min),none,no,"feed:Discord, feed:cyber-2027, feed:dereC4, feed:internatlas, feed:jobbie, feed:vanshb03, feed:zapply-newgrad, feed:zapply-newgrad-hw, simplify-intern, simplify-newgrad, watch"
 Fidelity Investments,UK/US,59,0,2,2026-11-17,https://fmr.wd1.myworkdayjobs.com,workday,workday:fmr.wd1/targeted; workday:fmr.wd1/fidelitycareers,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career-site watcher, feed:speedyapply, simplify-intern, simplify-newgrad"
 Citadel,UK/US,53,0,2,2026-12-24,https://www.citadel.com,,,no board found,unknown,no,"feed:SimplifyJobs, feed:dereC4, feed:quantscraper, simplify-intern, simplify-newgrad"
 Clearwater Analytics,UK/US,52,0,2,2026-12-25,https://clearwateranalytics.wd1.myworkdayjobs.com,workday,workday:clearwateranalytics.wd1/Clearwater_Analytics_Careers,watched (15-30 min),account,no: company switched alerts off (watched instead),"crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dreamworkhq, feed:grind.fyi, feed:vanshb03, feed:workopia-uk, simplify-intern, simplify-newgrad, watc"
@@ -623,7 +622,7 @@ AspenTech,US/CA,17,0,2,2026-12-23,https://aspentech.wd5.myworkdayjobs.com,workda
 Castleton Commodities International,UK/US,17,0,2,2026-12-24,https://osv-cci.wd1.myworkdayjobs.com,workday,workday:osv-cci.wd1/CCICareers,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career-site watcher, feed:interndock, simplify-intern, simplify-newgrad"
 Lennox International,US,17,0,2,2026-12-04,https://uscareers-lennox.icims.com,icims,icims:uscareers-lennox.icims.com,watched (15-30 min),email,no,"feed:SimplifyJobs, feed:applyguy, simplify-intern, simplify-newgrad, watch"
 Nationwide,US,17,0,2,2026-12-24,https://nationwide.wd1.myworkdayjobs.com,workday,workday:nationwide.wd1/Nationwide_Career,watched (added),account,no,"crawler, feed:career site, simplify-intern, simplify-newgrad, watcher"
-Trilon Group,US,16,401,2,2026-12-24,https://trilongroup.pinpointhq.com,pinpoint,pinpoint:trilongroup,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
+Trilon Group,US,16,393,2,2026-12-24,https://trilongroup.pinpointhq.com,pinpoint,pinpoint:trilongroup,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Ingredion,US,16,0,2,2026-12-15,https://ingredion.wd1.myworkdayjobs.com,workday,workday:ingredion.wd1/IngredionCareers,watched (added),account,no,"crawler, feed:career-site watcher, feed:speedyapply, simplify-intern"
 KPMG,CA,16,0,2,2026-12-29,https://careers.kpmg.ca,jibe,jibe:careers.kpmg.ca; icims:students-kpmgca.icims.com,watched (15-30 min),email,yes: talent community,"feed:Bobwillrule, feed:csjobs, feed:michelleokolie, feed:searchtern, feed:speedyapply, feed:vanshb03, simplify-intern, watch"
 Nuro,US,15,83,2,2026-12-31,https://nuro.ai,greenhouse,greenhouse:nuro,watched (15-30 min),none,no,"census, feed:Discord, feed:SimplifyJobs, feed:jobright-swe, feed:zapply-newgrad-swe, simplify-intern, simplify-newgrad, watch, watcher"
@@ -743,7 +742,6 @@ Univera Healthcare,US,5,0,2,2026-12-31,https://careers.univerahealthcare.com,wor
 Wipfli,US,5,0,2,2026-11-13,https://careers-wipfli.icims.com,icims,icims:careers-wipfli.icims.com,watched (15-30 min),email,no,"feed:dereC4, simplify-intern, watch"
 Mercury,US/CA,4,63,2,2026-12-09,https://job-boards.greenhouse.io,greenhouse,greenhouse:mercury,watched (15-30 min),none,no,"census, crawler, feed:kevin2023, simplify-intern, simplify-newgrad, watch"
 Zip,UK/US/CA,4,39,2,2026-08-25,https://jobs.ashbyhq.com,ashby,ashby:zip,watched (3 h),none,no,"census, simplify-intern, simplify-newgrad"
-Burns Engineering,US,4,22,2,2026-12-30,https://www.burns-group.com,greenhouse,greenhouse:burnsengineeringinc,watched (added),none,no,"census, feed:SimplifyJobs, feed:dreamwork, feed:jobbie, simplify-intern"
 Fairlife,US,4,22,2,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:fairlife,watched (3 h),none,no,"census, feed:career-site watcher, simplify-intern, simplify-newgrad"
 HUD,US,4,18,2,2026-12-24,https://jobs.ashbyhq.com,ashby,ashby:hud,watched (3 h),none,no,"census, feed:SimplifyJobs, feed:YC, feed:career-site watcher, simplify-intern"
 iCIMS,US,4,18,2,2026-12-29,https://icims.pinpointhq.com,pinpoint,pinpoint:icims,watched (added),none,no,"census, feed:SimplifyJobs, simplify-intern"
@@ -792,6 +790,7 @@ Versiti,US,3,0,2,2026-12-18,https://careers-versiti.icims.com,icims,icims:career
 WD,US,3,0,2,2026-12-23,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:WesternDigital,watched (15-30 min),email,no,"feed:Indeed/LinkedIn, feed:jobright-swe-ng"
 Western Alliance Bancorporation,US,3,0,2,2026-12-25,https://westernalliancebank.wd5.myworkdayjobs.com,workday,workday:westernalliancebank.wd5/WAB,watched (added),account,no,"feed:career-site watcher, feed:dereC4"
 Dropbox,US/CA,2,41,2,2026-12-18,https://boards.greenhouse.io,greenhouse,greenhouse:dropbox,watched (15-30 min),none,no,"census, feed:internatlas, simplify-intern, watch"
+NODA AI,US,2,20,2,2026-12-31,https://jobs.ashbyhq.com,ashby,ashby:noda-ai,watched (added),none,no,"census, feed:Discord, watcher"
 Msgentertainmentholdingsllc,US,2,13,2,2026-12-19,https://msgentertainment.com,greenhouse,greenhouse:msgentertainmentholdingsllc,watched (added),none,no,"census, feed:career-site watcher"
 Financialtechnologypartners,UK/US,2,11,2,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:financialtechnologypartners,watched (3 h),none,no,"census, feed:career-site watcher"
 Codalinc,UK/US,2,10,2,2026-12-30,http://codal.jobs,greenhouse,greenhouse:codalinc,watched (3 h),none,no,"census, feed:dreamwork, watcher"
@@ -825,7 +824,7 @@ Inversion,US,2,0,2,2026-12-22,,,,no board found,unknown,no,feed:Indeed/LinkedIn
 Iris Technology,US,2,0,2,2026-12-24,https://iristechnology.bamboohr.com,bamboohr,bamboohr:iristechnology,watched (added),none,no,"feed:Indeed/LinkedIn, feed:career-site watcher"
 Jack Henry & Associates,US,2,0,2,2026-12-29,https://careers.jackhenry.com,,,no board found,unknown,no,feed:Indeed/LinkedIn
 Join Our Talent Community,UK/US,2,0,2,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:axontalentcommunity,watched (15-30 min),none,no,"feed:grind.fyi, feed:interndock"
-Knorr-Bremse Jobs,US,2,0,2,2026-12-30,https://career5.successfactors.eu,,,no board found,unknown,no,feed:Discord
+Knorr Brake Company LLC,US,2,0,2,2026-12-30,https://career5.successfactors.eu,,,no board found,unknown,no,feed:Discord
 La Caisse (Caisse de dépôt et placement du Québec),CA,2,0,2,2026-12-22,,,,no board found,unknown,no,feed:Indeed/LinkedIn
 Manufacturers and Traders Trust,US,2,0,2,2026-12-28,,,,no board found,unknown,no,feed:vanshb03
 Modernatx,UK/US,2,0,2,2026-11-12,https://modernatx.wd1.myworkdayjobs.com,workday,workday:modernatx.wd1/M_tx,watched (added),account,no,feed:grind.fyi
@@ -877,9 +876,9 @@ Cirrus Logic,UK/US,35,0,1,2026-12-18,https://jobs.eu.lever.co,lever,lever:cirrus
 Crane Co.,UK/US,35,0,1,2026-12-30,https://cranecompany.wd5.myworkdayjobs.com,workday,workday:cranecompany.wd5/Careers,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career site, feed:dreamwork, simplify-intern, simplify-newgrad, watcher"
 Thorlabs,UK/US,31,27,1,2026-12-23,https://apply.workable.com,workable,workable:thorlabs,watched (15-30 min),email,no,"census, crawler, feed:SimplifyJobs, feed:career site, feed:employer-site, feed:speedyapply, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
 Genuine Parts Company,UK/US,30,0,1,2026-12-30,https://genpt.wd1.myworkdayjobs.com,workday,workday:genpt.wd1/Careers,watched (added),account,no,"crawler, feed:Discord, feed:SimplifyJobs, feed:jobright-swe, feed:lampzi-newgrad, feed:vanshb03, simplify-intern, simplify-newgrad, watcher"
+HPE,UK/US/CA,30,0,1,2026-12-28,https://hpe.wd5.myworkdayjobs.com,workday,workday:hpe.wd5/Jobsathpe; workday:hpe.wd5/acjobsite,watched (15-30 min),account,no: company switched alerts off (watched instead),"feed:career site, feed:cyber-2027, feed:dreamwork, feed:dreamworkhq, feed:dreamworkhq-open, feed:interndock, feed:lampzi-newgrad, feed:searchtern, feed:simba, feed:vanshb03, feed:zapply, feed:zapply-c"
 University of Virginia,US,30,0,1,2026-12-18,https://uva.wd1.myworkdayjobs.com,workday,workday:uva.wd1/uvastudentjobs,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career site, feed:career-site watcher, simplify-intern, simplify-newgrad, watcher"
 CesiumAstro,UK/US,29,360,1,2026-12-18,https://jobs.lever.co,lever,lever:cesiumastro,watched (15-30 min),none,no,"census, crawler, feed:career site, feed:employer-site, simplify-intern, simplify-newgrad, watch, watcher"
-HPE,UK/US/CA,29,0,1,2026-12-28,https://hpe.wd5.myworkdayjobs.com,workday,workday:hpe.wd5/Jobsathpe; workday:hpe.wd5/acjobsite,watched (15-30 min),account,no: company switched alerts off (watched instead),"feed:career site, feed:cyber-2027, feed:dreamwork, feed:dreamworkhq, feed:dreamworkhq-open, feed:interndock, feed:lampzi-newgrad, feed:searchtern, feed:simba, feed:vanshb03, feed:zapply, feed:zapply-c"
 Axon,UK/US/CA,27,227,1,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:axon; greenhouse:axontalentcommunity,watched (15-30 min),none,no,"census, feed:applyguy-newgrad, feed:career-site watcher, feed:speedyapply, simplify-intern, simplify-newgrad, watch, watcher"
 Nutanix,UK/US/CA,26,0,1,2026-12-24,https://jobs.jobvite.com,jobvite,jobvite:nutanix,watched (added),email,no,"feed:career-site watcher, feed:negarprh, feed:speedyapply, simplify-intern, simplify-newgrad"
 Sanofi,US/CA,26,0,1,2026-12-30,https://sanofi.wd3.myworkdayjobs.com,workday,workday:sanofi.wd3/SanofiCareers,watched (added),account,no,"crawler, feed:career site, feed:nihalmohammed18, feed:notify-ds-us, feed:speedyapply, simplify-intern, simplify-newgrad, watcher"
@@ -906,6 +905,7 @@ CSL,US,16,0,1,2026-12-29,https://csl.wd1.myworkdayjobs.com,workday,workday:csl.w
 MSA Safety,US,16,0,1,2026-11-19,https://careers.msasafety.com,jibe,jibe:careers.msasafety.com,watched (15-30 min),email,no,"simplify-intern, simplify-newgrad, watch"
 SLB,UK/US,16,0,1,2026-12-26,https://slb.eightfold.ai,eightfold,eightfold:slb.eightfold.ai|slb.com,watched (added),account,no,"feed:Indeed/LinkedIn, feed:career-site watcher, feed:cavlero-europe, feed:lampzi-newgrad, simplify-intern"
 Uber,US/CA,16,0,1,2026-12-19,https://iaziqy.fa.ocs.oraclecloud.com,oracle,oracle:iaziqy.fa.ocs.oraclecloud.com/CX_1,watched (15-30 min),email,yes: talent community,"feed:Bobwillrule, feed:SimplifyJobs, feed:csjobs, feed:dereC4, simplify-intern, simplify-newgrad, watch, watcher"
+Appian,UK/US/CA,15,55,1,2026-12-22,https://job-boards.greenhouse.io,greenhouse,greenhouse:appian,watched (15-30 min),none,no,"census, crawler, feed:career site, feed:cyber-2027, feed:speedyapply, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
 Hitachi Energy,UK/US/CA,15,0,1,2026-12-29,https://hitachi.wd1.myworkdayjobs.com,workday,workday:hitachi.wd1/hitachi,watched (15-30 min),account,no,"feed:Indeed/LinkedIn, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 Humana,US,15,0,1,2026-12-24,https://humana.wd5.myworkdayjobs.com,workday,workday:humana.wd5/humana_external_career_site,watched (added),account,no,"crawler, feed:career site, feed:career-site watcher, simplify-intern, simplify-newgrad, watcher"
 State Farm,US,15,0,1,2026-12-24,https://jobs.statefarm.com,jibe,jibe:jobs.statefarm.com,watched (added),email,no,"feed:workopia-us, simplify-intern, simplify-newgrad"
@@ -939,8 +939,9 @@ Redwire,US,10,0,1,2026-12-29,https://recruitingbypaycor.com,jobvite,jobvite:edge
 Verisk,UK/US,10,0,1,2026-12-24,https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com,oracle,oracle:fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/CX_1,watched (15-30 min),email,no,"feed:Discord, feed:workopia-uk, simplify-intern, simplify-newgrad, watch"
 Pure Storage,UK/US/CA,9,130,1,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:purestorage,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:dereC4, feed:jobright-swe-ng, simplify-intern, simplify-newgrad, watch"
 InterSystems,UK/US,9,26,1,2026-11-15,https://job-boards.greenhouse.io,greenhouse,greenhouse:intersystems,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:career-site watcher, feed:employer-site, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
-Eight Sleep,US,9,16,1,2026-11-29,https://jobs.ashbyhq.com,ashby,ashby:eightsleep,watched (15-30 min),none,no,"census, crawler, feed:babblinglabs, feed:career-site watcher, feed:kevin2023, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
+Eight Sleep,US,9,16,1,2026-11-29,https://jobs.ashbyhq.com,ashby,ashby:eightsleep,watched (15-30 min),none,no,"census, crawler, feed:babblinglabs, feed:employer-site, feed:kevin2023, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
 Canonical,UK/US/CA,9,8,1,2026-11-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:canonical,watched (15-30 min),none,no,"census, crawler, feed:career-site watcher, feed:employer-site, feed:vanshb03, simplify-newgrad, watch"
+Ankura Consulting Group,US,9,0,1,2026-12-31,https://ankura.wd5.myworkdayjobs.com,workday,workday:ankura.wd5/ankura,watched (added),account,no,"feed:career site, feed:jobbie, simplify-intern, simplify-newgrad, watcher"
 Chiesi,US,9,0,1,2026-12-26,https://careers.chiesi.com,successfactors,successfactors:careers.chiesi.com,watched (added),account,no,"feed:Discord, feed:career-site watcher, simplify-intern"
 CSX,US,9,0,1,2026-12-29,https://fa-eowa-saasfaprod1.fa.ocs.oraclecloud.com,oracle,oracle:fa-eowa-saasfaprod1.fa.ocs.oraclecloud.com/CSXCareers,watched (15-30 min),email,no,"feed:SimplifyJobs, feed:career site, simplify-intern, simplify-newgrad, watch, watcher"
 Gentex,US,9,0,1,2026-11-15,https://gentex.wd5.myworkdayjobs.com,workday,workday:gentex.wd5/Gentex,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career-site watcher, simplify-newgrad"
@@ -984,7 +985,7 @@ Schroders,UK,7,0,1,2026-12-22,https://ekbq.fa.em2.oraclecloud.com,oracle,oracle:
 Sinclair,US,7,0,1,2026-12-16,https://edyy.fa.us2.oraclecloud.com,oracle,oracle:edyy.fa.us2.oraclecloud.com/CX_2002,watched (15-30 min),email,no,"feed:SimplifyJobs, feed:career-site watcher, simplify-newgrad, watch"
 Verdantas,US,7,0,1,2026-12-24,https://verdantas.wd108.myworkdayjobs.com,workday,workday:verdantas.wd108/Verdantas,watched (added),account,no,"feed:career-site watcher, simplify-intern, simplify-newgrad"
 Harvey,UK/US/CA,6,147,1,2026-10-02,https://jobs.ashbyhq.com,ashby,ashby:harvey,watched (15-30 min),none,no,"census, crawler, simplify-intern, simplify-newgrad, watch"
-Axtria,US,6,33,1,2026-12-24,https://axtriainc.applytojob.com,jazzhr,jazzhr:axtriainc,watched (added),none,no,"census, feed:SimplifyJobs, feed:career-site watcher, simplify-newgrad"
+Axtria,US,6,35,1,2026-12-24,https://axtriainc.applytojob.com,jazzhr,jazzhr:axtriainc,watched (added),none,no,"census, feed:SimplifyJobs, feed:career-site watcher, simplify-newgrad"
 Commure,US,6,28,1,2026-12-29,https://jobs.ashbyhq.com,ashby,ashby:Commure,watched (15-30 min),none,no,"census, crawler, feed:vanshb03, feed:zapply-newgrad-swe, simplify-intern, simplify-newgrad, watch"
 Relay,UK/US,6,20,1,2026-10-06,https://job-boards.greenhouse.io,greenhouse,greenhouse:relaypro; ashby:relay,watched (15-30 min),none,no,"census, crawler, feed:employer-site, simplify-intern, simplify-newgrad, watch"
 Barnes & Thornburg,US,6,18,1,2026-12-25,https://jobs.ashbyhq.com,ashby,ashby:barnes,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:cyber-2027, feed:speedyapply, simplify-intern, simplify-newgrad, watch"
@@ -1076,6 +1077,7 @@ Brex,US/CA,3,115,1,2026-12-22,https://www.brex.com,greenhouse,greenhouse:brex,wa
 Varda,US,3,87,1,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:vardaspace,watched (15-30 min),none,no,"census, crawler, feed:babblinglabs, feed:career site, watch, watcher"
 Decagon,UK/US,3,48,1,2026-12-30,https://jobs.ashbyhq.com,ashby,ashby:decagon,watched (15-30 min),none,no,"census, crawler, feed:jobright-swe-ng, simplify-intern, simplify-newgrad, watch"
 Terac,US/CA,3,27,1,2026-12-30,https://jobs.ashbyhq.com,ashby,ashby:terac,watched (3 h),none,no,"census, feed:career-site watcher, simplify-intern, watcher"
+Burns Engineering,US,3,22,1,2026-12-18,https://www.burns-group.com,greenhouse,greenhouse:burnsengineeringinc,watched (added),none,no,"census, feed:SimplifyJobs, feed:dreamwork, simplify-intern"
 Hydritechemicalco,US,3,13,1,2026-12-28,https://job-boards.greenhouse.io,greenhouse,greenhouse:hydritechemicalco,watched (3 h),none,no,"census, feed:career-site watcher, watcher"
 AtriCure,US,3,12,1,2026-12-20,https://job-boards.greenhouse.io,greenhouse,greenhouse:co-op_intern; greenhouse:atricure,watched (15-30 min),none,no,"census, crawler, feed:career-site watcher, feed:employer-site, simplify-intern, watch"
 Chalk,UK/US,3,10,1,2026-10-08,https://jobs.ashbyhq.com,ashby,ashby:chalk,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:vanshb03, simplify-newgrad, watch"
@@ -1098,6 +1100,7 @@ Workshop,US,3,2,1,2026-12-15,https://job-boards.greenhouse.io,greenhouse,greenho
 Clovirtualfashion,US,3,1,1,2026-12-24,https://jobs.lever.co,lever,lever:clovirtualfashion,watched (3 h),none,no,"census, feed:Discord, simplify-intern, watcher"
 Brown Brothers Harriman,US,3,0,1,2026-12-18,https://bbh.wd5.myworkdayjobs.com,workday,workday:bbh.wd5/BBH,watched (added),account,no,"feed:career-site watcher, simplify-newgrad"
 Codal,US,3,0,1,2026-12-28,http://codal.jobs,,,no board found,unknown,no,"feed:Discord, feed:Indeed/LinkedIn, simplify-intern"
+Complication,US,3,0,1,2026-12-31,,,,no board found,unknown,no,"feed:jobright-data, feed:jobright-eng, feed:jobright-pm"
 Cvent,US,3,0,1,2026-12-18,https://careers.cvent.com,icims,icims:uscareers-cvent.icims.com; jibe:careers.cvent.com,watched (15-30 min),email,no,"feed:dereC4, simplify-intern, simplify-newgrad, watch"
 EisnerAmper,US,3,0,1,2026-12-30,https://eisneramper.wd1.myworkdayjobs.com,workday,workday:eisneramper.wd1/EisnerAmperEarlyCareers,watched (added),account,no,"simplify-newgrad, watcher"
 Elire,US,3,0,1,2026-09-15,https://jobs.jobvite.com,jobvite,jobvite:elire,watched (added),email,no,"feed:career-site watcher, simplify-intern"
@@ -1158,7 +1161,6 @@ Anysphere,US,2,0,1,2026-11-10,https://jobs.ashbyhq.com,ashby,ashby:cursor,watche
 Apple Bank,US,2,0,1,2026-10-07,https://applebank.wd5.myworkdayjobs.com,workday,workday:applebank.wd5/applebankcareers,watched (added),account,no,"crawler, feed:dereC4, simplify-intern"
 Applied Visions & Software Design Solutions,US,2,0,1,2026-12-19,https://app.trinethire.com,,,no board found,unknown,no,"feed:Indeed/LinkedIn, feed:dereC4"
 ATB Technologies,US,2,0,1,2026-09-16,https://recruiting.paylocity.com,,,no board found,unknown,no,"feed:SimplifyJobs, simplify-intern"
-Bank of Montreal (BMO),US/CA,2,0,1,2026-12-30,https://bmo.wd3.myworkdayjobs.com,workday,workday:bmo.wd3/campus; workday:bmo.wd3/External,watched (added),account,no,"feed:Discord, feed:career site"
 Blount Fine Foods,US,2,0,1,2026-12-24,https://jobs.jobvite.com,jobvite,jobvite:blountfinefoods,watched (added),email,no,"feed:career-site watcher, simplify-intern"
 CDM Smith,US,2,0,1,2026-11-17,https://careers.cdmsmith.com,jibe,jibe:careers.cdmsmith.com,watched (added),email,no,"simplify-intern, simplify-newgrad"
 Cfindustries,US,2,0,1,2026-12-24,https://cfindustries.wd1.myworkdayjobs.com,workday,workday:cfindustries.wd1/careers,watched (added),account,no,feed:career-site watcher
@@ -1177,6 +1179,7 @@ Iridium,US,2,0,1,2026-12-18,,,,no board found,unknown,no,"feed:dereC4, feed:drea
 Iridium Satellite Communications,US,2,0,1,2026-12-10,https://careers-iridium.icims.com,icims,icims:careers-iridium.icims.com,watched (15-30 min),email,no,"feed:dereC4, feed:speedyapply, watch"
 Kent Building Supplies,CA,2,0,1,2026-12-22,https://hcpd.fa.ca2.oraclecloud.com,oracle,oracle:hcpd.fa.ca2.oraclecloud.com/CX_5003,watched (added),email,no,"feed:career-site watcher, feed:zapply-canada-jobs"
 Molina,US,2,0,1,2026-12-18,,,,no board found,unknown,no,feed:dreamwork
+Neuromorphic,US,2,0,1,2026-12-30,https://jobs.gem.com,,,no board found,unknown,no,"feed:YC, feed:searchtern"
 Nexus Engineering Group,US,2,0,1,2026-12-24,https://jobs.lever.co,lever,lever:nexuse-group,watched (3 h),none,no,"feed:career-site watcher, simplify-newgrad"
 Precision Strip,US,2,0,1,2026-12-29,https://www.applicantpro.com,,,no board found,unknown,no,"feed:jobright-swe, feed:kevin2023"
 Ross Video,CA,2,0,1,2026-11-18,https://jobs.jobvite.com,jobvite,jobvite:ross-video-careers,watched (added),email,no,"feed:negarprh, simplify-intern"
@@ -1188,7 +1191,6 @@ Vestal Corporation,US,2,0,1,2026-12-24,https://vestalcorporation.bamboohr.com,ba
 Vitesco Technologies,US,2,0,1,2026-12-23,https://career2.successfactors.eu,,,no board found,unknown,no,"feed:dreamworkhq, feed:vanshb03"
 Witf,US,2,0,1,2026-12-18,,,,no board found,unknown,no,"feed:dreamwork, feed:internatlas"
 WSP in,CA,2,0,1,2026-12-23,,,,no board found,unknown,no,"feed:Indeed/LinkedIn, feed:csjobs"
-↳ Neuromorphic,US,2,0,1,2026-12-30,https://jobs.gem.com,,,no board found,unknown,no,"feed:YC, feed:searchtern"
 Control Risks,UK/US,1,63,1,2026-12-24,https://apply.workable.com,workable,workable:control-risks-6,watched (added),email,no,"census, feed:career-site watcher"
 Dlrgroup,US,1,61,1,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:dlrgroup,watched (3 h),none,no,"census, feed:career-site watcher"
 Aalo Atomics,US,1,58,1,2026-12-19,https://ats.rippling.com,rippling,rippling:aalo-atomics,watched (added),none,no,"census, feed:career-site watcher"
@@ -1199,7 +1201,6 @@ Furientis,US,1,26,1,2026-12-29,https://jobs.lever.co,lever,lever:furientis,watch
 Heartflowinc,US,1,23,1,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:heartflowinc,watched (3 h),none,no,"census, feed:career-site watcher"
 Mackaysposito,US,1,23,1,2026-09-09,https://job-boards.greenhouse.io,greenhouse,greenhouse:mackaysposito,watched (added),none,no,"census, watcher"
 Wing,US,1,23,1,2026-12-18,https://wing.com,greenhouse,greenhouse:wing,watched (3 h),none,no,"census, feed:career-site watcher"
-NODA AI,US,1,20,1,2026-12-31,https://jobs.ashbyhq.com,ashby,ashby:noda-ai,watched (added),none,no,"census, feed:Discord"
 Export Development Canada | Exportation et développement Canada,CA,1,19,1,2026-12-19,https://apply.workable.com,workable,workable:export-development-canada,watched (added),email,no,"census, feed:career-site watcher"
 Senrasystems,US,1,17,1,2026-12-01,https://job-boards.greenhouse.io,greenhouse,greenhouse:senrasystems,watched (3 h),none,no,"census, feed:babblinglabs"
 Agentis Capital Advisors,US/CA,1,16,1,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:agentis-capital-advisors,watched (3 h),none,no,"census, feed:career-site watcher"
@@ -1239,7 +1240,7 @@ Scandit,CA,1,1,1,2026-12-24,https://www.scandit.com,greenhouse,greenhouse:scandi
 Sunset Studios,US,1,1,1,2026-12-22,https://jobs.ashbyhq.com,ashby,ashby:sunset-studios,watched (added),none,no,"census, feed:Indeed/LinkedIn"
 Volition Capital,US,1,1,1,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:volition-capital,watched (3 h),none,no,"census, feed:career-site watcher"
 414 salesforce.com France S.A.S.,US,1,0,1,2026-12-18,https://salesforce.wd12.myworkdayjobs.com,workday,workday:salesforce.wd12/Salesforce_Research,watched (added),account,no,feed:career-site watcher
-5 0 job openings at Bank of Montreal,US,1,0,1,2026-12-30,https://bmo.wd3.myworkdayjobs.com,workday,workday:bmo.wd3/External,watched (added),account,no,feed:Discord
+5 0 job openings at Bank of Montreal,US,1,0,1,2026-12-30,https://bmo.wd3.myworkdayjobs.com,workday,workday:bmo.wd3/external,watched (added),account,no,feed:Discord
 944game Inc,US,1,0,1,2026-12-24,https://workopia.io,,,no board found,unknown,no,feed:workopia-us
 AbelCine Management LLC,US,1,0,1,2026-12-24,https://www.interndock.com,,,no board found,unknown,no,feed:interndock
 AIPSO,US,1,0,1,2026-12-23,,,,no board found,unknown,no,feed:Indeed/LinkedIn
@@ -1311,7 +1312,7 @@ GAIC Great American Insurance C…,US,1,0,1,2026-12-30,,,,no board found,unknown
 Galaxy Digital,US,1,0,1,2026-11-17,https://boards.greenhouse.io,greenhouse,greenhouse:galaxydigitalservices,watched (15-30 min),none,no,feed:Discord
 Geekplus America,CA,1,0,1,2026-12-18,https://geekplus.bamboohr.com,bamboohr,bamboohr:geekplus,watched (15-30 min),none,no,feed:career-site watcher
 "General Infomatics, Inc.",US,1,0,1,2026-12-29,https://www.applicantpro.com,,,no board found,unknown,no,feed:Indeed/LinkedIn
-GLC Advisors & Co.,US,1,0,1,2026-12-30,https://boards.greenhouse.io,greenhouse,greenhouse:glcadvisors,watched (3 h),none,no,feed:jobbie
+Global Career Opportunities at Nexteer Automotive,US,1,0,1,2026-12-31,https://career4.successfactors.com,,,no board found,unknown,no,feed:jobbie
 Global Data Systems,US,1,0,1,2026-12-24,https://recruiting.paylocity.com,,,no board found,unknown,no,feed:simba
 Graphcore Early,UK,1,0,1,2026-11-05,https://job-boards.greenhouse.io,greenhouse,greenhouse:graphcore-early-careers,watched (15-30 min),none,no,feed:european-tech-2027
 Gre1063greb,US,1,0,1,2026-12-30,https://gusea1p01.rec.pro.ukg.net,,,no board found,unknown,no,feed:Discord
@@ -1343,7 +1344,6 @@ Leo A Daly,US,1,0,1,2026-12-24,https://recruiting.paylocity.com,,,no board found
 LEWCO,US,1,0,1,2026-12-24,https://www.interndock.com,,,no board found,unknown,no,feed:interndock
 LineVision,US,1,0,1,2026-12-25,https://recruiting.paylocity.com,,,no board found,unknown,no,feed:simba
 linkin,US,1,0,1,2026-12-24,https://workopia.io,,,no board found,unknown,no,feed:workopia-us
-lockheed Jobs,US,1,0,1,2026-12-30,https://career8.successfactors.com,,,no board found,unknown,no,feed:jobbie
 Love's Travel Stops,US,1,0,1,2026-12-18,https://jobs.loves.com,,,no board found,unknown,no,feed:notify-ds-us
 Loves,US,1,0,1,2026-12-30,https://career8.successfactors.com,,,no board found,unknown,no,feed:jobbie
 Loves Travel Stops & Country Store Jobs,US,1,0,1,2026-12-30,https://career8.successfactors.com,,,no board found,unknown,no,feed:Discord
@@ -1378,7 +1378,7 @@ Rb,US,1,0,1,2026-11-13,https://rb.wd5.myworkdayjobs.com,workday,workday:rb.wd5/F
 Readystate Asset Management,US,1,0,1,2026-08-13,https://job-boards.greenhouse.io,greenhouse,greenhouse:readystate,watched (added),none,no,simplify-intern
 Retensa,US,1,0,1,2026-12-24,https://www.interndock.com,,,no board found,unknown,no,feed:interndock
 RETTEW,US,1,0,1,2026-12-24,https://www.interndock.com,,,no board found,unknown,no,feed:interndock
-Reworld,US,1,0,1,2026-12-29,https://reworld.wd5.myworkdayjobs.com,workday,workday:reworld.wd5/external,watched (added),account,no,feed:searchtern
+Reworld,US,1,0,1,2026-12-29,https://reworld.wd5.myworkdayjobs.com,workday,workday:reworld.wd5/external,watched (added),account,no,feed:jobbie
 Reworld Waste,US,1,0,1,2026-12-29,https://www.interndock.com,,,no board found,unknown,no,feed:interndock
 Rivian and VW Group Technology,CA,1,0,1,2026-12-08,,,,no board found,unknown,no,feed:nihalmohammed18
 Rodriguez Services,US,1,0,1,2026-12-29,https://rodriguezservicesllc.applytojob.com,jazzhr,jazzhr:rodriguezservicesllc,watched (added),none,no,feed:applyguy
@@ -1460,16 +1460,16 @@ Palantir,UK/US,84,233,0,2026-12-30,https://jobs.lever.co,lever,lever:palantir,wa
 Huawei,CA,80,169,0,2026-12-30,https://huaweicanada.recruitee.com,recruitee,recruitee:huaweicanada,watched (15-30 min),none,no,"census, feed:Bobwillrule, feed:SimplifyJobs, feed:career-site watcher, feed:csjobs, feed:dreamworkhq, feed:nihalmohammed18, simplify-intern, watch, watcher"
 Eurofins,UK/US/CA,78,170,0,2026-12-30,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Eurofins,watched (15-30 min),email,no,"census, crawler, feed:career site, feed:employer-site, feed:nihalmohammed18, feed:resumax, simplify-intern, simplify-newgrad, watch, watcher"
 Argonne National Laboratory,US,78,0,0,2026-12-24,https://argonne.wd1.myworkdayjobs.com,workday,workday:argonne.wd1/Argonne_Careers; workday:argonne.wd1/EDU_PUB,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dereC4, feed:speedyapply, simplify-intern, simplify-newgrad, watcher"
-Qorvo,US,78,0,0,2026-12-30,https://careers.qorvo.com,successfactors,successfactors:careers.qorvo.com,watched (15-30 min),account,no,"feed:career site, feed:jobbie, simplify-intern, simplify-newgrad, watch, watcher"
 Jabil,US/CA,77,0,0,2026-12-26,https://jabil.wd5.myworkdayjobs.com,workday,workday:jabil.wd5/Jabil_Careers,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:intern-engine, feed:lampzi-newgrad, feed:vanshb03, feed:zapply, feed:zapply-newgrad, feed:zapply-newgrad-hw, simplify-inter"
 Oak Ridge National Laboratory,US,77,0,0,2026-12-30,https://jobs.ornl.gov,successfactors,successfactors:jobs.ornl.gov,watched (added),account,no,"feed:Discord, feed:ambicuity-newgrad, feed:career site, simplify-intern, simplify-newgrad, watcher"
+Qorvo,US,77,0,0,2026-12-24,https://careers.qorvo.com,successfactors,successfactors:careers.qorvo.com,watched (15-30 min),account,no,"feed:career site, simplify-intern, simplify-newgrad, watch, watcher"
 Aptiv,US/CA,73,0,0,2026-12-26,https://aptiv.wd5.myworkdayjobs.com,workday,workday:aptiv.wd5/aptiv_careers; bamboohr:pictonmahoney,watched (15-30 min),account,no,"crawler, feed:Bobwillrule, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:csjobs, feed:dreamworkhq, feed:dreamworkhq-open, feed:jobright-pm, feed:speedyapply, feed:vanshb03, simplify-"
 Caterpillar Inc.,UK/US/CA,70,0,0,2026-12-31,https://cat.wd5.myworkdayjobs.com,workday,workday:cat.wd5/CaterpillarCareers,watched (added),account,no,"crawler, feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:speedyapply, feed:vanshb03, feed:zapply-newgrad, simplify-intern, simplify-newgrad, watcher"
 Renesas Electronics,UK/US/CA,68,65,0,2026-12-29,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:RenesasElectronics,watched (15-30 min),email,no,"census, crawler, feed:SimplifyJobs, feed:career site, feed:employer-site, feed:searchtern, simplify-intern, simplify-newgrad, watch, watcher"
 Navy Federal,US,67,0,0,2026-12-24,https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com,oracle,oracle:fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/nfcu; oracle:fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/CX_1001,watched (15-30 min),email,no,"feed:SimplifyJobs, feed:career-site watcher, feed:dereC4, simplify-intern, simplify-newgrad, watch"
 Mass General Brigham,US,66,0,0,2026-12-30,https://massgeneralbrigham.wd1.myworkdayjobs.com,workday,workday:massgeneralbrigham.wd1/mgbexternal,watched (added),account,no,"crawler, feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:jobright-data-ng, feed:searchtern, simplify-intern, simplify-newgrad, watcher"
 Mitsubishi Electric Research Laboratories,US,66,0,0,2026-12-26,https://merl.clearcompany.com,,,no board found,unknown,no,"feed:Discord, simplify-intern, simplify-newgrad"
-Yazaki North America,US,66,0,0,2026-12-30,https://careers.yazaki.com,successfactors,successfactors:careers.yazaki.com,watched (added),account,no,"feed:Discord, feed:career site, feed:dreamworkhq-open, feed:jobright-swe, feed:vanshb03, simplify-intern, watcher"
+Yazaki North America,US,65,0,0,2026-12-26,https://careers.yazaki.com,successfactors,successfactors:careers.yazaki.com,watched (added),account,no,"feed:Discord, feed:career site, feed:dreamworkhq-open, feed:jobright-swe, feed:vanshb03, simplify-intern, watcher"
 HP Inc.,UK/US/CA,64,26,0,2026-12-24,https://hp.wd5.myworkdayjobs.com,workday,workday:hp.wd5/externalcareersite; workday:hp.wd5/EXTEU-AC-CareerSite; greenhouse:hp,watched (15-30 min),account,no: company switched alerts off (watched instead),"census, crawler, feed:Discord, feed:SimplifyJobs, feed:career site, feed:cavlero-europe, feed:dereC4, feed:dreamwork, feed:dreamworkhq, feed:dreamworkhq-open, feed:interndock, feed:vanshb03, simplify-"
 Mayo Clinic,US,64,0,0,2026-12-30,https://fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com,oracle,oracle:fa-euwp-saasfaprod1.fa.ocs.oraclecloud.com/CX_1,watched (15-30 min),email,no,"feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:intern-engine, feed:jobright-data-ng, feed:lampzi-newgrad, simplify-intern, simplify-newgrad, watch, watcher"
 Huntington Bancshares,US,63,0,0,2026-12-16,https://huntington.wd12.myworkdayjobs.com,workday,workday:huntington.wd12/HNBcareers,watched (added),account,no,"crawler, simplify-intern, simplify-newgrad"
@@ -1478,6 +1478,7 @@ Graphcore,UK/US,61,98,0,2026-11-05,https://job-boards.greenhouse.io,greenhouse,g
 Cincinnati Children’s Hospital and Medical Center,US,61,0,0,2026-12-26,https://cincinnatichildrens.wd5.myworkdayjobs.com,workday,workday:cincinnatichildrens.wd5/careersatcincinnatichildrens,watched (added),account,no,"feed:career site, simplify-intern, simplify-newgrad, watcher"
 General Dynamics,UK/US/CA,61,0,0,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:GDMSI; icims:careers-gdeb.icims.com; icims:careers-gd-ots.icims.com; icims:careers-gdbiw.icims.com,watched (15-30 min),email,no,"crawler, feed:career site, feed:employer-site, simplify-intern, simplify-newgrad, watch, watcher"
 Texas A&M University System,US,59,0,0,2026-12-24,https://tamus.wd1.myworkdayjobs.com,workday,workday:tamus.wd1/System-wide_External,watched (added),account,no,"crawler, feed:career site, feed:career-site watcher, simplify-intern, simplify-newgrad, watcher"
+MITRE,US,58,0,0,2026-12-31,https://careers.mitre.org,bamboohr,bamboohr:convverge,watched (15-30 min),none,no,"feed:Discord, feed:cyber-2027, feed:dereC4, feed:internatlas, feed:vanshb03, feed:zapply-newgrad, feed:zapply-newgrad-hw, simplify-intern, simplify-newgrad, watch"
 BP,UK/US/CA,57,0,0,2026-11-15,https://bpinternational.wd3.myworkdayjobs.com,workday,workday:bpinternational.wd3/bpEarlyCareers; workday:bpinternational.wd3/bpPrivateExternalCareersSite,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career-site watcher, simplify-intern, simplify-newgrad"
 Copart,US,57,0,0,2026-12-29,https://copart.wd12.myworkdayjobs.com,workday,workday:copart.wd12/copart,watched (added),account,no,"crawler, feed:Discord, feed:SimplifyJobs, feed:career-site watcher, feed:employer-site, feed:internatlas, feed:jobright-pm, feed:jobright-swe, simplify-intern, simplify-newgrad, watcher"
 Intercontinental Exchange,US,56,0,0,2026-12-18,https://careers-ice.icims.com,icims,icims:careers-ice.icims.com; jibe:ice.jibeapply.com,watched (15-30 min),email,no,"feed:SimplifyJobs, feed:dereC4, feed:vanshb03, simplify-intern, simplify-newgrad, watch"
@@ -1556,7 +1557,7 @@ Fannie Mae,US,33,0,0,2026-12-24,https://jobs.smartrecruiters.com,smartrecruiters
 RaceTrac,US,33,0,0,2026-12-24,https://racetrac.wd5.myworkdayjobs.com,workday,workday:racetrac.wd5/ssc,watched (added),account,no,"feed:Indeed/LinkedIn, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:dreamwork, simplify-intern, simplify-newgrad, watcher"
 University of Arkansas,US,33,0,0,2026-12-23,https://uasys.wd5.myworkdayjobs.com,workday,workday:uasys.wd5/uasys; workday:uasys.wd5/UAF_External_Career_Site,watched (added),account,no,"crawler, feed:SimplifyJobs, feed:career-site watcher, feed:internatlas, simplify-intern, simplify-newgrad, watcher"
 Fab2,US,32,38,0,2026-12-21,https://jobs.ashbyhq.com,ashby,ashby:fab2,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:theoxiong, simplify-intern, simplify-newgrad, watch"
-Wyetech,US,31,292,0,2026-12-29,https://wyetech.applytojob.com,jazzhr,jazzhr:wyetech; lever:wyetechllc,watched (3 h),none,no,"census, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:jobright-swe-ng, simplify-newgrad, watcher"
+Wyetech,US,31,294,0,2026-12-29,https://wyetech.applytojob.com,jazzhr,jazzhr:wyetech; lever:wyetechllc,watched (3 h),none,no,"census, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:jobright-swe-ng, simplify-newgrad, watcher"
 Lila Sciences,UK/US,31,78,0,2026-12-21,https://job-boards.greenhouse.io,greenhouse,greenhouse:lilasciences,watched (15-30 min),none,no,"census, crawler, feed:Discord, feed:SimplifyJobs, feed:employer-site, feed:grind.fyi, feed:kevin2023, simplify-intern, simplify-newgrad, watch, watcher"
 IXL Learning,US/CA,31,38,0,2026-12-18,https://www.ixl.com,greenhouse,greenhouse:ixllearning,watched (15-30 min),none,no,"census, feed:career site, feed:dereC4, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
 NetApp,US,31,8,0,2026-12-29,https://jobs.netapp.com,successfactors,successfactors:jobs.netapp.com; smartrecruiters:NetApp2,watched (3 h),account,no,"census, feed:Discord, feed:SimplifyJobs, feed:career site, feed:dereC4, feed:dreamworkhq-open, feed:internatlas, feed:vanshb03, simplify-intern, watcher"
@@ -2045,7 +2046,7 @@ Wayve,UK/US/CA,10,105,0,2026-12-23,https://jobs.ashbyhq.com,ashby,ashby:wayve,wa
 Samsara,UK/US/CA,10,104,0,2026-12-28,https://www.samsara.com,greenhouse,greenhouse:samsara,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:zapply-canada-jobs, simplify-intern, simplify-newgrad, watch"
 Artefact,UK/US/CA,10,46,0,2026-12-10,https://job-boards.greenhouse.io,greenhouse,greenhouse:artefactlinkedin; greenhouse:artefactnoram; greenhouse:artefact,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:speedyapply, simplify-intern, simplify-newgrad, watch, watcher"
 SOCOTEC UK & Ireland,UK,10,44,0,2026-12-15,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:SOCOTECUKIreland,watched (15-30 min),email,no,"census, crawler, feed:SimplifyJobs, feed:career-site watcher, simplify-intern, simplify-newgrad, watch"
-Astro Mechanica,US,10,38,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:astro-mechanica,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:career-site watcher, feed:dereC4, simplify-intern, watch"
+Astro Mechanica,US,10,38,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:astro-mechanica,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:babblinglabs, feed:dereC4, feed:employer-site, simplify-intern, watch"
 Keenfinity,US/CA,10,28,0,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Keenfinity,watched (15-30 min),email,no,"census, crawler, feed:SimplifyJobs, feed:career site, feed:career-site watcher, feed:vanshb03, simplify-intern, simplify-newgrad, watch, watcher"
 Amplitude,US/CA,10,26,0,2026-12-25,https://jobs.ashbyhq.com,ashby,ashby:amplitude,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:cyber-2027, feed:vanshb03, simplify-newgrad, watch, watcher"
 Dyna Robotics,US,10,20,0,2026-10-30,https://jobs.ashbyhq.com,ashby,ashby:dyna-robotics,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
@@ -2236,8 +2237,8 @@ Podium,US,8,27,0,2026-12-19,https://job-boards.greenhouse.io,greenhouse,greenhou
 "The Aparecio Foundation, NFP",US,8,20,0,2026-12-19,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:TheAparecioFoundationNFP,watched (added),email,no,"census, feed:career-site watcher"
 ibotta,US,8,19,0,2026-11-15,https://jobs.ashbyhq.com,ashby,ashby:ibotta,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:career-site watcher, simplify-intern, simplify-newgrad, watch"
 Okanagan,CA,8,16,0,2026-12-19,https://jobs.lever.co,lever,lever:okanagan,watched (3 h),none,no,"census, feed:career site, feed:career-site watcher, watcher"
-Aerotech,US,8,15,0,2026-10-22,https://aerotech.applytojob.com,jazzhr,jazzhr:aerotech,watched (added),none,no,"census, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 CrossCountry Consulting,US,8,15,0,2026-11-17,https://jobs.lever.co,lever,lever:crosscountry-consulting,watched (3 h),none,no,"census, feed:SimplifyJobs, feed:jobright-swe-ng, simplify-newgrad"
+Aerotech,US,8,14,0,2026-10-22,https://aerotech.applytojob.com,jazzhr,jazzhr:aerotech,watched (added),none,no,"census, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 Kitware,US,8,12,0,2026-11-15,https://jobs.lever.co,lever,lever:kitware,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:employer-site, simplify-intern, simplify-newgrad, watch"
 Flow Traders,US,8,11,0,2026-11-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:flowtraders; greenhouse:ftsp27co-ops,watched (15-30 min),none,no,"census, crawler, feed:dereC4, feed:employer-site, feed:quantscraper, simplify-intern, simplify-newgrad, watch"
 GrayMatter Robotics,US,8,11,0,2026-11-24,https://jobs.ashbyhq.com,ashby,ashby:graymatter-robotics,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch"
@@ -2253,7 +2254,6 @@ Aero Simulation,US,8,0,0,2026-12-26,https://recruiting.paylocity.com,,,no board 
 AFL,US,8,0,0,2026-12-24,https://recruiting.ultipro.com,,,no board found,unknown,no,"feed:Discord, feed:SimplifyJobs, feed:dereC4, simplify-intern, simplify-newgrad"
 Air Liquide,US/CA,8,0,0,2026-12-24,https://airliquidehr.wd3.myworkdayjobs.com,workday,workday:airliquidehr.wd3/AirLiquideExternalCareer,watched (added),account,no,"feed:career site, feed:career-site watcher, feed:speedyapply, feed:zapply-canada-jobs, simplify-intern, simplify-newgrad, watcher"
 American Fidelity,US,8,0,0,2026-12-23,https://americanfidelity.wd5.myworkdayjobs.com,workday,workday:americanfidelity.wd5/External,watched (added),account,no,"feed:career-site watcher, simplify-intern"
-Ankura Consulting Group,US,8,0,0,2026-12-22,https://ankura.wd5.myworkdayjobs.com,workday,workday:ankura.wd5/ankura,watched (added),account,no,"feed:career site, simplify-intern, simplify-newgrad, watcher"
 ARC Resources,CA,8,0,0,2026-12-28,https://careers.arcresources.com,successfactors,successfactors:careers.arcresources.com,watched (added),account,no,"feed:Bobwillrule, feed:career-site watcher, feed:dereC4, feed:francklin, simplify-intern"
 Arconic,US,8,0,0,2026-12-18,https://hdnn.fa.us6.oraclecloud.com,oracle,oracle:hdnn.fa.us6.oraclecloud.com/CX,watched (added),email,no,"feed:career-site watcher, simplify-intern"
 Arizona Public Service,US,8,0,0,2026-12-24,https://careers.aps.com,successfactors,successfactors:careers.aps.com,watched (added),account,no,"feed:career site, simplify-intern, simplify-newgrad, watcher"
@@ -2488,24 +2488,24 @@ Datadog,UK/US/CA,6,103,0,2026-11-30,https://careers.datadoghq.com,greenhouse,gre
 Luminishealth,US,6,70,0,2026-12-28,https://boards.greenhouse.io,greenhouse,greenhouse:luminishealth,watched (3 h),none,no,"census, feed:career-site watcher, watcher"
 Tailscale,UK/US/CA,6,67,0,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:tailscale,watched (3 h),none,no,"census, feed:ambicuity-newgrad, feed:nihalmohammed18, feed:zapply-canada-jobs"
 United Media,UK,6,66,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:unitedmedia,watched (3 h),none,no,"census, feed:career-site watcher, feed:speedyapply"
+Synectic Solutions,US,6,57,0,2026-12-24,https://synecsolu.applytojob.com,jazzhr,jazzhr:synecsolu,watched (added),none,no,"census, feed:SimplifyJobs, feed:career-site watcher, feed:speedyapply, simplify-newgrad"
 GABLETEK,US,6,56,0,2026-12-24,https://gabletek.applytojob.com,jazzhr,jazzhr:gabletek,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Stoke Space,US,6,56,0,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:stokespacetechnologies,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:employer-site, feed:speedyapply, simplify-intern, simplify-newgrad, watch"
-Synectic Solutions,US,6,56,0,2026-12-24,https://synecsolu.applytojob.com,jazzhr,jazzhr:synecsolu,watched (added),none,no,"census, feed:SimplifyJobs, feed:career-site watcher, feed:speedyapply, simplify-newgrad"
 MSR-FSR,US,6,54,0,2026-12-18,https://apply.workable.com,workable,workable:msr-fsr,watched (added),email,no,"census, feed:career-site watcher, simplify-newgrad"
 SciTec,US,6,54,0,2026-12-22,https://apply.workable.com,workable,workable:scitec,watched (15-30 min),email,no,"census, crawler, simplify-newgrad, watch"
 Red Arch Solutions,US,6,53,0,2026-12-22,https://redarchsolutions.applytojob.com,jazzhr,jazzhr:redarchsolutions,watched (added),none,no,"census, feed:SimplifyJobs, feed:career-site watcher, simplify-newgrad"
 Lotusworks,US,6,46,0,2026-12-18,https://job-boards.eu.greenhouse.io,greenhouse,greenhouse:lotusworks,watched (3 h),none,no,"census, feed:career-site watcher"
-Bitdeer,US/CA,6,45,0,2026-12-29,https://bitdeer.breezy.hr,breezy,breezy:bitdeer,watched (added),none,no,"census, feed:Discord, feed:speedyapply, simplify-intern, simplify-newgrad"
 Hive,US,6,44,0,2026-10-22,https://jobs.lever.co,lever,lever:hive,watched (15-30 min),none,no,"census, crawler, feed:speedyapply, simplify-newgrad, watch"
+Bitdeer,US/CA,6,42,0,2026-12-29,https://bitdeer.breezy.hr,breezy,breezy:bitdeer,watched (added),none,no,"census, feed:Discord, feed:speedyapply, simplify-intern, simplify-newgrad"
 Asana,US/CA,6,40,0,2026-12-18,https://www.asana.com,greenhouse,greenhouse:asana,watched (15-30 min),none,no,"census, feed:Bobwillrule, feed:career-site watcher, simplify-intern, simplify-newgrad, watch, watcher"
 Upstart,US,6,38,0,2026-11-11,https://careers.upstart.com,greenhouse,greenhouse:upstart,watched (3 h),none,no,"census, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 ElevenLabs,UK/US,6,37,0,2026-12-24,https://jobs.ashbyhq.com,ashby,ashby:elevenlabs,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:vanshb03, feed:workopia-uk, simplify-newgrad, watch"
 SteerBridge,US,6,35,0,2026-12-18,https://jobs.lever.co,lever,lever:steerbridge,watched (15-30 min),none,no,"census, crawler, feed:Discord, feed:speedyapply, simplify-newgrad, watch, watcher"
 The Wonderful Company,US,6,32,0,2026-12-22,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:TheWonderfulCompany,watched (3 h),email,no,"census, feed:Discord, feed:dreamworkhq-open, simplify-intern, simplify-newgrad"
-ROUSH,US,6,28,0,2026-12-24,https://roush.applytojob.com,jazzhr,jazzhr:roush,watched (added),none,no,"census, feed:career-site watcher, simplify-intern, simplify-newgrad"
 ASOS plc,UK,6,27,0,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:ASOS,watched (3 h),email,no,"census, feed:career-site watcher, simplify-newgrad"
 Spry Methods,US,6,26,0,2026-12-18,https://jobs.lever.co,lever,lever:sprymethods,watched (3 h),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Revel,US,6,25,0,2026-09-08,https://jobs.ashbyhq.com,ashby,ashby:revel,watched (15-30 min),none,no,"census, crawler, simplify-intern, simplify-newgrad, watch"
+ROUSH,US,6,25,0,2026-12-24,https://roush.applytojob.com,jazzhr,jazzhr:roush,watched (added),none,no,"census, feed:career-site watcher, simplify-intern, simplify-newgrad"
 Clarity Innovations,US,6,23,0,2026-12-16,https://job-boards.greenhouse.io,greenhouse,greenhouse:clarityinnovates,watched (15-30 min),none,no,"census, crawler, feed:career-site watcher, feed:employer-site, simplify-intern, simplify-newgrad, watch"
 Judi Health,US,6,21,0,2026-12-28,https://job-boards.greenhouse.io,greenhouse,greenhouse:judihealth,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:speedyapply, simplify-intern, watch"
 Triumph Labs,US,6,20,0,2026-12-17,https://jobs.ashbyhq.com,ashby,ashby:triumph-arcade,watched (15-30 min),none,no,"census, crawler, simplify-intern, simplify-newgrad, watch"
@@ -2733,7 +2733,7 @@ Anton Paar,UK/US/CA,5,22,0,2026-12-03,https://jobs.smartrecruiters.com,smartrecr
 Bestgate Engineering,US,5,22,0,2026-12-24,https://bestgateengineering.applytojob.com,jazzhr,jazzhr:bestgateengineering,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 GenScript,US,5,21,0,2026-12-29,https://job-boards.greenhouse.io,greenhouse,greenhouse:genscript,watched (15-30 min),none,no,"census, crawler, feed:zapply-newgrad-swe, simplify-intern, simplify-newgrad, watch, watcher"
 SeatGeek,US,5,21,0,2026-10-01,https://seatgeek.com,greenhouse,greenhouse:seatgeek,watched (3 h),none,no,"census, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
-METECS,US,5,20,0,2026-12-24,https://metecs.applytojob.com,jazzhr,jazzhr:metecs,watched (added),none,no,"census, feed:career-site watcher, feed:dereC4, simplify-intern, simplify-newgrad"
+METECS,US,5,19,0,2026-12-24,https://metecs.applytojob.com,jazzhr,jazzhr:metecs,watched (added),none,no,"census, feed:career-site watcher, feed:dereC4, simplify-intern, simplify-newgrad"
 Corcepttherapeutics,US,5,18,0,2026-12-18,https://www.corcept.com,greenhouse,greenhouse:corcepttherapeutics,watched (3 h),none,no,"census, feed:SimplifyJobs, feed:career-site watcher, feed:dreamwork, simplify-intern"
 PMG,US,5,18,0,2026-11-15,https://job-boards.greenhouse.io,greenhouse,greenhouse:pmg,watched (15-30 min),none,no,"census, crawler, feed:employer-site, simplify-newgrad, watch"
 Trainline,UK,5,18,0,2026-11-18,https://jobs.ashbyhq.com,ashby,ashby:trainline,watched (15-30 min),none,no,"census, crawler, feed:grind.fyi, simplify-intern, simplify-newgrad, watch"
@@ -3025,16 +3025,16 @@ Aretum,US,4,36,0,2026-12-24,https://apply.workable.com,workable,workable:aretum,
 Capitex,UK/US,4,35,0,2026-12-19,https://apply.workable.com,workable,workable:capitex,watched (added),email,no,"census, feed:career-site watcher"
 Globaldimensionsllc,US,4,35,0,2026-12-19,https://job-boards.greenhouse.io,greenhouse,greenhouse:globaldimensionsllc,watched (added),none,no,"census, feed:career site, feed:career-site watcher, watcher"
 Kong,UK/US/CA,4,35,0,2026-07-08,https://jobs.ashbyhq.com,ashby,ashby:kong,watched (3 h),none,no,"census, simplify-intern, simplify-newgrad"
+ASR INTERNATIONAL,US,4,33,0,2026-12-24,https://asrinternationalcorp.applytojob.com,jazzhr,jazzhr:asrinternationalcorp,watched (added),none,no,"census, feed:career-site watcher, feed:speedyapply, simplify-newgrad"
 Noxgroup,US,4,33,0,2026-12-18,https://noxgroup.us,greenhouse,greenhouse:noxgroup,watched (3 h),none,no,"census, feed:career-site watcher"
 Penumbrainc,US,4,31,0,2026-12-18,https://jobs.lever.co,lever,lever:penumbrainc,watched (3 h),none,no,"census, feed:career-site watcher"
-ASR INTERNATIONAL,US,4,30,0,2026-12-24,https://asrinternationalcorp.applytojob.com,jazzhr,jazzhr:asrinternationalcorp,watched (added),none,no,"census, feed:career-site watcher, feed:speedyapply, simplify-newgrad"
 Cannondesign,US,4,30,0,2026-12-18,http://www.cannondesign.com,greenhouse,greenhouse:cannondesign,watched (3 h),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Cresta,UK/US/CA,4,30,0,2026-11-19,https://job-boards.greenhouse.io,greenhouse,greenhouse:cresta,watched (15-30 min),none,no,"census, crawler, feed:speedyapply, simplify-intern, watch"
 Parallel,UK/US,4,30,0,2026-12-24,https://jobs.ashbyhq.com,ashby,ashby:parallel,watched (3 h),none,no,"census, feed:career site, feed:theoxiong, watcher"
 Vulcan Elements,US,4,30,0,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:vulcanelements,watched (3 h),none,no,"census, feed:career-site watcher"
 WPP,UK/US,4,30,0,2026-12-03,https://job-boards.greenhouse.io,greenhouse,greenhouse:wpp,watched (15-30 min),none,no,"census, crawler, feed:employer-site, simplify-newgrad, watch"
+Lentech Inc.,US,4,29,0,2026-12-28,https://lentechinc.applytojob.com,jazzhr,jazzhr:lentechinc,watched (added),none,no,"census, feed:career site, feed:career-site watcher, simplify-newgrad, watcher"
 Peterson Technologies,US,4,29,0,2026-12-24,https://petersontechnologies.applytojob.com,jazzhr,jazzhr:petersontechnologies,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
-Lentech Inc.,US,4,28,0,2026-12-28,https://lentechinc.applytojob.com,jazzhr,jazzhr:lentechinc,watched (added),none,no,"census, feed:career site, feed:career-site watcher, simplify-newgrad, watcher"
 R.E. Mason,US,4,28,0,2026-12-22,https://job-boards.greenhouse.io,greenhouse,greenhouse:remason,watched (added),none,no,"census, feed:career-site watcher"
 2K,UK/US/CA,4,27,0,2026-10-06,https://job-boards.greenhouse.io,greenhouse,greenhouse:2k; greenhouse:2kearlycareers,watched (3 h),none,no,"census, simplify-newgrad"
 42dot,US,4,27,0,2026-12-11,https://jobs.ashbyhq.com,ashby,ashby:42dot,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:speedyapply, simplify-intern, simplify-newgrad, watch"
@@ -3055,7 +3055,7 @@ BitGo,US/CA,4,23,0,2026-09-04,https://job-boards.greenhouse.io,greenhouse,greenh
 Coalition,UK/US/CA,4,23,0,2026-12-28,https://www.coalitioninc.com,greenhouse,greenhouse:coalition,watched (3 h),none,no,"census, feed:Indeed/LinkedIn, feed:career site, feed:cyber-2027, watcher"
 CodeRabbit,UK/US,4,22,0,2026-12-07,https://jobs.ashbyhq.com,ashby,ashby:coderabbit,watched (3 h),none,no,"census, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 Deepgram,UK/US/CA,4,22,0,2026-11-20,https://jobs.ashbyhq.com,ashby,ashby:deepgram,watched (3 h),none,no,"census, feed:speedyapply, simplify-intern, simplify-newgrad"
-Omitron,US,4,21,0,2026-12-24,https://omitron.applytojob.com,jazzhr,jazzhr:omitron,watched (added),none,no,"census, feed:career-site watcher, feed:speedyapply"
+Omitron,US,4,22,0,2026-12-24,https://omitron.applytojob.com,jazzhr,jazzhr:omitron,watched (added),none,no,"census, feed:career-site watcher, feed:speedyapply"
 ONE Finance,US,4,20,0,2026-09-22,https://jobs.ashbyhq.com,ashby,ashby:oneapp,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
 ARC'TERYX,CA,4,19,0,2026-12-18,https://jobs.lever.co,lever,lever:arcteryx.com,watched (15-30 min),none,no,"census, crawler, feed:career site, watch, watcher"
 Droyd Robotics,US,4,18,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:droyd,watched (15-30 min),none,no,"census, crawler, feed:theoxiong, simplify-intern, simplify-newgrad, watch"
@@ -3071,7 +3071,6 @@ Aevex Aerospace,US,4,16,0,2026-11-25,https://job-boards.greenhouse.io,greenhouse
 Artera,US,4,16,0,2026-10-08,https://jobs.lever.co,lever,lever:artera-2; lever:artera; jazzhr:arteratechnologies,watched (15-30 min),none,no,"census, crawler, feed:speedyapply, simplify-newgrad, watch"
 Isembard,UK/US,4,16,0,2026-11-11,https://jobs.ashbyhq.com,ashby,ashby:isembard,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
 Side,UK/US/CA,4,16,0,2026-11-27,https://apply.workable.com,workable,workable:sideinc,watched (added),email,no,"census, simplify-newgrad, watcher"
-Xcellent Technology Solutions,US,4,16,0,2026-10-27,https://xtscareers.applytojob.com,jazzhr,jazzhr:xtscareers,watched (added),none,no,"census, simplify-newgrad"
 Swarm Aero,US,4,15,0,2026-09-28,https://jobs.ashbyhq.com,ashby,ashby:swarmaero,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch"
 Aptura,UK/US,4,14,0,2026-12-05,https://jobs.ashbyhq.com,ashby,ashby:aptura,watched (added),none,no,"census, feed:career-site watcher, feed:european-tech-2027, simplify-intern"
 Flexcompute,US,4,14,0,2026-11-03,https://apply.workable.com,workable,workable:flexcompute,watched (15-30 min),email,no,"census, crawler, feed:speedyapply, simplify-newgrad, watch"
@@ -3087,6 +3086,7 @@ Adaption,UK/US/CA,4,12,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:adaptio
 Iambic Therapeutics,UK/US,4,12,0,2026-09-25,https://jobs.ashbyhq.com,ashby,ashby:iambic-therapeutics,watched (15-30 min),none,no,"census, crawler, feed:speedyapply, simplify-newgrad, watch"
 Osmo,US,4,12,0,2026-10-03,https://jobs.ashbyhq.com,ashby,ashby:osmo,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
 VivSoft Technologies,US,4,12,0,2026-10-08,https://vivsofttechnologiesfa.applytojob.com,jazzhr,jazzhr:vivsofttechnologiesfa,watched (added),none,no,"census, feed:speedyapply, simplify-newgrad, watcher"
+Xcellent Technology Solutions,US,4,12,0,2026-10-27,https://xtscareers.applytojob.com,jazzhr,jazzhr:xtscareers,watched (added),none,no,"census, simplify-newgrad"
 Ebury,UK/CA,4,11,0,2026-12-30,https://job-boards.eu.greenhouse.io,greenhouse,greenhouse:ebury,watched (3 h),none,no,"census, feed:nihalmohammed18, simplify-newgrad, watcher"
 StreamRealty,US,4,11,0,2026-12-30,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:StreamRealty,watched (3 h),email,no,"census, feed:career-site watcher, watcher"
 AppLovin,US/CA,4,10,0,2026-12-30,https://boards.greenhouse.io,greenhouse,greenhouse:applovin,watched (15-30 min),none,no,"census, crawler, feed:Discord, feed:speedyapply, feed:zapply-canada-jobs, simplify-newgrad, watch"
@@ -3474,7 +3474,7 @@ Nebius,UK/US/CA,3,111,0,2026-11-02,https://careers.nebius.com,greenhouse,greenho
 Securitas,UK/US/CA,3,93,0,2026-12-30,https://workforcenow.adp.com,smartrecruiters,smartrecruiters:Securitas,watched (3 h),email,no,"census, feed:Discord, feed:nihalmohammed18, simplify-newgrad"
 Horizon3.ai,UK/US,3,92,0,2026-11-13,https://jobs.ashbyhq.com,ashby,ashby:horizon3ai,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch"
 Waabi,US/CA,3,84,0,2026-10-16,https://jobs.lever.co,lever,lever:waabi,watched (15-30 min),none,no,"census, crawler, feed:Bobwillrule, simplify-intern, simplify-newgrad, watch"
-Belay Technologies,US,3,79,0,2026-12-24,https://belaytechnologies.applytojob.com,jazzhr,jazzhr:belaytechnologies,watched (added),none,no,"census, feed:career-site watcher"
+Belay Technologies,US,3,77,0,2026-12-24,https://belaytechnologies.applytojob.com,jazzhr,jazzhr:belaytechnologies,watched (added),none,no,"census, feed:career-site watcher"
 Gotion,US,3,71,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:gotion,watched (3 h),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Block,UK/US/CA,3,68,0,2026-09-24,http://block.xyz,greenhouse,greenhouse:block; ashby:block-labs; workable:block-llp,watched (15-30 min),none,no,"census, crawler, simplify-intern, simplify-newgrad, watch"
 City and County of San Francisco,US,3,66,0,2026-12-26,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:CityAndCountyOfSanFrancisco1,watched (15-30 min),email,no,"census, feed:cyber-2027, feed:jobright-swe-ng, simplify-newgrad"
@@ -3501,9 +3501,9 @@ Star Catcher,US,3,36,0,2026-10-12,https://job-boards.greenhouse.io,greenhouse,gr
 Veristainc,US,3,36,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:veristainc,watched (3 h),none,no,"census, feed:career-site watcher"
 Coupang,US,3,35,0,2026-05-22,https://www.coupang.jobs,greenhouse,greenhouse:coupang,watched (3 h),none,no,"census, simplify-intern"
 Harbinger Motors,US,3,35,0,2026-10-26,https://job-boards.greenhouse.io,greenhouse,greenhouse:harbingermotors,watched (15-30 min),none,no,"census, crawler, simplify-intern, simplify-newgrad, watch"
+Hays Electrical Services,US,3,35,0,2026-09-23,https://hayselectricalservices.applytojob.com,jazzhr,jazzhr:hayselectricalservices,watched (added),none,no,"census, simplify-intern, simplify-newgrad, watcher"
 UBDS Group,UK,3,35,0,2026-11-17,https://apply.workable.com,workable,workable:ubds,watched (15-30 min),email,no,"census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
 Analyticservicesinc,US,3,33,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:analyticservicesinc,watched (3 h),none,no,"census, feed:career-site watcher"
-Hays Electrical Services,US,3,33,0,2026-09-23,https://hayselectricalservices.applytojob.com,jazzhr,jazzhr:hayselectricalservices,watched (added),none,no,"census, simplify-intern, simplify-newgrad, watcher"
 Dexmate,US,3,32,0,2026-08-15,https://jobs.ashbyhq.com,ashby,ashby:dexmate,watched (15-30 min),none,no,"census, crawler, simplify-intern, simplify-newgrad, watch"
 Auberge Collection,UK/US,3,31,0,2026-12-21,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:AubergeCollection,watched (added),email,no,"census, feed:career site, feed:career-site watcher, watcher"
 Pace,UK/US,3,29,0,2026-09-14,https://jobs.ashbyhq.com,ashby,ashby:withpace; rippling:pace,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-intern, watch"
@@ -3579,6 +3579,7 @@ G2,US,3,12,0,2026-12-08,https://jobs.ashbyhq.com,ashby,ashby:G2,watched (3 h),no
 Gelber Group,US,3,12,0,2026-12-03,https://job-boards.greenhouse.io,greenhouse,greenhouse:gelbergroup,watched (15-30 min),none,no,"census, crawler, feed:applyguy-newgrad, feed:speedyapply, simplify-intern, watch"
 Graham Capital Management,UK/US,3,12,0,2026-10-21,https://boards.greenhouse.io,greenhouse,greenhouse:grahamcapitalmanagement,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
 NationsBenefits,US,3,12,0,2026-12-24,https://nationsbenefits.breezy.hr,breezy,breezy:nationsbenefits,watched (added),none,no,"census, feed:SimplifyJobs, feed:career-site watcher, simplify-newgrad"
+Ragle Inc,US,3,12,0,2026-09-16,https://ragleinc.applytojob.com,jazzhr,jazzhr:ragleinc,watched (added),none,no,"census, simplify-intern"
 Rocket EMS,US,3,12,0,2026-08-20,https://job-boards.greenhouse.io,greenhouse,greenhouse:rocketems,watched (added),none,no,"census, simplify-newgrad"
 Tastylive,US,3,12,0,2026-12-22,https://job-boards.greenhouse.io,greenhouse,greenhouse:tastylive,watched (3 h),none,no,"census, feed:career site, simplify-newgrad, watcher"
 Tastytrade,US,3,12,0,2026-12-22,https://job-boards.greenhouse.io,greenhouse,greenhouse:tastytrade,watched (3 h),none,no,"census, feed:career site, simplify-newgrad, watcher"
@@ -3588,18 +3589,17 @@ Commvault,UK/US/CA,3,11,0,2026-08-10,https://job-boards.greenhouse.io,greenhouse
 Constant Contact,US/CA,3,11,0,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:constantcontact,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:theoxiong, simplify-newgrad, watch"
 Heliux,US,3,11,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:heliux,watched (15-30 min),none,no,"census, crawler, feed:dereC4, simplify-intern, watch"
 Kikoff,US,3,11,0,2026-10-20,https://job-boards.greenhouse.io,greenhouse,greenhouse:kikoff,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
-Ragle Inc,US,3,11,0,2026-09-16,https://ragleinc.applytojob.com,jazzhr,jazzhr:ragleinc,watched (added),none,no,"census, simplify-intern"
+Tarana Wireless,US,3,11,0,2026-11-20,https://taranawireless.applytojob.com,jazzhr,jazzhr:taranawireless,watched (added),none,no,"census, feed:SimplifyJobs, feed:speedyapply, simplify-intern"
 AMI Labs,US/CA,3,10,0,2026-11-20,https://jobs.ashbyhq.com,ashby,ashby:ami,watched (3 h),none,no,"census, feed:SimplifyJobs, simplify-intern, simplify-newgrad"
 Dataiku,UK/US,3,10,0,2026-12-11,https://job-boards.greenhouse.io,greenhouse,greenhouse:dataiku,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
 Deloittenetherlands,CA,3,10,0,2026-12-29,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:deloittenetherlands,watched (3 h),email,no,"census, feed:career site, watcher"
-Illinois Secretary of State,US,3,10,0,2026-12-23,https://ilsos.applytojob.com,jazzhr,jazzhr:ilsos,watched (added),none,no,"census, feed:SimplifyJobs, simplify-newgrad"
 Melotech,UK/US,3,10,0,2026-05-19,https://jobs.ashbyhq.com,ashby,ashby:melotech,watched (3 h),none,no,"census, simplify-intern"
 Nexthink,US,3,10,0,2026-11-04,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Nexthink,watched (15-30 min),email,no,"census, crawler, feed:career-site watcher, feed:european-tech-2027, simplify-intern, watch"
 StackAV,US,3,10,0,2026-11-12,https://job-boards.greenhouse.io,greenhouse,greenhouse:stackav,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-intern, simplify-newgrad, watch"
 Stellar Science,US,3,10,0,2026-12-28,https://stellarscience.applytojob.com,jazzhr,jazzhr:stellarscience,watched (added),none,no,"census, feed:interndock, simplify-intern, simplify-newgrad"
-Tarana Wireless,US,3,10,0,2026-11-20,https://taranawireless.applytojob.com,jazzhr,jazzhr:taranawireless,watched (added),none,no,"census, feed:SimplifyJobs, feed:speedyapply, simplify-intern"
 Alamarbiosciences,US,3,9,0,2026-12-22,https://job-boards.greenhouse.io,greenhouse,greenhouse:alamarbiosciences,watched (3 h),none,no,"census, feed:career-site watcher, watcher"
 Extropic,US,3,9,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:extropic,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
+Illinois Secretary of State,US,3,9,0,2026-12-23,https://ilsos.applytojob.com,jazzhr,jazzhr:ilsos,watched (added),none,no,"census, feed:SimplifyJobs, simplify-newgrad"
 impact.com,UK/US,3,9,0,2026-10-06,https://job-boards.greenhouse.io,greenhouse,greenhouse:impact,watched (15-30 min),none,no,"census, crawler, simplify-intern, simplify-newgrad, watch"
 Impiricus,US,3,9,0,2026-12-16,https://job-boards.greenhouse.io,greenhouse,greenhouse:impiricus,watched (3 h),none,no,"census, feed:SimplifyJobs, simplify-newgrad"
 January,US,3,9,0,2026-12-22,https://jobs.ashbyhq.com,ashby,ashby:january,watched (3 h),none,no,"census, feed:SimplifyJobs, feed:speedyapply, simplify-newgrad"
@@ -3680,7 +3680,6 @@ AlphaSights,UK/US,3,3,0,2026-12-24,https://www.alphasights.com,greenhouse,greenh
 Bild AI,US,3,3,0,2026-12-30,https://jobs.ashbyhq.com,ashby,ashby:bild-ai,watched (15-30 min),none,no,"census, crawler, feed:theoxiong, simplify-intern, simplify-newgrad, watch"
 Constellation Space,US,3,3,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:constellationspace,watched (15-30 min),none,no,"census, crawler, feed:career site, simplify-intern, watch, watcher"
 D3 Embedded,US,3,3,0,2026-09-16,https://d3engineering.applytojob.com,jazzhr,jazzhr:d3engineering,watched (added),none,no,"census, simplify-intern, simplify-newgrad"
-Elucid,US,3,3,0,2026-11-06,https://elucid.applytojob.com,jazzhr,jazzhr:elucid,watched (added),none,no,"census, feed:SimplifyJobs, simplify-intern"
 Evio,US,3,3,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:evio,watched (3 h),none,no,"census, feed:SimplifyJobs, simplify-newgrad"
 General Magic,CA,3,3,0,2026-10-16,https://jobs.ashbyhq.com,ashby,ashby:generalmagic,watched (added),none,no,"census, simplify-intern"
 Integrated Biosciences,US,3,3,0,2026-11-14,https://job-boards.greenhouse.io,greenhouse,greenhouse:integratedbiosciencesinc,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, feed:vanshb03, simplify-newgrad, watch"
@@ -3706,6 +3705,7 @@ Civitech,US,3,2,0,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenho
 Clasp,US,3,2,0,2026-11-04,https://jobs.ashbyhq.com,ashby,ashby:clasp-group; ashby:clasp,watched (3 h),none,no,"census, simplify-intern, simplify-newgrad"
 Diversified Automation,US,3,2,0,2026-10-29,https://jobs.lever.co,lever,lever:diversified-automation,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
 Electrosonic,UK/US,3,2,0,2026-12-07,https://ats.rippling.com,rippling,rippling:electrosonic-careers,watched (15-30 min),none,no,"census, simplify-newgrad, watch"
+Elucid,US,3,2,0,2026-11-06,https://elucid.applytojob.com,jazzhr,jazzhr:elucid,watched (added),none,no,"census, feed:SimplifyJobs, simplify-intern"
 Geek+,US,3,2,0,2026-12-18,https://geekplus.bamboohr.com,bamboohr,bamboohr:geekplus,watched (15-30 min),none,no,"census, feed:career-site watcher, simplify-newgrad, watch"
 Go Fish Digital,US,3,2,0,2026-12-16,https://ats.rippling.com,rippling,rippling:gofishdigital,watched (15-30 min),none,no,"census, feed:career-site watcher, simplify-newgrad, watch"
 Horizon Trading Solutions,CA,3,2,0,2026-11-20,https://job-boards.eu.greenhouse.io,greenhouse,greenhouse:horizontradingsolutions,watched (added),none,no,"census, feed:Bobwillrule, simplify-intern"
@@ -4112,7 +4112,6 @@ PGTEK,US,2,84,0,2026-12-19,https://apply.workable.com,workable,workable:pgtek,wa
 Enterprise Electrical,US,2,76,0,2026-12-19,https://apply.workable.com,workable,workable:enterprise-electrical,watched (added),email,no,"census, feed:career-site watcher"
 Larson Design,US,2,69,0,2026-12-25,https://larsondesigngroup.applytojob.com,jazzhr,jazzhr:larsondesigngroup,watched (added),none,no,"census, feed:career-site watcher"
 ABM UK,UK/US,2,65,0,2026-12-30,,workable,workable:abm-careers,watched (added),email,no,"census, feed:nihalmohammed18"
-VetsEZ,US,2,65,0,2026-12-24,https://vetsez.breezy.hr,breezy,breezy:vetsez,watched (added),none,no,"census, feed:career-site watcher, simplify-intern"
 Albireo Energy,US,2,64,0,2026-12-19,https://apply.workable.com,workable,workable:albireo-energy,watched (added),email,no,"census, feed:career-site watcher"
 Wachter,US/CA,2,62,0,2026-08-03,https://jobs.lever.co,lever,lever:wachter,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Zone 5 Technologies,US,2,62,0,2026-11-12,https://job-boards.greenhouse.io,greenhouse,greenhouse:zone5technologies,watched (15-30 min),none,no,"census, crawler, simplify-intern, simplify-newgrad, watch"
@@ -4124,10 +4123,11 @@ Vultr,US,2,50,0,2026-12-23,https://jobs.ashbyhq.com,ashby,ashby:Vultr,watched (3
 Aledade,US,2,47,0,2026-07-13,https://jobs.lever.co,lever,lever:aledade,watched (3 h),none,no,"census, simplify-newgrad"
 AeroVect,UK/US/CA,2,46,0,2026-08-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:AeroVect,watched (15-30 min),email,no,"census, crawler, simplify-intern, simplify-newgrad, watch"
 Faire,US/CA,2,46,0,2026-12-02,https://boards.greenhouse.io,greenhouse,greenhouse:faire,watched (15-30 min),none,no,"census, crawler, feed:grind.fyi, simplify-intern, watch"
-Themis Insight,US,2,45,0,2026-12-24,https://themis-insight.breezy.hr,breezy,breezy:themis-insight,watched (added),none,no,"census, feed:applyguy-newgrad, feed:career-site watcher"
+VetsEZ,US,2,45,0,2026-12-24,https://vetsez.breezy.hr,breezy,breezy:vetsez,watched (added),none,no,"census, feed:career-site watcher, simplify-intern"
 Blue Sky Innovators,US,2,44,0,2026-12-12,https://job-boards.greenhouse.io,greenhouse,greenhouse:blueskyinnovators,watched (added),none,no,"census, feed:babblinglabs, simplify-newgrad"
 Check Point Software Technologies,UK/US/CA,2,44,0,2026-12-29,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:CheckPointSoftwareTechnologies2,watched (added),email,no,"census, feed:ambicuity-newgrad, watcher"
 Overland AI,US,2,43,0,2026-10-29,https://ats.rippling.com,rippling,rippling:overland-ai,watched (15-30 min),none,no,"census, feed:SimplifyJobs, simplify-intern, watch"
+Themis Insight,US,2,43,0,2026-12-24,https://themis-insight.breezy.hr,breezy,breezy:themis-insight,watched (added),none,no,"census, feed:applyguy-newgrad, feed:career-site watcher"
 Bespoketechnologies,US,2,42,0,2026-12-20,https://job-boards.greenhouse.io,greenhouse,greenhouse:bespoketechnologies,watched (added),none,no,"census, feed:career-site watcher"
 Ubisoft,UK/CA,2,42,0,2026-07-30,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:ubisoft2,watched (3 h),email,no,"census, simplify-intern, simplify-newgrad"
 bet365,UK/US,2,41,0,2026-08-31,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Bet3651,watched (3 h),email,no,"census, simplify-newgrad"
@@ -4183,8 +4183,8 @@ Aalyria,UK/US/CA,2,25,0,2026-12-24,https://ats.rippling.com,rippling,rippling:aa
 DensityAI,US,2,25,0,2026-12-19,https://job-boards.greenhouse.io,greenhouse,greenhouse:densityai,watched (added),none,no,"census, feed:Discord, simplify-intern"
 Flatiron Health,UK/US,2,24,0,2026-12-19,https://flatiron.com,greenhouse,greenhouse:flatironhealth,watched (added),none,no,"census, feed:speedyapply, simplify-newgrad"
 Neko Health,UK/US,2,24,0,2026-11-12,https://jobs.ashbyhq.com,ashby,ashby:neko-health,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
+AIR Control Concepts,US,2,23,0,2026-12-24,https://aircontrolconcepts.applytojob.com,jazzhr,jazzhr:aircontrolconcepts,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Omnidesigntech,US,2,23,0,2026-12-18,https://jobs.lever.co,lever,lever:omnidesigntech,watched (3 h),none,no,"census, feed:career-site watcher"
-AIR Control Concepts,US,2,22,0,2026-12-24,https://aircontrolconcepts.applytojob.com,jazzhr,jazzhr:aircontrolconcepts,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Arc,US,2,22,0,2026-10-02,https://job-boards.greenhouse.io,greenhouse,greenhouse:arcboatcompany,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
 Costello Medical,UK/US/CA,2,22,0,2026-12-18,https://apply.workable.com,workable,workable:costello-medical,watched (added),email,no,"census, feed:career-site watcher, simplify-intern"
 Covista,US,2,22,0,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Covista,watched (3 h),email,no,"census, feed:career-site watcher"
@@ -4287,7 +4287,6 @@ VEGA Americas,US/CA,2,11,0,2026-07-15,https://job-boards.greenhouse.io,greenhous
 Abby Care,US,2,10,0,2026-07-08,https://jobs.ashbyhq.com,ashby,ashby:abby-care,watched (3 h),none,no,"census, simplify-newgrad"
 Armada,US,2,10,0,2026-12-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:armada,watched (3 h),none,no,"census, feed:career-site watcher, simplify-newgrad"
 BetterHelp,US,2,10,0,2026-11-05,https://job-boards.greenhouse.io,greenhouse,greenhouse:betterhelpcom,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
-BodySpec,US,2,10,0,2026-10-30,https://bodyspec.applytojob.com,jazzhr,jazzhr:bodyspec,watched (added),none,no,"census, feed:SimplifyJobs, simplify-newgrad"
 CAMS,US,2,10,0,2026-10-28,https://jobs.lever.co,lever,lever:camstex,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-intern, watch"
 Capitaltg,US,2,10,0,2026-12-18,,greenhouse,greenhouse:capitaltg,watched (3 h),none,no,"census, feed:dreamwork"
 CircuitHub,UK/US,2,10,0,2026-12-24,https://jobs.ashbyhq.com,ashby,ashby:circuithub,watched (3 h),none,no,"census, feed:YC, simplify-newgrad"
@@ -4303,8 +4302,9 @@ WhiteMatter,US,2,10,0,2026-12-18,https://ats.rippling.com,rippling,rippling:quil
 Arize AI,US,2,9,0,2026-06-16,https://job-boards.greenhouse.io,greenhouse,greenhouse:arizeai,watched (3 h),none,no,"census, simplify-newgrad"
 Ayo Semiconductor,US,2,9,0,2026-11-25,https://jobs.ashbyhq.com,ashby,ashby:ayosemi,watched (added),none,no,"census, simplify-newgrad"
 Biohub,US,2,9,0,2026-11-21,https://job-boards.greenhouse.io,greenhouse,greenhouse:biohub,watched (3 h),none,no,"census, feed:SimplifyJobs, simplify-intern"
+BodySpec,US,2,9,0,2026-10-30,https://bodyspec.applytojob.com,jazzhr,jazzhr:bodyspec,watched (added),none,no,"census, feed:SimplifyJobs, simplify-newgrad"
 CSC Generation,US/CA,2,9,0,2026-09-14,https://jobs.lever.co,lever,lever:cscgeneration-2,watched (15-30 min),none,no,"census, crawler, simplify-intern, simplify-newgrad, watch"
-DT Professional Services,US,2,9,0,2026-12-24,https://dtprosusa.applytojob.com,jazzhr,jazzhr:dtprosusa,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
+DEKA Research & Development Corp.,US,2,9,0,2026-09-29,https://deka.applytojob.com,jazzhr,jazzhr:deka,watched (added),none,no,"census, simplify-intern"
 Encorus,US,2,9,0,2026-12-24,https://encorus.applytojob.com,jazzhr,jazzhr:encorus,watched (added),none,no,"census, feed:career-site watcher"
 Gradient Robotics,US,2,9,0,2026-07-22,https://jobs.ashbyhq.com,ashby,ashby:gradientrobotics,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Kroo Bank Ltd,UK,2,9,0,2026-12-20,https://apply.workable.com,workable,workable:kroo,watched (added),email,no,"census, feed:career-site watcher"
@@ -4324,6 +4324,7 @@ August,UK/US,2,8,0,2026-12-16,https://jobs.ashbyhq.com,ashby,ashby:august,watche
 Benevity,US/CA,2,8,0,2026-12-29,https://jobs.ashbyhq.com,ashby,ashby:benevity,watched (added),none,no,"census, feed:zapply-canada-jobs"
 Busek,US,2,8,0,2026-12-24,https://busek.applytojob.com,jazzhr,jazzhr:busek,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 CVHCare,US,2,8,0,2026-11-06,https://cvhcare.applytojob.com,jazzhr,jazzhr:cvhcare,watched (added),none,no,"census, simplify-newgrad"
+DT Professional Services,US,2,8,0,2026-12-24,https://dtprosusa.applytojob.com,jazzhr,jazzhr:dtprosusa,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Epia Neuro,US,2,8,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:epianeuro,watched (added),none,no,"census, feed:career-site watcher, simplify-intern"
 Faros AI,US,2,8,0,2026-07-15,https://jobs.ashbyhq.com,ashby,ashby:faros-ai,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Flexion Robotics,US,2,8,0,2026-12-02,https://apply.workable.com,workable,workable:flexion-robotics,watched (added),email,no,"census, simplify-intern"
@@ -4341,10 +4342,8 @@ WorldEngine AI,US,2,8,0,2026-10-28,https://jobs.ashbyhq.com,ashby,ashby:worldeng
 Aevius Labs,US,2,7,0,2026-12-14,https://jobs.ashbyhq.com,ashby,ashby:aevius,watched (added),none,no,"census, feed:SimplifyJobs, simplify-intern"
 AllyeEnergy,UK,2,7,0,2026-12-23,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:AllyeEnergy,watched (3 h),email,no,"census, feed:career site, watcher"
 Alto-Shaam,US,2,7,0,2026-09-28,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Alto-Shaam,watched (15-30 min),email,no,"census, crawler, simplify-newgrad, watch"
-Ardmore Roderick,US,2,7,0,2026-12-24,https://ardmoreroderick.applytojob.com,jazzhr,jazzhr:ardmoreroderick,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Clutch,CA,2,7,0,2026-12-29,https://job-boards.greenhouse.io,greenhouse,greenhouse:clutch,watched (3 h),none,no,"census, feed:career site, watcher"
 Coram AI,UK/US,2,7,0,2026-09-23,https://jobs.ashbyhq.com,ashby,ashby:coram-ai,watched (3 h),none,no,"census, simplify-intern, simplify-newgrad"
-DEKA Research & Development Corp.,US,2,7,0,2026-09-29,https://deka.applytojob.com,jazzhr,jazzhr:deka,watched (added),none,no,"census, simplify-intern"
 Genius Sports,UK/US,2,7,0,2026-12-11,https://boards.greenhouse.io,greenhouse,greenhouse:geniussports,watched (3 h),none,no,"census, feed:SimplifyJobs, simplify-intern"
 Granite State Manufacturing,US,2,7,0,2026-12-22,https://apply.workable.com,workable,workable:granite-state-manufacturing,watched (added),email,no,"census, feed:Discord, watcher"
 Greenhouse,US/CA,2,7,0,2026-05-08,https://job-boards.greenhouse.io,greenhouse,greenhouse:greenhouse,watched (3 h),none,no,"census, simplify-newgrad"
@@ -4366,6 +4365,7 @@ World Mechanics,US/CA,2,7,0,2026-12-09,https://jobs.ashbyhq.com,ashby,ashby:worl
 Yotta Labs,US/CA,2,7,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:yotta,watched (15-30 min),none,no,"census, crawler, feed:theoxiong, simplify-intern, watch"
 Albert Bartlett,UK,2,6,0,2026-10-16,https://apply.workable.com,workable,workable:albert-bartlett,watched (15-30 min),email,no,"census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
 Ande,US,2,6,0,2026-11-07,https://jobs.ashbyhq.com,ashby,ashby:ande,watched (15-30 min),none,no,"census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
+Ardmore Roderick,US,2,6,0,2026-12-24,https://ardmoreroderick.applytojob.com,jazzhr,jazzhr:ardmoreroderick,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Atek,US,2,6,0,2026-12-30,https://job-boards.greenhouse.io,greenhouse,greenhouse:atek,watched (3 h),none,no,"census, simplify-newgrad, watcher"
 Augsburg University,US,2,6,0,2026-08-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:AugsburgUniversity-MinneapolisMN,watched (3 h),email,no,"census, simplify-intern"
 Customcomputerspecialists,US,2,6,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:customcomputerspecialists,watched (3 h),none,no,"census, feed:career-site watcher, simplify-intern"
@@ -4398,7 +4398,6 @@ Tekion,US,2,6,0,2026-12-22,https://jobs.ashbyhq.com,ashby,ashby:tekion,watched (
 Valitana,US,2,6,0,2026-09-15,https://valitanallc.applytojob.com,jazzhr,jazzhr:valitanallc,watched (added),none,no,"census, feed:speedyapply, simplify-newgrad"
 Western Magnetics,US,2,6,0,2026-10-29,https://apply.workable.com,ashby,ashby:westmag; workable:western-magnetics,watched (added),none,no,"census, simplify-intern"
 World View Enterprises,US,2,6,0,2026-12-13,https://jobs.lever.co,lever,lever:world-view-enterprises-inc.,watched (3 h),none,no,"census, feed:speedyapply, feed:vanshb03"
-Alexandria Insights,US,2,5,0,2026-12-24,https://alexandriainsights.applytojob.com,jazzhr,jazzhr:alexandriainsights,watched (added),none,no,"census, feed:career-site watcher, simplify-newgrad"
 Ampersand,US,2,5,0,2026-08-20,https://ats.rippling.com,rippling,rippling:ampersand-biomedicines; ashby:Ampersand,watched (3 h),none,no,"census, simplify-intern, simplify-newgrad"
 Arine,US,2,5,0,2026-06-12,https://job-boards.greenhouse.io,rippling,rippling:arine,watched (added),none,no,"census, simplify-intern"
 ASSYST,US,2,5,0,2026-10-07,https://job-boards.greenhouse.io,greenhouse,greenhouse:assystinc,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
@@ -4492,7 +4491,6 @@ Bright Silicon Technologies,US,2,3,0,2026-11-17,https://brightsilicontechnologie
 Cadwell,US,2,3,0,2026-08-10,https://job-boards.greenhouse.io,greenhouse,greenhouse:cadwell,watched (3 h),none,no,"census, simplify-newgrad"
 Ciandt,UK/CA,2,3,0,2026-12-22,https://jobs.lever.co,lever,lever:ciandt,watched (3 h),none,no,"census, feed:career site, watcher"
 ClaimSorted,UK/US,2,3,0,2026-07-15,https://jobs.ashbyhq.com,ashby,ashby:claimsorted,watched (3 h),none,no,"census, simplify-newgrad"
-Coats,US,2,3,0,2026-12-15,https://coatscompany.applytojob.com,jazzhr,jazzhr:coatscompany,watched (added),none,no,"census, feed:speedyapply, simplify-newgrad"
 Computational Physics,US,2,3,0,2026-12-18,https://ats.rippling.com,rippling,rippling:cpi,watched (added),none,no,"census, feed:SimplifyJobs, simplify-newgrad"
 Cypherpunk,US,2,3,0,2026-12-28,https://jobs.ashbyhq.com,ashby,ashby:cypherpunk,watched (added),none,no,"census, feed:internatlas, simplify-intern"
 Diesel Laptops,US,2,3,0,2026-11-15,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:DieselLaptops,watched (15-30 min),email,no,"census, crawler, feed:employer-site, simplify-newgrad, watch"
@@ -4558,7 +4556,6 @@ GenBio AI,US,2,2,0,2026-10-08,https://jobs.lever.co,lever,lever:genbio,watched (
 GenMD,US,2,2,0,2026-11-03,https://jobs.ashbyhq.com,ashby,ashby:genmd,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
 Hatchcareers,US/CA,2,2,0,2026-12-22,https://career4.successfactors.com,greenhouse,greenhouse:hatchcareers,watched (3 h),none,no,"census, feed:dreamworkhq-open"
 Inizio,UK,2,2,0,2026-08-04,https://job-boards.greenhouse.io,greenhouse,greenhouse:inizio; greenhouse:ashfieldadvisory,watched (3 h),none,no,"census, simplify-intern, simplify-newgrad"
-Innovative Systems,US,2,2,0,2026-09-03,http://innovativesystems.applytojob.com,jazzhr,jazzhr:innovativesystems,watched (added),none,no,"census, simplify-intern"
 Insight Enterprises,UK/US,2,2,0,2026-12-24,https://career4.successfactors.com,greenhouse,greenhouse:insight,watched (added),none,no,"census, feed:interndock, feed:kevin2023"
 IST Precision,US,2,2,0,2026-12-24,https://apply.workable.com,workable,workable:ist-precision,watched (added),email,no,"census, feed:Discord, simplify-newgrad"
 LawDepot,CA,2,2,0,2026-07-22,https://jobs.ashbyhq.com,ashby,ashby:lawdepot,watched (added),none,no,"census, simplify-newgrad"
@@ -4600,6 +4597,7 @@ Blockhouse,US,2,1,0,2026-10-20,https://jobs.ashbyhq.com,ashby,ashby:blockhouse,w
 Butler County Regional Transit Authority,US,2,1,0,2026-09-18,https://bcrta.applytojob.com,jazzhr,jazzhr:bcrta,watched (added),none,no,"census, simplify-newgrad"
 Chan Zuckerberg Initiative,US,2,1,0,2026-07-25,https://job-boards.greenhouse.io,greenhouse,greenhouse:chanzuckerberginitiative,watched (3 h),none,no,"census, simplify-newgrad"
 Clay,US,2,1,0,2026-10-01,https://jobs.ashbyhq.com,workable,workable:clayglobal; ashby:claylabs,watched (3 h),email,no,"census, simplify-intern, simplify-newgrad"
+Coats,US,2,1,0,2026-12-15,https://coatscompany.applytojob.com,jazzhr,jazzhr:coatscompany,watched (added),none,no,"census, feed:speedyapply, simplify-newgrad"
 Cortland,US,2,1,0,2026-05-20,https://job-boards.greenhouse.io,greenhouse,greenhouse:cortland,watched (added),none,no,"census, simplify-intern, simplify-newgrad"
 CoW DAO,UK,2,1,0,2026-12-16,https://jobs.ashbyhq.com,ashby,ashby:cow-dao,watched (3 h),none,no,"census, feed:SimplifyJobs, simplify-newgrad"
 CTP,US,2,1,0,2026-12-23,https://ctpboston.applytojob.com,jazzhr,jazzhr:ctpboston,watched (added),none,no,"census, feed:Discord, simplify-intern"
@@ -4617,6 +4615,7 @@ HireVue,US,2,1,0,2026-08-03,https://jobs.smartrecruiters.com,smartrecruiters,sma
 Horizon Intelligence Labs,US,2,1,0,2026-12-19,https://jobs.ashbyhq.com,ashby,ashby:horizon-intelligence-labs,watched (added),none,no,"census, feed:SimplifyJobs, simplify-newgrad"
 Huckberry,US,2,1,0,2026-10-14,https://apply.workable.com,workable,workable:huckberry,watched (15-30 min),email,no,"census, crawler, feed:SimplifyJobs, simplify-newgrad, watch"
 Inbulks,US,2,1,0,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:InbulksCorp,watched (15-30 min),email,no,"census, crawler, feed:theoxiong, simplify-intern, watch"
+Innovative Systems,US,2,1,0,2026-09-03,http://innovativesystems.applytojob.com,jazzhr,jazzhr:innovativesystems,watched (added),none,no,"census, simplify-intern"
 InsCipher,US,2,1,0,2026-11-12,https://ats.rippling.com,rippling,rippling:inscipher-careers,watched (15-30 min),none,no,"census, feed:SimplifyJobs, simplify-intern, watch"
 Kentucky Science and Technology Corporation,US,2,1,0,2026-11-21,https://thekentuckyscienceandtechnologycorporation.applytojob.com,jazzhr,jazzhr:thekentuckyscienceandtechnologycorporation,watched (added),none,no,"census, feed:SimplifyJobs, simplify-intern"
 Kirin,US,2,1,0,2026-07-21,https://jobs.ashbyhq.com,ashby,ashby:kirin,watched (3 h),none,no,"census, simplify-intern"
@@ -4676,6 +4675,7 @@ Air Space Intelligence,US,2,0,0,2026-12-16,https://jobs.ashbyhq.com,ashby,ashby:
 Akeshya,US,2,0,0,2026-11-19,,,,no board found,unknown,no,feed:dereC4
 Alation,US,2,0,0,2026-08-31,https://alation.wd503.myworkdayjobs.com,workday,workday:alation.wd503/ExternalSite,watched (added),account,no,simplify-newgrad
 Albany Medical College,UK/US,2,0,0,2026-12-24,https://albanymed.wd5.myworkdayjobs.com,workday,workday:albanymed.wd5/albany_med,watched (added),account,no,"feed:career-site watcher, simplify-newgrad"
+Alexandria Insights,US,2,0,0,2026-12-24,https://alexandriainsights.applytojob.com,jazzhr,jazzhr:alexandriainsights,watched (added),none,no,"feed:career-site watcher, simplify-newgrad"
 AlixPartners,US,2,0,0,2026-07-06,https://www.alixpartners.com,,,no board found,unknown,no,"simplify-intern, simplify-newgrad"
 Allegheny County,US,2,0,0,2026-08-19,https://alleghenycounty.bamboohr.com,bamboohr,bamboohr:alleghenycounty,watched (added),none,no,"simplify-intern, simplify-newgrad"
 Allianz Technology SE,UK/US,2,0,0,2026-12-24,https://workopia.io,,,no board found,unknown,no,feed:workopia-us
@@ -4836,7 +4836,6 @@ Columbia Sportswear Company,US,2,0,0,2026-07-20,https://columbiasportswearcompan
 Commence,US,2,0,0,2026-11-25,https://recruiting.paylocity.com,,,no board found,unknown,no,simplify-intern
 Commonwealth of Pennsylvania,US,2,0,0,2026-12-22,https://www.governmentjobs.com,,,no board found,unknown,no,feed:Indeed/LinkedIn
 Company unavailable,CA,2,0,0,2026-12-01,https://recruiting.ultipro.com,,,no board found,unknown,no,feed:grind.fyi
-Complication,US,2,0,0,2026-12-30,,,,no board found,unknown,no,"feed:jobright-data, feed:jobright-pm"
 CompuGroup Medical SE & Co. KGaA,US,2,0,0,2026-12-23,https://cgm.wd3.myworkdayjobs.com,workday,workday:cgm.wd3/cgm,watched (added),account,no,"crawler, feed:career-site watcher, feed:speedyapply"
 Comscore,US,2,0,0,2026-10-21,https://comscore.wd5.myworkdayjobs.com,workday,workday:comscore.wd5/External,watched (added),account,no,"crawler, simplify-newgrad"
 Connelly Partners,US,2,0,0,2026-12-14,https://connellypartners.bamboohr.com,bamboohr,bamboohr:connellypartners,watched (15-30 min),none,no,"feed:SimplifyJobs, simplify-intern, watch"
@@ -4971,6 +4970,7 @@ Fox Factory,US,2,0,0,2026-12-24,https://foxfactory.wd1.myworkdayjobs.com,workday
 Fulgent Therapeutics,US,2,0,0,2026-12-26,https://www.paycomonline.net,,,no board found,unknown,no,"feed:SimplifyJobs, simplify-newgrad"
 Fullbay,US,2,0,0,2026-08-21,https://fullbay.bamboohr.com,bamboohr,bamboohr:fullbay,watched (added),none,no,"simplify-intern, simplify-newgrad"
 Fund for Public Health in New York City,US,2,0,0,2026-12-26,https://jobs.dayforcehcm.com,dayforce,dayforce:en-US/fphny,system not readable yet (dayforce),account,no,"feed:SimplifyJobs, simplify-intern"
+Futurepillar,US,2,0,0,2026-12-31,,,,no board found,unknown,no,feed:Indeed/LinkedIn
 GAOTek Inc.,CA,2,0,0,2026-12-22,,,,no board found,unknown,no,feed:Indeed/LinkedIn
 Gardacp,US,2,0,0,2026-12-18,,,,no board found,unknown,no,feed:dreamwork
 GardaWorld,US,2,0,0,2026-12-20,https://job-boards.greenhouse.io,greenhouse,greenhouse:gardacp,watched (15-30 min),none,no,"feed:career-site watcher, feed:dereC4"
@@ -5026,6 +5026,7 @@ Harwood International,US,2,0,0,2026-12-18,https://recruiting2.ultipro.com,,,no b
 HCA Healthcare UK,UK/US,2,0,0,2026-12-28,https://wd3.myworkdaysite.com,,,no board found,unknown,no,"feed:jobright-data-ng, simplify-newgrad"
 Headstarter,US,2,0,0,2026-11-19,https://app.dover.com,,,no board found,unknown,no,"feed:Discord, feed:speedyapply"
 Healf,UK,2,0,0,2026-10-05,https://jobs.ashbyhq.com,ashby,ashby:healf,watched (added),none,no,simplify-newgrad
+"Health Management Systems, Inc.",US,2,0,0,2026-12-31,https://career41.sapsf.com,,,no board found,unknown,no,"feed:Discord, feed:jobbie"
 HELLBENDER,US,2,0,0,2026-09-28,https://job-boards.greenhouse.io,greenhouse,greenhouse:hellbenderinc,watched (3 h),none,no,simplify-newgrad
 Helm Operations,CA,2,0,0,2026-12-26,https://volarisgroup.wd3.myworkdayjobs.com,workday,workday:volarisgroup.wd3/helmoperations,watched (added),account,no,"feed:SimplifyJobs, simplify-intern"
 Hennig,US,2,0,0,2026-12-30,https://recruiting.paylocity.com,,,no board found,unknown,no,feed:Discord
@@ -5298,6 +5299,7 @@ PSECU,US,2,0,0,2026-07-31,https://psecu.wd12.myworkdayjobs.com,workday,workday:p
 Psu,US,2,0,0,2026-12-22,https://psu.wd1.myworkdayjobs.com,,,no board found,unknown,no,feed:dreamworkhq-open
 Qualifacts,CA,2,0,0,2026-12-23,https://qualifacts.wd5.myworkdayjobs.com,workday,workday:qualifacts.wd5/Qualifacts_External_Careers,watched (added),account,no,"feed:career-site watcher, simplify-newgrad"
 Qualis,US,2,0,0,2026-12-30,https://workforcenow.adp.com,,,no board found,unknown,no,"feed:Discord, simplify-newgrad"
+QualityAI Jobs,US,2,0,0,2026-12-31,https://career44.sapsf.com,,,no board found,unknown,no,feed:Discord
 Quantum Signal AI,US,2,0,0,2026-10-05,https://quantumsignalai.applytojob.com,jazzhr,jazzhr:quantumsignalai,watched (added),none,no,simplify-intern
 Quickplay,CA,2,0,0,2026-12-29,https://firstlightai.bamboohr.com,bamboohr,bamboohr:firstlightai,watched (added),none,no,"feed:career site, watcher"
 QuidelOrtho,US,2,0,0,2026-12-29,https://orthoclinical.wd1.myworkdayjobs.com,workday,workday:orthoclinical.wd1/Search,watched (added),account,no,"feed:SimplifyJobs, simplify-newgrad"
@@ -5344,6 +5346,7 @@ SAP SE,US,2,0,0,2026-12-24,https://workopia.io,,,no board found,unknown,no,feed:
 Savage Services,US,2,0,0,2026-12-26,https://jobs.dayforcehcm.com,dayforce,dayforce:en-US/ssc,system not readable yet (dayforce),account,no,"feed:SimplifyJobs, simplify-newgrad"
 Savilinx,US,2,0,0,2026-12-28,https://recruiting.ultipro.com,,,no board found,unknown,no,feed:Discord
 Sciemo,US,2,0,0,2026-08-25,https://jobs.ashbyhq.com,ashby,ashby:sciemo,watched (15-30 min),none,no,"crawler, simplify-newgrad, watch"
+Seagatecareers,US,2,0,0,2026-12-31,https://career41.sapsf.com,,,no board found,unknown,no,feed:jobbie
 Seaman Corporation,US,2,0,0,2026-12-15,https://jobs.dayforcehcm.com,dayforce,dayforce:en-US/seamancorp,system not readable yet (dayforce),account,no,"feed:SimplifyJobs, simplify-intern"
 Seaworldentertainment,US,2,0,0,2026-12-22,https://seaworldentertainment.wd1.myworkdayjobs.com,workday,workday:seaworldentertainment.wd1/SEA,watched (added),account,no,"feed:career site, watcher"
 Security Benefit,US,2,0,0,2026-12-05,https://jobs.dayforcehcm.com,dayforce,dayforce:en-US/hcmportal,system not readable yet (dayforce),account,no,"feed:speedyapply, simplify-newgrad"
@@ -5590,6 +5593,7 @@ Zetaglobal,UK/US,1,38,0,2026-09-29,https://job-boards.greenhouse.io,greenhouse,g
 Ashby,UK/US/CA,1,37,0,2026-06-12,https://jobs.ashbyhq.com,ashby,ashby:ashby,watched (3 h),none,no,"census, simplify-newgrad"
 Geo-Technology Associates Inc.,US,1,37,0,2026-12-19,https://apply.workable.com,workable,workable:geo-technology-associates-inc,watched (added),email,no,"census, feed:career-site watcher"
 Loft Orbital,US,1,37,0,2026-10-29,https://jobs.lever.co,lever,lever:loftorbital,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
+Sigma Design,US,1,37,0,2026-10-06,https://sigmadesign.applytojob.com,jazzhr,jazzhr:sigmadesign,watched (added),none,no,"census, simplify-newgrad"
 Cognition,UK/US,1,36,0,2026-12-06,https://jobs.ashbyhq.com,ashby,ashby:cognition,watched (15-30 min),none,no,"census, feed:speedyapply, watch"
 Expeditors,UK/US,1,36,0,2026-12-29,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:expeditors,watched (3 h),email,no,"census, feed:ambicuity-newgrad"
 Nextgenfed,US,1,36,0,2026-12-18,https://jobs.lever.co,lever,lever:nextgenfed,watched (3 h),none,no,"census, feed:career-site watcher"
@@ -5599,7 +5603,6 @@ Alexander Dennis,UK/US,1,35,0,2026-08-11,https://apply.workable.com,workable,wor
 Artelia,CA,1,35,0,2026-12-23,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Artelia,watched (3 h),email,no,"census, watcher"
 Delaware Nation Industries,US,1,35,0,2026-12-19,https://apply.workable.com,workable,workable:dnigov,watched (added),email,no,"census, feed:career-site watcher"
 Serval,UK/US,1,35,0,2026-07-13,https://jobs.ashbyhq.com,ashby,ashby:serval,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
-Sigma Design,US,1,35,0,2026-10-06,https://sigmadesign.applytojob.com,jazzhr,jazzhr:sigmadesign,watched (added),none,no,"census, simplify-newgrad"
 Agilityrobotics,US,1,34,0,2026-06-16,https://www.agilityrobotics.com,greenhouse,greenhouse:agilityrobotics,watched (3 h),none,no,"census, simplify-newgrad"
 Modal,UK/US,1,34,0,2026-07-28,https://jobs.ashbyhq.com,ashby,ashby:modal,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
 REXEL,UK/US/CA,1,34,0,2026-12-24,,smartrecruiters,smartrecruiters:REXEL1,watched (3 h),email,no,"census, feed:nihalmohammed18"
@@ -5612,7 +5615,6 @@ Serverfarm,US/CA,1,33,0,2026-12-18,https://jobs.lever.co,lever,lever:serverfarm,
 AND Digital,UK/US,1,32,0,2026-09-29,,workable,workable:and-digital,watched (added),email,no,"census, feed:grind.fyi"
 Censys,US/CA,1,32,0,2026-05-08,https://job-boards.greenhouse.io,greenhouse,greenhouse:censysinternships; greenhouse:censys,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Specter,US,1,32,0,2026-07-03,https://jobs.ashbyhq.com,ashby,ashby:specter,watched (3 h),none,no,"census, simplify-newgrad"
-SystImmune,US,1,32,0,2026-12-19,https://systimmune.applytojob.com,jazzhr,jazzhr:systimmune,watched (added),none,no,"census, feed:speedyapply"
 Netskope,UK/US/CA,1,31,0,2026-12-15,https://www.netskope.com,greenhouse,greenhouse:netskope,watched (3 h),none,no,"census, watcher"
 D Matrix,US,1,30,0,2026-05-21,https://jobs.ashbyhq.com,ashby,ashby:d-matrix,watched (3 h),none,no,"census, simplify-intern"
 Devoteam,UK/US,1,30,0,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Devoteam,watched (3 h),email,no,"census, feed:career-site watcher"
@@ -5633,6 +5635,7 @@ Tenex,UK/US,1,28,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:tenex,watched
 VitalHire,US/CA,1,28,0,2026-12-20,https://apply.workable.com,workable,workable:vitalhire,watched (added),email,no,"census, feed:career-site watcher"
 Baringa,UK/US,1,27,0,2026-11-05,https://job-boards.eu.greenhouse.io,greenhouse,greenhouse:baringa,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
 Dominion Dynamics,CA,1,27,0,2026-12-25,,ashby,ashby:Dominion Dynamics,watched (added),none,no,"census, feed:nihalmohammed18"
+SystImmune,US,1,27,0,2026-12-19,https://systimmune.applytojob.com,jazzhr,jazzhr:systimmune,watched (added),none,no,"census, feed:speedyapply"
 Torus,US,1,27,0,2026-09-30,https://ats.rippling.com,rippling,rippling:torus,watched (15-30 min),none,no,"census, simplify-newgrad, watch"
 Unitedveincenters,US,1,27,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:unitedveincenters,watched (3 h),none,no,"census, feed:career-site watcher"
 Senior plc,UK/US,1,26,0,2026-08-13,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:SeniorPlc1,watched (3 h),email,no,"census, simplify-newgrad"
@@ -5645,6 +5648,7 @@ Shinvestmentsllc,US,1,25,0,2026-12-24,https://senecaholdings.com,greenhouse,gree
 AnySignal,US,1,24,0,2026-10-16,https://jobs.ashbyhq.com,ashby,ashby:anysignal,watched (15-30 min),none,no,"census, crawler, feed:speedyapply, watch"
 AQR,UK/US,1,24,0,2026-12-18,https://careers.aqr.com,greenhouse,greenhouse:AQR,watched (3 h),none,no,"census, feed:career-site watcher"
 BryceTech,US,1,24,0,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:BryceTech,watched (3 h),email,no,"census, feed:career-site watcher"
+CTC Group,US,1,24,0,2026-09-30,https://ctcgroup.applytojob.com,jazzhr,jazzhr:ctcgroup,watched (added),none,no,"census, simplify-newgrad"
 Eliyan,US/CA,1,24,0,2026-06-09,https://jobs.lever.co,lever,lever:eliyan,watched (3 h),none,no,"census, simplify-newgrad"
 Kioxia,US,1,24,0,2026-09-15,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Kioxia,watched (added),email,no,"census, simplify-newgrad"
 North Wind Group,US,1,24,0,2026-12-29,https://north-wind-group.breezy.hr,breezy,breezy:north-wind-group,watched (added),none,no,"census, feed:career-site watcher"
@@ -5661,13 +5665,12 @@ Lusternational,US,1,23,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,
 Meshopticaltechnologies,US,1,23,0,2026-12-18,,greenhouse,greenhouse:meshopticaltechnologies,watched (3 h),none,no,"census, feed:dreamwork"
 Octopus Energy,UK,1,23,0,2026-10-20,https://jobs.lever.co,lever,lever:octoenergy,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Vista Projects,CA,1,23,0,2026-12-24,https://vistaprojects.applytojob.com,jazzhr,jazzhr:vistaprojects,watched (added),none,no,"census, feed:career-site watcher"
-WGNSTAR,US,1,23,0,2026-07-23,https://wgnstar.applytojob.com,jazzhr,jazzhr:wgnstar,watched (added),none,no,"census, simplify-newgrad"
 Attentive,US,1,22,0,2026-10-01,https://job-boards.greenhouse.io,greenhouse,greenhouse:attentive,watched (3 h),none,no,"census, simplify-intern"
-CTC Group,US,1,22,0,2026-09-30,https://ctcgroup.applytojob.com,jazzhr,jazzhr:ctcgroup,watched (added),none,no,"census, simplify-newgrad"
 Engine,US,1,22,0,2026-11-06,https://job-boards.greenhouse.io,greenhouse,greenhouse:engine,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Kpler,UK/US,1,22,0,2026-07-02,https://jobs.lever.co,lever,lever:kpler,watched (3 h),none,no,"census, simplify-intern"
 Ocadogroup,UK/US,1,22,0,2026-12-23,https://careers.ocadogroup.com,greenhouse,greenhouse:ocadogroup,watched (15-30 min),none,no,"census, watcher"
 OKX,US,1,22,0,2026-08-19,https://job-boards.greenhouse.io,greenhouse,greenhouse:OKX,watched (3 h),none,no,"census, simplify-newgrad"
+OmegaHires,US,1,22,0,2026-12-15,https://omegahires.applytojob.com,jazzhr,jazzhr:omegahires,watched (added),none,no,"census, feed:speedyapply"
 RVO Health,US,1,22,0,2026-08-07,https://job-boards.greenhouse.io,greenhouse,greenhouse:rvohealth,watched (15-30 min),none,no,"census, crawler, feed:speedyapply, watch"
 Unconventionalinc,US,1,22,0,2026-12-18,https://unconv.ai,greenhouse,greenhouse:unconventionalinc,watched (3 h),none,no,"census, feed:career-site watcher"
 9Thwayinsignia,US,1,21,0,2026-05-15,https://job-boards.greenhouse.io,greenhouse,greenhouse:9thwayinsignia,watched (3 h),none,no,"census, simplify-newgrad"
@@ -5695,6 +5698,7 @@ OneStream,US,1,20,0,2026-10-01,https://job-boards.greenhouse.io,greenhouse,green
 Socket,UK/US/CA,1,20,0,2026-11-17,https://jobs.ashbyhq.com,ashby,ashby:socket,watched (3 h),none,no,"census, watcher"
 Standard Subsea,US,1,20,0,2026-07-21,https://jobs.ashbyhq.com,ashby,ashby:standardsubsea,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Vaxcyte,US,1,20,0,2026-12-18,https://boards.greenhouse.io,greenhouse,greenhouse:vaxcyte,watched (3 h),none,no,"census, feed:career-site watcher"
+WGNSTAR,US,1,20,0,2026-07-23,https://wgnstar.applytojob.com,jazzhr,jazzhr:wgnstar,watched (added),none,no,"census, simplify-newgrad"
 Calicolabs,US,1,19,0,2026-12-18,https://www.calicolabs.com,greenhouse,greenhouse:calicolabs,watched (3 h),none,no,"census, feed:career-site watcher"
 Camlin,UK/US,1,19,0,2026-07-20,https://ats.rippling.com,rippling,rippling:camlin-careers,watched (added),none,no,"census, simplify-newgrad"
 Dutch,US/CA,1,19,0,2026-05-26,https://jobs.lever.co,lever,lever:dutch,watched (3 h),none,no,"census, simplify-newgrad"
@@ -5727,7 +5731,6 @@ DatologyAI,UK/US,1,17,0,2026-09-19,https://jobs.ashbyhq.com,ashby,ashby:Datology
 Long Island Speech,US,1,17,0,2026-12-29,https://apply.workable.com,workable,workable:longislandspeech,watched (added),email,no,"census, watcher"
 Lumafield,US,1,17,0,2026-12-18,https://jobs.lever.co,lever,lever:lumafield,watched (3 h),none,no,"census, feed:career-site watcher"
 NECSWS,UK,1,17,0,2026-09-29,,smartrecruiters,smartrecruiters:NECSWS,watched (3 h),email,no,"census, feed:grind.fyi"
-OmegaHires,US,1,17,0,2026-12-15,https://omegahires.applytojob.com,jazzhr,jazzhr:omegahires,watched (added),none,no,"census, feed:speedyapply"
 OnLogic,US,1,17,0,2026-09-01,https://apply.workable.com,workable,workable:onlogic-inc,watched (added),email,no,"census, simplify-intern"
 Overview,US/CA,1,17,0,2026-12-24,https://jobs.ashbyhq.com,ashby,ashby:overview,watched (3 h),none,no,"census, feed:career-site watcher"
 Ravl Io,CA,1,17,0,2026-12-18,https://jobs.lever.co,lever,lever:ravl_io,watched (3 h),none,no,"census, feed:career-site watcher"
@@ -5785,7 +5788,6 @@ Versana,US,1,14,0,2026-12-18,https://jobs.lever.co,lever,lever:Versana,watched (
 Willis Aviation,UK,1,14,0,2026-08-25,https://apply.workable.com,workable,workable:willis-aviation,watched (added),email,no,"census, simplify-newgrad"
 Zaizi,UK,1,14,0,2026-08-08,https://apply.workable.com,workable,workable:zaizi,watched (added),email,no,"census, simplify-newgrad"
 Canadian Bank Note Company,US/CA,1,13,0,2026-12-24,,smartrecruiters,smartrecruiters:CanadianBankNoteCompany,watched (15-30 min),email,no,"census, feed:jobright-swe-ng"
-Centurum,US,1,13,0,2026-11-19,https://centurum.applytojob.com,jazzhr,jazzhr:centurum,watched (added),none,no,"census, simplify-newgrad"
 CIeNET International,US/CA,1,13,0,2026-12-15,https://apply.workable.com,workable,workable:cienet,watched (added),email,no,"census, simplify-newgrad"
 Concurrent Technologies,US,1,13,0,2026-12-22,https://concurrent-technologies-corporation.breezy.hr,breezy,breezy:concurrent-technologies-corporation,watched (added),none,no,"census, feed:career-site watcher"
 Dialogue,CA,1,13,0,2026-09-11,https://ats.rippling.com,rippling,rippling:dialogue-fr,watched (added),none,no,"census, simplify-intern"
@@ -5832,6 +5834,7 @@ Dynamisinc,US,1,11,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,gree
 Efficientcomputer,US,1,11,0,2026-09-25,https://job-boards.greenhouse.io,greenhouse,greenhouse:efficientcomputer,watched (3 h),none,no,"census, simplify-intern"
 Eloquentai,UK/US,1,11,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:eloquentai,watched (3 h),none,no,"census, feed:career-site watcher"
 Envoy,US,1,11,0,2026-09-25,https://jobs.ashbyhq.com,ashby,ashby:envoy,watched (3 h),none,no,"census, simplify-intern"
+German American Chambers of Commerce,US,1,11,0,2026-12-24,https://german-american-chambers-of-commerce.breezy.hr,breezy,breezy:german-american-chambers-of-commerce,watched (added),none,no,"census, feed:career-site watcher"
 Immiland Canada Inc,CA,1,11,0,2026-07-07,https://jobs.lever.co,lever,lever:immiland-canada-inc,watched (3 h),none,no,"census, simplify-newgrad"
 interface.ai,US,1,11,0,2026-08-08,https://jobs.ashbyhq.com,ashby,ashby:interface-ai,watched (added),none,no,"census, simplify-newgrad"
 Larian,UK/CA,1,11,0,2026-09-27,,lever,lever:larian,watched (3 h),none,no,"census, feed:grind.fyi"
@@ -5855,9 +5858,9 @@ Aviationinstituteofmaintenance,US,1,10,0,2026-12-18,https://job-boards.greenhous
 Blackpoint Cyber,US/CA,1,10,0,2026-12-24,https://jobs.ashbyhq.com,ashby,ashby:Blackpoint Cyber,watched (added),none,no,"census, feed:career-site watcher"
 Blp Digital,UK/US,1,10,0,2026-12-22,https://jobs.ashbyhq.com,ashby,ashby:blp-digital,watched (3 h),none,no,"census, watcher"
 Boomilp,US/CA,1,10,0,2026-12-22,https://job-boards.greenhouse.io,greenhouse,greenhouse:boomilp,watched (3 h),none,no,"census, watcher"
+Centurum,US,1,10,0,2026-11-19,https://centurum.applytojob.com,jazzhr,jazzhr:centurum,watched (added),none,no,"census, simplify-newgrad"
 DOF,UK/US/CA,1,10,0,2026-12-19,https://apply.workable.com,workable,workable:dof,watched (added),email,no,"census, feed:career-site watcher"
 Forte US,US,1,10,0,2026-12-30,https://boards.greenhouse.io,greenhouse,greenhouse:forte-us,watched (added),none,no,"census, feed:Discord"
-German American Chambers of Commerce,US,1,10,0,2026-12-24,https://german-american-chambers-of-commerce.breezy.hr,breezy,breezy:german-american-chambers-of-commerce,watched (added),none,no,"census, feed:career-site watcher"
 Grow Therapy,US/CA,1,10,0,2026-09-22,https://jobs.ashbyhq.com,ashby,ashby:grow-therapy,watched (added),none,no,"census, simplify-intern"
 Haydenai,US,1,10,0,2026-05-22,https://jobs.ashbyhq.com,ashby,ashby:haydenai,watched (3 h),none,no,"census, simplify-newgrad"
 Kin,US,1,10,0,2026-12-18,https://jobs.ashbyhq.com,ashby,ashby:kin,watched (3 h),none,no,"census, feed:speedyapply"
@@ -5928,7 +5931,6 @@ Godaddy,US/CA,1,8,0,2026-07-30,https://job-boards.greenhouse.io,greenhouse,green
 HighlightTA,US/CA,1,8,0,2026-09-10,https://jobs.ashbyhq.com,ashby,ashby:HighlightTA,watched (3 h),none,no,"census, simplify-newgrad"
 Homebase,US/CA,1,8,0,2026-05-11,https://jobs.ashbyhq.com,ashby,ashby:homebase,watched (3 h),none,no,"census, simplify-intern"
 Kanshe Infotech,US,1,8,0,2026-06-22,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:KansheInfotech,watched (added),email,no,"census, simplify-intern"
-Kranze Technology Solutions,US,1,8,0,2026-10-24,https://kranzetechnologysolutions.applytojob.com,jazzhr,jazzhr:kranzetechnologysolutions,watched (added),none,no,"census, feed:speedyapply"
 La Fosse,UK,1,8,0,2026-12-19,https://apply.workable.com,workable,workable:lafosse,watched (added),email,no,"census, feed:career-site watcher"
 Lexington Medical,US,1,8,0,2026-09-09,https://job-boards.greenhouse.io,greenhouse,greenhouse:lexingtonmedical,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
 Liberis,UK/US,1,8,0,2026-05-28,https://job-boards.greenhouse.io,greenhouse,greenhouse:liberis,watched (3 h),none,no,"census, simplify-newgrad"
@@ -5976,6 +5978,7 @@ Gridmaticinc,US,1,7,0,2026-12-20,https://job-boards.greenhouse.io,greenhouse,gre
 Hipp Health,US,1,7,0,2026-07-21,https://jobs.ashbyhq.com,ashby,ashby:hipp,watched (added),none,no,"census, simplify-newgrad"
 Hunter Strategy,US,1,7,0,2026-08-21,https://ats.rippling.com,rippling,rippling:hunterstrategy,watched (added),none,no,"census, simplify-newgrad"
 Inworld AI,UK/US/CA,1,7,0,2026-10-27,https://jobs.ashbyhq.com,ashby,ashby:inworld-ai,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
+Kranze Technology Solutions,US,1,7,0,2026-10-24,https://kranzetechnologysolutions.applytojob.com,jazzhr,jazzhr:kranzetechnologysolutions,watched (added),none,no,"census, feed:speedyapply"
 Lemonedge,US,1,7,0,2026-12-22,https://lemonedge.bamboohr.com,bamboohr,bamboohr:lemonedge,watched (added),none,no,"census, feed:applyguy-newgrad"
 "Logicbroker, Inc.",US,1,7,0,2026-07-27,https://ats.rippling.com,rippling,rippling:logicbroker-inc,watched (added),none,no,"census, simplify-newgrad"
 LP Analyst,US,1,7,0,2026-07-23,https://lpanalyst.applytojob.com,jazzhr,jazzhr:lpanalyst,watched (added),none,no,"census, simplify-newgrad"
@@ -6077,7 +6080,6 @@ BCI Brands,US,1,5,0,2026-09-01,https://apply.workable.com,workable,workable:bci-
 Bioagilytix,US,1,5,0,2026-12-18,https://jobs.lever.co,lever,lever:bioagilytix,watched (added),none,no,"census, feed:career-site watcher"
 Blueroseresearch,US,1,5,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:blueroseresearch,watched (3 h),none,no,"census, feed:career-site watcher"
 Bonsai Robotics,US,1,5,0,2026-09-30,https://ats.rippling.com,rippling,rippling:bonsairoboticsmain,watched (added),none,no,"census, simplify-intern"
-Bravas,US,1,5,0,2026-07-27,https://bravas.applytojob.com,jazzhr,jazzhr:bravas,watched (added),none,no,"census, simplify-newgrad"
 Caseguard,US,1,5,0,2026-07-23,https://job-boards.greenhouse.io,greenhouse,greenhouse:caseguard,watched (3 h),none,no,"census, simplify-newgrad"
 Castle Trust Bank,UK,1,5,0,2026-10-19,https://apply.workable.com,workable,workable:castle-trust,watched (added),email,no,"census, simplify-newgrad"
 Circle Logistics,US,1,5,0,2026-10-09,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:CircleLogistics1,watched (added),email,no,"census, simplify-newgrad"
@@ -6095,12 +6097,10 @@ Feathery,CA,1,5,0,2026-07-21,https://jobs.ashbyhq.com,ashby,ashby:feathery,watch
 Focus,UK/US,1,5,0,2026-08-21,https://apply.workable.com,ashby,ashby:focus; workable:focus-group,watched (3 h),none,no,"census, simplify-newgrad"
 Focused,UK/US,1,5,0,2026-09-30,https://jobs.ashbyhq.com,ashby,ashby:focused,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Fortell,US,1,5,0,2026-09-16,https://jobs.ashbyhq.com,ashby,ashby:fortell,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
-Future Tech,US,1,5,0,2026-12-18,https://futuretechenterpriseinc.applytojob.com,jazzhr,jazzhr:futuretechenterpriseinc,watched (added),none,no,"census, simplify-newgrad"
 Gitai,US,1,5,0,2026-09-29,https://job-boards.greenhouse.io,greenhouse,greenhouse:gitai,watched (3 h),none,no,"census, simplify-intern"
 "Global Engineering & Technology, Inc. (GET)",US,1,5,0,2026-09-18,https://apply.workable.com,workable,workable:get-career-site,watched (added),email,no,"census, simplify-newgrad"
 Globalizationpartners,UK/US/CA,1,5,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:globalizationpartners,watched (3 h),none,no,"census, feed:career-site watcher"
 GoCardless,UK,1,5,0,2026-11-09,https://job-boards.greenhouse.io,greenhouse,greenhouse:gocardless,watched (15-30 min),none,no,"census, crawler, watch, watcher"
-Grasshopper Bank,US,1,5,0,2026-12-03,https://grasshopper.pinpointhq.com,pinpoint,pinpoint:grasshopper,watched (added),none,no,"census, simplify-newgrad"
 Hiverge,UK/US,1,5,0,2026-06-24,https://jobs.ashbyhq.com,ashby,ashby:hiverge,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
 House of Commons (Canada) / Chambre des communes (Canada),CA,1,5,0,2026-12-29,,smartrecruiters,smartrecruiters:HouseOfCommonsCanadaChambreDesCommunesCanada,watched (3 h),email,no,"census, feed:nihalmohammed18"
 Houston-Galveston Area Council,US,1,5,0,2026-12-24,https://houstongalvestonareacouncil.applytojob.com,jazzhr,jazzhr:houstongalvestonareacouncil,watched (added),none,no,"census, feed:simba"
@@ -6146,6 +6146,7 @@ Talkiatry,US,1,5,0,2026-11-14,https://jobs.ashbyhq.com,ashby,ashby:talkiatry,wat
 Teamsnap,US,1,5,0,2026-06-18,https://jobs.lever.co,lever,lever:teamsnap,watched (3 h),none,no,"census, simplify-newgrad"
 TopDog Law,US,1,5,0,2026-07-27,https://ats.rippling.com,rippling,rippling:topdoglaw,watched (added),none,no,"census, simplify-newgrad"
 Truckstop,US,1,5,0,2026-12-18,https://truckstop.com,greenhouse,greenhouse:truckstop,watched (3 h),none,no,"census, feed:career-site watcher"
+TrustFlight,UK/CA,1,5,0,2026-06-23,https://trustflight.recruitee.com,recruitee,recruitee:trustflight,watched (added),none,no,"census, simplify-newgrad"
 Ujet,US/CA,1,5,0,2026-06-24,https://job-boards.greenhouse.io,greenhouse,greenhouse:ujet,watched (3 h),none,no,"census, simplify-newgrad"
 Usul,US,1,5,0,2026-07-21,https://jobs.ashbyhq.com,ashby,ashby:usul,watched (3 h),none,no,"census, simplify-newgrad"
 Vooma,US,1,5,0,2026-11-10,https://app.dover.com,ashby,ashby:vooma,watched (3 h),none,no,"census, feed:Discord"
@@ -6169,9 +6170,9 @@ AxisCare,US,1,4,0,2026-11-19,https://axiscare.bamboohr.com,bamboohr,bamboohr:axi
 Azul Systems,US/CA,1,4,0,2026-10-13,https://jobs.lever.co,lever,lever:azul,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
 Blue Matter,US,1,4,0,2026-08-03,https://bluematterconsulting.applytojob.com,jazzhr,jazzhr:bluematterconsulting,watched (added),none,no,"census, simplify-newgrad"
 Bolt6,UK,1,4,0,2026-12-19,https://bolt6.bamboohr.com,bamboohr,bamboohr:bolt6,watched (added),none,no,"census, feed:career-site watcher"
+Bravas,US,1,4,0,2026-07-27,https://bravas.applytojob.com,jazzhr,jazzhr:bravas,watched (added),none,no,"census, simplify-newgrad"
 Cafairplan,US,1,4,0,2026-12-19,https://cafairplan.bamboohr.com,bamboohr,bamboohr:cafairplan,watched (added),none,no,"census, feed:career-site watcher"
 Cardamom Health,US,1,4,0,2026-08-05,https://ats.rippling.com,rippling,rippling:cardamom,watched (added),none,no,"census, simplify-newgrad"
-Cennox,US,1,4,0,2026-07-23,https://cennox.applytojob.com,jazzhr,jazzhr:cennox,watched (added),none,no,"census, simplify-newgrad"
 Charlotte Tilbury,UK,1,4,0,2026-05-11,https://apply.workable.com,workable,workable:charlotte-tilbury,watched (added),email,no,"census, simplify-newgrad"
 Chronograph,UK/US,1,4,0,2026-07-22,https://www.chronograph.pe,greenhouse,greenhouse:chronograph,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Circuit Board Medics,US,1,4,0,2026-08-03,https://circuitboardmedics.applytojob.com,jazzhr,jazzhr:circuitboardmedics,watched (added),none,no,"census, simplify-newgrad"
@@ -6194,7 +6195,9 @@ Eragon,US,1,4,0,2026-07-21,https://jobs.ashbyhq.com,ashby,ashby:eragon,watched (
 Fairsteadescllc,US,1,4,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:fairsteadescllc,watched (3 h),none,no,"census, feed:career-site watcher"
 Fluency,US,1,4,0,2026-07-21,https://jobs.ashbyhq.com,ashby,ashby:fluency,watched (3 h),none,no,"census, simplify-intern"
 Free Market Health,US,1,4,0,2026-07-22,https://ats.rippling.com,rippling,rippling:free-market-health,watched (added),none,no,"census, simplify-newgrad"
+Future Tech,US,1,4,0,2026-12-18,https://futuretechenterpriseinc.applytojob.com,jazzhr,jazzhr:futuretechenterpriseinc,watched (added),none,no,"census, simplify-newgrad"
 GAINSystems,US,1,4,0,2026-07-23,https://gainsystems.applytojob.com,jazzhr,jazzhr:gainsystems,watched (added),none,no,"census, simplify-newgrad"
+Grasshopper Bank,US,1,4,0,2026-12-03,https://grasshopper.pinpointhq.com,pinpoint,pinpoint:grasshopper,watched (added),none,no,"census, simplify-newgrad"
 Gridcare,US,1,4,0,2026-06-26,https://jobs.ashbyhq.com,ashby,ashby:gridcare,watched (3 h),none,no,"census, simplify-newgrad"
 Hiya,UK/US,1,4,0,2026-10-26,https://jobs.ashbyhq.com,ashby,ashby:hiya,watched (15-30 min),none,no,"census, crawler, simplify-intern, watch"
 Hsag,US,1,4,0,2026-12-18,https://jobs.lever.co,lever,lever:hsag,watched (3 h),none,no,"census, feed:career-site watcher"
@@ -6219,7 +6222,6 @@ OpenMind,US,1,4,0,2026-08-11,https://jobs.ashbyhq.com,ashby,ashby:openmind,watch
 Orbitalindustries,UK/US,1,4,0,2026-07-14,https://jobs.ashbyhq.com,ashby,ashby:orbitalindustries,watched (3 h),none,no,"census, simplify-intern"
 Peakhealth AI Inc,US,1,4,0,2026-07-21,https://ats.rippling.com,rippling,rippling:peakhealth-ai,watched (added),none,no,"census, simplify-newgrad"
 pegasys soft,US,1,4,0,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:PegasysSoft,watched (3 h),email,no,"census, feed:career-site watcher"
-Persimmons,US,1,4,0,2026-12-30,https://apply.workable.com,workable,workable:persimmons-ai,watched (added),email,no,"census, feed:jobbie"
 Pivotenergy,US,1,4,0,2026-12-18,https://jobs.lever.co,lever,lever:pivotenergy,watched (3 h),none,no,"census, feed:career-site watcher"
 Plurilock,US,1,4,0,2026-12-15,https://plurilock.bamboohr.com,bamboohr,bamboohr:plurilock,watched (15-30 min),none,no,"census, feed:career-site watcher, watch"
 PolicyMe,CA,1,4,0,2026-11-28,,lever,lever:policyme,watched (15-30 min),none,no,"census, crawler, feed:grind.fyi, watch"
@@ -6272,6 +6274,7 @@ Bedford Industries,US,1,3,0,2026-12-19,https://apply.workable.com,workable,worka
 Bitovi,US/CA,1,3,0,2026-10-28,https://bitovi.applytojob.com,jazzhr,jazzhr:bitovi,watched (added),none,no,"census, feed:speedyapply"
 Blend,US,1,3,0,2026-10-01,https://job-boards.greenhouse.io,greenhouse,greenhouse:blend,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Cahoot,US,1,3,0,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:Cahoot,watched (3 h),email,no,"census, feed:career-site watcher"
+Cennox,US,1,3,0,2026-07-23,https://cennox.applytojob.com,jazzhr,jazzhr:cennox,watched (added),none,no,"census, simplify-newgrad"
 Chambercardio,US,1,3,0,2026-07-16,https://jobs.ashbyhq.com,ashby,ashby:chambercardio,watched (3 h),none,no,"census, simplify-newgrad"
 Check,US,1,3,0,2026-10-14,https://jobs.ashbyhq.com,ashby,ashby:check-technologies,watched (added),none,no,"census, simplify-newgrad"
 Chekhub,US,1,3,0,2026-12-25,https://apply.workable.com,workable,workable:chekhub,watched (added),email,no,"census, feed:speedyapply"
@@ -6588,7 +6591,6 @@ Everway,UK,1,1,0,2026-09-30,,greenhouse,greenhouse:everway,watched (15-30 min),n
 Farcast,US,1,1,0,2026-10-26,https://jobs.lever.co,lever,lever:Farcast,watched (15-30 min),none,no,"census, crawler, simplify-newgrad, watch"
 Fideres,UK,1,1,0,2026-07-01,https://job-boards.eu.greenhouse.io,greenhouse,greenhouse:fideres,watched (added),none,no,"census, simplify-newgrad"
 Finquery,US,1,1,0,2026-05-19,https://jobs.lever.co,lever,lever:finquery,watched (3 h),none,no,"census, simplify-newgrad"
-Fit Franchise Brands,US,1,1,0,2026-12-21,https://themaxchallenge.applytojob.com,jazzhr,jazzhr:themaxchallenge,watched (added),none,no,"census, simplify-newgrad"
 Flyspace Productions LLC,US,1,1,0,2026-08-03,https://flyspaceprod.applytojob.com,jazzhr,jazzhr:flyspaceprod,watched (added),none,no,"census, simplify-newgrad"
 Forest Hills Capital Management,US,1,1,0,2026-12-18,https://jobs.smartrecruiters.com,smartrecruiters,smartrecruiters:ForestHillsCapitalManagement,watched (added),email,no,"census, feed:career-site watcher"
 Fortuna Health,US,1,1,0,2026-08-11,https://jobs.ashbyhq.com,ashby,ashby:fortuna-health,watched (3 h),none,no,"census, simplify-newgrad"
@@ -6639,6 +6641,7 @@ Naver U.Hub INC,US,1,1,0,2026-08-03,https://naveruhubinc.applytojob.com,jazzhr,j
 Netcraft,UK,1,1,0,2026-09-21,https://job-boards.eu.greenhouse.io,greenhouse,greenhouse:netcraft,watched (added),none,no,"census, simplify-intern"
 Neutreeno,UK,1,1,0,2026-10-30,https://apply.workable.com,workable,workable:neutreeno-1,watched (15-30 min),email,no,"census, crawler, simplify-newgrad, watch"
 Nexvel,US,1,1,0,2026-11-25,https://apply.workable.com,workable,workable:nexvelsolutions,watched (added),email,no,"census, simplify-newgrad"
+Nottingham Spirk,US,1,1,0,2026-11-21,https://nottinghamspirk.applytojob.com,jazzhr,jazzhr:nottinghamspirk,watched (added),none,no,"census, simplify-intern"
 Nova Founders Capital,UK,1,1,0,2026-12-18,https://job-boards.greenhouse.io,greenhouse,greenhouse:novafounders,watched (added),none,no,"census, feed:career-site watcher"
 Nova-Tech,US,1,1,0,2026-09-09,https://novatechengineering.applytojob.com,jazzhr,jazzhr:novatechengineering,watched (added),none,no,"census, simplify-intern"
 Offerup,US,1,1,0,2026-06-13,https://job-boards.greenhouse.io,greenhouse,greenhouse:offerup,watched (3 h),none,no,"census, simplify-intern"
@@ -6888,7 +6891,6 @@ AXA XL,UK,1,0,0,2026-12-24,https://workopia.io,,,no board found,unknown,no,feed:
 Axiom Consultants,US,1,0,0,2026-11-06,,,,no board found,unknown,no,feed:dereC4
 Azenta,US,1,0,0,2026-07-23,https://azenta.wd1.myworkdayjobs.com,workday,workday:azenta.wd1/AzentaJobs,watched (added),account,no,simplify-newgrad
 B&Q,UK,1,0,0,2026-09-04,https://careers-bandq.icims.com,icims,icims:careers-bandq.icims.com,watched (added),email,no,simplify-newgrad
-B. Braun Group Jobs,US,1,0,0,2026-12-30,https://career5.successfactors.eu,,,no board found,unknown,no,feed:jobbie
 B4Corp,US,1,0,0,2026-12-22,,,,no board found,unknown,no,feed:jobright-data-ng
 Backline Alliance,US,1,0,0,2026-12-29,https://app.dover.com,,,no board found,unknown,no,feed:Discord
 Baldwin Group,US,1,0,0,2026-07-22,https://baldwin.wd1.myworkdayjobs.com,workday,workday:baldwin.wd1/Baldwin,watched (added),account,no,simplify-intern
@@ -7120,7 +7122,6 @@ CMiC,CA,1,0,0,2026-08-11,https://apply.workable.com,workable,workable:cmic,watch
 CMR Surgical,UK,1,0,0,2026-12-18,,,,no board found,unknown,no,feed:Indeed/LinkedIn
 CMS Energy,US,1,0,0,2026-10-18,https://careers.consumersenergy.com,successfactors,successfactors:careers.consumersenergy.com,watched (added),account,no,simplify-intern
 CNA,US,1,0,0,2026-08-28,https://jobs.dayforcehcm.com,dayforce,dayforce:en-US/cna,system not readable yet (dayforce),account,no,simplify-newgrad
-CNH Industrial,US,1,0,0,2026-12-30,https://career55.sapsf.eu,,,no board found,unknown,no,feed:jobbie
 CNM Central New Mexico Community College,US,1,0,0,2026-06-29,https://chess.wd1.myworkdayjobs.com,workday,workday:chess.wd1/CNMJOBS,watched (added),account,no,simplify-newgrad
 CNX Resources,US,1,0,0,2026-12-07,https://jobs.dayforcehcm.com,dayforce,dayforce:en-US/cnx,system not readable yet (dayforce),account,no,simplify-intern
 Co-op (Federated Co-operatives),CA,1,0,0,2026-12-24,https://fa-esfc-saasfaprod1.fa.ocs.oraclecloud.com,oracle,oracle:fa-esfc-saasfaprod1.fa.ocs.oraclecloud.com/cx,watched (added),email,no,feed:francklin
@@ -7403,6 +7404,7 @@ First Merchants Bank,US,1,0,0,2026-11-20,https://recruiting.ultipro.com,,,no boa
 First United Bank & Trust,US,1,0,0,2026-12-25,https://jobs.dayforcehcm.com,dayforce,dayforce:en-US/mybank,system not readable yet (dayforce),account,no,feed:speedyapply
 FiscalNote,US,1,0,0,2026-09-21,https://jobs.lever.co,lever,lever:fiscalnote,watched (3 h),none,no,simplify-newgrad
 FISPAN,CA,1,0,0,2026-12-09,,,,no board found,unknown,no,feed:csjobs
+Fit Franchise Brands,US,1,0,0,2026-12-21,https://themaxchallenge.applytojob.com,jazzhr,jazzhr:themaxchallenge,watched (added),none,no,simplify-newgrad
 Flexential,US,1,0,0,2026-12-26,,,,no board found,unknown,no,feed:jobright-swe-ng
 Flexera,US,1,0,0,2026-10-22,https://flexerasoftware.wd1.myworkdayjobs.com,workday,workday:flexerasoftware.wd1/FlexeraSoftware,watched (added),account,no,"crawler, simplify-newgrad"
 Flexi,US,1,0,0,2026-11-18,https://recruiting.paylocity.com,,,no board found,unknown,no,feed:speedyapply
@@ -7442,8 +7444,8 @@ Fullsteam,US,1,0,0,2026-05-27,https://fullsteam.wd1.myworkdayjobs.com,workday,wo
 "Fulton County, Georgia",US,1,0,0,2026-12-21,https://www.governmentjobs.com,,,no board found,unknown,no,simplify-newgrad
 Function Health,US/CA,1,0,0,2026-10-20,,,,no board found,unknown,no,feed:grind.fyi
 Fundamental Research Labs,US,1,0,0,2026-07-15,https://jobs.ashbyhq.com,ashby,ashby:fundamentalresearchlabs,watched (added),none,no,simplify-newgrad
+Future Mode,US,1,0,0,2026-12-31,,,,no board found,unknown,no,feed:jobright-ba
 Future Technologies,US,1,0,0,2026-12-15,https://secure7.saashr.com,,,no board found,unknown,no,simplify-newgrad
-Futurepillar,US,1,0,0,2026-12-31,,,,no board found,unknown,no,feed:Indeed/LinkedIn
 Futuristic Technologies Ltd,UK,1,0,0,2026-12-30,,,,no board found,unknown,no,feed:Indeed/LinkedIn
 Fuze Health,US,1,0,0,2026-06-10,https://job-boards.eu.greenhouse.io,greenhouse,greenhouse:fuzehealth,watched (added),none,no,simplify-newgrad
 Gables Residential,US,1,0,0,2026-09-10,https://gables.wd5.myworkdayjobs.com,workday,workday:gables.wd5/Gables_Careers,watched (added),account,no,simplify-intern
@@ -7538,7 +7540,6 @@ Headlands Technologies,US,1,0,0,2026-10-19,,,,no board found,unknown,no,feed:van
 Health Care Service Corporation,US,1,0,0,2026-12-29,,,,no board found,unknown,no,feed:Indeed/LinkedIn
 Health Fitness Co...,US,1,0,0,2026-12-22,https://trustmark.wd1.myworkdayjobs.com,workday,workday:trustmark.wd1/healthfitnesscareers,watched (added),account,no,feed:career-site watcher
 Health Innovation Kent Surrey Sussex (KSS AHSN),US,1,0,0,2026-12-24,https://workopia.io,,,no board found,unknown,no,feed:workopia-us
-"Health Management Systems, Inc.",US,1,0,0,2026-12-31,https://career41.sapsf.com,,,no board found,unknown,no,feed:Discord
 Health Services Advisory Group,US,1,0,0,2026-08-26,https://jobs.lever.co,lever,lever:hsag,watched (3 h),none,no,simplify-newgrad
 HealthCorps,US,1,0,0,2026-08-07,https://apply.workable.com,workable,workable:healthcorpsorg,watched (added),email,no,simplify-intern
 HealthEdge,US,1,0,0,2026-09-04,https://careers-healthedge.icims.com,icims,icims:careers-healthedge.icims.com,watched (added),email,no,simplify-newgrad
@@ -7987,7 +7988,6 @@ Northside Hospital,US,1,0,0,2026-06-16,https://careers-northside.icims.com,icims
 Northslope Technologies,US,1,0,0,2026-07-13,https://jobs.ashbyhq.com,ashby,ashby:northslope-technologies,watched (3 h),none,no,simplify-newgrad
 NorthStar Earth & Space,CA,1,0,0,2026-11-17,https://northstarearthandspace.bamboohr.com,bamboohr,bamboohr:northstarearthandspace,watched (added),none,no,simplify-intern
 Norton Healthcare,US,1,0,0,2026-12-16,https://careers-nortonhealthcare.icims.com,icims,icims:careers-nortonhealthcare.icims.com,watched (15-30 min),email,no,"feed:speedyapply, watch"
-Nottingham Spirk,US,1,0,0,2026-11-21,https://nottinghamspirk.applytojob.com,jazzhr,jazzhr:nottinghamspirk,watched (added),none,no,simplify-intern
 Nox Group,US,1,0,0,2026-12-30,,,,no board found,unknown,no,feed:nihalmohammed18
 NPL Management Ltd,UK,1,0,0,2026-12-24,https://workopia.io,,,no board found,unknown,no,feed:workopia-uk
 NPR,US,1,0,0,2026-06-03,https://job-boards.greenhouse.io,greenhouse,greenhouse:nationalpublicradioinc,watched (3 h),none,no,simplify-intern
@@ -8079,7 +8079,7 @@ PCC Talent Acquisition Portal,US,1,0,0,2026-12-23,https://pcctalentacquisitionpo
 PDI Technologies,US,1,0,0,2026-10-13,https://jobs.lever.co,lever,lever:pditechnologies,watched (3 h),none,no,simplify-newgrad
 PEMCO,US,1,0,0,2026-12-29,,,,no board found,unknown,no,feed:jobright-swe-ng
 Pendulum Intelligence,US,1,0,0,2026-07-21,https://ats.rippling.com,rippling,rippling:pendulum-intelligence-jobs,watched (added),none,no,simplify-intern
-Penlink,US,1,0,0,2026-12-10,https://www.comeet.com,,,no board found,unknown,no,feed:dereC4
+Penlink,US,1,0,0,2026-12-10,https://www.comeet.com,,,no board found,unknown,no,feed:Discord
 Pennant Group,US,1,0,0,2026-06-09,https://pennant.wd1.myworkdayjobs.com,workday,workday:pennant.wd1/PennantServicesCareerSite,watched (added),account,no,simplify-intern
 Pennymac,US,1,0,0,2026-08-31,https://careers.pennymac.com,jibe,jibe:careers.pennymac.com,watched (added),email,no,simplify-newgrad
 Pension Protection Fund,UK,1,0,0,2026-12-21,,,,no board found,unknown,no,feed:Indeed/LinkedIn
@@ -8190,7 +8190,6 @@ Purvis Systems,US,1,0,0,2026-08-14,https://jobs.lever.co,lever,lever:purvis,watc
 Quadrature Capital,UK/US,1,0,0,2026-11-13,https://job-boards.greenhouse.io,greenhouse,greenhouse:quadraturecapital,watched (3 h),none,no,feed:quantscraper
 Qualcomm Canada ULC,CA,1,0,0,2026-12-18,,,,no board found,unknown,no,feed:vanshb03
 Qualified Health,US,1,0,0,2026-08-29,https://jobs.ashbyhq.com,ashby,ashby:qualified-health-pbc,watched (3 h),none,no,simplify-intern
-QualityAI Jobs,US,1,0,0,2026-12-30,https://career44.sapsf.com,,,no board found,unknown,no,feed:Discord
 Quanta Services,US,1,0,0,2026-11-16,https://careers2-quanta.icims.com,icims,icims:careers2-quanta.icims.com,watched (added),email,no,simplify-newgrad
 Quantic,US,1,0,0,2026-11-13,https://job-boards.greenhouse.io,greenhouse,greenhouse:walleyecapital-external-students,watched (15-30 min),none,no,feed:dereC4
 Quartier AI,CA,1,0,0,2026-12-18,,,,no board found,unknown,no,feed:francklin
@@ -8580,7 +8579,6 @@ Truepoint Wealth Counsel,US,1,0,0,2026-07-21,https://ats.rippling.com,rippling,r
 Truland Equipment,US,1,0,0,2026-06-30,https://www.trulandequip.com,,,no board found,unknown,no,simplify-intern
 Trumid,US,1,0,0,2026-05-19,https://job-boards.greenhouse.io,greenhouse,greenhouse:trumid,watched (3 h),none,no,simplify-newgrad
 "Trusted Concepts, Inc.",US,1,0,0,2026-12-25,,,,no board found,unknown,no,feed:jobright-swe-ng
-TrustFlight,UK,1,0,0,2026-06-23,https://trustflight.recruitee.com,recruitee,recruitee:trustflight,watched (added),none,no,simplify-newgrad
 Tuckernuck,US,1,0,0,2026-08-13,https://tnuck.bamboohr.com,bamboohr,bamboohr:tnuck,watched (added),none,no,simplify-intern
 Tuesday Health,US,1,0,0,2026-07-21,https://ats.rippling.com,rippling,rippling:jobs-at-tuesday-health,watched (added),none,no,simplify-newgrad
 Tulsa County,US,1,0,0,2026-07-28,https://tulsacounty.wd1.myworkdayjobs.com,,,no board found,unknown,no,simplify-newgrad
@@ -8668,7 +8666,7 @@ Walsh Group,US,1,0,0,2026-12-29,https://walshgroup.wd12.myworkdayjobs.com,workda
 Wardstone,US,1,0,0,2026-12-24,,,,no board found,unknown,no,feed:YC
 Warner Music,US,1,0,0,2026-11-19,https://wmg.wd1.myworkdayjobs.com,workday,workday:wmg.wd1/WMGUS,watched (added),account,no,simplify-newgrad
 Warrant Technologies,US,1,0,0,2026-12-25,https://recruiting.paylocity.com,,,no board found,unknown,no,feed:speedyapply
-Washington Yu Ying Public Charter School,US,1,0,0,2026-12-30,,,,no board found,unknown,no,feed:jobright-data
+Washingtonyuyingpubliccharterschool,US,1,0,0,2026-12-31,https://boards.greenhouse.io,greenhouse,greenhouse:washingtonyuyingpubliccharterschool,watched (added),none,no,feed:Discord
 Waste Isolation Pilot Plant,US,1,0,0,2026-12-18,,,,no board found,unknown,no,feed:vanshb03
 Waséyabek Development Company,US,1,0,0,2026-12-25,https://workforcenow.adp.com,,,no board found,unknown,no,feed:speedyapply
 Watchfire,US,1,0,0,2026-12-18,,,,no board found,unknown,no,feed:Indeed/LinkedIn
@@ -8704,6 +8702,7 @@ WILSON-MCSHANE CORPORATION,US,1,0,0,2026-12-28,,,,no board found,unknown,no,feed
 Wind River International,CA,1,0,0,2026-11-13,,,,no board found,unknown,no,feed:csjobs
 Windsor Salt,US,1,0,0,2026-12-29,https://recruiting2.ultipro.com,,,no board found,unknown,no,feed:Discord
 Wingstop Restaurants,US,1,0,0,2026-08-04,https://iaxmqy.fa.ocs.oraclecloud.com,oracle,oracle:iaxmqy.fa.ocs.oraclecloud.com/Wingstop-GSC,watched (added),email,no,simplify-newgrad
+Wingswept,US,1,0,0,2026-12-31,https://wingswept.bamboohr.com,bamboohr,bamboohr:wingswept,watched (added),none,no,feed:jobbie
 Winland Foods,US,1,0,0,2026-08-05,https://winlandfoods.wd1.myworkdayjobs.com,workday,workday:winlandfoods.wd1/external,watched (added),account,no,simplify-intern
 WISEcode,US,1,0,0,2026-08-07,https://jobs.lever.co,lever,lever:wisecode,watched (3 h),none,no,simplify-newgrad
 Wisk,US,1,0,0,2026-06-11,https://wisk.wd108.myworkdayjobs.com,workday,workday:wisk.wd108/Wisk_Careers,watched (added),account,no,simplify-newgrad
@@ -9151,7 +9150,6 @@ EMCO Corporation,CA,0,18,0,,,smartrecruiters,smartrecruiters:EMCOCorporation,wat
 Endurance Energy,US,0,18,0,,,ashby,ashby:endurance-energy,watched (3 h),none,no,census
 Eplusinc,UK/US,0,18,0,,,greenhouse,greenhouse:eplusinc,watched (3 h),none,no,census
 "Essnova Solutions, Inc.",US,0,18,0,,,workable,workable:essnova-solutions-inc,watched (added),email,no,census
-Expression Networks,US,0,18,0,,,breezy,breezy:expression-networks,watched (added),none,no,census
 Foundry Robotics,US,0,18,0,,,ashby,ashby:foundry-robotics,watched (3 h),none,no,census
 Gavindebeckerassociatesindeed,US,0,18,0,,,greenhouse,greenhouse:gavindebeckerassociatesindeed,watched (3 h),none,no,census
 IESE Solutions,US,0,18,0,,,workable,workable:iese-solutions,watched (added),email,no,census
@@ -9268,6 +9266,7 @@ Codeandtheory,UK/US,0,15,0,,,greenhouse,greenhouse:codeandtheory,watched (3 h),n
 David AI,US,0,15,0,,,ashby,ashby:david-ai,watched (added),none,no,census
 Emburse,US/CA,0,15,0,,,lever,lever:emburse,watched (3 h),none,no,census
 Ethernovia,US/CA,0,15,0,,,greenhouse,greenhouse:ethernovia,watched (3 h),none,no,census
+Expression Networks,US,0,15,0,,,breezy,breezy:expression-networks,watched (added),none,no,census
 Founders Factory,UK/US/CA,0,15,0,,,ashby,ashby:founders-factory,watched (3 h),none,no,census
 Gamma,US,0,15,0,,,ashby,ashby:gamma,watched (3 h),none,no,census
 Genomics,UK/US,0,15,0,,,ashby,ashby:genomics,watched (3 h),none,no,census
@@ -11244,6 +11243,7 @@ Passage,CA,0,4,0,,,ashby,ashby:passage,watched (3 h),none,no,census
 Payoneer,US,0,4,0,,,greenhouse,greenhouse:payoneer,watched (3 h),none,no,census
 People Data Labs,US,0,4,0,,,ashby,ashby:people-data-labs,watched (3 h),none,no,census
 Permitflow,US,0,4,0,,,ashby,ashby:permitflow,watched (3 h),none,no,census
+Persimmons,US,0,4,0,,,workable,workable:persimmons-ai,watched (added),email,no,census
 Phantom,US,0,4,0,,,ashby,ashby:phantom,watched (3 h),none,no,census
 Philliesbaseballoperations,US,0,4,0,,,greenhouse,greenhouse:philliesbaseballoperations,watched (3 h),none,no,census
 Phizenix,US,0,4,0,,,greenhouse,greenhouse:phizenix,watched (3 h),none,no,census
