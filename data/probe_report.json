@@ -2,6 +2,11 @@
  "runs": [
   {
    "date": "2026-12-31",
+   "addresses_tried": 0,
+   "boards_found": []
+  },
+  {
+   "date": "2026-12-31",
    "addresses_tried": 23,
    "boards_found": []
   },
@@ -134,18 +139,6 @@
    "date": "2026-12-16",
    "addresses_tried": 19,
    "boards_found": []
-  },
-  {
-   "date": "2026-12-15",
-   "addresses_tried": 123,
-   "boards_found": [
-    {
-     "company": "Amplitude",
-     "board": "ashby:amplitude",
-     "early_career_roles": 0,
-     "uk_or_canada": 0
-    }
-   ]
   }
  ]
 }
