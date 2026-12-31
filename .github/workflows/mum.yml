@@ -36,7 +36,7 @@ jobs:
           if git fetch -q --depth=1 origin mum-boards; then git show FETCH_HEAD:mum_boards.json > "$RUNNER_TEMP/mum_boards.json"; else echo "[]" > "$RUNNER_TEMP/mum_boards.json"; fi
       - name: Try
         run: |
-          PYTHONPATH=mum:. python3 mum/try.py feeds boards pages
+          PYTHONPATH=mum:. python3 mum/try.py pages
       - name: Collect
         if: false
         env:

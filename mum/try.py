@@ -4,15 +4,31 @@ import collect as c, crawl
 ENT = json.load(open("mum/try.json"))
 ATS = re.compile(r"paycom|paylocity|ultipro|ukg|icims|myworkday|applytojob|bamboohr|greenhouse|lever\.co|ashby|smartrecruiters|workable|jobvite|breezy|recruitee|teamtailor|pinpoint|rippling|oraclecloud|successfactors|taleo|adp\.com|dayforce|isolved|applicantpro|hireology|careerplug|clearcompany|apploi|applicantstack|appone|workstream|jazz|silkroad|avature|eightfold|phenom|talentreef|jobapscloud|governmentjobs|schooljobs|schoolspring|e3applicants|frontline|applitrack|peopleadmin|paycor|newton|gusto|zohorecruit|hrmdirect|cadient|harri|birddog|vikus|indeed|csod|jobs\.net|jobscore|jobdiva|bullhorn|haleymarketing|catsone|tracker-rms|ceipal|talentnest|jibe|radancy|symphony|kronos|saashr|paychex|myapps|prismhr|asuresoftware|trakstar|recruiterbox|snaphire|personio|homerun|dover|polymer|careers-page|heyrecruit|apply|naylor|jobtarget|ymcareers|madgex|webscribble|boxwood", re.I)
 def look(e):
+    try:
+        return _look(e)
+    except Exception as x:
+        return e[0], 'parse ' + repr(x)[:80]
+def join(a, b):
+    try:
+        return urllib.parse.urljoin(a, b.replace('&amp;', '&'))
+    except ValueError:
+        return ''
+def host(u):
+    try:
+        return urllib.parse.urlparse(u).netloc
+    except ValueError:
+        return ''
+def _look(e):
     n, url = e[0], e[3]
     try:
         h = c.page(url)
     except Exception as x:
         return n, f"{type(x).__name__} {str(x)[:70]}", "", "", "", ""
-    links = {urllib.parse.urljoin(url, u.replace("&amp;", "&")) for u in re.findall(r"(?:href|src|action|data-\w*url)=[\"']([^\"']+)", h)} | set(re.findall(r"https?://[^\s\"'<>\\]+", h))
+    links = {join(url, u) for u in re.findall(r"(?:href|src|action|data-\w*url)=[\"']([^\"']+)", h)} | set(re.findall(r"https?://[^\s\"'<>\\]+", h))
+    links = {u for u in links if host(u)}
     boards = sorted({":".join(b) for u in links for b in [c.board_of(u)] if b})[:6]
-    host = urllib.parse.urlparse(url).netloc
-    ats = sorted({u[:140] for u in links if ATS.search(urllib.parse.urlparse(u).netloc) and urllib.parse.urlparse(u).netloc != host and not re.search(r"\.(js|css|png|svg|woff2?|jpg)(\?|$)", u)})[:6]
+    here = host(url)
+    ats = sorted({u[:140] for u in links if ATS.search(host(u)) and host(u) != here and not re.search(r"\.(js|css|png|svg|woff2?|jpg)(\?|$)", u)})[:6]
     jobs = [u for u in links if re.search(r"/(jobs?|careers?|openings?|positions?|posting|requisition)[/-]\w", u)]
     return n, "ok", f"{len(h)//1000}k", " ".join(boards), " | ".join(ats), f"joblinks={len(jobs)} jp={h.count('JobPosting')} rss={len(re.findall(r'application/rss', h))} acct={len(re.findall(r'(?i)account(?:ing|ant|s)|billing|bookkeep', c.crawl.text(h)))} ex={jobs[0][:110] if jobs else ''}"
 def pages():
