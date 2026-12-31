@@ -10,6 +10,10 @@ on:
       minutes:
         description: Minutes for employers' boards
         default: "50"
+      full:
+        description: Read the large daily feed files too, whatever the hour
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -37,6 +41,7 @@ jobs:
       - name: Collect
         env:
           MINUTES: ${{ inputs.minutes || '50' }}
+          MUM_FULL: ${{ inputs.full && '1' || '' }}
         run: python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --wide "$RUNNER_TEMP/cc_boards.json" --wide "$RUNNER_TEMP/mum_boards.json" --minutes "$MINUTES"
       - name: Save
         run: |

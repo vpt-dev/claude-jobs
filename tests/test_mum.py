@@ -67,8 +67,7 @@ _g = _c.gov_search('<li class="job-item" data-job-id="5-0" data-job-title="Staff
 check(_c.judge(_g[0])["town"] == "Leesburg" and _g[0]["pay"] == "$51,341 to $84,713 a year", "mum: the government search is read", _g)
 _g = _c.rss_jobs('<rss><channel><item><title>Acme College: Accountant</title><description>Acme College: Ledger work Ocala, Florida </description><link>https://careers.insidehighered.com/job/1/accountant/?x=1</link><pubDate>Wed, 16 Dec 2026 05:00:00 -0500</pubDate></item></channel></rss>', "Inside Higher Ed")
 check(_c.judge(_g[0])["town"] == "Ocala" and _g[0]["company"] == "Acme College" and _g[0]["posted"] == "2026-12-16", "mum: a university feed is read", _g)
-_c._ROBOTS["https://no.example"] = _p = _c.urllib.robotparser.RobotFileParser()
-_p.parse(["User-agent: *", "Disallow: /private"])
+_c._ROBOTS["https://no.example"] = _c.robots_rules("User-agent: *\nDisallow: /private")
 check(not _c.allowed("https://no.example/private/x") and _c.allowed("https://no.example/jobs"), "mum: robots.txt is kept to")
 _get, _html = _c.crawl.get, _c.crawl.get_html
 _pages = [{"jobRequisitions": [{"requisitionTitle": "Accounting Clerk", "postDate": "2026-12-01T00:34:00", "requisitionLocations": [{"nameCode": {"shortName": " Ocala, FL, US"}}], "customFieldGroup": {"stringFields": [{"nameCode": {"codeValue": "ExternalJobID"}, "stringValue": "77"}]}}]}, {}]
@@ -83,3 +82,21 @@ _c.crawl.get, _c.crawl.get_html = _get, _html
 
 for _p, _note in [(["Eagan, Minnesota; or Remote within the U.S."], False), (["Berkeley Office", "Remote (US)"], False), (["Austin, TX or Remote"], True), (["Remote, New York, United States"], True)]:
     check(bool(_r.where(_p, "Accountant", _c.S, True)[2]) == _note, f"mum: state warning for {_p}", _r.where(_p, "Accountant", _c.S, True))
+
+# Feeds and pages added from the outside review of the sources (31 Dec 2026)
+_x = list(_c.jeh_rows("<jobs><job><title><![CDATA[Billing Specialist]]></title><date><![CDATA[2026-12-31T03:03:09Z]]></date><url><![CDATA[https://jobseveryhour.com/job/a/]]></url><company><![CDATA[Bird &amp; Co]]></company><city><![CDATA[Ocala]]></city>"
+                      "<state><![CDATA[FL]]></state><country><![CDATA[US]]></country><salary><![CDATA[$50K - $62K]]></salary></job><job><title>AP Clerk</title><country>GB</country><url>https://x/b</url></job>"
+                      "<job><title>AP Clerk</title><country>US</country><remotetype>Remote</remotetype><url>https://x/c</url><company>C</company></job></jobs>"))
+check([(j["company"], (_c.judge(j) or {}).get("town")) for j in _x] == [("Bird & Co", "Ocala"), ("C", "Remote, US")], "mum: Jobs Every Hour's file is read, US only", _x)
+_x = _c.listing('<a class="c" href="/jobs/1-a"><h3>Staff Accountant</h3></a><p>$32.00 per hour</p><p>Hampton Inn, Main Street</p><p>Ocala, FL 34471</p><p>Posted December 16, 2026</p><a href="/jobs/2-b">AP Clerk</a><i>Acme</i><p>Dallas, TX</p><b>Remote</b>'
+                '<a href="/jobs/3-c">AR Clerk</a><i>Beta</i><p>Dallas, TX</p><b>Remote</b><p>On a hybrid basis</p><a href="/about">Us</a>', "https://h.org/x", r"^/jobs/\d")
+check([(j["title"], j["company"], j["places"][0], j["pay"], j["posted"], (_c.judge(j) or {}).get("town")) for j in _x] == [("Staff Accountant", "Hampton Inn, Main Street", "Ocala, FL", "$32.00 per hour", "2026-12-16", "Ocala"),
+      ("AP Clerk", "Acme", "Dallas, TX", "", "", "Remote, US"), ("AR Clerk", "Beta", "Dallas, TX (Hybrid)", "", "", None)], "mum: a plain list of openings is read", _x)
+_x = _c.listing('<a href="/careers/Billing-Clerk--Leesburg-7">Billing Clerk - Leesburg</a><a href="/careers/Billing-Rep-8">Billing Representative - Winter Garden/Remote After 90 Days</a>', "https://e.org/", r"-\d+$", "CHC", "{title}, FL")
+check([(_c.judge(j) or {}).get("town") for j in _x] == ["Leesburg", None], "mum: the place can come from the title, and remote after 90 days is not remote", _x)
+_x = _c.table("<tr><td>Accounting Clerk</td><td>12/23/2026</td></tr>", "https://f.org/jobs", r"<td>([^<]+)</td><td>\d+/", "City of Fruitland Park", "Fruitland Park, FL")
+check(_c.judge(_x[0])["town"] == "Fruitland Park" and _x[0]["url"] == "https://f.org/jobs#accounting-clerk", "mum: a table of openings is read", _x)
+for _k, _v in _c.S["pages"].items():
+    check(all(p["url"].startswith("https://") and (p.get("link") or p.get("row")) and (p.get("company") or p.get("via")) and ("next" in p) == ("last" in p) and _c.re.compile(p.get("link") or p["row"]) for p in _v), "mum: the pages in settings.json are complete: " + _k)
+_x = _c.robots_rules("User-agent: Bad\nDisallow: /\n\nUser-agent: *\nUser-agent: Other\nDisallow: /api/*  # no\nDisallow: /*.pdf$\nAllow: /api/open")
+check([_c.may_read(_x, "https://a.org" + u) for u in ("/api/jobs", "/api/open/1", "/x.pdf", "/x.pdf?a=1", "/", "/jobs?q=1")] == [False, True, False, True, True, True], "mum: robots.txt with wildcards is followed", _x)

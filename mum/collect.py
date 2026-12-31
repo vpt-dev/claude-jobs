@@ -11,19 +11,23 @@ DIR holds mum.json (what the tab shows) and state.json (what each source last ga
   searched    Workday, Oracle, iCIMS and the other systems that must be searched, longest-unread first, for the time left
   state       State of Florida jobs
   government  city and county jobs on governmentjobs.com: named agencies, and a search of 50 miles around the towns
-  himalayas, remotive, jobicy, remoteok, workingnomads, weworkremotely, realwork   free feeds of remote jobs
+  himalayas, jobicy, remoteok, workingnomads, weworkremotely, realwork   free feeds of remote jobs
+  jobseveryhour, remotefirst, remotejobsorg, remowork   feeds made for other sites to show, credited and linked; the first is read whole once a day
+  localpages, agencies, accountingboards   pages that simply list their openings, named in settings.json ("pages")
   workable, roberthalf, randstad, highered, insidehighered   public job searches and feeds of a job system, two staffing agencies and two university job boards
 
 Every link read is also looked at for the employer's own board: one not known yet is added to the boards read from then on.
 
 A role leaves the list when its own source is read again without it. A job-board role also leaves once no search has shown it
 for two weeks. A site that refuses is reported in mum.json and skipped: no proxies, no disguises. Pages without a documented
-feed are read only where the site's robots.txt allows it (allowed()); UKG and Paycor do not, so they are left out.
+feed are read only where the site's robots.txt allows it (allowed()); UKG and Paycor do not, so they are left out, as is Remotive (its
+robots.txt closes /api/).
 """
 import argparse
 import collections
 import concurrent.futures as cf
 import datetime
+import gzip
 import html
 import json
 import logging
@@ -36,7 +40,6 @@ import threading
 import time
 import urllib.error
 import urllib.parse
-import urllib.robotparser
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -148,12 +151,6 @@ def us_ok(where):
     return not where or bool(re.search(r"usa|united states|worldwide|anywhere|north america|americas", where, re.I))
 
 
-def remotive():
-    d = crawl.get("https://remotive.com/api/remote-jobs")
-    return [posting(j.get("title"), j.get("company_name"), ["Remote"], j.get("url"), j.get("publication_date"), j.get("salary") or "", (j.get("job_type") or "").replace("_", "-").capitalize(), True, "Remotive")
-            for j in d.get("jobs") or [] if us_ok(j.get("candidate_required_location"))], []
-
-
 def jobicy():
     out = []
     for tag in S["board_searches"]:
@@ -221,22 +218,48 @@ def rss_day(v):
 _ROBOTS, _ROBOTS_LOCK = {}, threading.Lock()
 
 
+def robots_rules(text):
+    """The Allow and Disallow lines of a robots.txt that are for our reader, or for everybody."""
+    groups, names, open_ = {}, [], False
+    for line in text.splitlines():
+        k, _, v = line.split("#")[0].partition(":")
+        k, v = k.strip().lower(), v.strip()
+        if k == "user-agent":
+            names = names + [v.lower()] if open_ else [v.lower()]
+            open_ = True
+            groups.setdefault(v.lower(), [])
+        elif k in ("allow", "disallow"):
+            open_ = False
+            for n in names:
+                if v:
+                    groups[n].append((k == "allow", v))
+    me = crawl.UA.split("/")[0].lower()
+    return next((r for n, r in groups.items() if n != "*" and n and n in me), groups.get("*", []))
+
+
+def may_read(rules_, url):
+    """The longest rule that fits decides, with * and $ as the standard has them (Python's own parser reads "/api/*" as plain text)."""
+    u = urllib.parse.urlparse(url)
+    path = (u.path or "/") + ("?" + u.query if u.query else "")
+    fits = [(len(v), yes) for yes, v in rules_ if re.match("".join(".*" if c == "*" else re.escape(c) for c in v.rstrip("$")) + ("$" if v.endswith("$") else ""), path)]
+    return max(fits)[1] if fits else True
+
+
 def allowed(url):
     """Does the site's robots.txt let us read this page? A site without one does not object."""
     host = "https://" + urllib.parse.urlparse(url).netloc
     with _ROBOTS_LOCK:
-        p = _ROBOTS.get(host)
-    if p is None:
-        p = urllib.robotparser.RobotFileParser()
+        r = _ROBOTS.get(host)
+    if r is None:
         try:
-            p.parse(crawl.get_html(host + "/robots.txt").splitlines())
+            r = robots_rules(crawl.get_html(host + "/robots.txt"))
         except urllib.error.HTTPError as e:
             if e.code >= 500 or e.code == 429:
                 raise
-            p.parse([])
+            r = []
         with _ROBOTS_LOCK:
-            _ROBOTS[host] = p
-    return p.can_fetch(crawl.UA, url)
+            _ROBOTS[host] = r
+    return may_read(r, url)
 
 
 def page(url):
@@ -374,6 +397,190 @@ def highered():
             bad.append(f"category {cat}: {type(e).__name__} {str(e)[:80]}")
         time.sleep(2)
     return list(out.values()), bad
+
+
+# ---------------------------------------------------------------- feeds made for other sites to show, each asking for a link to its own page
+
+def jeh_rows(xml):
+    """One file of Jobs Every Hour's feed: openings from employers' own systems, Workday, iCIMS and Paycom among them."""
+    for j in re.findall(r"<job>.*?</job>", xml, re.S):
+        v = lambda n: html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", (re.search(rf"<{n}>(.*?)</{n}>", j, re.S) or [0, ""])[1])).strip()
+        title = v("title")
+        if not rules.kind(title) or v("country") not in ("US", "USA", "United States"):
+            continue
+        kind = v("remotetype").lower()
+        remote = "remote" in kind and "hybrid" not in kind
+        at = ", ".join(x for x in (v("city"), v("state")) if x)
+        yield posting(title, v("company"), [at + (" (Hybrid)" if "hybrid" in kind else "") if at else "Remote" if remote else ""], v("url"), v("date"), v("salary"), v("jobtype"), remote, "Jobs Every Hour")
+
+
+def jobseveryhour():
+    """Its complete files once a day (about 200,000 openings), its short feeds by kind of work the rest of the time."""
+    out, bad = {}, []
+    base = "https://jobseveryhour.com/"
+    if NOW.hour < 6 or os.environ.get("MUM_FULL"):
+        for url in re.findall(r"<gzip>(.*?)</gzip>", page(base + "feeds/index.xml")):
+            try:
+                if not allowed(url):
+                    raise PermissionError("robots.txt does not allow it")
+                left = b""
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": crawl.UA}), timeout=120) as r, gzip.GzipFile(fileobj=r) as f:
+                    while True:
+                        more = f.read(1 << 24)
+                        text = left + more
+                        cut = text.rfind(b"</job>") + 6
+                        out.update((p["url"], p) for p in jeh_rows(text[:cut].decode("utf-8", "replace")))
+                        left = text[cut:]
+                        if not more:
+                            break
+            except Exception as e:
+                bad.append(f"{url.split('/')[-1]}: {type(e).__name__} {str(e)[:80]}")
+            time.sleep(2)
+        return list(out.values()), bad
+    for role in ("roles/accounts-payable", "roles/accounts-receivable", "roles/billing-specialist", "roles/bookkeeper", "roles/accounting", "categories/accounting-finance"):
+        try:
+            for i in ET.fromstring(page(f"{base}{role}/feed.xml")).iter("item"):
+                v = lambda n: (i.findtext(n) or "").strip()
+                title, _, company = v("title").rpartition(" at ")
+                at = v("description")[:120].split(". ")[0]  # "Rural Hall, NC, USA. We are ..."
+                p = _PLACE.search(at)
+                remote = bool(re.match(r"\W*remote\b", at, re.I))
+                if p or remote:
+                    out[v("link")] = posting(title, company, [f"{p[1]}, {p[2]}" if p else at], v("link"), rss_day(v("pubDate")), remote=remote, via="Jobs Every Hour")
+        except Exception as e:
+            bad.append(f"{role}: {type(e).__name__} {str(e)[:80]}")
+        time.sleep(1)
+    return list(out.values()), bad
+
+
+def anywhere(places):
+    return ["Remote" if re.fullmatch(r"\W*(worldwide|anywhere|global|north america|americas|remote)\W*", p or "", re.I) else p for p in places]
+
+
+def remotefirst():
+    def read(q, n):
+        url = "https://remotefirstjobs.com/api/search-jobs?" + urllib.parse.urlencode({"query": q, "page": n - 1})
+        if not allowed(url):
+            raise PermissionError("robots.txt does not allow it")
+        jobs = [] if n > 5 else crawl.get(url).get("jobs") or []
+        return [posting(j.get("title"), j.get("company_name"), anywhere(j.get("locations") or []) or ["Remote"], j.get("url"), j.get("published_at"), money(j.get("salary_min"), j.get("salary_max"), "year"), remote=True, via="Remote First Jobs") for j in jobs], len(jobs) >= 100
+    return paged(S["agency_searches"], read, 3)
+
+
+def remotejobsorg():
+    def read(q, n):
+        url = "https://remotejobs.org/api/v1/jobs?" + urllib.parse.urlencode({"q": q, "limit": 50, "offset": 50 * (n - 1)})
+        if not allowed(url):
+            raise PermissionError("robots.txt does not allow it")
+        d = crawl.get(url)
+        jobs = d.get("data") or []
+        return [posting(j.get("title"), (j.get("company") or {}).get("name"), anywhere([j.get("location") or "Remote"]), j.get("url"), j.get("posted_at"),
+                        money(j.get("salary_min"), j.get("salary_max"), j.get("salary_period")) if j.get("salary_currency") in (None, "USD") else "", j.get("type") or "", True, "RemoteJobs.org") for j in jobs], (d.get("pagination") or {}).get("has_more") and n < 4
+    return paged(S["agency_searches"], read, 3)
+
+
+def remowork():
+    out = {}
+    for i in ET.fromstring(page("https://remowork.life/feeds/jobs/finance-and-accounting")).iter("item"):
+        v = lambda n: (i.findtext(n) or "").strip()
+        title, _, company = v("title").rpartition(" at ")
+        at = re.search(r"Where:\s*(.*?)(?= Pay:| View the job|$)", crawl.text(re.sub(r"</p>", " View the job", html.unescape(v("description")))))
+        link = v("link").split("?")[0]
+        out[link] = posting(title, company, anywhere([at[1].strip() if at else "Unknown"]), link, rss_day(v("pubDate")), remote=True, via="RemoWork")
+    return list(out.values()), []
+
+
+# ---------------------------------------------------------------- plain lists of openings on employers', agencies' and boards' own pages
+
+_STATES = ("Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|"
+           "Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|"
+           "Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming")
+_PLACE = re.compile(rf"\b([A-Z][A-Za-z.' -]{{2,40}}), ?({_STATES}|AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b")
+_PAY = re.compile(r"(?:\$|USD ?)[\d,.]+K?(?:\s*(?:-|–|to)\s*(?:\$|USD ?)?[\d,.]+K?)?(?: ?/ ?(?:hr|hour|yr|year)| (?:per|an|a) (?:hour|year)| hourly| yearly)?", re.I)
+_BADGE = re.compile(r"^(\+ ?)?(new!?|featured|apply( now)?|learn more.*|view( job)?|details|remote|hot|urgent|save|\W*)$", re.I)
+
+
+def text_day(v):
+    m = re.search(r"\b(\d{1,2})/(\d{1,2})/(20\d\d)\b", v)
+    try:
+        if m:
+            return datetime.date(int(m[3]), int(m[1]), int(m[2])).isoformat()
+        m = re.search(r"\b([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (20\d\d)\b", v)
+        return datetime.datetime.strptime(" ".join(m.groups()), "%b %d %Y").date().isoformat() if m else ""
+    except ValueError:
+        return ""
+
+
+def table(h, url, row, company, place, via=""):
+    """Openings written as plain rows with no link of their own: they lead to the page itself."""
+    names = [crawl.text(x) for x in re.findall(row, h, re.S)]
+    return [posting(t, company, [place], url + "#" + re.sub(r"\W+", "-", t.lower()).strip("-"), via=via) for t in dict.fromkeys(names) if t]
+
+
+def listing(h, url, link, company="", place="", via="", town_in_link=False, title_in_link=False):
+    """The openings on a page that simply lists them: every link that fits `link`, with the place, pay and date written beside it.
+    Without a company, the first words after the title name it, as job boards write it. "{title}" in place stands for the title."""
+    h = re.sub(r"<(script|style|svg|head)\b.*?</\1>|<!--.*?-->", " ", h, flags=re.S | re.I)
+    h = re.sub(r"<(\w+)[^>]*\bw-condition-invisible\b[^>]*>[^<]*</\1>", " ", h)  # words a page holds but does not show
+    hits = [m for m in re.finditer(r"<a\b[^>]*?href=(\"|')(.*?)\1[^>]*>", h, re.S | re.I) if re.search(link, html.unescape(m[2]))]
+    out = {}
+    for i, m in enumerate(hits):
+        to = urllib.parse.urljoin(url, html.unescape(m[2]).strip().replace("\\", "/")).split("#")[0]
+        end = next((n.start() for n in hits[i + 1:] if n[2] != m[2]), len(h))
+        parts = [html.unescape(re.sub(r"\s+", " ", x)).strip() for x in re.split(r"<[^>]*>", h[m.end():min(end, m.end() + 6000)])]
+        parts = [x for x in parts if x]
+        title = next((x for x in parts[:4] if not _BADGE.match(x)), "")
+        if title_in_link:
+            title = re.sub(r"[-_]+", " ", urllib.parse.unquote(urllib.parse.urlparse(to).path.rstrip("/").split("/")[-1])).title()
+        if not title or to in out and not rules.kind(title):
+            continue
+        near = [x for x in parts[:25] if len(x) < 120]
+        who = company or next((x.split(" • ")[0] for x in near[1:4] if x != title and not (_BADGE.match(x) or _PLACE.search(x.split(" • ")[0]) or _PAY.match(x) or text_day(x))), "")
+        said = " | ".join(near)
+        at = next((f"{p[1].strip()}, {p[2]}" for look in (_PLACE.fullmatch, _PLACE.search) for x in near[1:] + near[:1] for p in [look(re.sub(r"(,? \d{5}.*|, USA?)$", "", x))] if p), "")
+        if town_in_link:  # the board writes "job-title-city-state-id" in its links
+            at = at or re.sub(r"-", " ", urllib.parse.urlparse(to).path.split("/")[-1]).title()
+        flat = re.search(r"\bhybrid\b", " ".join(parts), re.I)
+        remote = bool(re.search(r"\b(fully |100% )?remote\b(?! after)", said, re.I)) and not flat
+        pay = _PAY.search(said)
+        row = posting(title, who, [(at or place.replace("{title}", title)) + (" (Hybrid)" if flat else "") if at or place else "Remote" if remote else ""], to, text_day(said), pay[0].strip() if pay else "", remote=remote, via=via)
+        out.setdefault(to, row)
+    return list(out.values())
+
+
+def listings(name):
+    """Every page of one kind in settings.json's "pages". {n} in an address is the page number."""
+    def read_all():
+        out, bad = {}, []
+
+        def one(s):
+            got, last = {}, s.get("last", 1)
+            for n in range(1, last + 1):
+                url = (s["next"] if n > 1 else s["url"]).replace("{n}", str(n))
+                try:
+                    h = page(url)
+                except urllib.error.HTTPError as e:
+                    if n > 1 and e.code == 404:
+                        break  # past the last page
+                    raise
+                via = s.get("via") or "Employer's own site"
+                rows = table(h, url, s["row"], s["company"], s["place"], via) if s.get("row") else listing(h, url, s["link"], s.get("company", ""), s.get("place", ""), via, s.get("town_in_link", False), s.get("title_in_link", False))
+                rows = [r for r in rows if r["url"] not in got]
+                got.update((r["url"], r) for r in rows)
+                if not rows:
+                    break
+                time.sleep(2)
+            return got
+        for s in S["pages"][name]:
+            try:
+                got = one(s)
+                out.update(got)
+                if not got and not s.get("may_be_empty"):
+                    bad.append(f"{s.get('company') or s['via']}: no openings found on the page")
+            except Exception as e:
+                bad.append(f"{s.get('company') or s['via']}: {type(e).__name__} {str(e)[:80]}")
+        return list(out.values()), bad
+    return read_all
 
 
 # ---------------------------------------------------------------- government
@@ -631,7 +838,7 @@ def read_boards(todo, state, until, threads, report, name):
                     busy[0] += 1
                 return key, None, "busy"
             except urllib.error.HTTPError as e:
-                if e.code == 429:
+                if e.code == 429 or e.code == 503 and seed["ats"] in OWN:  # one address for every employer, saying "not now"
                     with lock:
                         busy[0] += 1
                         full[seed["ats"]] += 1
@@ -686,7 +893,7 @@ def read_boards(todo, state, until, threads, report, name):
 
 # ---------------------------------------------------------------- one list
 
-AGENCY = re.compile(r"^(robert half|randstad|kforce|aston carter|adecco|kelly|insight global|lhh|vaco|beacon hill|express employment|accountemps|creative financial staffing)\b", re.I)
+AGENCY = re.compile(r"^(spherion|jobot|ledgent|remx|michael page|4 corner resources|hh staffing|accountants one|accountingfly|career group companies|robert half|randstad|kforce|aston carter|adecco|kelly|insight global|lhh|vaco|beacon hill|express employment|accountemps|creative financial staffing)\b", re.I)
 
 
 def same(j):
@@ -749,8 +956,9 @@ def main(argv):
     began = time.time()
 
     readers = {"indeed": jobspy("indeed", "Indeed"), "linkedin": jobspy("linkedin", "LinkedIn"),
-               "himalayas": himalayas, "remotive": remotive, "jobicy": jobicy, "remoteok": remoteok, "workingnomads": workingnomads, "weworkremotely": weworkremotely, "realwork": realwork,
-               "workable": workable, "roberthalf": roberthalf, "randstad": randstad, "insidehighered": insidehighered, "highered": highered, "nearby": nearby, "government": government, "state": state}
+               "himalayas": himalayas, "jobicy": jobicy, "remoteok": remoteok, "workingnomads": workingnomads, "weworkremotely": weworkremotely, "realwork": realwork,
+               "workable": workable, "roberthalf": roberthalf, "randstad": randstad, "insidehighered": insidehighered, "highered": highered, "nearby": nearby, "jobseveryhour": jobseveryhour, "remotefirst": remotefirst, "remotejobsorg": remotejobsorg, "remowork": remowork,
+               **{k: listings(k) for k in S["pages"]}, "government": government, "state": state}
 
     report = {k: v for k, v in st["report"].items() if k in readers or k in ("boards", "searched", "workableboards") or k in OWN}
     st["report"] = report
