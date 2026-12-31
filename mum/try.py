@@ -92,5 +92,9 @@ def dump():
             return t[0], repr(x)[:120]
     with cf.ThreadPoolExecutor(6) as p:
         for r in p.map(one, todo): print("DUMP", *r)
+    import base64, glob
+    for f in sorted(glob.glob("dump/*.html")):
+        b = base64.b64encode(gzip.compress(open(f, "rb").read())).decode()
+        for i in range(0, len(b), 8000): print("B64", os.path.basename(f), b[i:i+8000])
 {"pages": pages, "boards": boards, "feeds": feeds}
 for w in sys.argv[1:]: globals()[w]()

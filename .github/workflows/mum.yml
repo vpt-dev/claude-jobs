@@ -37,11 +37,6 @@ jobs:
       - name: Try
         run: |
           PYTHONPATH=mum:. python3 mum/try.py dump
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dump
-          path: dump
-          retention-days: 1
       - name: Collect
         if: false
         env:
