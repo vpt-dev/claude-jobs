@@ -1,12 +1,12 @@
 {
- "built": "2026-12-30T23:57Z",
- "companies": 15133,
- "companies_hiring_last_30_days": 5224,
- "of_those_watched_directly": 3674,
+ "built": "2026-12-31T06:53Z",
+ "companies": 15148,
+ "companies_hiring_last_30_days": 5225,
+ "of_those_watched_directly": 3664,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 442,
+   "roles_seen": 440,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
@@ -239,16 +239,16 @@
    "why": "no board found"
   },
   {
-   "company": "Lawrence Berkeley National Laboratory",
-   "roles_seen": 13,
-   "careers_site": "https://lbl.taleo.net",
-   "why": "system not readable yet (taleo)"
-  },
-  {
    "company": "SambaNova",
    "roles_seen": 13,
    "careers_site": "https://sambanova.ai",
    "why": "no board found"
+  },
+  {
+   "company": "Lawrence Berkeley National Laboratory",
+   "roles_seen": 12,
+   "careers_site": "https://lbl.taleo.net",
+   "why": "system not readable yet (taleo)"
   },
   {
    "company": "LG Energy Solution Vertech",
@@ -347,6 +347,12 @@
    "why": "no board found"
   },
   {
+   "company": "Kinetic Vision",
+   "roles_seen": 9,
+   "careers_site": "https://workforcenow.adp.com",
+   "why": "no board found"
+  },
+  {
    "company": "MDA",
    "roles_seen": 9,
    "careers_site": "https://recruiting.ultipro.ca",
@@ -440,6 +446,12 @@
    "company": "Ayar Labs",
    "roles_seen": 8,
    "careers_site": "https://recruitingbypaycor.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Genmab",
+   "roles_seen": 8,
+   "careers_site": "https://careers.genmab.com",
    "why": "no board found"
   },
   {
@@ -689,12 +701,6 @@
    "why": "no board found"
   },
   {
-   "company": "Kinetic Vision",
-   "roles_seen": 6,
-   "careers_site": "https://workforcenow.adp.com",
-   "why": "no board found"
-  },
-  {
    "company": "London Computer Systems",
    "roles_seen": 6,
    "careers_site": "https://workforcenow.adp.com",
@@ -773,6 +779,12 @@
    "why": "no board found"
   },
   {
+   "company": "IG Wealth Management",
+   "roles_seen": 5,
+   "careers_site": "https://career17.sapsf.com",
+   "why": "no board found"
+  },
+  {
    "company": "Activision",
    "roles_seen": 5,
    "careers_site": "https://careers.activision.com",
@@ -800,6 +812,12 @@
    "company": "Nominal",
    "roles_seen": 5,
    "careers_site": "https://jobs.gem.com",
+   "why": "no board found"
+  },
+  {
+   "company": "PODS",
+   "roles_seen": 5,
+   "careers_site": "https://recruiting.ultipro.com",
    "why": "no board found"
   },
   {
@@ -941,12 +959,6 @@
    "why": "no board found"
   },
   {
-   "company": "Genmab",
-   "roles_seen": 5,
-   "careers_site": "https://careers.genmab.com",
-   "why": "no board found"
-  },
-  {
    "company": "Identity Digital",
    "roles_seen": 5,
    "careers_site": "https://identitydigital.clearcompany.com",
@@ -1037,6 +1049,12 @@
    "why": "no board found"
   },
   {
+   "company": "State of Iowa",
+   "roles_seen": 5,
+   "careers_site": "https://www.governmentjobs.com",
+   "why": "no board found"
+  },
+  {
    "company": "State of Wyoming",
    "roles_seen": 5,
    "careers_site": "https://www.governmentjobs.com",
@@ -1070,12 +1088,6 @@
    "company": "Grainger",
    "roles_seen": 4,
    "careers_site": "https://career8.successfactors.com",
-   "why": "no board found"
-  },
-  {
-   "company": "IG Wealth Management",
-   "roles_seen": 4,
-   "careers_site": "https://career17.sapsf.com",
    "why": "no board found"
   },
   {
@@ -1121,12 +1133,6 @@
    "why": "system not readable yet (avature)"
   },
   {
-   "company": "PODS",
-   "roles_seen": 4,
-   "careers_site": "https://recruiting.ultipro.com",
-   "why": "no board found"
-  },
-  {
    "company": "Alexander Group",
    "roles_seen": 4,
    "careers_site": "https://recruiting.paylocity.com",
@@ -1157,6 +1163,18 @@
    "why": "no board found"
   },
   {
+   "company": "Battelle",
+   "roles_seen": 4,
+   "careers_site": "https://jobs.battelle.org",
+   "why": "no board found"
+  },
+  {
+   "company": "CAPITAL Services",
+   "roles_seen": 4,
+   "careers_site": "https://workforcenow.adp.com",
+   "why": "no board found"
+  },
+  {
    "company": "Central Arizona Project",
    "roles_seen": 4,
    "careers_site": "https://www.governmentjobs.com",
@@ -1182,24 +1200,6 @@
   },
   {
    "company": "Compare the Market",
-   "roles_seen": 4,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
-   "company": "Data Device Corporation",
-   "roles_seen": 4,
-   "careers_site": "https://ddc.clearcompany.com",
-   "why": "no board found"
-  },
-  {
-   "company": "DCA Design International",
-   "roles_seen": 4,
-   "careers_site": "https://careers.dca-design.com",
-   "why": "no board found"
-  },
-  {
-   "company": "District of Columbia Water and …",
    "roles_seen": 4,
    "careers_site": "",
    "why": "no board found"
