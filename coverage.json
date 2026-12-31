@@ -1,12 +1,12 @@
 {
- "built": "2026-12-31T20:00Z",
- "companies": 15209,
- "companies_hiring_last_30_days": 5269,
- "of_those_watched_directly": 3693,
+ "built": "2026-12-31T22:07Z",
+ "companies": 15213,
+ "companies_hiring_last_30_days": 5275,
+ "of_those_watched_directly": 3696,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 440,
+   "roles_seen": 441,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
@@ -803,6 +803,12 @@
    "why": "no board found"
   },
   {
+   "company": "SIG SAUER",
+   "roles_seen": 6,
+   "careers_site": "https://recruiting.ultipro.com",
+   "why": "no board found"
+  },
+  {
    "company": "SMS group",
    "roles_seen": 6,
    "careers_site": "https://workforcenow.adp.com",
@@ -1196,12 +1202,6 @@
    "company": "American Industrial Transport",
    "roles_seen": 4,
    "careers_site": "https://workforcenow.adp.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Applied Technical Services",
-   "roles_seen": 4,
-   "careers_site": "https://www.paycomonline.net",
    "why": "no board found"
   }
  ]
