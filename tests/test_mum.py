@@ -67,8 +67,7 @@ _g = _c.gov_search('<li class="job-item" data-job-id="5-0" data-job-title="Staff
 check(_c.judge(_g[0])["town"] == "Leesburg" and _g[0]["pay"] == "$51,341 to $84,713 a year", "mum: the government search is read", _g)
 _g = _c.rss_jobs('<rss><channel><item><title>Acme College: Accountant</title><description>Acme College: Ledger work Ocala, Florida </description><link>https://careers.insidehighered.com/job/1/accountant/?x=1</link><pubDate>Wed, 16 Dec 2026 05:00:00 -0500</pubDate></item></channel></rss>', "Inside Higher Ed")
 check(_c.judge(_g[0])["town"] == "Ocala" and _g[0]["company"] == "Acme College" and _g[0]["posted"] == "2026-12-16", "mum: a university feed is read", _g)
-_c._ROBOTS["https://no.example"] = _p = _c.urllib.robotparser.RobotFileParser()
-_p.parse(["User-agent: *", "Disallow: /private"])
+_c._ROBOTS["https://no.example"] = _c.robots_rules("User-agent: *\nDisallow: /private")
 check(not _c.allowed("https://no.example/private/x") and _c.allowed("https://no.example/jobs"), "mum: robots.txt is kept to")
 _get, _html = _c.crawl.get, _c.crawl.get_html
 _pages = [{"jobRequisitions": [{"requisitionTitle": "Accounting Clerk", "postDate": "2026-12-01T00:34:00", "requisitionLocations": [{"nameCode": {"shortName": " Ocala, FL, US"}}], "customFieldGroup": {"stringFields": [{"nameCode": {"codeValue": "ExternalJobID"}, "stringValue": "77"}]}}]}, {}]
