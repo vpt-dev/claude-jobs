@@ -80,5 +80,17 @@ def feeds():
         rem = [j for j in k if "remote" in tag(j, "remotetype").lower()]
         return len(b), len(x), len(jobs), co.most_common(4), "wanted", len(k), "remote wanted", len(rem), "towns", len(fl), fl[:15], re.sub(r"<description>.*?</description>", "", k[0], flags=re.S)[:1200]
     show("jeh big", big)
+def dump():
+    import os
+    os.makedirs("dump", exist_ok=True)
+    ids = set(ENT["dump"])
+    todo = [(e[0], e[3]) for e in ENT["pages"] if e[0] in ids] + [tuple(x) for x in ENT["more"]]
+    def one(t):
+        try:
+            open(f"dump/{t[0]}.html", "w").write(c.page(t[1])); return t[0], "ok"
+        except Exception as x:
+            return t[0], repr(x)[:120]
+    with cf.ThreadPoolExecutor(6) as p:
+        for r in p.map(one, todo): print("DUMP", *r)
 {"pages": pages, "boards": boards, "feeds": feeds}
 for w in sys.argv[1:]: globals()[w]()
