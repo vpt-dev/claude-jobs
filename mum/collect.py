@@ -11,14 +11,17 @@ DIR holds mum.json (what the tab shows) and state.json (what each source last ga
   searched    Workday, Oracle, iCIMS and the other systems that must be searched, longest-unread first, for the time left
   state       State of Florida jobs
   government  city and county jobs on governmentjobs.com: named agencies, and a search of 50 miles around the towns
-  himalayas, remotive, jobicy, remoteok, workingnomads, weworkremotely, realwork   free feeds of remote jobs
+  himalayas, jobicy, remoteok, workingnomads, weworkremotely, realwork   free feeds of remote jobs
+  jobseveryhour, remotefirst, remotejobsorg, remowork   feeds made for other sites to show, credited and linked; the first is read whole once a day
+  localpages, agencies, accountingboards   pages that simply list their openings, named in settings.json ("pages")
   workable, roberthalf, randstad, highered, insidehighered   public job searches and feeds of a job system, two staffing agencies and two university job boards
 
 Every link read is also looked at for the employer's own board: one not known yet is added to the boards read from then on.
 
 A role leaves the list when its own source is read again without it. A job-board role also leaves once no search has shown it
 for two weeks. A site that refuses is reported in mum.json and skipped: no proxies, no disguises. Pages without a documented
-feed are read only where the site's robots.txt allows it (allowed()); UKG and Paycor do not, so they are left out.
+feed are read only where the site's robots.txt allows it (allowed()); UKG and Paycor do not, so they are left out, as is Remotive (its
+robots.txt closes /api/).
 """
 import argparse
 import collections
@@ -146,12 +149,6 @@ def himalayas():
 
 def us_ok(where):
     return not where or bool(re.search(r"usa|united states|worldwide|anywhere|north america|americas", where, re.I))
-
-
-def remotive():
-    d = crawl.get("https://remotive.com/api/remote-jobs")
-    return [posting(j.get("title"), j.get("company_name"), ["Remote"], j.get("url"), j.get("publication_date"), j.get("salary") or "", (j.get("job_type") or "").replace("_", "-").capitalize(), True, "Remotive")
-            for j in d.get("jobs") or [] if us_ok(j.get("candidate_required_location"))], []
 
 
 def jobicy():
@@ -484,14 +481,12 @@ def remotejobsorg():
 
 def remowork():
     out = {}
-    for feed in ("finance-and-accounting", "finance-and-accounting?country=united-states"):
-        for i in ET.fromstring(page("https://remowork.life/feeds/jobs/" + feed)).iter("item"):
-            v = lambda n: (i.findtext(n) or "").strip()
-            title, _, company = v("title").rpartition(" at ")
-            at = re.search(r"Where:\s*(.*?)(?= Pay:| View the job|$)", crawl.text(re.sub(r"</p>", " View the job", html.unescape(v("description")))))
-            link = v("link").split("?")[0]
-            out[link] = posting(title, company, anywhere([at[1].strip() if at else "Unknown"]), link, rss_day(v("pubDate")), remote=True, via="RemoWork")
-        time.sleep(2)
+    for i in ET.fromstring(page("https://remowork.life/feeds/jobs/finance-and-accounting")).iter("item"):
+        v = lambda n: (i.findtext(n) or "").strip()
+        title, _, company = v("title").rpartition(" at ")
+        at = re.search(r"Where:\s*(.*?)(?= Pay:| View the job|$)", crawl.text(re.sub(r"</p>", " View the job", html.unescape(v("description")))))
+        link = v("link").split("?")[0]
+        out[link] = posting(title, company, anywhere([at[1].strip() if at else "Unknown"]), link, rss_day(v("pubDate")), remote=True, via="RemoWork")
     return list(out.values()), []
 
 
@@ -961,7 +956,7 @@ def main(argv):
     began = time.time()
 
     readers = {"indeed": jobspy("indeed", "Indeed"), "linkedin": jobspy("linkedin", "LinkedIn"),
-               "himalayas": himalayas, "remotive": remotive, "jobicy": jobicy, "remoteok": remoteok, "workingnomads": workingnomads, "weworkremotely": weworkremotely, "realwork": realwork,
+               "himalayas": himalayas, "jobicy": jobicy, "remoteok": remoteok, "workingnomads": workingnomads, "weworkremotely": weworkremotely, "realwork": realwork,
                "workable": workable, "roberthalf": roberthalf, "randstad": randstad, "insidehighered": insidehighered, "highered": highered, "nearby": nearby, "jobseveryhour": jobseveryhour, "remotefirst": remotefirst, "remotejobsorg": remotejobsorg, "remowork": remowork,
                **{k: listings(k) for k in S["pages"]}, "government": government, "state": state}
 

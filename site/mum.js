@@ -6,10 +6,12 @@
   const safe = u => /^https?:\/\//i.test(u || '') ? u : '';
   const GROUPS = [['town', 'In town'], ['near', 'Nearby'], ['remote', 'Remote']];
   const KINDS = ['Accounts payable', 'Accounts receivable', 'Billing and collections', 'Clerk and bookkeeper', 'Staff accountant'];
-  const NAMES = {indeed: 'Indeed', linkedin: 'LinkedIn', himalayas: 'Himalayas', remotive: 'Remotive', jobicy: 'Jobicy', remoteok: 'Remote OK', workingnomads: 'Working Nomads', weworkremotely: 'We Work Remotely',
+  const NAMES = {indeed: 'Indeed', linkedin: 'LinkedIn', himalayas: 'Himalayas', jobicy: 'Jobicy', remoteok: 'Remote OK', workingnomads: 'Working Nomads', weworkremotely: 'We Work Remotely',
     government: 'City and county jobs', state: 'State of Florida', boards: "Employers' own job pages", searched: "Employers' own sites that have to be searched", workableboards: "Employers' job pages on Workable", adp: "Employers' job pages on ADP", paylocity: "Employers' job pages on Paylocity", isolved: "Employers' job pages on isolved", hireology: "Employers' job pages on Hireology",
     realwork: 'Real Work From Anywhere', workable: 'Workable', roberthalf: 'Robert Half', randstad: 'Randstad', insidehighered: 'Inside Higher Ed', highered: 'HigherEdJobs', nearby: 'City and county jobs within 50 miles',
     jobseveryhour: 'Jobs Every Hour', remotefirst: 'Remote First Jobs', remotejobsorg: 'RemoteJobs.org', remowork: 'RemoWork', localpages: 'Local employers and agencies', agencies: 'Staffing agencies', accountingboards: 'Accounting and industry job boards'};
+  // Feeds that are free to show as long as they are credited with a link.
+  const HOME = {jobseveryhour: 'https://jobseveryhour.com/', remotefirst: 'https://remotefirstjobs.com/', remotejobsorg: 'https://remotejobs.org/', remowork: 'https://remowork.life/', himalayas: 'https://himalayas.app/', jobicy: 'https://jobicy.com/', remoteok: 'https://remoteok.com/', weworkremotely: 'https://weworkremotely.com/'};
   const PAGE = 100;
   const st = {q: '', group: '', kind: '', senior: true, shown: PAGE};
   let data = null, asked = false;
@@ -55,7 +57,7 @@
   function source([k, r]) {
     const found = r.boards ? `read ${r.read.toLocaleString('en-GB')} of ${r.boards.toLocaleString('en-GB')} on the last run, the rest are next in line`
       : r.read ? `read ${r.read.toLocaleString('en-GB')}, ${r.kept} fit` : 'gave nothing on the last run';
-    return `<li>${esc(NAMES[k] || k)}: ${found}${(r.problems || []).length && !r.read ? ' (the site turned the request away)' : ''}</li>`;
+    return `<li>${HOME[k] ? `<a href="${HOME[k]}" target="_blank" rel="noopener">${esc(NAMES[k])}</a>` : esc(NAMES[k] || k)}: ${found}${(r.problems || []).length && !r.read ? ' (the site turned the request away)' : ''}</li>`;
   }
 
   function draw() {

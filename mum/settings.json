@@ -53,7 +53,7 @@
       {"via": "Hospitality Online", "url": "https://www.hospitalityonline.com/jobs-by-category/finance-accounting", "next": "https://www.hospitalityonline.com/jobs-by-category/finance-accounting?page={n}", "last": 11, "link": "^/jobs/\\d+-"},
       {"company": "Government finance office", "via": "GFOA", "url": "https://www.gfoa.org/jobs", "link": "gfoa\\.org/jobs/."},
       {"company": "UnitedHealth Group", "via": "Employer's own site", "url": "https://careers.unitedhealthgroup.com/category/billing-jobs/34088/81367/1/1", "next": "https://careers.unitedhealthgroup.com/category/billing-jobs/34088/81367/1/{n}", "last": 8, "link": "^/job/"},
-      {"company": "R1 RCM", "via": "Employer's own site", "url": "https://www.r1rcm.com/careers/jobs", "next": "https://www.r1rcm.com/careers/jobs?page={n}", "last": 10, "link": "/careers/jobs/."},
+      {"company": "R1 RCM", "via": "Employer's own site", "url": "https://www.r1rcm.com/careers/jobs", "link": "/careers/jobs/."},
       {"via": "FinancialJobBank", "url": "https://www.financialjobbank.com/jobs/search?q=accounts+payable&l=remote", "link": "/jobs/.+-job", "may_be_empty": true},
       {"via": "FinancialJobBank", "url": "https://www.financialjobbank.com/jobs/search?q=accounts+receivable&l=remote", "link": "/jobs/.+-job", "may_be_empty": true},
       {"via": "FinancialJobBank", "url": "https://www.financialjobbank.com/jobs/search?q=accountant&l=remote", "link": "/jobs/.+-job", "may_be_empty": true},
