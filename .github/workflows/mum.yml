@@ -35,8 +35,19 @@ jobs:
           git show FETCH_HEAD:cc_boards.json > "$RUNNER_TEMP/cc_boards.json"
           if git fetch -q --depth=1 origin mum-boards; then git show FETCH_HEAD:mum_boards.json > "$RUNNER_TEMP/mum_boards.json"; else echo "[]" > "$RUNNER_TEMP/mum_boards.json"; fi
       - name: Try
+        env:
+          MUM_FULL: "1"
         run: |
-          PYTHONPATH=mum:. python3 mum/try.py dump
+          pip install -q pypdf
+          PYTHONPATH=mum:. python3 mum/try.py
+          python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --only jobseveryhour,remotefirst,remotejobsorg,remowork,localpages,agencies,accountingboards,isolved --minutes 3
+          MUM_FULL= python3 - <<'P'
+          import json, os
+          d = json.load(open(os.environ["RUNNER_TEMP"] + "/out/state.json"))
+          for n in ("jobseveryhour", "remotefirst", "remotejobsorg", "remowork", "localpages", "agencies", "accountingboards"):
+              for u, j in d["sources"].get(n, {}).items():
+                  print("KEPT", n, "|", j["group"], "|", j["town"], "|", j["title"], "|", j["company"], "|", j["places"], "|", j["note"][:60], "|", u[:110])
+          P
       - name: Collect
         if: false
         env:

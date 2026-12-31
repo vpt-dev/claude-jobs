@@ -52,7 +52,7 @@ def senior(title):
 
 
 _REMOTE = re.compile(r"\bremote\b|\bwork[- ]from[- ]home\b|\bwfh\b|\bhome[- ]?(office|based)\b|\bvirtual\b|\btelecommut|\banywhere\b", re.I)
-_HYBRID = re.compile(r"\bhybrid\b|\bnot remote\b|\bon-?site\b", re.I)
+_HYBRID = re.compile(r"\bhybrid\b|\bremote after\b|\bnot remote\b|\bon-?site\b", re.I)
 _FL = re.compile(r"\bFL\b|\bFlorida\b", re.I)
 _ANYWHERE = re.compile(r"\bremote\W{0,3}((with)?in |across |anywhere in |throughout )?(the )?(u\.?s\.?a?|united states)\b|\b(anywhere|nationwide)\b|\b(u\.?s\.?a?|united states)\W{0,3}remote\b", re.I)
 _OWN_NAME = {"Lady Lake", "The Villages", "Ocala"}  # towns whose name alone is enough; "Leesburg" is also in Virginia and Georgia
