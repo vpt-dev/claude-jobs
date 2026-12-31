@@ -1,8 +1,8 @@
 {
- "built": "2026-12-31T15:14Z",
- "companies": 15201,
- "companies_hiring_last_30_days": 5257,
- "of_those_watched_directly": 3685,
+ "built": "2026-12-31T15:40Z",
+ "companies": 15205,
+ "companies_hiring_last_30_days": 5262,
+ "of_those_watched_directly": 3687,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -12,7 +12,7 @@
   },
   {
    "company": "Meta",
-   "roles_seen": 334,
+   "roles_seen": 335,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
@@ -66,7 +66,7 @@
   },
   {
    "company": "Intuit",
-   "roles_seen": 37,
+   "roles_seen": 39,
    "careers_site": "https://jobs.intuit.com",
    "why": "no board found"
   },
@@ -479,6 +479,12 @@
    "why": "no board found"
   },
   {
+   "company": "Genmab",
+   "roles_seen": 8,
+   "careers_site": "https://careers.genmab.com",
+   "why": "no board found"
+  },
+  {
    "company": "Hammond Power Solutions",
    "roles_seen": 8,
    "careers_site": "https://recruiting.ultipro.ca",
@@ -584,12 +590,6 @@
    "company": "Brady",
    "roles_seen": 7,
    "careers_site": "https://myjobs.adp.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Genmab",
-   "roles_seen": 7,
-   "careers_site": "https://careers.genmab.com",
    "why": "no board found"
   },
   {
