@@ -1,6 +1,11 @@
 {
  "runs": [
   {
+   "date": "2026-12-31",
+   "addresses_tried": 23,
+   "boards_found": []
+  },
+  {
    "date": "2026-12-30",
    "addresses_tried": 32,
    "boards_found": []
@@ -139,18 +144,6 @@
      "board": "ashby:amplitude",
      "early_career_roles": 0,
      "uk_or_canada": 0
-    }
-   ]
-  },
-  {
-   "date": "2026-12-14",
-   "addresses_tried": 326,
-   "boards_found": [
-    {
-     "company": "Hudson River Trading",
-     "board": "greenhouse:wehrtyou",
-     "early_career_roles": 11,
-     "uk_or_canada": 8
     }
    ]
   }
