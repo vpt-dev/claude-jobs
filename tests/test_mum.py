@@ -99,3 +99,5 @@ _x = _c.table("<tr><td>Accounting Clerk</td><td>12/23/2026</td></tr>", "https://
 check(_c.judge(_x[0])["town"] == "Fruitland Park" and _x[0]["url"] == "https://f.org/jobs#accounting-clerk", "mum: a table of openings is read", _x)
 for _k, _v in _c.S["pages"].items():
     check(all(p["url"].startswith("https://") and (p.get("link") or p.get("row")) and (p.get("company") or p.get("via")) and ("next" in p) == ("last" in p) and _c.re.compile(p.get("link") or p["row"]) for p in _v), "mum: the pages in settings.json are complete: " + _k)
+_x = _c.robots_rules("User-agent: Bad\nDisallow: /\n\nUser-agent: *\nUser-agent: Other\nDisallow: /api/*  # no\nDisallow: /*.pdf$\nAllow: /api/open")
+check([_c.may_read(_x, "https://a.org" + u) for u in ("/api/jobs", "/api/open/1", "/x.pdf", "/x.pdf?a=1", "/", "/jobs?q=1")] == [False, True, False, True, True, True], "mum: robots.txt with wildcards is followed", _x)

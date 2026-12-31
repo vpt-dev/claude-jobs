@@ -1,12 +1,9 @@
-import collect as c, io, urllib.request, pypdf, crawl, collections
-for u in ("https://remotive.com/api/remote-jobs", "https://www.workingnomads.com/api/exposed_jobs/", "https://himalayas.app/jobs/api/search?q=a", "https://jobicy.com/api/jobs?count=1", "https://remoteok.com/api", "https://weworkremotely.com/remote-jobs.rss", "https://www.governmentjobs.com/careers/home/index?agency=marion"):
-    print("ROBOTS", u, c.allowed(u))
-h = c.page("https://careersourceclm.com/candidates/job-reports")
-u = [x for x in c.re.findall(r'https?://[^"\s]+\.pdf', h) if "Career-Opp" in x][0]
-with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": crawl.UA}), timeout=60) as r: b = r.read()
-t = "\n".join(p.extract_text() or "" for p in pypdf.PdfReader(io.BytesIO(b)).pages)
-print("PDF", u, len(t)); print(t[:3500]); print("WANTED", [l for l in t.splitlines() if c.rules.kind(l)])
-for ats, b in [(s["ats"], s["board"]) for s in c.S["extra_boards"][3:]]:
-    try:
-        rows = (c.OWN.get(ats) or c.watch.FETCH[ats])(dict(ats=ats, board=b, company=b)); print("BOARD", ats, b, len(rows), [r["title"] for r in rows if c.rules.kind(r["title"])][:4])
-    except Exception as x: print("BOARD", ats, b, repr(x)[:100])
+import collect as c, urllib.parse as U
+seen = ["https://remotive.com/api/remote-jobs", "https://www.workingnomads.com/api/exposed_jobs/", "https://himalayas.app/jobs/api/search?q=a&country=US&sort=recent&page=1", "https://jobicy.com/api/jobs?count=100&geo=usa&tag=billing", "https://remoteok.com/api", "https://weworkremotely.com/remote-jobs.rss", "https://weworkremotely.com/categories/remote-management-and-finance-jobs.rss",
+ "https://www.governmentjobs.com/careers/home/index?agency=marion&sort=PostingDate&isDescendingSort=true&page=1", "https://www.governmentjobs.com/jobs?keyword=accountant&location=Lady+Lake%2C+FL&distance=50", "https://www.realworkfromanywhere.com/rss.xml", "https://jobs.workable.com/api/v1/jobs?query=a", "https://www.roberthalf.com/us/en/jobs/florida/all?pagenumber=2", "https://www.randstadusa.com/jobs/q-remote-accountant/page-2/",
+ "https://careers.insidehighered.com/jobsrss/?keywords=a&countrycode=US", "https://www.higheredjobs.com/rss/categoryFeed.cfm?catID=18", "https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=1", "https://recruiting.paylocity.com/recruiting/jobs/All/x", "https://recruiting.paylocity.com/recruiting/jobs/Details/1", "https://api.hireology.com/v2/public/careers/x", "https://jobs.myflorida.com/search/?q=a",
+ "https://jobseveryhour.com/feeds/jobs-1.xml.gz", "https://remotefirstjobs.com/api/search-jobs?query=a&page=0", "https://remotejobs.org/api/v1/jobs?q=a", "https://remowork.life/feeds/jobs/finance-and-accounting?country=united-states"]
+for u in seen + [p["url"] for v in c.S["pages"].values() for p in v] + [p["next"].replace("{n}", "2") for v in c.S["pages"].values() for p in v if "next" in p]:
+    try: ok = c.allowed(u)
+    except Exception as e: ok = repr(e)[:80]
+    if ok is not True or u in seen: print("ROBOTS", ok, u, [r for r in c._ROBOTS.get("https://" + U.urlparse(u).netloc, []) if not r[0]][:12] if ok is False else "")

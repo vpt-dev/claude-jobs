@@ -37,7 +37,6 @@ import threading
 import time
 import urllib.error
 import urllib.parse
-import urllib.robotparser
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -222,22 +221,48 @@ def rss_day(v):
 _ROBOTS, _ROBOTS_LOCK = {}, threading.Lock()
 
 
+def robots_rules(text):
+    """The Allow and Disallow lines of a robots.txt that are for our reader, or for everybody."""
+    groups, names, open_ = {}, [], False
+    for line in text.splitlines():
+        k, _, v = line.split("#")[0].partition(":")
+        k, v = k.strip().lower(), v.strip()
+        if k == "user-agent":
+            names = names + [v.lower()] if open_ else [v.lower()]
+            open_ = True
+            groups.setdefault(v.lower(), [])
+        elif k in ("allow", "disallow"):
+            open_ = False
+            for n in names:
+                if v:
+                    groups[n].append((k == "allow", v))
+    me = crawl.UA.split("/")[0].lower()
+    return next((r for n, r in groups.items() if n != "*" and n and n in me), groups.get("*", []))
+
+
+def may_read(rules_, url):
+    """The longest rule that fits decides, with * and $ as the standard has them (Python's own parser reads "/api/*" as plain text)."""
+    u = urllib.parse.urlparse(url)
+    path = (u.path or "/") + ("?" + u.query if u.query else "")
+    fits = [(len(v), yes) for yes, v in rules_ if re.match("".join(".*" if c == "*" else re.escape(c) for c in v.rstrip("$")) + ("$" if v.endswith("$") else ""), path)]
+    return max(fits)[1] if fits else True
+
+
 def allowed(url):
     """Does the site's robots.txt let us read this page? A site without one does not object."""
     host = "https://" + urllib.parse.urlparse(url).netloc
     with _ROBOTS_LOCK:
-        p = _ROBOTS.get(host)
-    if p is None:
-        p = urllib.robotparser.RobotFileParser()
+        r = _ROBOTS.get(host)
+    if r is None:
         try:
-            p.parse(crawl.get_html(host + "/robots.txt").splitlines())
+            r = robots_rules(crawl.get_html(host + "/robots.txt"))
         except urllib.error.HTTPError as e:
             if e.code >= 500 or e.code == 429:
                 raise
-            p.parse([])
+            r = []
         with _ROBOTS_LOCK:
-            _ROBOTS[host] = p
-    return p.can_fetch(crawl.UA, url)
+            _ROBOTS[host] = r
+    return may_read(r, url)
 
 
 def page(url):
@@ -537,7 +562,13 @@ def listings(name):
             got, last = {}, s.get("last", 1)
             for n in range(1, last + 1):
                 url = (s["next"] if n > 1 else s["url"]).replace("{n}", str(n))
-                h, via = page(url), s.get("via") or "Employer's own site"
+                try:
+                    h = page(url)
+                except urllib.error.HTTPError as e:
+                    if n > 1 and e.code == 404:
+                        break  # past the last page
+                    raise
+                via = s.get("via") or "Employer's own site"
                 rows = table(h, url, s["row"], s["company"], s["place"], via) if s.get("row") else listing(h, url, s["link"], s.get("company", ""), s.get("place", ""), via, s.get("town_in_link", False), s.get("title_in_link", False))
                 rows = [r for r in rows if r["url"] not in got]
                 got.update((r["url"], r) for r in rows)
@@ -812,7 +843,7 @@ def read_boards(todo, state, until, threads, report, name):
                     busy[0] += 1
                 return key, None, "busy"
             except urllib.error.HTTPError as e:
-                if e.code == 429:
+                if e.code == 429 or e.code == 503 and seed["ats"] in OWN:  # one address for every employer, saying "not now"
                     with lock:
                         busy[0] += 1
                         full[seed["ats"]] += 1

@@ -38,9 +38,9 @@ jobs:
         env:
           MUM_FULL: "1"
         run: |
-          pip install -q pypdf
+          true
           PYTHONPATH=mum:. python3 mum/try.py
-          python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --only jobseveryhour,remotefirst,remotejobsorg,remowork,localpages,agencies,accountingboards,isolved --minutes 3
+#          python3 mum/collect.py --out "$RUNNER_TEMP/out" --discovered "$RUNNER_TEMP/discovered.json" --only jobseveryhour,remotefirst,remotejobsorg,remowork,localpages,agencies,accountingboards,isolved --minutes 3
           MUM_FULL= python3 - <<'P'
           import json, os
           d = json.load(open(os.environ["RUNNER_TEMP"] + "/out/state.json"))
