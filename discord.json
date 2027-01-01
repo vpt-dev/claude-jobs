@@ -1,5 +1,5 @@
 {
-"generated": "2027-01-01T20:45Z",
+"generated": "2027-01-01T21:16Z",
 "errors": [],
 "listings": [
 {
@@ -8565,6 +8565,44 @@
 "channel": "1583468231031656512",
 "message": "1588652420068806819",
 "from": "Jobbie Alerts",
+"guild": null,
+"origin_channel": null
+}
+},
+{
+"company_name": "Hellowarrant",
+"title": "MBA Intern, Operations and Startup Ecosystem",
+"url": "https://app.dover.com/apply/hellowarrant/ce029136-c93a-4391-a417-e95024eb85e0",
+"locations": [
+"Durham, NC"
+],
+"terms": [],
+"posted": "2027-01-01",
+"source": "Discord: general",
+"active": true,
+"discord": {
+"channel": "1583468231031656512",
+"message": "1588665255775572100",
+"from": "Jobbie Alerts",
+"guild": null,
+"origin_channel": null
+}
+},
+{
+"company_name": "Asbury Automotive Group",
+"title": "🇺🇸 Software Development Intern",
+"url": "https://jobs.dayforcehcm.com/en-US/asburyauto/ASBURYCAREERSITE/jobs/88983",
+"locations": [
+"Sandy Springs, GA"
+],
+"terms": [],
+"posted": "2027-01-01",
+"source": "Discord: general",
+"active": true,
+"discord": {
+"channel": "1583468231031656512",
+"message": "1588660897788727432",
+"from": "FreeCareerPath.com Bot",
 "guild": null,
 "origin_channel": null
 }
