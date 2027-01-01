@@ -1,6 +1,396 @@
 [
  {
   "active": true,
+  "category": "Software",
+  "company_name": "Boston Dynamics",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-284278045fb0",
+  "is_visible": true,
+  "locations": [
+   "Waltham Office (POST)",
+   "United States"
+  ],
+  "posted": "2026-12-31",
+  "source": "workday:bostondynamics.wd1/Boston_Dynamics",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Systems Test Engineer Co-Op",
+  "type": "Internship",
+  "url": "https://bostondynamics.wd1.myworkdayjobs.com/Boston_Dynamics/job/Waltham-Office-POST/Systems-Test-Engineer-Co-Op_R3565"
+ },
+ {
+  "active": true,
+  "category": "Software",
+  "company_name": "Vishay Intertechnology",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-61380be67ed3",
+  "is_visible": true,
+  "locations": [
+   "Newport, UK",
+   "United Kingdom"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:vishay.wd3/VishayCareers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "Equipment Engineer Apprenticeship",
+  "type": "New Grad",
+  "url": "https://vishay.wd3.myworkdayjobs.com/VishayCareers/job/Newport-UK/Equipment-Engineer-Apprenticeship_JR-22327"
+ },
+ {
+  "active": true,
+  "category": "Quant",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-d4b97b2fe680",
+  "is_visible": true,
+  "locations": [
+   "New York, NY",
+   "Atlanta, GA",
+   "Charlotte, NC",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Sales & Trading Summer Analyst (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/New-York-NY/XMLNAME-2028-Sales---Trading-Summer-Analyst--Internship-_R0123156-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-1200e5d2a926",
+  "is_visible": true,
+  "locations": [
+   "New York, NY",
+   "Atlanta, GA",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Equity Research Summer Analyst (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/New-York-NY/XMLNAME-2028-Equity-Research-Summer-Analyst--Internship-_R0123158-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-dedbd86d3574",
+  "is_visible": true,
+  "locations": [
+   "Atlanta, GA",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Project Finance Summer Analyst (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/XMLNAME-2028-Project-Finance-Summer-Analyst--Internship-_R0123164-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-4269f52827d0",
+  "is_visible": true,
+  "locations": [
+   "Atlanta, GA",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Leveraged Finance Summer Analyst (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/XMLNAME-2028-Leveraged-Finance-Summer-Analyst--Internship-_R0123166-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-fb8cc386ff48",
+  "is_visible": true,
+  "locations": [
+   "Charlotte, NC",
+   "Atlanta, GA",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Derivatives Solutions Summer Analyst (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/XMLNAME-2028-Derivatives-Solutions-Summer-Analyst--Internship-_R0123162-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-9296622d1f07",
+  "is_visible": true,
+  "locations": [
+   "New York, NY",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Public Finance Summer Analyst (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/New-York-NY/XMLNAME-2028-Public-Finance-Summer-Analyst--Internship-_R0123165-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-9d2578523f95",
+  "is_visible": true,
+  "locations": [
+   "New York, NY",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Securitized Products Summer Analyst (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/New-York-NY/XMLNAME-2028-Securitized-Products-Summer-Analyst--Internship-_R0123159-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-6c0dd620f94b",
+  "is_visible": true,
+  "locations": [
+   "Charlotte, NC",
+   "Atlanta, GA",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 FX Solutions Group Summer Analyst (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/XMLNAME-2028-FX-Solutions-Group-Summer-Analyst--Internship-_R0123161-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-290bc9fc4fe6",
+  "is_visible": true,
+  "locations": [
+   "New York, NY",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Equity Capital Markets Summer Analyst (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/New-York-NY/XMLNAME-2028-Equity-Capital-Markets-Summer-Analyst--Internship-_R0123167-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-e22436045f5c",
+  "is_visible": true,
+  "locations": [
+   "New York, NY",
+   "Atlanta, GA",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Investment Grade Debt Capital Markets Summer Analyst (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/New-York-NY/XMLNAME-2028-Investment-Grade-Debt-Capital-Markets-Summer-Analyst--Internship-_R0123163-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-ce49723d8788",
+  "is_visible": true,
+  "locations": [
+   "Chicago, IL",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Investment Banking Summer Analyst – Industrials & Services - Chicago, IL (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Chicago-IL/XMLNAME-2028-Investment-Banking-Summer-Analyst---Industrials---Services---Chicago--IL--Internship-_R0123154"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-be6f35e710cd",
+  "is_visible": true,
+  "locations": [
+   "Atlanta, GA",
+   "New York, NY",
+   "Charlotte, NC",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Investment Banking Summer Analyst – Industry Coverage & Real Estate Investment Banking (Internship)",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/XMLNAME-2028-Investment-Banking-Summer-Analyst---Industry-Coverage---Real-Estate-Investment-Banking--Internship-_R0123139-1"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-fba2042a6aea",
+  "is_visible": true,
+  "locations": [
+   "Atlanta, GA",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Wholesale Credit Delivery Summer Analyst",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/XMLNAME-2028-Wholesale-Credit-Delivery-Summer-Analyst_R0123237"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-2c9d08824c3d",
+  "is_visible": true,
+  "locations": [
+   "Charlotte, NC",
+   "Atlanta, GA",
+   "New York, NY",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Corporate Banking Summer Analyst",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Charlotte-NC/XMLNAME-2028-Corporate-Banking-Summer-Analyst_R0123233"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-e0f10cf887c2",
+  "is_visible": true,
+  "locations": [
+   "Houston, TX",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Energy Corporate Banking Summer Analyst",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Houston-TX/XMLNAME-2028-Energy-Corporate-Banking-Summer-Analyst_R0123234"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-bcf52aff9acf",
+  "is_visible": true,
+  "locations": [
+   "Atlanta, GA",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Structured Credit Summer Analyst",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/XMLNAME-2028-Structured-Credit-Summer-Analyst_R0123235"
+ },
+ {
+  "active": true,
+  "category": "Analyst",
+  "company_name": "Truist Bank",
+  "date_posted": 1798796473,
+  "first_seen": "2027-01-01T09:41:13",
+  "id": "watch-a441140020f9",
+  "is_visible": true,
+  "locations": [
+   "Atlanta, GA",
+   "United States"
+  ],
+  "posted": "2027-01-01",
+  "source": "workday:truist.wd1/Careers",
+  "sponsorship": "",
+  "terms": [],
+  "title": "2028 Middle Market Sponsors & Corporate Finance Summer Analyst",
+  "type": "Internship",
+  "url": "https://truist.wd1.myworkdayjobs.com/Careers/job/Atlanta-GA/XMLNAME-2028-Middle-Market-Sponsors---Corporate-Finance-Summer-Analyst_R0123236"
+ },
+ {
+  "active": true,
   "category": "Product",
   "company_name": "NVIDIA",
   "date_posted": 1798796201,
