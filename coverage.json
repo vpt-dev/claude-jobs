@@ -1,24 +1,24 @@
 {
- "built": "2026-12-31T22:07Z",
- "companies": 15213,
- "companies_hiring_last_30_days": 5275,
- "of_those_watched_directly": 3696,
+ "built": "2027-01-01T03:16Z",
+ "companies": 15185,
+ "companies_hiring_last_30_days": 5242,
+ "of_those_watched_directly": 3661,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 441,
+   "roles_seen": 440,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
   {
    "company": "Meta",
-   "roles_seen": 333,
+   "roles_seen": 332,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
   {
    "company": "IBM",
-   "roles_seen": 237,
+   "roles_seen": 238,
    "careers_site": "https://careers.ibm.com",
    "why": "no board found"
   },
@@ -60,7 +60,7 @@
   },
   {
    "company": "Ernst & Young",
-   "roles_seen": 40,
+   "roles_seen": 39,
    "careers_site": "https://eyglobal.yello.co",
    "why": "no board found"
   },
@@ -78,7 +78,7 @@
   },
   {
    "company": "General Atomics",
-   "roles_seen": 35,
+   "roles_seen": 36,
    "careers_site": "https://sjobs.brassring.com",
    "why": "no board found"
   },
@@ -119,15 +119,15 @@
    "why": "system not readable yet (dayforce)"
   },
   {
-   "company": "X Development",
-   "roles_seen": 20,
-   "careers_site": "https://x.company",
-   "why": "no board found"
-  },
-  {
    "company": "Milliman",
    "roles_seen": 19,
    "careers_site": "https://recruiting2.ultipro.com",
+   "why": "no board found"
+  },
+  {
+   "company": "X Development",
+   "roles_seen": 19,
+   "careers_site": "https://x.company",
    "why": "no board found"
   },
   {
@@ -407,6 +407,12 @@
    "why": "no board found"
   },
   {
+   "company": "SetPoint Medical",
+   "roles_seen": 9,
+   "careers_site": "https://recruiting.paylocity.com",
+   "why": "no board found"
+  },
+  {
    "company": "Starkey",
    "roles_seen": 9,
    "careers_site": "https://recruiting2.ultipro.com",
@@ -500,12 +506,6 @@
    "company": "Paylocity",
    "roles_seen": 8,
    "careers_site": "https://2000recruiting.paylocity.com",
-   "why": "no board found"
-  },
-  {
-   "company": "SetPoint Medical",
-   "roles_seen": 8,
-   "careers_site": "https://recruiting.paylocity.com",
    "why": "no board found"
   },
   {
@@ -827,6 +827,12 @@
    "why": "no board found"
   },
   {
+   "company": "Stuller",
+   "roles_seen": 6,
+   "careers_site": "https://secure4.saashr.com",
+   "why": "no board found"
+  },
+  {
    "company": "TetraMem",
    "roles_seen": 6,
    "careers_site": "https://tetramem.clearcompany.com",
@@ -1007,6 +1013,12 @@
    "why": "no board found"
   },
   {
+   "company": "Great West Casualty Company",
+   "roles_seen": 5,
+   "careers_site": "https://myjobs.adp.com",
+   "why": "no board found"
+  },
+  {
    "company": "Identity Digital",
    "roles_seen": 5,
    "careers_site": "https://identitydigital.clearcompany.com",
@@ -1067,6 +1079,12 @@
    "why": "no board found"
   },
   {
+   "company": "Punch Through",
+   "roles_seen": 5,
+   "careers_site": "",
+   "why": "no board found"
+  },
+  {
    "company": "SemiAnalysis",
    "roles_seen": 5,
    "careers_site": "",
@@ -1076,12 +1094,6 @@
    "company": "State of Iowa",
    "roles_seen": 5,
    "careers_site": "https://www.governmentjobs.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Stuller",
-   "roles_seen": 5,
-   "careers_site": "https://secure4.saashr.com",
    "why": "no board found"
   },
   {
@@ -1190,18 +1202,6 @@
    "company": "Alexander Group",
    "roles_seen": 4,
    "careers_site": "https://recruiting.paylocity.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Allen Institute",
-   "roles_seen": 4,
-   "careers_site": "https://alleninstitute.clearcompany.com",
-   "why": "no board found"
-  },
-  {
-   "company": "American Industrial Transport",
-   "roles_seen": 4,
-   "careers_site": "https://workforcenow.adp.com",
    "why": "no board found"
   }
  ]
