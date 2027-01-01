@@ -1,18 +1,18 @@
 {
- "built": "2027-01-01T03:16Z",
- "companies": 15185,
- "companies_hiring_last_30_days": 5242,
- "of_those_watched_directly": 3661,
+ "built": "2027-01-01T07:17Z",
+ "companies": 15192,
+ "companies_hiring_last_30_days": 5249,
+ "of_those_watched_directly": 3663,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 440,
+   "roles_seen": 441,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
   {
    "company": "Meta",
-   "roles_seen": 332,
+   "roles_seen": 333,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
@@ -78,7 +78,7 @@
   },
   {
    "company": "General Atomics",
-   "roles_seen": 36,
+   "roles_seen": 35,
    "careers_site": "https://sjobs.brassring.com",
    "why": "no board found"
   },
@@ -1145,12 +1145,6 @@
    "why": "no board found"
   },
   {
-   "company": "Samsung Research America (SRA)",
-   "roles_seen": 4,
-   "careers_site": "",
-   "why": "no board found"
-  },
-  {
    "company": "Sealaska/Woocheen Family of Businesses",
    "roles_seen": 4,
    "careers_site": "https://www.interndock.com",
@@ -1202,6 +1196,12 @@
    "company": "Alexander Group",
    "roles_seen": 4,
    "careers_site": "https://recruiting.paylocity.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Allen Institute",
+   "roles_seen": 4,
+   "careers_site": "https://alleninstitute.clearcompany.com",
    "why": "no board found"
   }
  ]
