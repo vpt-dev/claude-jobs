@@ -1,6 +1,18 @@
 {
  "runs": [
   {
+   "date": "2027-01-01",
+   "addresses_tried": 18,
+   "boards_found": [
+    {
+     "company": "Ensemble",
+     "board": "greenhouse:ensemble",
+     "early_career_roles": 1,
+     "uk_or_canada": 1
+    }
+   ]
+  },
+  {
    "date": "2026-12-31",
    "addresses_tried": 0,
    "boards_found": []
@@ -133,11 +145,6 @@
   {
    "date": "2026-12-16",
    "addresses_tried": 16,
-   "boards_found": []
-  },
-  {
-   "date": "2026-12-16",
-   "addresses_tried": 19,
    "boards_found": []
   }
  ]
