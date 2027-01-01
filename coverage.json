@@ -1,12 +1,12 @@
 {
- "built": "2027-01-01T07:17Z",
- "companies": 15192,
- "companies_hiring_last_30_days": 5249,
- "of_those_watched_directly": 3663,
+ "built": "2027-01-01T11:45Z",
+ "companies": 15196,
+ "companies_hiring_last_30_days": 5255,
+ "of_those_watched_directly": 3666,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 441,
+   "roles_seen": 442,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
@@ -65,16 +65,16 @@
    "why": "no board found"
   },
   {
+   "company": "Textron",
+   "roles_seen": 38,
+   "careers_site": "https://textron.taleo.net",
+   "why": "system not readable yet (taleo)"
+  },
+  {
    "company": "Intuit",
    "roles_seen": 38,
    "careers_site": "https://jobs.intuit.com",
    "why": "no board found"
-  },
-  {
-   "company": "Textron",
-   "roles_seen": 36,
-   "careers_site": "https://textron.taleo.net",
-   "why": "system not readable yet (taleo)"
   },
   {
    "company": "General Atomics",
@@ -203,6 +203,12 @@
    "why": "no board found"
   },
   {
+   "company": "ADP Employer",
+   "roles_seen": 14,
+   "careers_site": "https://workforcenow.adp.com",
+   "why": "no board found"
+  },
+  {
    "company": "Applied Research Associates",
    "roles_seen": 14,
    "careers_site": "https://recruiting.ultipro.com",
@@ -230,6 +236,12 @@
    "company": "Infosys",
    "roles_seen": 14,
    "careers_site": "https://sjobs.brassring.com",
+   "why": "no board found"
+  },
+  {
+   "company": "SambaNova",
+   "roles_seen": 14,
+   "careers_site": "https://sambanova.ai",
    "why": "no board found"
   },
   {
@@ -284,12 +296,6 @@
    "company": "D. E. Shaw",
    "roles_seen": 11,
    "careers_site": "https://www.deshaw.com",
-   "why": "no board found"
-  },
-  {
-   "company": "ADP Employer",
-   "roles_seen": 11,
-   "careers_site": "https://workforcenow.adp.com",
    "why": "no board found"
   },
   {
@@ -755,6 +761,12 @@
    "why": "no board found"
   },
   {
+   "company": "ASTM International",
+   "roles_seen": 6,
+   "careers_site": "https://workforcenow.adp.com",
+   "why": "no board found"
+  },
+  {
    "company": "Avary.ai",
    "roles_seen": 6,
    "careers_site": "https://www.interndock.com",
@@ -1191,18 +1203,6 @@
    "roles_seen": 4,
    "careers_site": "https://maximus.avature.net",
    "why": "system not readable yet (avature)"
-  },
-  {
-   "company": "Alexander Group",
-   "roles_seen": 4,
-   "careers_site": "https://recruiting.paylocity.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Allen Institute",
-   "roles_seen": 4,
-   "careers_site": "https://alleninstitute.clearcompany.com",
-   "why": "no board found"
   }
  ]
 }
