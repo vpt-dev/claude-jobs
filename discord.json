@@ -1,5 +1,5 @@
 {
-"generated": "2027-01-01T12:13Z",
+"generated": "2027-01-01T12:44Z",
 "errors": [],
 "listings": [
 {
@@ -6437,6 +6437,44 @@
 "channel": "1583468231031656512",
 "message": "1588524021983748187",
 "from": "Jobbie Alerts",
+"guild": null,
+"origin_channel": null
+}
+},
+{
+"company_name": "Stuller",
+"title": "🇺🇸 Product Data Specialist",
+"url": "https://secure4.saashr.com/ta/6052029.careers?ShowJob=1074024209&lang=en-US",
+"locations": [
+"Lafayette, LA"
+],
+"terms": [],
+"posted": "2027-01-01",
+"source": "Discord: general",
+"active": true,
+"discord": {
+"channel": "1583468231031656512",
+"message": "1588537759734304955",
+"from": "FreeCareerPath.com Bot",
+"guild": null,
+"origin_channel": null
+}
+},
+{
+"company_name": "FreeCareerPath.com Bot",
+"title": "🇺🇸 Embedded Software Engineer",
+"url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cc7b1562-35f8-45ea-ae99-92d84e0c5d46&jobId=9201233103824_1&requisitionId=9201233103824_1",
+"locations": [
+"Arlington County, Arlington, VA"
+],
+"terms": [],
+"posted": "2027-01-01",
+"source": "Discord: general",
+"active": true,
+"discord": {
+"channel": "1583468231031656512",
+"message": "1588537759734304955",
+"from": "FreeCareerPath.com Bot",
 "guild": null,
 "origin_channel": null
 }
