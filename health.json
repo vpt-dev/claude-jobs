@@ -1,0 +1,26 @@
+{
+ "checked": "2027-01-02T21:02Z",
+ "ok": false,
+ "problems": [
+  {
+   "key": "system:icims",
+   "text": "icims careers sites: 389 of 389 cannot be read (URLError <urlopen error [Errno -2] Name or service not known>)."
+  },
+  {
+   "key": "system:jibe",
+   "text": "jibe careers sites: 130 of 131 cannot be read (URLError <urlopen error timed out>)."
+  },
+  {
+   "key": "source:employer-site",
+   "text": "list employer-site: 3889 roles against the usual 10791, since 2026-12-14."
+  },
+  {
+   "key": "source:zapply-newgrad-data",
+   "text": "list zapply-newgrad-data: 62 roles against the usual 298, since 2026-12-26."
+  },
+  {
+   "key": "reed",
+   "text": "Reed (UK roles) last ran 18 days ago."
+  }
+ ]
+}
