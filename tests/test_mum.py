@@ -28,6 +28,8 @@ for _p, _t, _rem, _want in [
     (["Tavares, FL"], "Accountant", False, "near"), (["Miami, FL"], "Accountant", False, None), (["Remote"], "Accountant", False, "remote"), (["Remote - US"], "Accountant", False, "remote"),
     (["Austin, TX"], "Accountant (Remote)", False, "remote"), (["Austin, TX"], "Accountant", False, None), (["Remote, Bangalore, India"], "Accountant", True, None), (["Austin, TX (Hybrid)"], "Accountant", True, None),
     (["Ocala, FL (Hybrid)"], "Accountant", False, "town"),
+    (["Orlando, FL"], "Accountant", False, "hour"), (["Winter Park, FL (Hybrid)"], "Accountant", False, "hour"), (["Orange County, CA"], "Accountant", False, None), (["Gainesville, GA"], "Accountant", False, None), (["Lakeland, FL"], "Accountant", False, None), (["Orlando, FL", "Leesburg, FL"], "Accountant", False, "town"),
+    (["Orlando, FL"], "Accountant", True, "remote"), (["Kissimmee, Florida"], "Accountant", False, "hour"),
 ]:
     _g = _r.where(_p, _t, _c.S, _rem)
     check((_g and _g[0]) == _want, f"mum: where {_p} {_t}", _g)
@@ -93,7 +95,7 @@ _x = _c.listing('<a class="c" href="/jobs/1-a"><h3>Staff Accountant</h3></a><p>$
 check([(j["title"], j["company"], j["places"][0], j["pay"], j["posted"], (_c.judge(j) or {}).get("town")) for j in _x] == [("Staff Accountant", "Hampton Inn, Main Street", "Ocala, FL", "$32.00 per hour", "2026-12-16", "Ocala"),
       ("AP Clerk", "Acme", "Dallas, TX", "", "", "Remote, US"), ("AR Clerk", "Beta", "Dallas, TX (Hybrid)", "", "", None)], "mum: a plain list of openings is read", _x)
 _x = _c.listing('<a href="/careers/Billing-Clerk--Leesburg-7">Billing Clerk - Leesburg</a><a href="/careers/Billing-Rep-8">Billing Representative - Winter Garden/Remote After 90 Days</a>', "https://e.org/", r"-\d+$", "CHC", "{title}, FL")
-check([(_c.judge(j) or {}).get("town") for j in _x] == ["Leesburg", None], "mum: the place can come from the title, and remote after 90 days is not remote", _x)
+check([(_c.judge(j) or {}).get("town") for j in _x] == ["Leesburg", "Winter Garden"], "mum: the place can come from the title, and remote after 90 days is not remote", _x)
 _x = _c.table("<tr><td>Accounting Clerk</td><td>12/23/2026</td></tr>", "https://f.org/jobs", r"<td>([^<]+)</td><td>\d+/", "City of Fruitland Park", "Fruitland Park, FL")
 check(_c.judge(_x[0])["town"] == "Fruitland Park" and _x[0]["url"] == "https://f.org/jobs#accounting-clerk", "mum: a table of openings is read", _x)
 for _k, _v in _c.S["pages"].items():
