@@ -1,7 +1,7 @@
 {
- "built": "2027-01-02T15:43Z",
- "companies": 15246,
- "companies_hiring_last_30_days": 5308,
+ "built": "2027-01-02T18:36Z",
+ "companies": 15250,
+ "companies_hiring_last_30_days": 5312,
  "of_those_watched_directly": 3685,
  "not_watched": [
   {
@@ -12,7 +12,7 @@
   },
   {
    "company": "Meta",
-   "roles_seen": 340,
+   "roles_seen": 332,
    "careers_site": "https://www.metacareers.com",
    "why": "system not readable yet (meta)"
   },
@@ -233,6 +233,12 @@
    "why": "no board found"
   },
   {
+   "company": "IG Wealth Management",
+   "roles_seen": 13,
+   "careers_site": "https://career17.sapsf.com",
+   "why": "no board found"
+  },
+  {
    "company": "ADP Employer",
    "roles_seen": 13,
    "careers_site": "https://workforcenow.adp.com",
@@ -284,12 +290,6 @@
    "company": "BMW AG",
    "roles_seen": 11,
    "careers_site": "https://career5.successfactors.eu",
-   "why": "no board found"
-  },
-  {
-   "company": "IG Wealth Management",
-   "roles_seen": 11,
-   "careers_site": "https://career17.sapsf.com",
    "why": "no board found"
   },
   {
@@ -611,12 +611,6 @@
    "why": "no board found"
   },
   {
-   "company": "Drive Medical",
-   "roles_seen": 7,
-   "careers_site": "https://workforcenow.adp.com",
-   "why": "no board found"
-  },
-  {
    "company": "eBay",
    "roles_seen": 7,
    "careers_site": "https://ebay.wd5.myworkdayjobs.com",
@@ -800,6 +794,12 @@
    "company": "Celestica International LP",
    "roles_seen": 6,
    "careers_site": "https://career2.successfactors.eu",
+   "why": "no board found"
+  },
+  {
+   "company": "Drive Medical",
+   "roles_seen": 6,
+   "careers_site": "https://workforcenow.adp.com",
    "why": "no board found"
   },
   {
@@ -1121,6 +1121,12 @@
    "why": "no board found"
   },
   {
+   "company": "Nissan Motor Corporation",
+   "roles_seen": 4,
+   "careers_site": "https://www.interndock.com",
+   "why": "no board found"
+  },
+  {
    "company": "Samsung Research America (SRA)",
    "roles_seen": 4,
    "careers_site": "",
@@ -1196,12 +1202,6 @@
    "company": "Alexander Group",
    "roles_seen": 4,
    "careers_site": "https://recruiting.paylocity.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Allen Institute",
-   "roles_seen": 4,
-   "careers_site": "https://alleninstitute.clearcompany.com",
    "why": "no board found"
   }
  ]
