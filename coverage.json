@@ -1,8 +1,8 @@
 {
- "built": "2027-01-01T20:22Z",
- "companies": 15230,
- "companies_hiring_last_30_days": 5300,
- "of_those_watched_directly": 3686,
+ "built": "2027-01-02T01:44Z",
+ "companies": 15216,
+ "companies_hiring_last_30_days": 5274,
+ "of_those_watched_directly": 3662,
  "not_watched": [
   {
    "company": "ByteDance",
@@ -18,7 +18,7 @@
   },
   {
    "company": "IBM",
-   "roles_seen": 240,
+   "roles_seen": 238,
    "careers_site": "https://careers.ibm.com",
    "why": "no board found"
   },
@@ -173,12 +173,6 @@
    "why": "system not readable yet (dayforce)"
   },
   {
-   "company": "Peripheral",
-   "roles_seen": 15,
-   "careers_site": "https://jobs.dover.com",
-   "why": "no board found"
-  },
-  {
    "company": "Boston Children's Hospital",
    "roles_seen": 15,
    "careers_site": "https://sjobs.brassring.com",
@@ -275,12 +269,6 @@
    "why": "no board found"
   },
   {
-   "company": "Lawrence Berkeley National Laboratory",
-   "roles_seen": 12,
-   "careers_site": "https://lbl.taleo.net",
-   "why": "system not readable yet (taleo)"
-  },
-  {
    "company": "LG Energy Solution Vertech",
    "roles_seen": 12,
    "careers_site": "https://workforcenow.adp.com",
@@ -321,6 +309,12 @@
    "roles_seen": 11,
    "careers_site": "https://workforcenow.adp.com",
    "why": "no board found"
+  },
+  {
+   "company": "Lawrence Berkeley National Laboratory",
+   "roles_seen": 11,
+   "careers_site": "https://lbl.taleo.net",
+   "why": "system not readable yet (taleo)"
   },
   {
    "company": "RFA Engineering",
@@ -548,6 +542,12 @@
    "company": "Sandia National Laboratories",
    "roles_seen": 8,
    "careers_site": "https://sandia.jobs",
+   "why": "no board found"
+  },
+  {
+   "company": "SAP",
+   "roles_seen": 8,
+   "careers_site": "https://career5.successfactors.eu",
    "why": "no board found"
   },
   {
@@ -815,6 +815,12 @@
    "why": "no board found"
   },
   {
+   "company": "Los Alamos National Laboratory",
+   "roles_seen": 6,
+   "careers_site": "https://lanl.jobs",
+   "why": "no board found"
+  },
+  {
    "company": "Los Angeles Capital",
    "roles_seen": 6,
    "careers_site": "https://workforcenow.adp.com",
@@ -833,21 +839,9 @@
    "why": "system not readable yet (dayforce)"
   },
   {
-   "company": "SAP",
-   "roles_seen": 6,
-   "careers_site": "https://career5.successfactors.eu",
-   "why": "no board found"
-  },
-  {
    "company": "SMS group",
    "roles_seen": 6,
    "careers_site": "https://workforcenow.adp.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Sparta Global",
-   "roles_seen": 6,
-   "careers_site": "https://workopia.io",
    "why": "no board found"
   },
   {
@@ -983,12 +977,6 @@
    "why": "no board found"
   },
   {
-   "company": "Calico Labs",
-   "roles_seen": 5,
-   "careers_site": "https://www.calicolabs.com",
-   "why": "no board found"
-  },
-  {
    "company": "CAPITAL Services",
    "roles_seen": 5,
    "careers_site": "https://workforcenow.adp.com",
@@ -1061,12 +1049,6 @@
    "why": "no board found"
   },
   {
-   "company": "Los Alamos National Laboratory",
-   "roles_seen": 5,
-   "careers_site": "https://lanl.jobs",
-   "why": "no board found"
-  },
-  {
    "company": "Lynco Products",
    "roles_seen": 5,
    "careers_site": "https://www.paycomonline.net",
@@ -1124,6 +1106,12 @@
    "company": "SMX",
    "roles_seen": 5,
    "careers_site": "https://www.smxtech.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Sparta Global",
+   "roles_seen": 5,
+   "careers_site": "",
    "why": "no board found"
   },
   {
@@ -1201,8 +1189,20 @@
   {
    "company": "CohnReznick",
    "roles_seen": 4,
-   "careers_site": "",
+   "careers_site": "https://cohnreznick.tal.net",
    "why": "no board found"
+  },
+  {
+   "company": "Glacial Lakes Energy",
+   "roles_seen": 4,
+   "careers_site": "https://www.interndock.com",
+   "why": "no board found"
+  },
+  {
+   "company": "Cincinnati Financial",
+   "roles_seen": 4,
+   "careers_site": "https://cinfin.taleo.net",
+   "why": "system not readable yet (taleo)"
   }
  ]
 }
