@@ -10,7 +10,7 @@ DIR holds mum.json (what the tab shows) and state.json (what each source last ga
   boards      every employer board this repository knows on a system that lists all its jobs in one go (about 15,000)
   searched    Workday, Oracle, iCIMS and the other systems that must be searched, longest-unread first, for the time left
   state       State of Florida jobs
-  government  city and county jobs on governmentjobs.com: named agencies, and a search of 50 miles around the towns
+  government  city and county jobs on governmentjobs.com: named agencies, and a search of 50 miles around the towns and 25 around Orlando
   himalayas, jobicy, remoteok, workingnomads, weworkremotely, realwork   free feeds of remote jobs
   jobseveryhour, remotefirst, remotejobsorg, remowork   feeds made for other sites to show, credited and linked; the first is read whole once a day
   localpages, agencies, accountingboards   pages that simply list their openings, named in settings.json ("pages")
@@ -102,15 +102,15 @@ def jobspy(site, name):
     def read():
         from jobspy import scrape_jobs
         out, bad = [], []
-        near = S["near"]
         said = []  # JobSpy only logs a refusal and returns what it has, so its log is listened to
         ear = logging.Handler(logging.ERROR)
         ear.emit = lambda rec: said.append(rec.getMessage()) if site in rec.name.lower() else None
         logging.getLogger("jobspy").addHandler(ear)
-        searches = [(t, False) for t in S["local_searches"]] + [(t, True) for t in S["remote_searches"]]
+        searches = [(t, a) for a in S["areas"] for t in S["local_searches"]] + [(t, None) for t in S["remote_searches"]]
         if site == "linkedin":
             random.shuffle(searches)  # it stops answering part-way, so each run starts somewhere else
-        for term, remote in searches:
+        for term, near in searches:
+            remote = near is None
             kw = dict(location="United States", is_remote=True) if remote else dict(location=near["place"], distance=near["miles"])
             try:
                 df = scrape_jobs(site_name=[site], search_term=term, country_indeed="usa", results_wanted=300 if site == "indeed" else 60, verbose=0, **kw)
@@ -120,7 +120,7 @@ def jobspy(site, name):
                 if len(bad) >= 3 and not out:
                     break  # the site is refusing this connection
             if len(said) >= 2:
-                bad.append(f"stopped at search {searches.index((term, remote)) + 1} of {len(searches)}: {said[-1][:80]}")
+                bad.append(f"stopped at search {searches.index((term, near)) + 1} of {len(searches)}: {said[-1][:80]}")
                 break
             time.sleep(10 if site == "linkedin" else 3)
         return out, bad
@@ -317,7 +317,7 @@ def workable():
             rows.append(posting(j.get("title"), (j.get("company") or {}).get("title"), at, j.get("url"), j.get("created"), hours=j.get("employmentType") or "", remote=remote, via="Workable"))
         return rows, bool(d.get("nextPageToken"))
     terms = [t.replace('"', "") for t in S["remote_searches"]]
-    asks = [(t, {"location": "United States", "workplace": "remote"}) for t in terms] + [("accounting", {"location": t + ", Florida, United States"}) for t in S["towns"]]
+    asks = [(t, {"location": "United States", "workplace": "remote"}) for t in terms] + [("accounting", {"location": t + ", Florida, United States"}) for t in S["towns"] + S["hubs"]]
     random.shuffle(asks)  # it says "too many requests" after a while, so each run starts somewhere else
     return paged(asks, read, 8)
 
@@ -339,7 +339,7 @@ def roberthalf():
     def read(q, n):
         rows = rh_page(page(f"https://www.roberthalf.com/us/en/jobs/{q}" + (f"?pagenumber={n}" if n > 1 else "")))
         return rows, len(rows) >= 25
-    return paged(["florida/all"] + ["all/remote-" + t.replace(" ", "-") for t in S["agency_searches"]], read)
+    return paged(["florida/all", "orlando-fl/all", "gainesville-fl/all"] + ["all/remote-" + t.replace(" ", "-") for t in S["agency_searches"]], read)
 
 
 _RAND = re.compile(r'\{"application_id":.*?"reference_number":"[^"]*"\}')
@@ -359,7 +359,7 @@ def randstad():
     def read(q, n):
         rows = randstad_page(page(f"https://www.randstadusa.com/jobs/{q}/" + (f"page-{n}/" if n > 1 else "")))
         return rows, len(rows) >= 30
-    return paged(["q-remote-" + t.replace(" ", "-") for t in S["agency_searches"]] + [f"q-accounting/florida/{t.lower().replace(' ', '-')}" for t in S["towns"]], read)
+    return paged(["q-remote-" + t.replace(" ", "-") for t in S["agency_searches"]] + [f"q-accounting/florida/{t.lower().replace(' ', '-')}" for t in S["towns"] + S["hubs"]], read)
 
 
 def rss_jobs(xml, via):
@@ -610,11 +610,12 @@ def gov_search(h):
 
 
 def nearby():
-    """governmentjobs.com's own search: every agency within 50 miles, not only the ones named in settings.json."""
-    def read(q, n):
-        rows = gov_search(page("https://www.governmentjobs.com/jobs?" + urllib.parse.urlencode({"keyword": q, "location": S["near"]["place"], "distance": 50, **({"page": n} if n > 1 else {})})))
+    """governmentjobs.com's own search: every agency within 50 miles of the towns or 25 of Orlando, not only the ones named in settings.json."""
+    def read(ask, n):
+        q, place, miles = ask
+        rows = gov_search(page("https://www.governmentjobs.com/jobs?" + urllib.parse.urlencode({"keyword": q, "location": place, "distance": miles, **({"page": n} if n > 1 else {})})))
         return rows, len(rows) >= 10
-    return paged(S["agency_searches"], read)
+    return paged([(q, *at) for at in ((S["near"]["place"], 50), ("Orlando, FL", 25)) for q in S["agency_searches"]], read)
 
 
 def government():

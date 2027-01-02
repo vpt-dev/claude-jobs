@@ -4,11 +4,11 @@
   const box = document.getElementById('mum');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const safe = u => /^https?:\/\//i.test(u || '') ? u : '';
-  const GROUPS = [['town', 'In town'], ['near', 'Nearby'], ['remote', 'Remote']];
+  const GROUPS = [['town', 'In town'], ['near', 'Nearby'], ['hour', 'Up to an hour away'], ['remote', 'Remote']];
   const KINDS = ['Accounts payable', 'Accounts receivable', 'Billing and collections', 'Clerk and bookkeeper', 'Staff accountant'];
   const NAMES = {indeed: 'Indeed', linkedin: 'LinkedIn', himalayas: 'Himalayas', jobicy: 'Jobicy', remoteok: 'Remote OK', workingnomads: 'Working Nomads', weworkremotely: 'We Work Remotely',
     government: 'City and county jobs', state: 'State of Florida', boards: "Employers' own job pages", searched: "Employers' own sites that have to be searched", workableboards: "Employers' job pages on Workable", adp: "Employers' job pages on ADP", paylocity: "Employers' job pages on Paylocity", isolved: "Employers' job pages on isolved", hireology: "Employers' job pages on Hireology",
-    realwork: 'Real Work From Anywhere', workable: 'Workable', roberthalf: 'Robert Half', randstad: 'Randstad', insidehighered: 'Inside Higher Ed', highered: 'HigherEdJobs', nearby: 'City and county jobs within 50 miles',
+    realwork: 'Real Work From Anywhere', workable: 'Workable', roberthalf: 'Robert Half', randstad: 'Randstad', insidehighered: 'Inside Higher Ed', highered: 'HigherEdJobs', nearby: 'City and county jobs around the towns and Orlando',
     jobseveryhour: 'Jobs Every Hour', remotefirst: 'Remote First Jobs', remotejobsorg: 'RemoteJobs.org', remowork: 'RemoWork', localpages: 'Local employers and agencies', agencies: 'Staffing agencies', accountingboards: 'Accounting and industry job boards'};
   // Feeds that are free to show as long as they are credited with a link.
   const HOME = {jobseveryhour: 'https://jobseveryhour.com/', remotefirst: 'https://remotefirstjobs.com/', remotejobsorg: 'https://remotejobs.org/', remowork: 'https://remowork.life/', himalayas: 'https://himalayas.app/', jobicy: 'https://jobicy.com/', remoteok: 'https://remoteok.com/', weworkremotely: 'https://weworkremotely.com/'};

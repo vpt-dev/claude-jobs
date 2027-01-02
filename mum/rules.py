@@ -2,7 +2,7 @@
 settings.json or remote in the US. Pay, hours and contract type never leave a role out.
 
   kind(title)               one of the kinds below, or "" for other work
-  where(places, title, s)   (group, label, note): group is "town", "near" or "remote", or None when it is somewhere else
+  where(places, title, s)   (group, label, note): group is "town", "near", "hour" (up to about an hour's drive) or "remote", or None when it is somewhere else
 """
 import os
 import re
@@ -67,13 +67,16 @@ _US_TOO = re.compile(r"\b(remote|hiring|based|only)?\W*\b(in )?(the )?(united st
 
 def where(places, title, s, remote=False):
     places = [re.sub(r"_", " ", p) for p in places if p]
-    for group in ("towns", "nearby"):
+    said = remote or any(_REMOTE.search(p) for p in places) or _REMOTE.search(title)
+    flat = any(_HYBRID.search(p) for p in places) or _HYBRID.search(title)
+    for group in ("towns", "nearby", "hour"):
+        if group == "hour" and said and not flat:
+            break  # a remote role based in Orlando is a remote role
         for p in places:
             for t in s[group]:
                 if re.search(rf"\b{re.escape(t)}\b", p, re.I) and (_FL.search(p) or t in _OWN_NAME and not _other_state(p)):
-                    return ("town" if group == "towns" else "near"), t, ""
-    said = remote or any(_REMOTE.search(p) for p in places) or _REMOTE.search(title)
-    if not said or any(_HYBRID.search(p) for p in places) or _HYBRID.search(title):
+                    return {"towns": "town", "nearby": "near"}.get(group, group), t, ""
+    if not said or flat:
         return None
     if _ABROAD.search(title) and not _US_TOO.search(title + " " + " ".join(places if places != ["Remote"] else [])):
         return None
