@@ -1,12 +1,12 @@
 {
- "built": "2027-01-02T18:36Z",
- "companies": 15250,
+ "built": "2027-01-02T21:02Z",
+ "companies": 15252,
  "companies_hiring_last_30_days": 5312,
- "of_those_watched_directly": 3685,
+ "of_those_watched_directly": 3683,
  "not_watched": [
   {
    "company": "ByteDance",
-   "roles_seen": 437,
+   "roles_seen": 442,
    "careers_site": "https://jobs.bytedance.com",
    "why": "no board found"
   },
@@ -527,6 +527,12 @@
    "why": "no board found"
   },
   {
+   "company": "Los Alamos National Laboratory",
+   "roles_seen": 8,
+   "careers_site": "https://lanl.jobs",
+   "why": "no board found"
+  },
+  {
    "company": "Paylocity",
    "roles_seen": 8,
    "careers_site": "https://2000recruiting.paylocity.com",
@@ -632,12 +638,6 @@
    "company": "Little Caesars Enterprises",
    "roles_seen": 7,
    "careers_site": "https://ilitch.wd5.myworkdayjobs.com",
-   "why": "no board found"
-  },
-  {
-   "company": "Los Alamos National Laboratory",
-   "roles_seen": 7,
-   "careers_site": "https://lanl.jobs",
    "why": "no board found"
   },
   {
