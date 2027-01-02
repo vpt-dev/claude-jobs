@@ -1,0 +1,11 @@
+{
+  "about": "Copy to $JOBD_HOME/facts.json and fill in. Personal: never commit the filled copy. Keys are used by jobd/rules.py.",
+  "first_name": "", "last_name": "", "email": "", "phone": "", "phone_local": "", "phone_country": "",
+  "city": "", "location": "", "country": "",
+  "linkedin": "", "website": "", "github": "",
+  "school": "", "school_fallback": "Other", "degree": "", "discipline": "",
+  "bachelor_end": "", "graduation_final": "", "graduation_year": "", "gpa_numeric": "", "gpa_text": "",
+  "earliest_full_time": "", "availability": "", "salary": "Negotiable",
+  "work_rights": [], "how_heard": "Company website",
+  "cv_path": ""
+}
