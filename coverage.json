@@ -1,7 +1,7 @@
 {
- "built": "2027-01-02T06:49Z",
- "companies": 15220,
- "companies_hiring_last_30_days": 5278,
+ "built": "2027-01-02T08:25Z",
+ "companies": 15222,
+ "companies_hiring_last_30_days": 5280,
  "of_those_watched_directly": 3663,
  "not_watched": [
   {
@@ -761,6 +761,12 @@
    "why": "no board found"
   },
   {
+   "company": "WoodmenLife",
+   "roles_seen": 6,
+   "careers_site": "https://jobs.dayforcehcm.com",
+   "why": "system not readable yet (dayforce)"
+  },
+  {
    "company": "5121 S&P GLOBAL ASIAN HOLDINGS PTE LTD",
    "roles_seen": 6,
    "careers_site": "https://spgi.wd5.myworkdayjobs.com",
@@ -921,12 +927,6 @@
    "roles_seen": 5,
    "careers_site": "https://recruiting.ultipro.com",
    "why": "no board found"
-  },
-  {
-   "company": "WoodmenLife",
-   "roles_seen": 5,
-   "careers_site": "https://jobs.dayforcehcm.com",
-   "why": "system not readable yet (dayforce)"
   },
   {
    "company": "WPS Health Solutions",
